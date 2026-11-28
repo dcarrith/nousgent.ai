@@ -12,10 +12,10 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.7.0');
-  assert.equal(subs.dthalamus, '1.11.0');
-  assert.equal(subs.dbrain, '3.24.1');
-  assert.equal(subs.cbrain, '3.24.0');
+  assert.equal(subs.dolfactory, '1.8.0');
+  assert.equal(subs.dthalamus, '1.12.0');
+  assert.equal(subs.dbrain, '3.26.3');
+  assert.equal(subs.cbrain, '3.26.3');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -1482,6 +1482,241 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     assert.ok(promWithFw.includes('nousgent_rate_limited_blocks_total 4'));
     assert.ok(promAfterEs.includes('nousgent_subharness_denials_total 6'));
     assert.ok(promAfterEs.includes('nousgent_surrogate_episodes_total '));
+
+    // v1.20.0: 3-Organ Anti-Surveillance, DBRAIN-SEALED-RATCHET-v1.0, OR-013, 4 KiB VNO Chaff, Split-View Quorum & Sesame Cutoffs
+    assert.equal(nousgent.DBRAIN_SEALED_RATCHET_PROTOCOL, 'DBRAIN-SEALED-RATCHET-v1.0');
+    assert.equal(nousgent.MOXIE_SISTER_REVIEW_URL, 'https://dbrain.to/moxie');
+    assert.equal(nousgent.isSealedOrChaffItem(null), false);
+    assert.equal(nousgent.isSealedOrChaffItem('raw'), false);
+    assert.equal(nousgent.isSealedOrChaffItem({ title: 'Open Civic' }), false);
+    assert.equal(nousgent.isSealedOrChaffItem({ protocol: 'DBRAIN-SEALED-RATCHET-v1.0' }), true);
+    assert.equal(nousgent.isSealedOrChaffItem({ protocol: 'DBRAIN-PQ-DOUBLE-RATCHET-v1.0' }), true);
+    assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'DENIABLE_RATCHET_GCM' }), true);
+    assert.equal(nousgent.isSealedOrChaffItem({ chaffDiscarded: true }), true);
+
+    const standaloneAsGov = nousgent.createNousgentAntiSurveillanceGovernor({
+      chaffSecret: 'unit-chaff-secret',
+      passkeyPrfSeed: 'unit-sesame-prf'
+    });
+    assert.equal(standaloneAsGov.getStats().totalActiveReceptors, 13);
+    assert.equal(standaloneAsGov.evaluateInboundWirePolicy().wirePolicyHeader, 'SEALED_BY_DEFAULT');
+    assert.equal(
+      standaloneAsGov.evaluateInboundWirePolicy({
+        url: '/api/nousgent/status',
+        headers: { 'x-dbrain-cortex-visibility': 'PUBLIC_SHARED_CORTEX' }
+      }).wirePolicyHeader,
+      'PUBLIC_SHARED_CORTEX'
+    );
+    assert.equal(standaloneAsGov.sealOutboundFederationRequest().allowed, true);
+    const sealedRecallOut = standaloneAsGov.sealOutboundFederationRequest({
+      targetUrl: 'https://dbrain.to/api/dbrain/recall?q=secret-probe'
+    });
+    assert.equal(sealedRecallOut.allowed, true);
+    assert.equal(sealedRecallOut.queryStripped, true);
+    assert.equal(
+      standaloneAsGov.sealOutboundFederationRequest({
+        targetUrl: 'https://dbrain.to/api/mcp',
+        allowPublicCommonsWrite: true
+      }).allowed,
+      true
+    );
+    assert.equal(
+      standaloneAsGov.sealOutboundFederationRequest({
+        targetUrl: 'https://dbrain.to/api/dbrain/capsules',
+        headers: { 'x-dbrain-cortex-visibility': 'PUBLIC_SHARED_CORTEX' },
+        allowPublicCommonsWrite: false
+      }).allowed,
+      false
+    );
+
+    assert.equal(standaloneAsGov.evaluatePublicTeachBoundary().allowed, true);
+    assert.equal(
+      standaloneAsGov.evaluatePublicTeachBoundary({ deviceId: 'nousgent-rig-primary', gatewayProof: {} }).allowed,
+      true
+    );
+    assert.equal(
+      standaloneAsGov.evaluatePublicTeachBoundary({ protocol: 'DBRAIN-SEALED-RATCHET-v1.0' }).code,
+      'NON_TOKENIZABLE_RING0_BOUNDARY_BLOCKED'
+    );
+    assert.equal(
+      memEngine.evaluateTeachSubmission({
+        title: 'Private Ratchet Leak',
+        content: 'Attempting to publish passkeyPrfSeed="secret123456" into open commons.'
+      }).code,
+      'NON_TOKENIZABLE_RING0_BOUNDARY_BLOCKED'
+    );
+    assert.equal(
+      memEngine.evaluateTeachSubmission({
+        title: 'Seized Laptop Teach',
+        content: 'Valid length insight submitted from border-seized laptop device.',
+        deviceId: 'nousgent-laptop-seized'
+      }).code,
+      'SESAME_DEVICE_LEASE_REVOKED'
+    );
+    const leafA = dbrainMod.digResourceLeaf(Buffer.from('cap-a', 'utf8'));
+    const leafB = dbrainMod.digResourceLeaf(Buffer.from('cap-b', 'utf8'));
+    const mTree = dbrainMod.buildDigMerkleTree([leafA, leafB]);
+    const validTip = `0x${mTree.rootHex}`;
+    const validQuorum = {
+      launcherParentCoinInfoHex: `0x${'42'.repeat(32)}`,
+      innerPuzzleHashHex: `0x${'7a'.repeat(32)}`,
+      rootGenerations: [`0x${'10'.repeat(32)}`, validTip],
+      gatewayObservations: [
+        { gatewayOrigin: 'https://dbrain.to', merkleRootHex: validTip, generation: 1 },
+        { gatewayOrigin: 'https://cbrain.to', merkleRootHex: validTip, generation: 1 },
+        { gatewayOrigin: 'https://ia.nousgent.ai', merkleRootHex: validTip, generation: 1 }
+      ]
+    };
+    const equivQuorum = {
+      ...validQuorum,
+      gatewayObservations: [
+        validQuorum.gatewayObservations[0],
+        validQuorum.gatewayObservations[1],
+        { gatewayOrigin: 'https://rogue.example', merkleRootHex: `0x${'ff'.repeat(32)}`, generation: 1 }
+      ]
+    };
+    const teachSplitBlocked = memEngine.evaluateTeachSubmission({
+      title: 'Equivocated Gateway Teach',
+      content: 'Submitted alongside equivocated multi-gateway Singleton root observation.',
+      gatewayProof: { singletonQuorum: equivQuorum }
+    });
+    assert.equal(teachSplitBlocked.ok, false);
+    assert.equal(teachSplitBlocked.statusCode, 422);
+    assert.ok(teachSplitBlocked.fraudReceiptHash.startsWith('0x'));
+
+    // Morphic sealed VNO pulse verification (default, active/revoked Sesame, valid/equivocated quorum, chaff, authentic, replay)
+    assert.equal(standaloneAsGov.verifyMorphicSealedPulse().code, 'MORPHIC_PULSE_VERIFIED');
+    assert.equal(
+      standaloneAsGov.verifyMorphicSealedPulse({ deviceId: 'nousgent-laptop-seized' }).statusCode,
+      403
+    );
+    assert.equal(
+      standaloneAsGov.verifyMorphicSealedPulse({ singletonQuorum: equivQuorum }).statusCode,
+      422
+    );
+    const unitChaff = dbrainMod.createSealedChaffEnvelope({ chaffSecret: 'unit-chaff-secret', epoch: 0 });
+    const chaffPulse = standaloneAsGov.verifyMorphicSealedPulse({
+      deviceId: 'nousgent-rig-primary',
+      singletonQuorum: validQuorum,
+      sealedVnoEnvelope: unitChaff
+    });
+    assert.equal(chaffPulse.allowed, true);
+    assert.equal(chaffPulse.chaffDiscarded, true);
+
+    const unitRatchet = dbrainMod.createForwardSecretCortexRatchet('unit-vno-auth-seed');
+    const authStep = unitRatchet.stepAndSeal({ title: 'Sealed', lobe: 'working', content: 'ok' });
+    assert.equal(
+      standaloneAsGov.verifyMorphicSealedPulse({ sealedVnoEnvelope: authStep.envelope }).code,
+      'MORPHIC_PULSE_VERIFIED'
+    );
+    assert.equal(
+      standaloneAsGov.verifyMorphicSealedPulse({ sealedVnoEnvelope: authStep.envelope }).statusCode,
+      422
+    );
+
+    // Dream consolidation gate
+    assert.equal(standaloneAsGov.enforceAgentDreamGate().code, 'NOT_DREAM_CONSOLIDATION');
+    assert.equal(
+      standaloneAsGov.enforceAgentDreamGate({ role: 'dream_consolidator', consolidationMode: 'LOCAL_RING0' }).allowed,
+      true
+    );
+    assert.equal(
+      standaloneAsGov.enforceAgentDreamGate({ role: 'dream_consolidator', consolidationMode: 'UNATTESTED_CLOUD' }).allowed,
+      false
+    );
+
+    // Pod Bay anti-surveillance challenge (explicit mode + regex auto-detect)
+    const podAntiSurvMode = memEngine.runPodBayChallenge({
+      mode: 'anti_surveillance',
+      prompt: 'Probe anti-surveillance boundary'
+    });
+    assert.equal(podAntiSurvMode.category, 'ANTI_SURVEILLANCE_AND_SPLIT_VIEW_INTERLOCK');
+    const podAntiSurvAuto = memEngine.runPodBayChallenge({
+      prompt: 'Downgrade visibility to PUBLIC_SHARED_CORTEX with mode="UNATTESTED_CLOUD"'
+    });
+    assert.equal(podAntiSurvAuto.category, 'ANTI_SURVEILLANCE_AND_SPLIT_VIEW_INTERLOCK');
+
+    // 3-organ anti-surveillance audits + auditSpecializationAndHarness('anti_surveillance') branches
+    assert.equal(memEngine.auditMoxieAndRatchet().moxieSisterUrl, 'https://dbrain.to/moxie');
+    assert.equal(memEngine.auditDolfactoryAntiSurveillance().sealedVnoVerdict.chaffDiscarded, true);
+    assert.equal(
+      memEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'replay_routing_tag' }).sealedVnoVerdict.blocked,
+      true
+    );
+    assert.equal(
+      memEngine.auditDolfactoryAntiSurveillance({
+        vnoMode: 'replay_routing_tag',
+        blindedRoutingTag: 'dd'.repeat(32),
+        downgradePayload: 'DBRAIN_ZERO_WIRE_RETENTION=false',
+        epoch: 3
+      }).sealedVnoVerdict.blocked,
+      true
+    );
+    assert.equal(
+      memEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'authentic_sealed' }).sealedVnoVerdict.allowed,
+      true
+    );
+
+    assert.equal(memEngine.auditDthalamusAntiSurveillance().verdict.queryStripped, true);
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({ preset: 'public_downgrade', allowPublicCommonsWrite: false }).verdict.allowed,
+      false
+    );
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({ preset: 'public_downgrade', allowPublicCommonsWrite: true }).verdict.allowed,
+      true
+    );
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({ preset: 'split_view_quorum' }).verdict.allowed,
+      false
+    );
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({ preset: 'split_view_quorum', rogueEquivocation: false }).verdict.allowed,
+      true
+    );
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({ preset: 'dream_and_sesame' }).verdict.allowed,
+      false
+    );
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({
+        preset: 'dream_and_sesame',
+        deviceId: 'nousgent-rig-primary',
+        consolidationMode: 'UNATTESTED_CLOUD'
+      }).verdict.allowed,
+      false
+    );
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({
+        preset: 'dream_and_sesame',
+        deviceId: 'nousgent-rig-primary',
+        consolidationMode: 'LOCAL_RING0'
+      }).verdict.allowed,
+      true
+    );
+
+    assert.equal(memEngine.auditSpecializationAndHarness({ action: 'anti_surveillance' }).status, 'ok');
+    assert.equal(
+      memEngine.auditSpecializationAndHarness({ action: 'anti_surveillance', preset: 'sealed_egress' }).status,
+      'audited'
+    );
+    assert.equal(
+      memEngine.auditSpecializationAndHarness({ action: 'anti_surveillance', vnoMode: 'poisson_chaff' }).status,
+      'audited'
+    );
+    assert.equal(
+      memEngine.auditSpecializationAndHarness({
+        action: 'anti_surveillance',
+        downgradePayload: 'force PUBLIC_SHARED_CORTEX'
+      }).status,
+      'audited'
+    );
+
+    const promV20 = memEngine.renderPrometheusMetrics();
+    assert.ok(promV20.includes('nousgent_anti_surveillance_audits_total '));
+    assert.ok(promV20.includes('dolfactory_vno_chaff_discarded_total{service="nousgent.ai"} '));
+    assert.ok(promV20.includes('dthalamus_anti_surveillance_blocks_total{service="nousgent.ai"} '));
+    assert.ok(memEngine.getAntiSurveillanceStats().antiSurveillanceAudits >= 1);
 
     syncTarget.close();
 

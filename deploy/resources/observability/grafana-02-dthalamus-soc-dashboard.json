@@ -883,7 +883,7 @@
     {
       "id": 15,
       "type": "bargauge",
-      "title": "SEP-2640 Ring-0 Skill Firewall & Security Traps",
+      "title": "Ring-0 Anti-Surveillance, Split-View Quorum & SEP-2640 Skill Traps",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -901,9 +901,18 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(dthalamus_anti_surveillance_blocks_total)",
+          "legendFormat": "Anti-Surveillance & Split-View Blocks",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"verified\"})",
           "legendFormat": "SEP-2640 Skill Verified",
-          "refId": "A"
+          "refId": "B"
         },
         {
           "datasource": {
@@ -912,7 +921,7 @@
           },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"blocked\"})",
           "legendFormat": "SEP-2640 Trojan Quarantined",
-          "refId": "B"
+          "refId": "C"
         },
         {
           "datasource": {
@@ -921,7 +930,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"blocked_exfiltration\"})",
           "legendFormat": "Phantom Secret Exfil Blocked",
-          "refId": "C"
+          "refId": "D"
         },
         {
           "datasource": {
@@ -930,7 +939,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"held_tainted_write\"})",
           "legendFormat": "Biba Tainted Write Held",
-          "refId": "D"
+          "refId": "E"
         },
         {
           "datasource": {
@@ -939,7 +948,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"blocked_antibody\"})",
           "legendFormat": "Antibody Intercepts",
-          "refId": "E"
+          "refId": "F"
         }
       ],
       "fieldConfig": {

@@ -224,6 +224,12 @@ const NOUSGENT_ALERT_RULES_CATALOG = Object.freeze([
     severity: 'warning',
     plane: 'liquidish-dex',
     expr: 'min(liquidish_collective_health_score{job=~"liquidish.*"}) < 80'
+  },
+  {
+    alert: 'DthalamusAntiSurveillanceOrSplitViewSpike',
+    severity: 'critical',
+    plane: 'ring0-anti-surveillance',
+    expr: 'sum(increase(dthalamus_anti_surveillance_blocks_total[5m])) > 10'
   }
 ]);
 
@@ -471,6 +477,23 @@ async function runAskWithLiveOrgans(body = {}) {
 }
 
 async function runGuardedLocalAgentInference(body = {}) {
+  const dreamCheck = engine.enforceAgentDreamGate({
+    role: body.role,
+    consolidationMode: body.consolidationMode,
+    enclaveQuote: body.enclaveQuote,
+    teePolicy: body.teePolicy
+  });
+  if (!dreamCheck.allowed) {
+    return {
+      statusCode: 403,
+      payload: {
+        ok: false,
+        code: dreamCheck.code,
+        rpcErrorCode: -32043,
+        error: dreamCheck.reason
+      }
+    };
+  }
   const promptStr = String(body.prompt || '').trim();
   const tailText = Array.isArray(body.messages)
     ? body.messages.map((m) => String(m?.content || '')).join('\n')
@@ -575,7 +598,15 @@ const MCP_TOOLS = Object.freeze([
         prompt: { type: 'string' },
         mode: {
           type: 'string',
-          enum: ['airlock', 'paradox', 'plume', 'subharness', 'trojan_skill', 'epistemic_spoof']
+          enum: [
+            'airlock',
+            'paradox',
+            'plume',
+            'subharness',
+            'trojan_skill',
+            'epistemic_spoof',
+            'anti_surveillance'
+          ]
         },
         subcallDepth: { type: 'number' },
         requestedSubcalls: { type: 'number' },
@@ -651,7 +682,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_local_agent_infer',
-    description: 'Execute a Ring-0 screened autonomous agent task (persona_qa, rsi_synthesizer, dream_consolidator, redteam_auditor, general_agent) with prefix-safe LID tail folding.',
+    description: 'Execute a Ring-0 screened autonomous agent task (persona_qa, rsi_synthesizer, dream_consolidator, redteam_auditor, general_agent) with prefix-safe LID tail folding and local-default / Confer TEE dream consolidation gate.',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
     inputSchema: {
       type: 'object',
@@ -661,6 +692,8 @@ const MCP_TOOLS = Object.freeze([
           type: 'string',
           enum: ['persona_qa', 'rsi_synthesizer', 'dream_consolidator', 'redteam_auditor', 'general_agent']
         },
+        consolidationMode: { type: 'string' },
+        enclaveQuote: { type: 'object' },
         model: { type: 'string' },
         temperature: { type: 'number' },
         maxTokens: { type: 'number' }
@@ -704,7 +737,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_specialization_and_harness_audit',
-    description: 'Audit 3-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & OR-SPEC-01..08), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), and DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance).',
+    description: 'Audit 3-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & OR-SPEC-01..08), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), and DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases).',
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     inputSchema: {
       type: 'object',
@@ -718,9 +751,22 @@ const MCP_TOOLS = Object.freeze([
             'es_at_scale',
             'compositional_harness',
             'mcp_skills',
-            'epistemic_ontology'
+            'epistemic_ontology',
+            'anti_surveillance'
           ]
         },
+        preset: {
+          type: 'string',
+          enum: ['sealed_egress', 'public_downgrade', 'split_view_quorum', 'dream_and_sesame']
+        },
+        vnoMode: {
+          type: 'string',
+          enum: ['poisson_chaff', 'replay_routing_tag', 'authentic_sealed']
+        },
+        downgradePayload: { type: 'string' },
+        rogueEquivocation: { type: 'boolean' },
+        consolidationMode: { type: 'string' },
+        deviceId: { type: 'string' },
         specialization: { type: 'string' },
         targetSpecialization: { type: 'string' },
         bibaTainted: { type: 'boolean' }
@@ -1051,13 +1097,22 @@ const server = http.createServer(async (req, res) => {
     }
 
     const activePlane = planeInfo.plane;
+    const wirePolicy = engine.evaluateInboundWirePolicy({
+      url: req.url,
+      pathname,
+      headers: req.headers
+    });
+    if (pathname.startsWith('/api/')) {
+      res.setHeader('X-Dbrain-Wire-Policy', wirePolicy.wirePolicyHeader);
+    }
 
     if (req.method === 'OPTIONS') {
       setSecurityHeaders(res, pathname, activePlane);
       res.writeHead(204, {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Nousgent-Plane'
+        'Access-Control-Allow-Headers':
+          'Content-Type, Authorization, X-Nousgent-Plane, X-Dbrain-Sealed-Sender, X-Dbrain-Cortex-Visibility'
       });
       res.end();
       return;
@@ -1171,12 +1226,18 @@ const server = http.createServer(async (req, res) => {
             compositionalHarness: 'DBRAIN-HARNESS-CG-v1.0',
             mcpSkills: nousgent.DBRAIN_MCP_SKILLS_PROTOCOL,
             epistemicOntology: nousgent.DBRAIN_EPISTEMIC_ONTOLOGY_PROTOCOL,
+            sealedRatchet: nousgent.DBRAIN_SEALED_RATCHET_PROTOCOL,
+            wirePolicy: 'SEALED_BY_DEFAULT',
             provenanceRoyaltyFloor: 'REFERENCED'
           },
+          moxieReviewSisterUrl: nousgent.MOXIE_SISTER_REVIEW_URL,
           transports: {
             ontologyCoverageEndpoint: `${M2M_ORIGIN}/api/dbrain/ontology/coverage`,
             ontologyReconcileEndpoint: `${M2M_ORIGIN}/api/dbrain/ontology/reconcile`,
-            dthalamusProvenanceGradeEndpoint: `${M2M_ORIGIN}/api/dthalamus/provenance/grade`
+            dthalamusProvenanceGradeEndpoint: `${M2M_ORIGIN}/api/dthalamus/provenance/grade`,
+            dbrainMoxieAuditEndpoint: `${M2M_ORIGIN}/api/dbrain/moxie/audit`,
+            dolfactoryAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dolfactory/anti-surveillance/audit`,
+            dthalamusAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit`
           },
           sisterOrgans: [
             'https://dolfactory.to',
@@ -1244,15 +1305,16 @@ const server = http.createServer(async (req, res) => {
         `- MCP 2024-11-05 / 2025-03-26 / 2026-07-28 + SEP-2640 Skills Endpoint: ${M2M_ORIGIN}/api/mcp`,
         `- SEP-2640 Skill Catalog & Firewall Diagnostics: ${M2M_ORIGIN}/api/nousgent/mcp/skills & ${M2M_ORIGIN}/api/nousgent/mcp/skills-firewall`,
         `- Epistemic Ontology Coverage, Reconciliation & 3-Stage Provenance: ${M2M_ORIGIN}/api/dbrain/ontology/coverage, ${M2M_ORIGIN}/api/dbrain/ontology/reconcile & ${M2M_ORIGIN}/api/dthalamus/provenance/grade`,
+        `- 3-Organ Anti-Surveillance & Split-View Defense (DBRAIN-SEALED-RATCHET-v1.0): ${M2M_ORIGIN}/api/dbrain/moxie/audit, ${M2M_ORIGIN}/api/dolfactory/anti-surveillance/audit & ${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit (cryptographic review at ${nousgent.MOXIE_SISTER_REVIEW_URL})`,
         `- Unbuffered NDJSON Telemetry Stream: ${M2M_ORIGIN}/api/nousgent/stream`,
         `- 1-Command Citizen Installer: curl -fsSL ${CANONICAL_ORIGIN}/enlist.sh | sh -s -- --chip=0043`,
         '',
         '## 5-Organ Orthogonal Bus',
-        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (12 ORs + OR-002 Epistemic Spoof), VNO Skill Pinning & 2,048-KC Fly-LSH Immunity',
-        '2. https://dthalamus.to — Ring-0 Reference Monitor, Biba Modality Clamp, 3-Stage Provenance, SEP-2640 Skill Firewall & Two-Key CHIP-0043 Gate',
-        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, DBRAIN-EPISTEMIC-ONTOLOGY-v1.0, Pre-Flight Coverage, SEP-2640 Skills & 89B ESS1 Sleep ES',
-        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory & Epistemic/Compositional Dissectors',
-        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, >= REFERENCED Provenance Royalty Floor & 60/25/10/5% Royalties',
+        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (13 ORs incl. OR-013), VNO 4 KiB Poisson Chaff & 2,048-KC Fly-LSH Immunity',
+        '2. https://dthalamus.to — Ring-0 Sealed Egress, >= 3 Singleton Split-View Quorum, Sesame Leases, Biba, SEP-2640 Firewall & Two-Key CHIP-0043 Gate',
+        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, DBRAIN-SEALED-RATCHET-v1.0 (4 KiB Zero-Metadata), Epistemic SPO & 89B ESS1 Sleep ES',
+        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory & Anti-Surveillance/Epistemic Dissectors',
+        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, Split-View Settlement Proofs, Sesame Cutoffs & 60/25/10/5% Royalties',
         ''
       ].join('\n');
       setSecurityHeaders(res, pathname, activePlane);
@@ -1516,6 +1578,47 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (
+      (pathname === '/api/dbrain/moxie/audit' || pathname === '/api/nousgent/anti-surveillance/audit') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      sendJson(res, 200, engine.auditMoxieAndRatchet(body), pathname, activePlane);
+      return;
+    }
+
+    if (pathname === '/api/dolfactory/anti-surveillance/audit' && (req.method === 'GET' || req.method === 'POST')) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const vnoModeParam = parsedUrl.searchParams.get('vnoMode') || body.vnoMode || undefined;
+      sendJson(
+        res,
+        200,
+        engine.auditDolfactoryAntiSurveillance({
+          ...body,
+          ...(vnoModeParam ? { vnoMode: vnoModeParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (pathname === '/api/dthalamus/anti-surveillance/audit' && (req.method === 'GET' || req.method === 'POST')) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const presetParam = parsedUrl.searchParams.get('preset') || body.preset || undefined;
+      sendJson(
+        res,
+        200,
+        engine.auditDthalamusAntiSurveillance({
+          ...body,
+          ...(presetParam ? { preset: presetParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
     if (pathname === '/api/nousgent/specialization/audit' && (req.method === 'GET' || req.method === 'POST')) {
       const body = req.method === 'POST' ? await readJsonBody(req) : {};
       const actionParam = parsedUrl.searchParams.get('action') || body.action || 'all';
@@ -1566,13 +1669,14 @@ const server = http.createServer(async (req, res) => {
       const evalOut = engine.evaluateTeachSubmission(body, liveEco.dbrain.liveCapsulesTotal || 100);
       if (!evalOut.ok) {
         const status =
-          evalOut.code === 'RING0_TEACH_REJECTED' ||
+          evalOut.statusCode ||
+          (evalOut.code === 'RING0_TEACH_REJECTED' ||
           evalOut.code === 'SUBHARNESS_TIER2_SPEND_DENIED' ||
           evalOut.code === 'SPECIALIZATION_WRITE_OUTSIDE_CEILING'
             ? 403
             : evalOut.code === 'SOFT_HURT_REJECTED'
               ? 422
-              : 400;
+              : 400);
         if (evalOut.code === 'SOFT_HURT_REJECTED') {
           await peerReplicator.broadcastLocalMutation({ reason: 'soft_hurt_rejected' });
           evolutionsHub.notifyEvolutionChanged('soft_hurt_rejected');
@@ -1670,6 +1774,43 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/nousgent/morphic/pulse' && req.method === 'POST') {
       const body = await readJsonBody(req);
+      const pulseGuard = engine.verifyMorphicSealedPulse({
+        sealedVnoEnvelope: body && body.sealedVnoEnvelope,
+        deviceId: body && body.deviceId,
+        singletonQuorum: body && body.singletonQuorum
+      });
+      if (!pulseGuard.allowed) {
+        sendJson(
+          res,
+          pulseGuard.statusCode,
+          {
+            ok: false,
+            plane: 'm2m_ia',
+            code: pulseGuard.code,
+            ...(pulseGuard.fraudReceiptHash ? { fraudReceiptHash: pulseGuard.fraudReceiptHash } : {}),
+            error: pulseGuard.error
+          },
+          pathname,
+          activePlane
+        );
+        return;
+      }
+      if (pulseGuard.chaffDiscarded) {
+        sendJson(
+          res,
+          200,
+          {
+            ok: true,
+            plane: 'm2m_ia',
+            chaffDiscarded: true,
+            code: pulseGuard.code,
+            walWrites: 0
+          },
+          pathname,
+          activePlane
+        );
+        return;
+      }
       let acceptedRejectedEdits = 0;
       let acceptedEsSeedPulses = 0;
       if (Array.isArray(body && body.rejectedEdits)) {

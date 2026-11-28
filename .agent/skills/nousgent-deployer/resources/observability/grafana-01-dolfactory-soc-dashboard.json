@@ -117,8 +117,8 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Configured OR Cartridges (OR-001..012)",
-      "description": "Total receptor cartridges including homeostasis (OR-009..010), sponge (OR-011), and SEP-2640 skill guard (OR-012).",
+      "title": "Configured OR Cartridges (OR-001..013)",
+      "description": "Total receptor cartridges including homeostasis (OR-009..010), sponge (OR-011), SEP-2640 skill guard (OR-012), and anti-surveillance (OR-013).",
       "datasource": {
         "type": "prometheus",
         "uid": "DS_PROMETHEUS"
@@ -155,7 +155,7 @@
               },
               {
                 "color": "green",
-                "value": 12
+                "value": 13
               }
             ]
           }
@@ -1000,7 +1000,7 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "VNO East-West Pheromone, ESS1 & SEP-2640 Skill Manifest Pinning",
+      "title": "VNO 4 KiB Poisson Chaff, ESS1 & SEP-2640 Skill Manifest Pinning",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -1018,9 +1018,18 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(dolfactory_vno_chaff_discarded_total)",
+          "legendFormat": "4 KiB Poisson Chaff Drops",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum by (reason) (increase(dolfactory_vno_pheromone_rejections_total{job=~\"dolfactory.*\"}[15m]))",
           "legendFormat": "VNO Reject · {{reason}}",
-          "refId": "A"
+          "refId": "B"
         },
         {
           "datasource": {
@@ -1029,7 +1038,7 @@
           },
           "expr": "sum(increase(nousgent_vno_skill_audits_total[15m]))",
           "legendFormat": "SEP-2640 Audits",
-          "refId": "B"
+          "refId": "C"
         },
         {
           "datasource": {
@@ -1038,7 +1047,7 @@
           },
           "expr": "sum(increase(nousgent_vno_skill_anomalies_total[15m]))",
           "legendFormat": "SEP-2640 Anomalies",
-          "refId": "C"
+          "refId": "D"
         }
       ],
       "fieldConfig": {

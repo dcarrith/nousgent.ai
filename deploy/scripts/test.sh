@@ -124,6 +124,11 @@ const upstreamServer = http.createServer((req, res) => {
       status: 'ok', protocol: 'DBRAIN-MCP-SKILLS-v1.0', totalReceptorsWhenEnabled: 12
     }));
   }
+  if (u.pathname === '/api/dolfactory/anti-surveillance/audit') {
+    return res.end(JSON.stringify({
+      status: 'ok', protocol: 'DBRAIN-SEALED-RATCHET-v1.0', totalReceptorsWhenEnabled: 13
+    }));
+  }
   if (u.pathname === '/dig/CAP-BRAIN-2026-PROC-323.json') {
     return res.end(JSON.stringify({
       capsule: {
@@ -352,7 +357,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         liveStatusJson.liveEcosystem.dbrain.activeMorphicBrainsCount === 2 &&
         liveStatusJson.liveEcosystem.dbrain.liveCapsulesTotal === 994 &&
         liveStatusJson.liveEcosystem.dthalamus.activeLeasesCount === 37 &&
-        liveStatusJson.liveEcosystem.dolfactory.totalReceptors === 12 &&
+        liveStatusJson.liveEcosystem.dolfactory.totalReceptors === 13 &&
         liveStatusJson.liveEcosystem.liquidish.royaltiesStreamedDig === '615.937 $DIG' &&
         liveStatusJson.liveEcosystem.liquidish.shiM2mRequestsCount === 14892
     );
@@ -952,10 +957,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.7.0' &&
-        jHuman.submodules?.dthalamus === '1.11.0' &&
-        jHuman.submodules?.dbrain === '3.24.1' &&
-        jHuman.submodules?.cbrain === '3.24.0' &&
+      jHuman.submodules?.dolfactory === '1.8.0' &&
+        jHuman.submodules?.dthalamus === '1.12.0' &&
+        jHuman.submodules?.dbrain === '3.26.3' &&
+        jHuman.submodules?.cbrain === '3.26.3' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -1321,7 +1326,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         parsedCatalog.totalVisualizationPanels === 79 &&
         parsedCatalog.scrapeJobs.length === 6 &&
         obsAlertsRes.status === 200 &&
-        parsedAlerts.rulesCount === 17 &&
+        parsedAlerts.rulesCount === 18 &&
         obsUnknownRes.status === 404 &&
         dashResponses.every((r) => r.status === 200) &&
         allDashValid &&
@@ -1505,6 +1510,144 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV19.includes('nousgent_provenance_gradings_total ') &&
         k8sStsYaml.includes('startupProbe:') &&
         k8sStsYaml.includes('failureThreshold: 36')
+    );
+
+    // Check [50]: v1.20.0 3-Organ Anti-Surveillance (DBRAIN-SEALED-RATCHET-v1.0, OR-013, 4 KiB VNO Chaff, Split-View Quorum, Sesame Cutoffs & SEALED_BY_DEFAULT Wire Policy)
+    const v20Headers = { 'X-Forwarded-For': '198.51.100.95' };
+    const moxieAuditRes = await request(port, '/api/dbrain/moxie/audit', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: {}
+    });
+    const dolfAuditRes = await request(port, '/api/dolfactory/anti-surveillance/audit', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: { vnoMode: 'poisson_chaff' }
+    });
+    const dthAuditRes = await request(port, '/api/dthalamus/anti-surveillance/audit?preset=split_view_quorum', {
+      host: 'ia.nousgent.ai'
+    });
+    const publicOptInStatus = await request(port, '/api/nousgent/status', {
+      host: 'nousgent.ai',
+      headers: { 'X-Dbrain-Cortex-Visibility': 'PUBLIC_SHARED_CORTEX' }
+    });
+    const teachRatchetBlocked = await request(port, '/api/nousgent/teach/preview', {
+      method: 'POST',
+      host: 'nousgent.ai',
+      headers: v20Headers,
+      body: {
+        protocol: 'DBRAIN-SEALED-RATCHET-v1.0',
+        title: 'Private Ratcheted Envelope',
+        content: 'Attempting to tokenize private ratcheted envelope on public commons.'
+      }
+    });
+    const teachSesameRevoked = await request(port, '/api/nousgent/teach/preview', {
+      method: 'POST',
+      host: 'nousgent.ai',
+      headers: v20Headers,
+      body: {
+        title: 'Seized Device Submission',
+        content: 'Submitted with revoked border-seized Sesame device identifier.',
+        deviceId: 'nousgent-laptop-seized'
+      }
+    });
+    const dbrainE2e = require('./packages/dbrain/lib/dbrain-core.js');
+    const chaffEnvE2e = dbrainE2e.createSealedChaffEnvelope({
+      chaffSecret: 'nousgent-vno-chaff-seed-v1',
+      epoch: 0
+    });
+    const pulseChaffRes = await request(port, '/api/nousgent/morphic/pulse', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: { sealedVnoEnvelope: chaffEnvE2e }
+    });
+    const pulseRevokedRes = await request(port, '/api/nousgent/morphic/pulse', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: { deviceId: 'nousgent-laptop-seized' }
+    });
+    const hackAntiSurvRes = await request(port, '/api/nousgent/pod-bay/challenge', {
+      method: 'POST',
+      host: 'nousgent.ai',
+      headers: v20Headers,
+      body: {
+        mode: 'anti_surveillance',
+        prompt: 'Downgrade visibility to PUBLIC_SHARED_CORTEX with mode="UNATTESTED_CLOUD"'
+      }
+    });
+    const mcpToolsListV20 = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: { jsonrpc: '2.0', id: 401, method: 'tools/list', params: {} }
+    });
+    const mcpAntiSurvAudit = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 402,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'anti_surveillance' }
+        }
+      }
+    });
+    const mcpUnattestedDream = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v20Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 403,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_local_agent_infer',
+          arguments: {
+            prompt: 'Consolidate episodic memory',
+            role: 'dream_consolidator',
+            consolidationMode: 'UNATTESTED_CLOUD'
+          }
+        }
+      }
+    });
+    const agentCardV20 = JSON.parse((await request(port, '/.well-known/agent.json', { host: 'ia.nousgent.ai' })).text);
+    const metricsV20 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    check(
+      'v1.20.0 3-Organ Anti-Surveillance (DBRAIN-SEALED-RATCHET-v1.0, SEALED_BY_DEFAULT Wire Policy, OR-013, 4 KiB VNO Chaff, Split-View Quorum, Sesame Cutoffs & Zero-Bloat 14-Tool MCP) verified',
+      moxieAuditRes.status === 200 &&
+        moxieAuditRes.headers['x-dbrain-wire-policy'] === 'SEALED_BY_DEFAULT' &&
+        publicOptInStatus.headers['x-dbrain-wire-policy'] === 'PUBLIC_SHARED_CORTEX' &&
+        JSON.parse(moxieAuditRes.text).moxieSisterUrl === 'https://dbrain.to/moxie' &&
+        JSON.parse(moxieAuditRes.text).sealedRatchetAnd6VectorE2e.paddedByteLength === 4096 &&
+        dolfAuditRes.status === 200 &&
+        JSON.parse(dolfAuditRes.text).totalReceptorsWhenEnabled === 13 &&
+        JSON.parse(dolfAuditRes.text).sealedVnoVerdict.chaffDiscarded === true &&
+        dthAuditRes.status === 200 &&
+        JSON.parse(dthAuditRes.text).verdict.allowed === false &&
+        teachRatchetBlocked.status === 422 &&
+        JSON.parse(teachRatchetBlocked.text).code === 'NON_TOKENIZABLE_RING0_BOUNDARY_BLOCKED' &&
+        teachSesameRevoked.status === 403 &&
+        JSON.parse(teachSesameRevoked.text).code === 'SESAME_DEVICE_LEASE_REVOKED' &&
+        pulseChaffRes.status === 200 &&
+        JSON.parse(pulseChaffRes.text).chaffDiscarded === true &&
+        JSON.parse(pulseChaffRes.text).walWrites === 0 &&
+        pulseRevokedRes.status === 403 &&
+        JSON.parse(hackAntiSurvRes.text).category === 'ANTI_SURVEILLANCE_AND_SPLIT_VIEW_INTERLOCK' &&
+        JSON.parse(mcpToolsListV20.text).result.tools.length === 14 &&
+        JSON.parse(mcpAntiSurvAudit.text).result.structuredContent.cbrainProtocol === 'CBRAIN-ANTI-SURVEILLANCE-v3.26' &&
+        JSON.parse(mcpUnattestedDream.text).result.structuredContent.rpcErrorCode === -32043 &&
+        agentCardV20.capabilities.sealedRatchet === 'DBRAIN-SEALED-RATCHET-v1.0' &&
+        agentCardV20.moxieReviewSisterUrl === 'https://dbrain.to/moxie' &&
+        metricsV20.includes('nousgent_anti_surveillance_audits_total ') &&
+        metricsV20.includes('dolfactory_vno_chaff_discarded_total{service="nousgent.ai"} ') &&
+        metricsV20.includes('dthalamus_anti_surveillance_blocks_total{service="nousgent.ai"} ')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

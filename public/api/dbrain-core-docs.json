@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.24.1",
-    "engineBanner": "@dbrain/core v3.24.1",
+    "version": "3.26.3",
+    "engineBanner": "@dbrain/core v3.26.3",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",
@@ -11,9 +11,9 @@
   },
   "stats": {
     "acyclicVerified": true,
-    "totalDependencyEdges": 156,
-    "totalJsModules": 51,
-    "totalUniqueJsSymbols": 371,
+    "totalDependencyEdges": 160,
+    "totalJsModules": 52,
+    "totalUniqueJsSymbols": 386,
     "totalRustModules": 7,
     "totalRustItems": 54,
     "totalMcpTools": 8,
@@ -7250,17 +7250,62 @@
         "Per-Envelope Cryptographic Freshness: Every `sealPrivateCortexAesGcm` invocation draws a fresh 128-bit CSPRNG HKDF salt and a fresh 96-bit CSPRNG GCM initialization vector (`iv`).",
         "Contextual AAD Binding: `aadStr` (e.g., `'dbrain:cortex:v1.2'` or a store/DID scope) is cryptographically bound into the 128-bit GCM authentication tag; substituting a different `expectedAadStr` during `openPrivateCortexAesGcm` causes `decipher.final()` to throw before any plaintext JSON is parsed."
       ],
-      "lineCount": 126,
-      "subModules": [],
+      "lineCount": 427,
+      "subModules": [
+        {
+          "filePath": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "title": "End-to-End Anti-Surveillance Cryptographic Suite (0-Log Wire Policy, Sesame Multi-Device, Poisson Chaff, Confer TEE Gate, PQ Double Ratchet & Singleton Quorum)",
+          "purpose": "Closes all six end-to-end surveillance, coercion, and gateway-equivocation surfaces across transport, multi-device roaming, ISP timing correlation, remote sleep consolidation, multi-agent private branches, and Layer-1 Merkle root verification using strictly built-in `node:crypto`: 1. Zero-Log Default Wire Policy (`evaluateZeroLogWirePolicy`): drops all live HTTP/MCP traffic from RAM by default unless explicitly opted in as public commons (`PUBLIC_SHARED_CORTEX`). 2. Sesame Multi-Device Sub-Ratchets (`createSesameDeviceRegistry`): defaults to non-exportable `DEVICE_BOUND` storage and supports pairwise `X25519 + HKDF-SHA256` Passkey-PRF sub-ratchets with instant per-device border-seizure revocation. 3. WAN-Adaptive Poisson `4 KiB` Chaff (`createSealedChaffEnvelope`, `isReceiverChaffEnvelope`, `samplePoissonCoverDelayMs`): emits wire-indistinguishable `4,096`-byte `AES-256-GCM` dummy envelopes on memoryless exponential intervals with zero plaintext chaff flags. 4. Local-Default + Confer Pinned TEE Gate (`verifyConfidentialEnclaveAttestation`): keeps consolidation local in `@dthalamus/core` by default and blocks remote enclave sealing unless pinned measurement, `debug=false`, `smtDisabled=true`, anti-replay nonce, and `Ed25519` hardware root signatures verify cleanly. 5. Pairwise `X25519` + PQ-Mixed Double Ratchet (`createPairwiseDoubleRatchet`): achieves both Forward Secrecy and Post-Compromise Break-In Recovery between distrusting agents with deniable symmetric GCM tags (`0` non-repudiable author signatures). 6. Singleton Coin-ID Lineage + Multi-Gateway Root Quorum (`verifyMultiGatewayRootQuorum`): recomputes Chia `singleton_top_layer_v1_1` parent->child `coin_id` lineage from `launcherId` and enforces `>= k` unanimous independent gateway origins, emitting a Split-View Fraud Receipt on divergence.",
+          "lineCount": 763,
+          "ownSymbolCount": 9,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js"
+        }
+      ],
       "symbols": [
+        {
+          "name": "DBRAIN_SEALED_RATCHET_PROTOCOL",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DBRAIN_SEALED_RATCHET_PROTOCOL",
+          "sourceFile": "lib/pillars/pillar06-private-cortex.js",
+          "line": 129,
+          "lineCount": 427,
+          "summary": "Canonical protocol identifier for forward-secret, `4 KiB`-padded, deniable Sealed-Cortex envelopes (`DBRAIN-SEALED-RATCHET-v1.0`).",
+          "description": "Canonical protocol identifier for forward-secret, `4 KiB`-padded, deniable Sealed-Cortex envelopes (`DBRAIN-SEALED-RATCHET-v1.0`).",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": "string",
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L129"
+        },
+        {
+          "name": "SEALED_PAD_BUCKET_BYTES",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const SEALED_PAD_BUCKET_BYTES",
+          "sourceFile": "lib/pillars/pillar06-private-cortex.js",
+          "line": 138,
+          "lineCount": 427,
+          "summary": "Fixed block-padding quantum (`4096` bytes / `4 KiB`) applied before encryption to eliminate ciphertext byte-length traffic and content-fingerprinting oracles.",
+          "description": "Fixed block-padding quantum (`4096` bytes / `4 KiB`) applied before encryption to eliminate ciphertext byte-length traffic and content-fingerprinting oracles.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": "number",
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L138"
+        },
         {
           "name": "sealPrivateCortexAesGcm",
           "kind": "function",
           "isAsync": false,
           "signature": "function sealPrivateCortexAesGcm(payloadObj, secretKeyMaterial, aadStr = 'dbrain:cortex:v1.2')",
           "sourceFile": "lib/pillars/pillar06-private-cortex.js",
-          "line": 56,
-          "lineCount": 126,
+          "line": 57,
+          "lineCount": 427,
           "summary": "Seals a JSON payload using `HKDF-SHA256` + `AES-256-GCM` with `AAD` context binding.",
           "description": "Seals an arbitrary JSON-serializable cognitive payload inside a zero-knowledge Private Cortex envelope: draws a fresh 16-byte CSPRNG salt and 12-byte GCM IV, derives a dedicated 256-bit key via `HKDF-SHA256` (`info = 'dbrain-cortex-aes256gcm'`), binds `aadStr` as Additional Authenticated Data, and encrypts the UTF-8 JSON bytes under `AES-256-GCM`.",
           "params": [
@@ -7294,7 +7339,7 @@
           "example": "const env = sealPrivateCortexAesGcm({ note: 'top secret' }, 'swarm-master-key');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L56"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L57"
         },
         {
           "name": "openPrivateCortexAesGcm",
@@ -7302,8 +7347,8 @@
           "isAsync": false,
           "signature": "function openPrivateCortexAesGcm(envelopeObj, secretKeyMaterial, expectedAadStr = envelopeObj.aad)",
           "sourceFile": "lib/pillars/pillar06-private-cortex.js",
-          "line": 102,
-          "lineCount": 126,
+          "line": 103,
+          "lineCount": 427,
           "summary": "Authenticates `AAD` + GCM tag and decrypts a Private Cortex `AES-256-GCM` envelope back to JSON.",
           "description": "Authenticates and decrypts a Private Cortex `AES-256-GCM` envelope produced by `sealPrivateCortexAesGcm`: re-derives the 32-byte `HKDF-SHA256` key from `secretKeyMaterial` and `envelopeObj.saltHex`, verifies both `expectedAadStr` and the 16-byte `authTagHex` inside `decipher.final()`, and parses the verified UTF-8 JSON payload (throwing on any key, AAD, IV, or ciphertext tamper).",
           "params": [
@@ -7372,7 +7417,429 @@
           "example": "const opened = openPrivateCortexAesGcm(env, 'swarm-master-key'); // { note: 'top secret' }",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L102"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L103"
+        },
+        {
+          "name": "sealZeroMetadataCapsule",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function sealZeroMetadataCapsule(capsuleObj, keyOrSecret, options = {})",
+          "sourceFile": "lib/pillars/pillar06-private-cortex.js",
+          "line": 173,
+          "lineCount": 427,
+          "summary": "Seals metadata and body into a `4 KiB`-padded, zero-metadata, deniable `AES-256-GCM` envelope.",
+          "description": "Seals an entire capsule—including `title`, `lobe`, `tags`, `spoTriples`, coarse hour-bucketed timestamp, and `content`—inside a `4096`-byte padded `AES-256-GCM` frame with deniable symmetric authentication (`0` outer DID, `0` outer lobe/tags, `0` non-repudiable digital signature, and `0` plaintext byte-length leakage).",
+          "params": [
+            {
+              "name": "capsuleObj",
+              "type": "Object",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Inner capsule fields (`title`, `lobe`, `tags`, `spoTriples`, `content`, `createdAt`)."
+            },
+            {
+              "name": "keyOrSecret",
+              "type": "string|Buffer",
+              "optional": false,
+              "defaultValue": null,
+              "description": "32-byte ratchet message key (hex/Buffer) or sovereign client secret."
+            },
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional `{ epoch = 0, aad = 'dbrain:sealed:v1.0', padBucketBytes = 4096 }`."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Zero-metadata outer envelope safe for untrusted mirror storage."
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L173"
+        },
+        {
+          "name": "openZeroMetadataCapsule",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function openZeroMetadataCapsule(sealedEnvelope, keyOrSecret, options = {})",
+          "sourceFile": "lib/pillars/pillar06-private-cortex.js",
+          "line": 248,
+          "lineCount": 427,
+          "summary": "Authenticates and unpads a zero-metadata `DBRAIN-SEALED-RATCHET-v1.0` capsule envelope.",
+          "description": "Authenticates, decrypts, and unpads a `DBRAIN-SEALED-RATCHET-v1.0` zero-metadata envelope back into its original inner capsule fields.",
+          "params": [
+            {
+              "name": "sealedEnvelope",
+              "type": "Object",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Envelope returned by `sealZeroMetadataCapsule`."
+            },
+            {
+              "name": "keyOrSecret",
+              "type": "string|Buffer",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Matching 32-byte epoch message key or client secret."
+            },
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional `{ expectedAad, expectedEpoch }` guards."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Verified inner capsule object (`title`, `lobe`, `tags`, `spoTriples`, `createdAtHourUtc`, `content`)."
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L248"
+        },
+        {
+          "name": "createForwardSecretCortexRatchet",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function createForwardSecretCortexRatchet(rootSecret, options = {})",
+          "sourceFile": "lib/pillars/pillar06-private-cortex.js",
+          "line": 292,
+          "lineCount": 427,
+          "summary": "Creates a forward-secret symmetric KDF chain ratchet that zeroes prior chain keys on every step.",
+          "description": "Creates a one-way `HKDF-SHA256` symmetric KDF chain ratchet (`CK_n -> CK_{n+1}, MK_n`) modeled on the Signal Double Ratchet symmetric chain so device seizure at Epoch `N` cannot retroactively decrypt historical memories sealed at Epochs `0 .. N - 1`.",
+          "params": [
+            {
+              "name": "rootSecret",
+              "type": "string|Buffer",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Initial client-held root secret or hardware passkey PRF output."
+            },
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional `{ initialEpoch = 0, saltHex, aad = 'dbrain:sealed:v1.0' }`."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Forward-secret ratchet controller (`stepAndSeal`, `openWithEpochKey`, `inspectSeizureState`, `destroy`)."
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L292"
+        },
+        {
+          "name": "computeBlindedTombstoneNullifier",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function computeBlindedTombstoneNullifier(capsuleId, erasureSecret)",
+          "sourceFile": "lib/pillars/pillar06-private-cortex.js",
+          "line": 401,
+          "lineCount": 427,
+          "summary": "Computes an unlinkable `HMAC-SHA256` tombstone nullifier for private capsule erasure.",
+          "description": "Computes a keyed `HMAC-SHA256` blinded nullifier for GDPR Art. 17 / duress erasure receipts so untrusted mirrors can enforce deletion without exposing plaintext capsule IDs on public `/api/dbrain/tombstones` feeds.",
+          "params": [
+            {
+              "name": "capsuleId",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Internal capsule identifier to blind."
+            },
+            {
+              "name": "erasureSecret",
+              "type": "string|Buffer",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Client-held erasure secret key."
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "`0x`-prefixed 32-byte hex blinded tombstone nullifier."
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06-private-cortex.js#L401"
+        },
+        {
+          "name": "DOUBLE_RATCHET_PROTOCOL_ID",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DOUBLE_RATCHET_PROTOCOL_ID",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 69,
+          "lineCount": 763,
+          "summary": "Constant DOUBLE_RATCHET_PROTOCOL_ID.",
+          "description": "Constant DOUBLE_RATCHET_PROTOCOL_ID.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L69"
+        },
+        {
+          "name": "evaluateZeroLogWirePolicy",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function evaluateZeroLogWirePolicy(requestMeta = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 85,
+          "lineCount": 763,
+          "summary": "Evaluates zero-log-by-default wire retention and strips query strings unconditionally.",
+          "description": "Evaluates the zero-log-by-default wire retention policy for incoming HTTP and MCP requests. Drops (`retainInRam: false`) every request unless the caller explicitly declares `x-dbrain-cortex-visibility: PUBLIC_SHARED_CORTEX` on a non-private public-commons route without sealed-sender suppression.",
+          "params": [
+            {
+              "name": "requestMeta",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Request path, headers, and environment flags."
+            }
+          ],
+          "returns": {
+            "type": "{ retainInRam: boolean, sanitizedPath: string, reason: string }",
+            "description": "Wire retention decision."
+          },
+          "complexity": "O(1) time and O(1) space.",
+          "example": "const res = evaluateZeroLogWirePolicy({ url: '/api/dbrain/recall?q=secret' }); // retainInRam === false",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L85"
+        },
+        {
+          "name": "createSesameDeviceRegistry",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function createSesameDeviceRegistry(options = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 129,
+          "lineCount": 763,
+          "summary": "Creates a device-bound or Sesame pairwise `X25519 + Passkey PRF` multi-device ratchet registry.",
+          "description": "Creates a multi-device key registry supporting `DEVICE_BOUND` single-device isolation by default and Signal Sesame-style pairwise `X25519 + Passkey PRF` sub-ratchets (`SESAME_PAIRWISE_SUBRATCHETS`) with instant per-device border revocation.",
+          "params": [
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "`{ mode = 'DEVICE_BOUND', passkeyPrfSeed = 'local-enclave-seed' }`."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Sesame registry controller (`enrollDevice`, `stepForDevice`, `revokeDevice`, `inspectRegistry`)."
+          },
+          "complexity": "O(1) per device enrollment, step, or revocation.",
+          "example": "const reg = createSesameDeviceRegistry({ mode: 'SESAME_PAIRWISE_SUBRATCHETS', passkeyPrfSeed: 'prf-seed' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L129"
+        },
+        {
+          "name": "samplePoissonCoverDelayMs",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function samplePoissonCoverDelayMs(options = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 264,
+          "lineCount": 763,
+          "summary": "Samples a WAN-adaptive Poisson cover-traffic interval in milliseconds.",
+          "description": "Samples a memoryless exponential (`-ln(U) / lambda`) cover-traffic delay in milliseconds for federated WAN links while returning `null` (`0` chaff overhead) on `localhost` or `cluster-loopback` topologies.",
+          "params": [
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "`{ topologyProfile = 'wan-federated', ratePerSec = 0.5, uniformSample, minDelayMs = 50, maxDelayMs = 30000 }`."
+            }
+          ],
+          "returns": {
+            "type": "number|null",
+            "description": "Exponential delay in `ms`, or `null` when cover chaff is disabled for local loopback."
+          },
+          "complexity": "O(1) time and O(1) space.",
+          "example": "const ms = samplePoissonCoverDelayMs({ topologyProfile: 'wan-federated', ratePerSec: 1, uniformSample: 0.5 }); // 693",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L264"
+        },
+        {
+          "name": "createSealedChaffEnvelope",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function createSealedChaffEnvelope(options = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 296,
+          "lineCount": 763,
+          "summary": "Emits a `4 KiB` wire-indistinguishable `AES-256-GCM` cover-traffic chaff envelope.",
+          "description": "Generates a wire-indistinguishable `4,096`-byte `DBRAIN-SEALED-RATCHET-v1.0` cover-traffic chaff envelope encrypted under a throwaway CSPRNG key with zero outer chaff flags. Peers sharing `chaffSecret` recognize and drop it in `O(1)` via `isReceiverChaffEnvelope` without touching SQLite WAL.",
+          "params": [
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "`{ chaffSecret, epoch = 0, aad = 'dbrain:sealed:v1.0', padBucketBytes = 4096 }`."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Indistinguishable `DBRAIN-SEALED-RATCHET-v1.0` outer JSON envelope."
+          },
+          "complexity": "O(B) where B is `padBucketBytes` (`4096`).",
+          "example": "const chaff = createSealedChaffEnvelope({ chaffSecret: 'peer-shared-seed' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L296"
+        },
+        {
+          "name": "isReceiverChaffEnvelope",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function isReceiverChaffEnvelope(sealedEnvelope, chaffSecret)",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 350,
+          "lineCount": 763,
+          "summary": "Checks via constant-time `HMAC-SHA256` whether a sealed envelope is cover-traffic chaff.",
+          "description": "Verifies in constant time whether an inbound `DBRAIN-SEALED-RATCHET-v1.0` envelope is a peer cover-traffic chaff packet under `chaffSecret`. Without `chaffSecret`, returns `false` (computationally indistinguishable from a real sealed capsule).",
+          "params": [
+            {
+              "name": "sealedEnvelope",
+              "type": "Object",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Candidate `DBRAIN-SEALED-RATCHET-v1.0` envelope."
+            },
+            {
+              "name": "chaffSecret",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Shared peer/cluster chaff secret."
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "`true` if the envelope is authenticated chaff to discard before WAL write."
+          },
+          "complexity": "O(1) time and O(1) space.",
+          "example": "const isChaff = isReceiverChaffEnvelope(chaff, 'peer-shared-seed'); // true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L350"
+        },
+        {
+          "name": "verifyConfidentialEnclaveAttestation",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function verifyConfidentialEnclaveAttestation(quote = {}, policy = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 386,
+          "lineCount": 763,
+          "summary": "Verifies a confidential-compute enclave quote and seals an ephemeral `X25519` key on match.",
+          "description": "Enforces local-by-default sleep-time consolidation (`LOCAL_RING0`) and gates any opt-in remote confidential-compute consolidation (`REMOTE_ATTESTED_TEE`) behind Confer-style hardware measurement pinning, `debug === false`, `smtDisabled === true`, anti-replay `nonceHex`, `Ed25519` hardware root quote verification, and ephemeral `X25519` session-key sealing directly to the enclave's attested public key.",
+          "params": [
+            {
+              "name": "quote",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Enclave quote (`mode`, `platform`, `measurementHex`, `debug`, `smtDisabled`, `nonceHex`, `enclaveX25519SpkiHex`, `signatureHex`)."
+            },
+            {
+              "name": "policy",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Client policy (`pinnedMeasurementHex`, `expectedNonceHex`, `pinnedHardwareRootPubkeyHex`, `sessionSecretToSeal`)."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Verification verdict and sealed ephemeral enclave key bundle (when remote TEE is approved)."
+          },
+          "complexity": "O(1) cryptographic operations.",
+          "example": "const local = verifyConfidentialEnclaveAttestation({ mode: 'LOCAL_RING0' }); // approved === true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L386"
+        },
+        {
+          "name": "createPairwiseDoubleRatchet",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function createPairwiseDoubleRatchet(options = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 477,
+          "lineCount": 763,
+          "summary": "Creates a pairwise `X25519` + PQ-mixed Double Ratchet session (`Alice` & `Bob` endpoints).",
+          "description": "Creates a pairwise 2-party `X25519` Diffie-Hellman + `HKDF-SHA256` Double Ratchet mixed with a 256-bit post-quantum secret (`pqSecret`), providing both Forward Secrecy and Post-Compromise Break-In Recovery with deniable symmetric `AES-256-GCM` authentication (`0` non-repudiable author signatures).",
+          "params": [
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "`{ sharedRootSecret = 'initial-x3dh-secret', pqSecret = 'pq-kem-secret' }`."
+            }
+          ],
+          "returns": {
+            "type": "{ alice: Object, bob: Object }",
+            "description": "Paired Double Ratchet endpoints (`send`, `receive`, `exportCompromisedSnapshot`)."
+          },
+          "complexity": "O(1) ECDH + HKDF operations per message.",
+          "example": "const { alice, bob } = createPairwiseDoubleRatchet({ sharedRootSecret: 's1', pqSecret: 'pq1' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L477"
+        },
+        {
+          "name": "verifyMultiGatewayRootQuorum",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function verifyMultiGatewayRootQuorum(params = {})",
+          "sourceFile": "lib/pillars/pillar06/end-to-end-anti-surveillance.js",
+          "line": 658,
+          "lineCount": 763,
+          "summary": "Recomputes Chia Singleton `coin_id` lineage and enforces `k`-of-`n` multi-gateway root unanimity.",
+          "description": "Verifies a 32-byte Chia DataLayer `store_id` Merkle root in `< 2 ms` without trusting a single RPC gateway by combining: 1. Deterministic Chia `singleton_top_layer_v1_1` parent->child `coin_id` lineage recomputation (`computeChiaCoinId` + `curryDataLayerHostPuzzleHash`) from `launcherParentCoinInfoHex` through every odd-mojo generation spend. 2. Unanimous `(generation, merkleRootHex, tipCoinId)` agreement across `>= minQuorum` distinct normalized gateway operator origins, emitting a SHA-256 **Split-View Equivocation Fraud Receipt** if any gateway diverges.",
+          "params": [
+            {
+              "name": "params",
+              "type": "Object",
+              "optional": false,
+              "defaultValue": null,
+              "description": "`{ launcherParentCoinInfoHex, innerPuzzleHashHex, launcherAmountMojos = 1n, rootGenerations, gatewayObservations, minQuorum = 3 }`."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Verified tip root, Singleton `tipCoinId`, quorum count, or fraud receipt on split-view equivocation."
+          },
+          "complexity": "O(G + M) where G is lineage generations and M is gateway observations.",
+          "example": "// Verifies launcher -> generation tip coin_id and >=3 independent gateway origins.",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar06/end-to-end-anti-surveillance.js#L658"
         }
       ]
     },
@@ -14800,7 +15267,7 @@
         "Dynamic HPA Peer Discovery: Headless DNS A-record refreshes merge newly autoscaled pod IPs while filtering out the local container's own IPv4s.",
         "Loop-Free Idempotent Anti-Entropy: Sync-manifest pulls reconcile missed stores, capsules, and GDPR tombstones without re-broadcasting gossip loops."
       ],
-      "lineCount": 834,
+      "lineCount": 856,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js",
       "symbols": [
         {
@@ -14809,8 +15276,8 @@
           "isAsync": false,
           "signature": "function parsePeerUrls(peerUrlsInput = '', selfNodeId = '')",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 72,
-          "lineCount": 834,
+          "line": 73,
+          "lineCount": 856,
           "summary": "Parses, deduplicates, and self-filters peer base URLs from `DBRAIN_PEER_URLS`.",
           "description": "Parses a comma-separated string or array of peer base URLs, normalizes trailing slashes, deduplicates entries, and filters out the local node's own URL when its hostname matches `selfNodeId`.",
           "params": [
@@ -14837,7 +15304,7 @@
           "example": "const peers = parsePeerUrls('http://dbrain-web-0.headless:3000,http://dbrain-web-1.headless:3000', 'dbrain-web-0');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L72"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L73"
         },
         {
           "name": "parseTrustedPeerPubkeys",
@@ -14845,8 +15312,8 @@
           "isAsync": false,
           "signature": "function parseTrustedPeerPubkeys(pubkeysInput = '')",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 113,
-          "lineCount": 834,
+          "line": 114,
+          "lineCount": 856,
           "summary": "Parses pinned trusted peer `Ed25519` public keys into a normalized lowercase hex `Set`.",
           "description": "Normalizes a comma-separated string or array of trusted 32-byte `Ed25519` public keys (`DBRAIN_TRUSTED_PEER_PUBKEYS`, optionally `nodeId=pubkeyHex`) into a lowercase hex `Set`.",
           "params": [
@@ -14866,7 +15333,7 @@
           "example": "const set = parseTrustedPeerPubkeys('dbrain-web-0=0x' + 'aa'.repeat(32)); // Set(1)",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L113"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L114"
         },
         {
           "name": "computeClusterGossipAuthTag",
@@ -14874,8 +15341,8 @@
           "isAsync": false,
           "signature": "function computeClusterGossipAuthTag(preimage, clusterGossipSeed)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 142,
-          "lineCount": 834,
+          "line": 143,
+          "lineCount": 856,
           "summary": "Computes an `HMAC-SHA256` cluster authentication seal for pod-to-pod gossip or anti-entropy requests.",
           "description": "Computes a domain-separated `HMAC-SHA256` cluster authentication tag binding a gossip signing preimage or internal cluster request path to `clusterGossipSeed`.",
           "params": [
@@ -14902,7 +15369,7 @@
           "example": "const tag = computeClusterGossipAuthTag('sync:/api/dbrain/peers/sync-manifest', 'secret-seed');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L142"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L143"
         },
         {
           "name": "verifyClusterGossipAuthTag",
@@ -14910,8 +15377,8 @@
           "isAsync": false,
           "signature": "function verifyClusterGossipAuthTag(preimage, candidateTagHex, clusterGossipSeed)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 162,
-          "lineCount": 834,
+          "line": 163,
+          "lineCount": 856,
           "summary": "Constant-time verifier for `HMAC-SHA256` cluster gossip and anti-entropy auth tags.",
           "description": "Verifies an `HMAC-SHA256` cluster authentication seal in constant time using `crypto.timingSafeEqual`.",
           "params": [
@@ -14945,7 +15412,7 @@
           "example": "const ok = verifyClusterGossipAuthTag('msg', computeClusterGossipAuthTag('msg', 'k'), 'k'); // true",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L162"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L163"
         },
         {
           "name": "getLocalInterfaceIpv4Set",
@@ -14953,8 +15420,8 @@
           "isAsync": false,
           "signature": "function getLocalInterfaceIpv4Set(interfacesOverride = null)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 182,
-          "lineCount": 834,
+          "line": 183,
+          "lineCount": 856,
           "summary": "Collects local network interface IPv4 addresses for self-filtering Headless DNS results.",
           "description": "Enumerates the local container/host's non-internal IPv4 addresses so dynamic Kubernetes Headless Service DNS A-record lookups automatically exclude `self`.",
           "params": [
@@ -14974,7 +15441,7 @@
           "example": "const ips = getLocalInterfaceIpv4Set();",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L182"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L183"
         },
         {
           "name": "discoverHeadlessDnsPeers",
@@ -14982,8 +15449,8 @@
           "isAsync": true,
           "signature": "async function discoverHeadlessDnsPeers({ headlessDns = '', port = 3000, selfIps = [], dnsResolve4Impl = dns.promises.resolve4 } = {})",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 212,
-          "lineCount": 834,
+          "line": 213,
+          "lineCount": 856,
           "summary": "Dynamically discovers peer pod URLs via Kubernetes Headless Service DNS `A` records.",
           "description": "Resolves a Kubernetes Headless Service DNS hostname (`dbrain-web-headless...`) into normalized `http://<podIp>:<port>` peer base URLs, excluding the local pod's own IPv4 addresses so HPA-scaled replicas (`2..9`) are discovered dynamically.",
           "params": [
@@ -15031,7 +15498,7 @@
           "example": "const urls = await discoverHeadlessDnsPeers({ headlessDns: 'headless.local', dnsResolve4Impl: async () => ['10.244.0.9'] });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L212"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L213"
         },
         {
           "name": "buildGossipSigningPreimage",
@@ -15039,8 +15506,8 @@
           "isAsync": false,
           "signature": "function buildGossipSigningPreimage(envelope)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 254,
-          "lineCount": 834,
+          "line": 255,
+          "lineCount": 856,
           "summary": "Builds the canonical `DBRAIN-MORPHIC-GOSSIP-v1.3` signing preimage for an event envelope.",
           "description": "Constructs the canonical domain-separated UTF-8 signing preimage for a pod-to-pod Morphic Gossip envelope, binding `eventId`, `originNodeId`, `eventType`, `timestamp`, and the SHA-256 digest of `payload`.",
           "params": [
@@ -15095,7 +15562,7 @@
           "example": "const pre = buildGossipSigningPreimage({ eventId: 'GOS-1', originNodeId: 'n0', eventType: 'MINT_CAPSULE', timestamp: '2026-10-29T00:00:00Z', payload: {} });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L254"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L255"
         },
         {
           "name": "signGossipEnvelope",
@@ -15103,8 +15570,8 @@
           "isAsync": false,
           "signature": "function signGossipEnvelope({ eventId, originNodeId, eventType, timestamp, seq = undefined, payload = {}, signerSeed = null, clusterGossipSeed = null })",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 287,
-          "lineCount": 834,
+          "line": 288,
+          "lineCount": 856,
           "summary": "Signs a Morphic Gossip envelope with `RFC-8032 Ed25519` (plus optional cluster HMAC trust seal).",
           "description": "Signs a pod-to-pod Morphic Gossip event envelope using `RFC-8032 Ed25519` and optionally attaches a cluster-internal `HMAC-SHA256` trust seal when `clusterGossipSeed` is configured.",
           "params": [
@@ -15173,7 +15640,7 @@
           "example": "const env = signGossipEnvelope({ eventId: 'GOS-1', originNodeId: 'n0', eventType: 'MORPHIC_PULSE', timestamp: '2026-10-29T00:00:00Z', payload: {} });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L287"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L288"
         },
         {
           "name": "verifyGossipEnvelope",
@@ -15181,8 +15648,8 @@
           "isAsync": false,
           "signature": "function verifyGossipEnvelope(envelope)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 330,
-          "lineCount": 834,
+          "line": 331,
+          "lineCount": 856,
           "summary": "Verifies an inbound Morphic Gossip envelope's `RFC-8032 Ed25519` signature.",
           "description": "Public-key verifies an inbound Morphic Gossip envelope's required metadata and `RFC-8032 Ed25519` signature with zero private-key knowledge.",
           "params": [
@@ -15202,7 +15669,7 @@
           "example": "const valid = verifyGossipEnvelope(env); // true",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L330"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L331"
         },
         {
           "name": "defaultHttpPostJson",
@@ -15210,8 +15677,8 @@
           "isAsync": false,
           "signature": "function defaultHttpPostJson(targetUrl, bodyObj, timeoutMs = 2500, transportOverride = null)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 362,
-          "lineCount": 834,
+          "line": 363,
+          "lineCount": 856,
           "summary": "Sends a bounded-timeout HTTP/HTTPS JSON `POST` request to a peer gossip endpoint.",
           "description": "Dispatches an outbound JSON `POST` request over Node's built-in `node:http` or `node:https` transport with a strict socket timeout, resolving a structured `{ ok, status, data, error? }` result without throwing on transient peer errors.",
           "params": [
@@ -15252,7 +15719,7 @@
           "example": "const res = await defaultHttpPostJson('http://127.0.0.1:1/api/dbrain/peers/gossip', {}, 150);",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L362"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L363"
         },
         {
           "name": "defaultHttpGetJson",
@@ -15260,8 +15727,8 @@
           "isAsync": false,
           "signature": "function defaultHttpGetJson(targetUrl, headers = {}, timeoutMs = 2500, transportOverride = null)",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 434,
-          "lineCount": 834,
+          "line": 435,
+          "lineCount": 856,
           "summary": "Sends a bounded-timeout HTTP/HTTPS JSON `GET` request to a peer sync-manifest endpoint.",
           "description": "Dispatches an outbound JSON `GET` request over `node:http` or `node:https` with optional cluster authentication headers for Merkle anti-entropy manifest pulls.",
           "params": [
@@ -15302,7 +15769,7 @@
           "example": "const res = await defaultHttpGetJson('http://127.0.0.1:1/api/dbrain/peers/sync-manifest', {}, 150);",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L434"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L435"
         },
         {
           "name": "createPeerGossipMesh",
@@ -15310,8 +15777,8 @@
           "isAsync": false,
           "signature": "function createPeerGossipMesh(options = {})",
           "sourceFile": "lib/server/peer-gossip.js",
-          "line": 518,
-          "lineCount": 834,
+          "line": 519,
+          "lineCount": 856,
           "summary": "Creates a pinned-trust `Ed25519` pod-to-pod HTTP Morphic Gossip & Anti-Entropy Mesh controller.",
           "description": "Creates a live Pinned-Trust Pod-to-Pod HTTP Morphic Gossip & Anti-Entropy Mesh controller managing `Ed25519` + Cluster HMAC verification, dynamic Headless DNS HPA peer discovery, bounded event deduplication, and startup/periodic sync pulls.",
           "params": [
@@ -15443,7 +15910,7 @@
           "example": "const mesh = createPeerGossipMesh({ nodeId: 'dbrain-web-0', peerUrls: 'http://dbrain-web-1.headless:3000' });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L518"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/peer-gossip.js#L519"
         }
       ]
     },

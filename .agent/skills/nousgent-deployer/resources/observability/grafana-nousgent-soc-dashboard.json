@@ -1010,7 +1010,7 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "Pod Bay Deflections, Sub-Harness Denials, SEP-2640 Blocks & HTTP 429 Rate Limits",
+      "title": "Pod Bay Deflections, Anti-Surveillance / Split-View, SEP-2640 & 429 Blocks",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -1037,9 +1037,27 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(dthalamus_anti_surveillance_blocks_total{service=\"nousgent.ai\"})",
+          "legendFormat": "Anti-Surveillance Blocks",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dolfactory_vno_chaff_discarded_total{service=\"nousgent.ai\"})",
+          "legendFormat": "VNO 4 KiB Chaff Drops",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum(nousgent_subharness_denials_total)",
           "legendFormat": "Sub-Harness Denials",
-          "refId": "B"
+          "refId": "D"
         },
         {
           "datasource": {
@@ -1048,7 +1066,7 @@
           },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"verified\"})",
           "legendFormat": "SEP-2640 Verified Reads",
-          "refId": "C"
+          "refId": "E"
         },
         {
           "datasource": {
@@ -1057,7 +1075,7 @@
           },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"blocked\"})",
           "legendFormat": "SEP-2640 Trojan Blocked",
-          "refId": "D"
+          "refId": "F"
         },
         {
           "datasource": {
@@ -1066,7 +1084,7 @@
           },
           "expr": "sum(nousgent_rate_limited_blocks_total)",
           "legendFormat": "HTTP 429 Rate-Limited",
-          "refId": "E"
+          "refId": "G"
         }
       ],
       "fieldConfig": {
@@ -1243,9 +1261,18 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(nousgent_anti_surveillance_audits_total)",
+          "legendFormat": "Anti-Surveillance Audits",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum(nousgent_biba_epistemic_demotions_total)",
           "legendFormat": "Biba Epistemic Demotions",
-          "refId": "D"
+          "refId": "E"
         },
         {
           "datasource": {
@@ -1254,7 +1281,7 @@
           },
           "expr": "max(nousgent_rejected_edits_total)",
           "legendFormat": "Soft-HURT Blocked Edits",
-          "refId": "E"
+          "refId": "F"
         },
         {
           "datasource": {
@@ -1263,7 +1290,7 @@
           },
           "expr": "sum(nousgent_es_seed_pulses_total)",
           "legendFormat": "89B ESS1 Seed Pulses",
-          "refId": "F"
+          "refId": "G"
         },
         {
           "datasource": {
@@ -1272,7 +1299,7 @@
           },
           "expr": "sum(nousgent_surrogate_episodes_total)",
           "legendFormat": "Surrogate Replay Episodes",
-          "refId": "G"
+          "refId": "H"
         },
         {
           "datasource": {
@@ -1281,7 +1308,7 @@
           },
           "expr": "max(nousgent_verified_antibodies_total)",
           "legendFormat": "Cross-Organ Antibodies",
-          "refId": "H"
+          "refId": "I"
         }
       ],
       "fieldConfig": {

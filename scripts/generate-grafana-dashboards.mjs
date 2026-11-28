@@ -236,10 +236,10 @@ function buildDolfactoryDashboard() {
     {
       w: 4,
       type: 'stat',
-      title: 'Configured OR Cartridges (OR-001..012)',
-      description: 'Total receptor cartridges including homeostasis (OR-009..010), sponge (OR-011), and SEP-2640 skill guard (OR-012).',
+      title: 'Configured OR Cartridges (OR-001..013)',
+      description: 'Total receptor cartridges including homeostasis (OR-009..010), sponge (OR-011), SEP-2640 skill guard (OR-012), and anti-surveillance (OR-013).',
       targets: [{ expr: 'max(nousgent_dolfactory_total_receptors) or sum(max by (mode) (dolfactory_active_receptors{job=~"dolfactory.*"}))', legend: 'Total ORs' }],
-      thresholds: [{ color: 'yellow', value: null }, { color: 'green', value: 12 }]
+      thresholds: [{ color: 'yellow', value: null }, { color: 'green', value: 13 }]
     },
     {
       w: 4,
@@ -354,8 +354,9 @@ function buildDolfactoryDashboard() {
     {
       w: 8,
       type: 'timeseries',
-      title: 'VNO East-West Pheromone, ESS1 & SEP-2640 Skill Manifest Pinning',
+      title: 'VNO 4 KiB Poisson Chaff, ESS1 & SEP-2640 Skill Manifest Pinning',
       targets: [
+        { expr: 'sum(dolfactory_vno_chaff_discarded_total)', legend: '4 KiB Poisson Chaff Drops' },
         { expr: 'sum by (reason) (increase(dolfactory_vno_pheromone_rejections_total{job=~"dolfactory.*"}[15m]))', legend: 'VNO Reject · {{reason}}' },
         { expr: 'sum(increase(nousgent_vno_skill_audits_total[15m]))', legend: 'SEP-2640 Audits' },
         { expr: 'sum(increase(nousgent_vno_skill_anomalies_total[15m]))', legend: 'SEP-2640 Anomalies' }
@@ -487,8 +488,9 @@ function buildDthalamusDashboard() {
     {
       w: 9,
       type: 'bargauge',
-      title: 'SEP-2640 Ring-0 Skill Firewall & Security Traps',
+      title: 'Ring-0 Anti-Surveillance, Split-View Quorum & SEP-2640 Skill Traps',
       targets: [
+        { expr: 'sum(dthalamus_anti_surveillance_blocks_total)', legend: 'Anti-Surveillance & Split-View Blocks' },
         { expr: 'sum(nousgent_mcp_skill_reads_total{outcome="verified"})', legend: 'SEP-2640 Skill Verified' },
         { expr: 'sum(nousgent_mcp_skill_reads_total{outcome="blocked"})', legend: 'SEP-2640 Trojan Quarantined' },
         { expr: 'sum(dthalamus_reference_monitor_evaluations_total{job=~"dthalamus.*",outcome="blocked_exfiltration"})', legend: 'Phantom Secret Exfil Blocked' },
@@ -720,10 +722,12 @@ function buildDbrainDashboard() {
     {
       w: 5,
       type: 'bargauge',
-      title: 'Pinned DIDs & Custody Downgrade Blocks',
+      title: 'Pinned DIDs, Custody & Anti-Surveillance Blocks',
       targets: [
         { expr: 'max by (state) (dbrain_registered_dids{job=~"dbrain.*"})', legend: 'DID · {{state}}' },
-        { expr: 'sum(dbrain_custody_downgrade_blocks_total{job=~"dbrain.*"})', legend: 'Downgrade Blocks' }
+        { expr: 'sum(dbrain_custody_downgrade_blocks_total{job=~"dbrain.*"})', legend: 'Downgrade Blocks' },
+        { expr: 'sum(dthalamus_anti_surveillance_blocks_total{job=~"cbrain.*"})', legend: 'cbrain Split-View Blocks' },
+        { expr: 'sum(dolfactory_vno_chaff_discarded_total{job=~"cbrain.*"})', legend: 'cbrain 4 KiB Chaff Drops' }
       ],
       thresholds: [{ color: 'blue', value: null }, { color: 'green', value: 1 }]
     }
@@ -909,10 +913,12 @@ function buildLiquidishDashboard() {
     {
       w: 8,
       type: 'bargauge',
-      title: 'Exchange 7-Detector Shield, Quarantine & Dream Antibodies',
+      title: 'Exchange 7-Detector Shield, Anti-Surveillance & Dream Antibodies',
       targets: [
         { expr: 'max(cbrain_dthalamus_ingress_inspected_total{job=~"liquidish.*"})', legend: 'Ingress Inspected' },
         { expr: 'max(cbrain_dthalamus_ingress_blocked_total{job=~"liquidish.*"})', legend: 'Poison Blocked' },
+        { expr: 'sum(dthalamus_anti_surveillance_blocks_total{job=~"liquidish.*"})', legend: 'Split-View / Sesame Blocks' },
+        { expr: 'sum(dolfactory_vno_chaff_discarded_total{job=~"liquidish.*"})', legend: '4 KiB Chaff Drops' },
         { expr: 'max(cbrain_dthalamus_ingress_quarantined_active{job=~"liquidish.*"})', legend: 'Active QRN-*' },
         { expr: 'max(nousgent_liquidish_dream_survivors)', legend: 'Dream Survivors' },
         { expr: 'max(nousgent_liquidish_dream_antibodies)', legend: 'Dream Antibodies' }
@@ -1092,9 +1098,11 @@ function buildNousgentDashboard() {
     {
       w: 8,
       type: 'timeseries',
-      title: 'Pod Bay Deflections, Sub-Harness Denials, SEP-2640 Blocks & HTTP 429 Rate Limits',
+      title: 'Pod Bay Deflections, Anti-Surveillance / Split-View, SEP-2640 & 429 Blocks',
       targets: [
         { expr: 'sum(nousgent_redteam_deflections_total)', legend: 'Pod Bay Deflections' },
+        { expr: 'sum(dthalamus_anti_surveillance_blocks_total{service="nousgent.ai"})', legend: 'Anti-Surveillance Blocks' },
+        { expr: 'sum(dolfactory_vno_chaff_discarded_total{service="nousgent.ai"})', legend: 'VNO 4 KiB Chaff Drops' },
         { expr: 'sum(nousgent_subharness_denials_total)', legend: 'Sub-Harness Denials' },
         { expr: 'sum(nousgent_mcp_skill_reads_total{outcome="verified"})', legend: 'SEP-2640 Verified Reads' },
         { expr: 'sum(nousgent_mcp_skill_reads_total{outcome="blocked"})', legend: 'SEP-2640 Trojan Blocked' },
@@ -1120,6 +1128,7 @@ function buildNousgentDashboard() {
         { expr: 'max(nousgent_blind_spot_quests_total)', legend: 'Open Blind-Spot Quests' },
         { expr: 'sum(nousgent_ontology_coverage_checks_total)', legend: 'Ontology Coverage Checks' },
         { expr: 'sum(nousgent_provenance_gradings_total)', legend: '3-Stage Provenance Gradings' },
+        { expr: 'sum(nousgent_anti_surveillance_audits_total)', legend: 'Anti-Surveillance Audits' },
         { expr: 'sum(nousgent_biba_epistemic_demotions_total)', legend: 'Biba Epistemic Demotions' },
         { expr: 'max(nousgent_rejected_edits_total)', legend: 'Soft-HURT Blocked Edits' },
         { expr: 'sum(nousgent_es_seed_pulses_total)', legend: '89B ESS1 Seed Pulses' },

@@ -17,6 +17,8 @@ const https = require('node:https');
 const zlib = require('node:zlib');
 const { estimateCapsuleIntelligenceGain } = require('../lib/modules/morphic-mesh-and-missions.js');
 const { detectSpecializations } = require('../lib/modules/pod-bay-redteam.js');
+const { isSealedOrChaffItem } = require('../lib/modules/anti-surveillance-and-ratchet.js');
+const { sanitizeAndSealOutboundHeaders } = require('../packages/dthalamus/lib/dthalamus-core.js');
 
 const RFC5737_TEST_FIXTURE_RE = /(?:198[.-]51[.-]100[.-]|203[.-]0[.-]113[.-]|192[.-]0[.-]2[.-])/;
 const INTERNAL_UI_RUNBOOK_RE = /\b(morphattributes|morphtargetinfluences|facebookexternalhit|renderorder)\b/i;
@@ -398,9 +400,24 @@ function buildCandidateTargets(clusterEnvUrl, publicOrigin, hostHeader = '', opt
   return candidates;
 }
 
-function singleHttpJsonRequest(baseUrl, pathAndQuery, { method = 'GET', headers = {}, bodyStr, timeoutMs = 1800 }) {
+function singleHttpJsonRequest(
+  baseUrl,
+  pathAndQuery,
+  { method = 'GET', headers = {}, bodyStr, timeoutMs = 1800, allowPublicCommonsWrite = false }
+) {
   return new Promise((resolve, reject) => {
-    const parsed = new URL(pathAndQuery, `${baseUrl}/`);
+    const rawTarget = new URL(pathAndQuery, `${baseUrl}/`);
+    const sealed = sanitizeAndSealOutboundHeaders({
+      targetUrl: rawTarget.toString(),
+      headers: allowPublicCommonsWrite
+        ? { ...headers, 'x-dbrain-cortex-visibility': 'PUBLIC_SHARED_CORTEX' }
+        : { 'x-dbrain-sealed-sender': '1', ...headers },
+      lease: { agentId: 'NOUSGENT', allowPublicCommonsWrite: Boolean(allowPublicCommonsWrite) }
+    });
+    if (!sealed.allowed) {
+      return reject(new Error(sealed.code));
+    }
+    const parsed = new URL(sealed.sanitizedTargetUrl);
     const transport = parsed.protocol === 'https:' ? https : http;
     const reqHeaders = {
       Accept: 'application/json',
@@ -411,7 +428,7 @@ function singleHttpJsonRequest(baseUrl, pathAndQuery, { method = 'GET', headers 
             'Content-Length': Buffer.byteLength(bodyStr, 'utf8')
           }
         : {}),
-      ...headers
+      ...sealed.headers
     };
 
     const req = transport.request(
@@ -464,7 +481,8 @@ async function fetchJsonWithFallback(candidates, pathAndQuery, options = {}) {
         method,
         headers: { ...cand.headers, ...(options.headers || {}) },
         bodyStr,
-        timeoutMs
+        timeoutMs,
+        allowPublicCommonsWrite: Boolean(options.allowPublicCommonsWrite)
       });
       const latencyMs = Number((performance.now() - started).toFixed(2));
       return { ok: true, data, latencyMs, sourceBaseUrl: cand.baseUrl };
@@ -489,7 +507,7 @@ function projectRecentCapsules(rawCapsules, { priceByCapId, primaryStoreId = '',
   const seenRecentTitles = new Set();
   const recentCapsules = [];
   for (const c of rawCapsules) {
-    if (!c) continue;
+    if (!c || isSealedOrChaffItem(c)) continue;
     const title = String(c.title || c.key || 'Untitled Capsule').trim();
     const normTitle = title.toLowerCase();
     if (seenRecentTitles.has(normTitle)) continue;
@@ -627,6 +645,7 @@ function createLiveEcosystemClient(env = process.env) {
       rawDolfactoryStatus,
       rawDolfactoryHarness,
       rawDolfactoryVnoSkills,
+      rawDolfactoryAntiSurv,
       rawCbrainChron,
       rawLiquidishState,
       rawLiquidishOrderbook,
@@ -639,6 +658,7 @@ function createLiveEcosystemClient(env = process.env) {
       fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/status', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/harness/guard', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/vno/skills', { timeoutMs: 2000 }),
+      fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/anti-surveillance/audit', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.cbrain, '/api/cbrain/chronology', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.liquidish, '/api/liquidish/state', { timeoutMs: 4500 }),
       fetchJsonWithFallback(targets.liquidish, '/api/liquidish/orderbook?projection=compact', {
@@ -655,6 +675,7 @@ function createLiveEcosystemClient(env = process.env) {
     const dolfactoryStatusRes = resolveProbe('dolfactoryStatus', rawDolfactoryStatus, nowMs);
     const dolfactoryHarnessRes = resolveProbe('dolfactoryHarness', rawDolfactoryHarness, nowMs);
     const dolfactoryVnoSkillsRes = resolveProbe('dolfactoryVnoSkills', rawDolfactoryVnoSkills, nowMs);
+    const dolfactoryAntiSurvRes = resolveProbe('dolfactoryAntiSurv', rawDolfactoryAntiSurv, nowMs);
     const cbrainChronRes = resolveProbe('cbrainChron', rawCbrainChron, nowMs);
     const liquidishStateRes = resolveProbe('liquidishState', rawLiquidishState, nowMs);
     const liquidishOrderbookRes = resolveProbe('liquidishOrderbook', rawLiquidishOrderbook, nowMs);
@@ -695,6 +716,7 @@ function createLiveEcosystemClient(env = process.env) {
     const dolfStat = dolfactoryStatusRes.data || {};
     const dolfHarness = dolfactoryHarnessRes.data || {};
     const dolfVnoSkills = dolfactoryVnoSkillsRes.data || {};
+    const dolfAntiSurv = dolfactoryAntiSurvRes.data || {};
     const cbStat = cbrainChronRes.data || {};
     const liqStat = liquidishStateRes.data || {};
     const shiStat = shiTelemetryRes.data || {};
@@ -809,6 +831,7 @@ function createLiveEcosystemClient(env = process.env) {
       version: String(dolfStat.version || ''),
       protocol: String(dolfStat.protocol || ''),
       totalReceptors: Math.max(
+        Number(dolfAntiSurv.totalReceptorsWhenEnabled || 0),
         Number(dolfVnoSkills.totalReceptorsWhenEnabled || 0),
         Number(dolfHarness.totalReceptorsWhenEnabled || 0),
         Number(dolfStat.collectiveReceptorStats?.totalReceptors || 0),
@@ -861,6 +884,7 @@ function createLiveEcosystemClient(env = process.env) {
         .filter(
           (item) =>
             item &&
+            !isSealedOrChaffItem(item) &&
             (!item.capsuleOrigin || item.capsuleOrigin === 'LIVE_DBRAIN_CLUSTER') &&
             !INTERNAL_UI_RUNBOOK_RE.test(`${item.title || ''} ${item.summary || ''}`)
         )
@@ -1069,6 +1093,7 @@ function createLiveEcosystemClient(env = process.env) {
           sessionId: 'nousgent-mind-arena',
           taskPhase: 'REASONING',
           originTrust: 'UNTRUSTED_WEB',
+          enableAntiSurveillanceGuard: true,
           detectSpecialization: true
         },
         timeoutMs: 550
@@ -1200,6 +1225,7 @@ function createLiveEcosystemClient(env = process.env) {
           }
         }
       },
+      allowPublicCommonsWrite: true,
       timeoutMs: 2500
     });
     if (!res.ok) {

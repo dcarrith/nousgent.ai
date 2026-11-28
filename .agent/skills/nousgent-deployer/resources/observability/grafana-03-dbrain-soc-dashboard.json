@@ -1061,7 +1061,7 @@
     {
       "id": 18,
       "type": "bargauge",
-      "title": "Pinned DIDs & Custody Downgrade Blocks",
+      "title": "Pinned DIDs, Custody & Anti-Surveillance Blocks",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -1091,6 +1091,24 @@
           "expr": "sum(dbrain_custody_downgrade_blocks_total{job=~\"dbrain.*\"})",
           "legendFormat": "Downgrade Blocks",
           "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dthalamus_anti_surveillance_blocks_total{job=~\"cbrain.*\"})",
+          "legendFormat": "cbrain Split-View Blocks",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dolfactory_vno_chaff_discarded_total{job=~\"cbrain.*\"})",
+          "legendFormat": "cbrain 4 KiB Chaff Drops",
+          "refId": "D"
         }
       ],
       "fieldConfig": {

@@ -852,7 +852,7 @@
     {
       "id": 15,
       "type": "bargauge",
-      "title": "Exchange 7-Detector Shield, Quarantine & Dream Antibodies",
+      "title": "Exchange 7-Detector Shield, Anti-Surveillance & Dream Antibodies",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -888,9 +888,27 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(dthalamus_anti_surveillance_blocks_total{job=~\"liquidish.*\"})",
+          "legendFormat": "Split-View / Sesame Blocks",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dolfactory_vno_chaff_discarded_total{job=~\"liquidish.*\"})",
+          "legendFormat": "4 KiB Chaff Drops",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "max(cbrain_dthalamus_ingress_quarantined_active{job=~\"liquidish.*\"})",
           "legendFormat": "Active QRN-*",
-          "refId": "C"
+          "refId": "E"
         },
         {
           "datasource": {
@@ -899,7 +917,7 @@
           },
           "expr": "max(nousgent_liquidish_dream_survivors)",
           "legendFormat": "Dream Survivors",
-          "refId": "D"
+          "refId": "F"
         },
         {
           "datasource": {
@@ -908,7 +926,7 @@
           },
           "expr": "max(nousgent_liquidish_dream_antibodies)",
           "legendFormat": "Dream Antibodies",
-          "refId": "E"
+          "refId": "G"
         }
       ],
       "fieldConfig": {
