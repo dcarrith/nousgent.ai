@@ -15,7 +15,6 @@ const os = require('node:os');
 const path = require('node:path');
 
 const nousgent = require('./lib/nousgent-core.js');
-const dthalamus = require('./packages/dthalamus/lib/dthalamus-core.js');
 const {
   createLiveEcosystemClient,
   mergeEnlistedRigsIntoRsiLeaderboard
@@ -23,6 +22,7 @@ const {
 const { createNousgentVoiceSynthesizer } = require('./server/voice-synthesizer.js');
 const { createLocalHaloClient } = require('./server/local-halo-client.js');
 const { createPeerStateReplicator } = require('./server/peer-state-replicator.js');
+const { createIsolatedRing0Supervisor } = require('./server/ring0-isolated-worker.js');
 const {
   buildRecentEvolutionsFeed,
   createEvolutionsStreamHub
@@ -44,11 +44,44 @@ const DAPP_DIR = path.join(__dirname, 'dApp');
 
 fs.mkdirSync(STATE_DIR, { recursive: true });
 
+const STRICT_CRYPTO_ENABLED =
+  process.env.NOUSGENT_STRICT_CRYPTO !== undefined
+    ? process.env.NOUSGENT_STRICT_CRYPTO !== '0' && process.env.NOUSGENT_STRICT_CRYPTO !== 'false'
+    : process.env.NODE_ENV === 'production';
+
+function resolveStrictSubkeyHex(explicitEnvVal, hkdfDomain) {
+  if (explicitEnvVal) return explicitEnvVal;
+  const master = String(process.env.NOUSGENT_SIGNING_SECRET || '').trim();
+  if (STRICT_CRYPTO_ENABLED && master.length >= 16 && master !== 'REPLACE_AT_DEPLOY_TIME_WITH_256_BIT_CSPRNG') {
+    return Buffer.from(crypto.hkdfSync('sha256', master, 'nousgent-strict-subkey-v1', hkdfDomain, 32)).toString('hex');
+  }
+  return undefined;
+}
+
 let boundServerRef = null;
-const engine = nousgent.createNousgentEngine({ stateDir: STATE_DIR });
+const engine = nousgent.createNousgentEngine({
+  stateDir: STATE_DIR,
+  chaffSecret: resolveStrictSubkeyHex(process.env.NOUSGENT_VNO_CHAFF_SECRET, 'vno-chaff'),
+  passkeyPrfSeed: resolveStrictSubkeyHex(process.env.NOUSGENT_SESAME_PRF_SEED, 'sesame-prf'),
+  piriformProjectionKey: resolveStrictSubkeyHex(process.env.NOUSGENT_PIRIFORM_KEY, 'piriform-lsh'),
+  walEncryptionKeyHex: resolveStrictSubkeyHex(process.env.NOUSGENT_WAL_ENCRYPTION_KEY, 'wal-aes-gcm'),
+  fullNodePubkeyHex: String(process.env.NOUSGENT_CHIA_FULLNODE_PUBKEY || '').trim(),
+  requireFullNodeCoinState: STRICT_CRYPTO_ENABLED && Boolean(process.env.NOUSGENT_CHIA_FULLNODE_PUBKEY),
+  requireDidMutationAuth: STRICT_CRYPTO_ENABLED && process.env.NOUSGENT_REQUIRE_DID_MUTATION_AUTH === '1',
+  requireHardwareEntropy: STRICT_CRYPTO_ENABLED,
+  strictCryptoQuorum: STRICT_CRYPTO_ENABLED,
+  strictPeerPinning: STRICT_CRYPTO_ENABLED,
+  requireL1StakeProof: STRICT_CRYPTO_ENABLED
+});
 const liveClient = createLiveEcosystemClient(process.env);
 const voiceSynth = createNousgentVoiceSynthesizer({ env: process.env, stateDir: STATE_DIR, repoRoot: __dirname });
 const haloClient = createLocalHaloClient(process.env);
+const ring0Supervisor = createIsolatedRing0Supervisor({
+  enabled: process.env.NOUSGENT_RING0_ISOLATED !== '0',
+  masterKeyHex: resolveStrictSubkeyHex(process.env.NOUSGENT_RING0_VAULT_KEY, 'ring0-vault-key'),
+  danSeedHex: resolveStrictSubkeyHex(process.env.NOUSGENT_RING0_DAN_SEED, 'ring0-dan-seed')
+});
+void ring0Supervisor.start();
 const evolutionsHub = createEvolutionsStreamHub({ engine, liveClient });
 const peerReplicator = createPeerStateReplicator({
   engine,
@@ -102,14 +135,22 @@ function resolveClientIp(req, trustProxy = TRUST_PROXY) {
 }
 
 function isRateLimited(req, bucket, limit, windowMs = RATE_LIMIT_WINDOW_MS) {
-  const ip = resolveClientIp(req);
+  const ip = nousgent.canonicalizeRateLimitIpKey(resolveClientIp(req));
   const key = `${bucket}:${crypto.createHmac('sha256', RATE_LIMIT_SALT).update(ip).digest('hex')}`;
   const now = Date.now();
   const entry = rateBuckets.get(key);
   if (!entry || now - entry.start > windowMs) {
     if (rateBuckets.size >= MAX_RATE_BUCKETS) {
-      const oldestKey = rateBuckets.keys().next().value;
-      if (oldestKey) rateBuckets.delete(oldestKey);
+      // Prune expired buckets first so IPv6 /64 rotation cannot evict active legitimate counters (`WL-06`)
+      for (const [k, rec] of rateBuckets.entries()) {
+        if (now - rec.start > windowMs) {
+          rateBuckets.delete(k);
+        }
+      }
+      if (rateBuckets.size >= MAX_RATE_BUCKETS) {
+        const oldestKey = rateBuckets.keys().next().value;
+        if (oldestKey) rateBuckets.delete(oldestKey);
+      }
     }
     rateBuckets.set(key, { start: now, count: 1 });
     return false;
@@ -376,6 +417,9 @@ function setSecurityHeaders(res, pathname = '/', plane = 'human_ui') {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  if (!embeddable) {
+    res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
+  }
   res.setHeader('Cross-Origin-Resource-Policy', embeddable ? 'cross-origin' : 'same-origin');
   res.setHeader('X-Nousgent-Plane', plane);
   if (embeddable) {
@@ -524,7 +568,7 @@ async function runGuardedLocalAgentInference(body = {}) {
   let effectiveBody = body;
   let lidFolded = null;
   if (Array.isArray(body.messages) && body.messages.length > 0) {
-    lidFolded = dthalamus.foldUncachedTrajectoryTail({
+    lidFolded = await ring0Supervisor.foldTrajectoryTail({
       messages: body.messages,
       rollingHistoryMarkerIndex: Number(body.rollingHistoryMarkerIndex || 0)
     });
@@ -1060,6 +1104,16 @@ const server = http.createServer(async (req, res) => {
     const pathname = parsedUrl.pathname;
 
     if (pathname === '/api/internal/peer-sync' && (req.method === 'GET' || req.method === 'POST')) {
+      if (isRateLimited(req, 'peer_sync', RATE_LIMIT_MCP_MAX)) {
+        sendJson(res, 429, { ok: false, error: 'Too Many Requests: Peer sync rate limit exceeded' }, pathname, 'm2m_ia');
+        return;
+      }
+      // Validate timestamp, nonce, sequence & signature headers BEFORE reading request body (`WL-07`)
+      if (!peerReplicator.precheckPeerHeaders(req)) {
+        req.resume();
+        sendJson(res, 401, { ok: false, error: 'Unauthorized peer sync request' }, pathname, 'm2m_ia');
+        return;
+      }
       const rawBody = req.method === 'POST' ? await readRawBody(req) : '';
       if (!peerReplicator.verifyPeerRequest(req, rawBody)) {
         sendJson(res, 401, { ok: false, error: 'Unauthorized peer sync request' }, pathname, 'm2m_ia');
@@ -1123,9 +1177,18 @@ const server = http.createServer(async (req, res) => {
       req.method === 'PUT' ||
       req.method === 'PATCH' ||
       req.method === 'DELETE';
-    if (isMutatingMethod && pathname.startsWith('/api/')) {
+    const isExpensiveGetRoute =
+      req.method === 'GET' &&
+      (pathname === '/api/dbrain/moxie/audit' ||
+        pathname === '/api/nousgent/anti-surveillance/audit' ||
+        pathname === '/api/dolfactory/anti-surveillance/audit' ||
+        pathname === '/api/dthalamus/anti-surveillance/audit' ||
+        pathname === '/api/nousgent/evolve/surrogate' ||
+        pathname === '/api/nousgent/evolutions/stream' ||
+        pathname === '/api/nousgent/stream');
+    if ((isMutatingMethod || isExpensiveGetRoute) && pathname.startsWith('/api/')) {
       const isMcpRoute = pathname === '/api/mcp';
-      const bucketName = isMcpRoute ? 'mcp-rpc' : 'api-post';
+      const bucketName = isMcpRoute ? 'mcp-rpc' : isExpensiveGetRoute ? 'api-heavy-get' : 'api-post';
       const bucketLimit = isMcpRoute ? RATE_LIMIT_MCP_MAX : RATE_LIMIT_API_POST_MAX;
       if (isRateLimited(req, bucketName, bucketLimit)) {
         setSecurityHeaders(res, pathname, activePlane);
@@ -1192,12 +1255,33 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/enlist.sh' && req.method === 'GET') {
+      const enlistSha256 = crypto.createHash('sha256').update(ENLIST_SHELL_SCRIPT, 'utf8').digest('hex');
       setSecurityHeaders(res, pathname, activePlane);
       res.writeHead(200, {
         'Content-Type': 'text/x-shellscript; charset=utf-8',
-        'Cache-Control': 'public, max-age=300'
+        'Cache-Control': 'public, max-age=300',
+        'X-Nousgent-Script-Sha256': enlistSha256
       });
       res.end(ENLIST_SHELL_SCRIPT);
+      return;
+    }
+
+    if (pathname === '/.well-known/nousgent-enlist-manifest.json' && req.method === 'GET') {
+      const enlistSha256 = crypto.createHash('sha256').update(ENLIST_SHELL_SCRIPT, 'utf8').digest('hex');
+      sendJson(
+        res,
+        200,
+        {
+          protocol: 'NOUSGENT-ENLIST-MANIFEST-v1.0',
+          version: APP_VERSION,
+          scriptUrl: `${CANONICAL_ORIGIN}/enlist.sh`,
+          sha256Hex: `0x${enlistSha256}`,
+          verificationCommand:
+            `curl -fsSL ${CANONICAL_ORIGIN}/enlist.sh -o /tmp/enlist.sh && echo "${enlistSha256}  /tmp/enlist.sh" | shasum -a 256 -c - && sh /tmp/enlist.sh`
+        },
+        pathname,
+        activePlane
+      );
       return;
     }
 
@@ -1324,7 +1408,15 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/status' && req.method === 'GET') {
-      const forceRefresh = parsedUrl.searchParams.get('refresh') === '1';
+      const wantsRefresh = parsedUrl.searchParams.get('refresh') === '1';
+      const adminToken = String(process.env.NOUSGENT_ADMIN_REFRESH_TOKEN || '').trim();
+      const gotAdmin = String(req.headers['x-nousgent-admin-token'] || '').trim();
+      const forceRefresh =
+        wantsRefresh &&
+        (adminToken
+          ? gotAdmin.length === adminToken.length &&
+            crypto.timingSafeEqual(Buffer.from(gotAdmin, 'utf8'), Buffer.from(adminToken, 'utf8'))
+          : !isRateLimited(req, 'status-refresh', 4));
       const liveEco = await liveClient.getLiveSnapshot({ forceRefresh });
       const missionStatus = engine.getMissionStatus(liveEco);
       const rsiLeaderboard = mergeEnlistedRigsIntoRsiLeaderboard(
@@ -1409,6 +1501,10 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/nousgent/nodes/enlist' && req.method === 'POST') {
       const body = await readJsonBody(req);
       const enlisted = engine.enlistRig(body);
+      if (enlisted.ok === false) {
+        sendJson(res, 401, enlisted, pathname, activePlane);
+        return;
+      }
       await peerReplicator.broadcastLocalMutation({ reason: 'node_enlisted' });
       evolutionsHub.notifyEvolutionChanged('node_enlisted');
       sendJson(res, 201, enlisted, pathname, activePlane);
@@ -1444,7 +1540,13 @@ const server = http.createServer(async (req, res) => {
         await peerReplicator.broadcastLocalMutation({ reason: 'dao_proposal' });
         evolutionsHub.notifyEvolutionChanged('dao_proposal');
       }
-      const statusCode = out.ok ? 201 : out.code === 'SUBHARNESS_TIER2_SPEND_DENIED' ? 403 : 400;
+      const statusCode = out.ok
+        ? 201
+        : out.code === 'SUBHARNESS_TIER2_SPEND_DENIED'
+          ? 403
+          : out.code === 'INVALID_CHIP0002_DID_AUTH'
+            ? 401
+            : 400;
       sendJson(res, statusCode, out, pathname, activePlane);
       return;
     }
@@ -1460,7 +1562,7 @@ const server = http.createServer(async (req, res) => {
         ? 200
         : out.code === 'DUPLICATE_VOTE_NULLIFIER'
           ? 409
-          : out.code === 'SUBHARNESS_TIER2_SPEND_DENIED'
+          : out.rpcErrorCode === -32043
             ? 403
             : 400;
       sendJson(res, statusCode, out, pathname, activePlane);
@@ -1734,10 +1836,14 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 503, { ok: false, error: minted.error }, pathname, activePlane);
         return;
       }
-      const frozenServe = engine.advanceFrozenServePointer({
+      const liveHead = Object.freeze({
         generation: Number(liveEco.dbrain.primaryGeneration || 1) + 1,
         merkleRoot: minted.merkleRoot
       });
+      const frozenServe = engine.meshStore.getFrozenServePointer(
+        Number(liveEco.dbrain.primaryGeneration || 1),
+        liveEco.dbrain.verifiedMerkleRoot || minted.merkleRoot
+      );
       await peerReplicator.broadcastLocalMutation({
         reason: 'teach_minted',
         forceUpstreamRefresh: true
@@ -1752,6 +1858,7 @@ const server = http.createServer(async (req, res) => {
           status: 'MINTED_TO_DBRAIN',
           capsuleId: minted.capsuleId,
           merkleRoot: minted.merkleRoot,
+          liveHead,
           frozenServe
         },
         pathname,
@@ -1760,14 +1867,35 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (pathname === '/api/nousgent/missions/clear-sign/options' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const rpHost = new URL(CANONICAL_ORIGIN).hostname;
+      const publicKey = engine.issueClearSignWebAuthnChallenge({
+        missionId: body && body.missionId,
+        signerCallsign: body && body.signerCallsign,
+        rpId: rpHost
+      });
+      sendJson(res, 200, { ok: true, publicKey }, pathname, activePlane);
+      return;
+    }
+
     if (pathname === '/api/nousgent/missions/clear-sign' && req.method === 'POST') {
       const body = await readJsonBody(req);
-      const out = engine.submitClearSignVote(body);
+      const out = engine.submitClearSignVote({
+        ...body,
+        expectedOrigin: CANONICAL_ORIGIN
+      });
       if (out.ok) {
         await peerReplicator.broadcastLocalMutation({ reason: 'two_key_sign' });
         evolutionsHub.notifyEvolutionChanged('two_key_sign');
       }
-      const statusCode = out.ok ? 200 : out.code === 'SUBHARNESS_TIER2_SPEND_DENIED' ? 403 : 400;
+      const statusCode = out.ok
+        ? 200
+        : out.httpStatus
+          ? out.httpStatus
+          : out.rpcErrorCode === -32043
+            ? 403
+            : 400;
       sendJson(res, statusCode, out, pathname, activePlane);
       return;
     }
@@ -1977,7 +2105,29 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/alerts/webhook' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const rawBody = await readRawBody(req);
+      const webhookSecret = String(process.env.NOUSGENT_ALERT_WEBHOOK_SECRET || '').trim();
+      const gotHmac = String(req.headers['x-alertmanager-signature'] || '').trim().replace(/^sha256=/i, '');
+      if (webhookSecret || gotHmac) {
+        const expectedHmac = webhookSecret
+          ? crypto.createHmac('sha256', webhookSecret).update(rawBody, 'utf8').digest('hex')
+          : '';
+        if (
+          !expectedHmac ||
+          !/^[0-9a-fA-F]{64}$/.test(gotHmac) ||
+          !crypto.timingSafeEqual(Buffer.from(expectedHmac, 'hex'), Buffer.from(gotHmac.toLowerCase(), 'hex'))
+        ) {
+          sendJson(
+            res,
+            401,
+            { ok: false, code: 'UNAUTHORIZED_ALERT_WEBHOOK', error: 'Invalid or missing X-Alertmanager-Signature HMAC.' },
+            pathname,
+            activePlane
+          );
+          return;
+        }
+      }
+      const body = rawBody ? JSON.parse(rawBody) : {};
       recentAlertDeliveries.unshift({ receivedAt: new Date().toISOString(), payload: body });
       if (recentAlertDeliveries.length > 32) recentAlertDeliveries.pop();
       sendJson(res, 200, { ok: true, recorded: recentAlertDeliveries.length }, pathname, activePlane);
@@ -1987,11 +2137,13 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/nousgent/evolutions/stream' && req.method === 'GET') {
       const rawFrames = Number(parsedUrl.searchParams.get('frames') || 0);
       const maxFrames = Number.isFinite(rawFrames) && rawFrames > 0 ? Math.min(32, Math.floor(rawFrames)) : 0;
+      const clientSubnetKey = nousgent.canonicalizeRateLimitIpKey(resolveClientIp(req));
       await evolutionsHub.handleStreamRequest(req, res, {
         setSecurityHeaders,
         pathname,
         activePlane,
-        maxFrames
+        maxFrames,
+        clientSubnetKey
       });
       return;
     }
@@ -2175,6 +2327,7 @@ const server = http.createServer(async (req, res) => {
 boundServerRef = server;
 server.on('close', () => {
   evolutionsHub.closeAll();
+  void ring0Supervisor.shutdown();
 });
 
 if (require.main === module) {
@@ -2186,4 +2339,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { server, engine, peerReplicator, evolutionsHub, resolveClientIp };
+module.exports = { server, engine, peerReplicator, ring0Supervisor, evolutionsHub, resolveClientIp };

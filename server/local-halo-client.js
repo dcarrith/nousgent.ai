@@ -23,8 +23,10 @@
  * ============================================================================
  */
 
+const crypto = require('node:crypto');
 const http = require('node:http');
 const https = require('node:https');
+const tls = require('node:tls');
 
 const AGENT_ROLE_SYSTEM_PROMPTS = Object.freeze({
   persona_qa:
@@ -60,11 +62,25 @@ function stripReasoningBlocks(rawText) {
     .trim();
 }
 
-function postJson(targetUrl, payload, { apiKey = '', timeoutMs = 12000, method = 'POST' } = {}) {
+function isLoopbackHaloHost(hostname) {
+  const clean = String(hostname || '').trim().toLowerCase();
+  return clean === '127.0.0.1' || clean === 'localhost' || clean === '::1';
+}
+
+function postJson(
+  targetUrl,
+  payload,
+  { apiKey = '', timeoutMs = 12000, method = 'POST', requireTls = false, pinnedSpkiSha256 = '' } = {}
+) {
   return new Promise((resolve, reject) => {
     const parsed = new URL(targetUrl);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
       return reject(new Error(`Unsupported Local Halo URL scheme: ${parsed.protocol}`));
+    }
+    if (requireTls && parsed.protocol !== 'https:' && !isLoopbackHaloHost(parsed.hostname)) {
+      return reject(
+        new Error('ERR_HALO_CLEARTEXT_LAN_FORBIDDEN: Remote LAN Halo inference requires https:// TLS transport')
+      );
     }
     const transport = parsed.protocol === 'https:' ? https : http;
     const bodyBuf = method === 'GET' ? null : Buffer.from(JSON.stringify(payload), 'utf8');
@@ -79,6 +95,22 @@ function postJson(targetUrl, payload, { apiKey = '', timeoutMs = 12000, method =
       ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {})
     };
 
+    const cleanPin = String(pinnedSpkiSha256 || '').trim().replace(/^0x/i, '').toLowerCase();
+    const tlsOpts =
+      parsed.protocol === 'https:' && cleanPin
+        ? {
+            checkServerIdentity(host, cert) {
+              const baseErr = tls.checkServerIdentity(host, cert);
+              if (baseErr) return baseErr;
+              const spkiHash = crypto.createHash('sha256').update(cert.pubkey || Buffer.alloc(0)).digest('hex');
+              if (spkiHash !== cleanPin) {
+                return new Error('ERR_HALO_SPKI_PIN_MISMATCH: Halo TLS certificate SPKI digest mismatch');
+              }
+              return undefined;
+            }
+          }
+        : {};
+
     const started = performance.now();
     const req = transport.request(
       {
@@ -88,7 +120,8 @@ function postJson(targetUrl, payload, { apiKey = '', timeoutMs = 12000, method =
         path: `${parsed.pathname}${parsed.search}`,
         method,
         headers,
-        timeout: timeoutMs
+        timeout: timeoutMs,
+        ...tlsOpts
       },
       (res) => {
         const chunks = [];
@@ -130,6 +163,8 @@ function createLocalHaloClient(env = process.env) {
   function getConfig() {
     const haloBaseUrl = trimSlash(env.NOUSGENT_HALO_BASE_URL || '');
     const apiKey = String(env.NOUSGENT_HALO_API_KEY || env.NOUSGENT_LLM_API_KEY || '').trim();
+    const requireTls = env.NOUSGENT_HALO_REQUIRE_TLS === '1' || env.NOUSGENT_HALO_REQUIRE_TLS === 'true';
+    const pinnedSpkiSha256 = String(env.NOUSGENT_HALO_PINNED_SPKI_SHA256 || '').trim();
     const qaChatUrl = trimSlash(env.NOUSGENT_LLM_URL || '') || joinEndpoint(haloBaseUrl, '/chat/completions');
     const qaModel = String(env.NOUSGENT_LLM_MODEL || 'qwen3:32b').trim() || 'qwen3:32b';
     const rsiAgentUrl =
@@ -154,6 +189,8 @@ function createLocalHaloClient(env = process.env) {
       hardwareProfile: 'amd-ryzen-ai-halo',
       haloBaseUrl,
       apiKey,
+      requireTls,
+      pinnedSpkiSha256,
       timeoutMs,
       maxTokens,
       personaQa: Object.freeze({
@@ -227,7 +264,9 @@ function createLocalHaloClient(env = process.env) {
         },
         {
           apiKey: cfg.apiKey,
-          timeoutMs: timeoutMs || cfg.timeoutMs
+          timeoutMs: timeoutMs || cfg.timeoutMs,
+          requireTls: cfg.requireTls,
+          pinnedSpkiSha256: cfg.pinnedSpkiSha256
         }
       );
       const rawContent =
@@ -352,7 +391,12 @@ function createLocalHaloClient(env = process.env) {
           model: cfg.embeddings.model,
           input: cleanInput
         },
-        { apiKey: cfg.apiKey, timeoutMs: cfg.timeoutMs }
+        {
+          apiKey: cfg.apiKey,
+          timeoutMs: cfg.timeoutMs,
+          requireTls: cfg.requireTls,
+          pinnedSpkiSha256: cfg.pinnedSpkiSha256
+        }
       );
       const vectors = Array.isArray(data?.data)
         ? data.data.map((d) => d.embedding)

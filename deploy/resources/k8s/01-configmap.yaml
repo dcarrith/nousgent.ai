@@ -5,14 +5,18 @@ metadata:
   namespace: dbrain
   labels:
     app.kubernetes.io/name: nousgent
-    app.kubernetes.io/version: "1.20.0"
+    app.kubernetes.io/version: "1.21.0"
 data:
   NODE_ENV: "production"
   PORT: "3000"
-  APP_VERSION: "1.20.0"
+  APP_VERSION: "1.21.0"
   CANONICAL_ORIGIN: "https://nousgent.ai"
   M2M_ORIGIN: "https://ia.nousgent.ai"
   NOUSGENT_TRUST_PROXY: "1"
+  NOUSGENT_STRICT_CRYPTO: "1"
+  NOUSGENT_HALO_REQUIRE_TLS: "1"
+  NOUSGENT_RING0_ISOLATED: "1"
+  NOUSGENT_ECOSYSTEM_VERIFY_CAPSULES: "1"
   NOUSGENT_STATE_DIR: "/var/lib/nousgent"
   NOUSGENT_PEER_HEADLESS_DNS: "nousgent-web-headless.dbrain.svc.cluster.local"
   NOUSGENT_MASK_OPACITY_PCT: "65"
@@ -27,7 +31,7 @@ data:
   NOUSGENT_VOICE_TTS_MODEL: "kokoro-82m-q8"
   NOUSGENT_VOICE_TTS_VOICE: "bm_george"
   # Local AMD Ryzen AI Halo ("Strix Halo") OpenAI-Compatible Inference Router
-  # Set NOUSGENT_HALO_BASE_URL (e.g. "http://halo.local:11434/v1" or "http://host.docker.internal:8000/v1")
+  # Set NOUSGENT_HALO_BASE_URL (e.g. "https://halo.local:11443/v1" or "http://127.0.0.1:8000/v1")
   # to wire Frontier Q&A fallback, autonomous RSI/Dream/Redteam agents, and embeddings at once,
   # or override any component URL/model individually below:
   NOUSGENT_HALO_BASE_URL: ""

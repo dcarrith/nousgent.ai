@@ -1,6 +1,33 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { playQuindarBeep } from '../hooks/useNousgentMission';
 import { SwarmMissionItem } from '../data/mockData';
+
+interface WebAuthnStepUpOptionsJson {
+  readonly challenge: string;
+  readonly rpId: string;
+  readonly timeout: number;
+  readonly userVerification: UserVerificationRequirement;
+  readonly allowCredentials: ReadonlyArray<{
+    readonly type: 'public-key';
+    readonly id: string;
+    readonly transports?: AuthenticatorTransport[];
+  }>;
+}
+
+function decodeBase64UrlBytes(b64url: string): ArrayBuffer {
+  const padded = b64url.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(b64url.length / 4) * 4, '=');
+  const bin = atob(padded);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
+
+function encodeBase64UrlBytes(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.byteLength; i += 1) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
 
 export interface TwoKeyClearSignCellProps {
   readonly mission: SwarmMissionItem;
@@ -24,6 +51,7 @@ export function TwoKeyClearSignCell({
   const [statusMessage, setStatusMessage] = useState<string>('');
   const [attestationHash, setAttestationHash] = useState<string>('');
   const [localQuorumSigs, setLocalQuorumSigs] = useState<number>(mission.quorumSignatures);
+  const reauthAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setLocalQuorumSigs(mission.quorumSignatures);
@@ -37,8 +65,61 @@ export function TwoKeyClearSignCell({
       setStatusMessage('Unlock both Key A (Passkey) and Key B (Swarm Key) before co-signing.');
       return;
     }
+    reauthAbortRef.current?.abort();
+    const abortCtrl = new AbortController();
+    reauthAbortRef.current = abortCtrl;
+
     playQuindarBeep(2525);
     try {
+      let webauthnAssertion: Record<string, string> | undefined;
+      let serverRpId = '';
+      if (typeof window !== 'undefined' && 'PublicKeyCredential' in window && navigator.credentials) {
+        const optRes = await fetch('/api/nousgent/missions/clear-sign/options', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ missionId: mission.missionId, signerCallsign })
+        });
+        if (optRes.ok) {
+          const optData = (await optRes.json()) as { publicKey?: WebAuthnStepUpOptionsJson };
+          const pkJson = optData.publicKey;
+          if (pkJson && pkJson.allowCredentials.length > 0) {
+            serverRpId = pkJson.rpId;
+            const pkCtor = PublicKeyCredential as unknown as {
+              parseRequestOptionsFromJSON?: (opts: WebAuthnStepUpOptionsJson) => PublicKeyCredentialRequestOptions;
+              signalUnknownCredential?: (opts: { rpId: string; credentialId: string }) => Promise<void>;
+            };
+            const publicKey: PublicKeyCredentialRequestOptions = pkCtor.parseRequestOptionsFromJSON
+              ? pkCtor.parseRequestOptionsFromJSON(pkJson)
+              : {
+                  challenge: decodeBase64UrlBytes(pkJson.challenge),
+                  rpId: pkJson.rpId,
+                  timeout: pkJson.timeout,
+                  userVerification: pkJson.userVerification,
+                  allowCredentials: pkJson.allowCredentials.map((c) => ({
+                    type: 'public-key',
+                    id: decodeBase64UrlBytes(c.id),
+                    transports: c.transports
+                  }))
+                };
+            const cred = (await navigator.credentials.get({
+              publicKey,
+              signal: abortCtrl.signal
+            })) as PublicKeyCredential | null;
+            if (cred) {
+              const resp = cred.response as AuthenticatorAssertionResponse;
+              webauthnAssertion = {
+                credentialId: cred.id,
+                authenticatorDataB64Url: encodeBase64UrlBytes(resp.authenticatorData),
+                clientDataJsonB64Url: encodeBase64UrlBytes(resp.clientDataJSON),
+                signatureHex: Array.from(new Uint8Array(resp.signature))
+                  .map((b) => b.toString(16).padStart(2, '0'))
+                  .join('')
+              };
+            }
+          }
+        }
+      }
+
       const res = await fetch('/api/nousgent/missions/clear-sign', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -46,9 +127,21 @@ export function TwoKeyClearSignCell({
           missionId: mission.missionId,
           keyAArmed,
           keyBArmed,
-          signerCallsign
+          signerCallsign,
+          ...(webauthnAssertion ? { webauthnAssertion } : {})
         })
       });
+      if (res.status === 404 && webauthnAssertion && serverRpId && 'PublicKeyCredential' in window) {
+        const pkSignal = PublicKeyCredential as unknown as {
+          signalUnknownCredential?: (opts: { rpId: string; credentialId: string }) => Promise<void>;
+        };
+        if (pkSignal.signalUnknownCredential) {
+          await pkSignal.signalUnknownCredential({
+            rpId: serverRpId,
+            credentialId: webauthnAssertion.credentialId
+          });
+        }
+      }
       const data = await res.json();
       if (data.ok) {
         setLocalQuorumSigs(data.quorumSignatures);
@@ -60,7 +153,11 @@ export function TwoKeyClearSignCell({
       } else {
         setStatusMessage(data.error || 'Safety lock rejected unsigned upgrade — both keys are required.');
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'NotAllowedError') {
+        setStatusMessage('Passkey verification cancelled by operator.');
+        return;
+      }
       setStatusMessage('Signing API unreachable.');
     }
   }

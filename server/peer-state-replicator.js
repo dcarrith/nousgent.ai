@@ -49,38 +49,148 @@ function createPeerStateReplicator(options = {}) {
   const signingSecret = String(env.NOUSGENT_SIGNING_SECRET || '').trim();
   const headlessDns = String(env.NOUSGENT_PEER_HEADLESS_DNS || '').trim();
   const peerPort = Number(env.NOUSGENT_PEER_PORT || env.PORT || 3000);
+  const usePeerTls = env.NOUSGENT_PEER_TLS === '1' || env.NOUSGENT_PEER_TLS === 'true';
+  const peerEd25519Seed = String(env.NOUSGENT_PEER_ED25519_SEED || '').trim();
+  const pinnedPeerPubkeys = new Map();
+  for (const pair of String(env.NOUSGENT_PINNED_PEER_PUBKEYS || '').split(',').map((x) => x.trim()).filter(Boolean)) {
+    const [idPart, pubPart] = pair.split('=');
+    if (idPart && pubPart) {
+      pinnedPeerPubkeys.set(idPart.trim(), pubPart.trim().replace(/^0x/i, '').toLowerCase());
+    }
+  }
   const explicitPeers = String(env.NOUSGENT_PEER_URLS || '')
     .split(',')
     .map((s) => s.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   const secretValid = signingSecret.length >= 16 && signingSecret !== PLACEHOLDER_SECRET;
-  const enabled = Boolean(engine) && secretValid && Boolean(headlessDns || explicitPeers.length > 0);
+  const enabled = Boolean(engine) && (secretValid || Boolean(peerEd25519Seed)) && Boolean(headlessDns || explicitPeers.length > 0);
 
   let intervalHandle = null;
+  let localPeerSeq = 0;
   const startupTimers = [];
+  const seenPeerNonces = new Map();
+  const peerMaxSeq = new Map();
+  const MAX_PEER_NONCE_CACHE = 16_384;
 
-  function signPeerRequest(method, timestampStr, rawBodyStr = '') {
+  const dbrainPqc = require('../packages/dbrain/lib/pillars/pillar01/asymmetric-pqc-crypto.js');
+  const ownEdKeypair = peerEd25519Seed ? dbrainPqc.deriveEd25519Keypair(peerEd25519Seed) : null;
+
+  function pruneReplayNonces(nowMs) {
+    for (const [k, ts] of seenPeerNonces.entries()) {
+      if (nowMs - ts > MAX_CLOCK_SKEW_MS) {
+        seenPeerNonces.delete(k);
+      }
+    }
+  }
+
+  function signPeerRequest(method, timestampStr, rawBodyStr = '', nonceHex = '', seqStr = '') {
     const bodyDigest = sha256Hex(rawBodyStr);
+    const preimage = nonceHex
+      ? `${String(method).toUpperCase()}:${timestampStr}:${nonceHex}:${seqStr}:${bodyDigest}`
+      : `${String(method).toUpperCase()}:${timestampStr}:${bodyDigest}`;
     return crypto
       .createHmac('sha256', signingSecret)
-      .update(`${String(method).toUpperCase()}:${timestampStr}:${bodyDigest}`, 'utf8')
+      .update(preimage, 'utf8')
       .digest('hex');
   }
 
-  function verifyPeerRequest(req, rawBodyStr = '') {
-    if (!secretValid) return false;
+  function parseValidatedPeerHeaderContext(req) {
+    if (!secretValid && pinnedPeerPubkeys.size === 0) return null;
+    const nowMs = Date.now();
     const tsHeader = String(req.headers['x-nousgent-peer-timestamp'] || '').trim();
     const sigHeader = String(req.headers['x-nousgent-peer-signature'] || '').trim().toLowerCase();
-    if (!/^\d{10,16}$/.test(tsHeader) || !/^[0-9a-f]{64}$/.test(sigHeader)) {
-      return false;
-    }
+    const nonceHeader = String(req.headers['x-nousgent-peer-nonce'] || '').trim().toLowerCase();
+    const seqHeader = String(req.headers['x-nousgent-peer-seq'] || '').trim();
+    const senderPodId = String(req.headers['x-nousgent-peer-id'] || 'peer-default').trim();
+    const asymSigHeader = String(req.headers['x-nousgent-peer-ed25519-sig'] || '').trim();
+    const asymPubHeader = String(req.headers['x-nousgent-peer-ed25519-pub'] || '').trim().toLowerCase();
+
+    if (!/^\d{10,16}$/.test(tsHeader)) return null;
     const tsMs = Number(tsHeader);
-    if (!Number.isFinite(tsMs) || Math.abs(Date.now() - tsMs) > MAX_CLOCK_SKEW_MS) {
+    if (!Number.isFinite(tsMs) || Math.abs(nowMs - tsMs) > MAX_CLOCK_SKEW_MS) {
+      return null;
+    }
+    if (!sigHeader && !asymSigHeader) {
+      return null;
+    }
+    if (pinnedPeerPubkeys.size > 0 && !pinnedPeerPubkeys.has(senderPodId)) {
+      return null;
+    }
+    pruneReplayNonces(nowMs);
+    const replayToken = `${senderPodId}:${nonceHeader || sigHeader || asymSigHeader}`;
+    if (seenPeerNonces.has(replayToken) || seenPeerNonces.size >= MAX_PEER_NONCE_CACHE) {
+      return null;
+    }
+    if (seqHeader !== '') {
+      const seqNum = Math.trunc(Number(seqHeader));
+      const prevMax = peerMaxSeq.get(senderPodId) || 0;
+      if (!Number.isInteger(seqNum) || seqNum <= prevMax) {
+        return null;
+      }
+    }
+    return {
+      nowMs,
+      tsHeader,
+      sigHeader,
+      nonceHeader,
+      seqHeader,
+      senderPodId,
+      asymSigHeader,
+      asymPubHeader,
+      replayToken
+    };
+  }
+
+  function precheckPeerHeaders(req, maxBodyBytes = 2097152) {
+    const contentLen = Number(req.headers['content-length'] || 0);
+    if (!Number.isFinite(contentLen) || contentLen < 0 || contentLen > maxBodyBytes) {
       return false;
     }
-    const expectedHex = signPeerRequest(req.method || 'GET', tsHeader, rawBodyStr);
-    return crypto.timingSafeEqual(Buffer.from(sigHeader, 'hex'), Buffer.from(expectedHex, 'hex'));
+    return parseValidatedPeerHeaderContext(req) !== null;
+  }
+
+  function verifyPeerRequest(req, rawBodyStr = '') {
+    const ctx = parseValidatedPeerHeaderContext(req);
+    if (!ctx) return false;
+    const {
+      nowMs,
+      tsHeader,
+      sigHeader,
+      nonceHeader,
+      seqHeader,
+      senderPodId,
+      asymSigHeader,
+      asymPubHeader,
+      replayToken
+    } = ctx;
+
+    const bodyDigest = sha256Hex(rawBodyStr);
+    const canonicalFrame = nonceHeader
+      ? `${String(req.method || 'GET').toUpperCase()}:${tsHeader}:${nonceHeader}:${seqHeader}:${bodyDigest}`
+      : `${String(req.method || 'GET').toUpperCase()}:${tsHeader}:${bodyDigest}`;
+
+    if (pinnedPeerPubkeys.size > 0 || asymSigHeader) {
+      const expectedPub = pinnedPeerPubkeys.get(senderPodId) || asymPubHeader.replace(/^0x/i, '');
+      if (
+        !expectedPub ||
+        !dbrainPqc.verifyEd25519Signature(`NOUSGENT-PEER-SYNC-v2|${senderPodId}|${canonicalFrame}`, asymSigHeader, expectedPub)
+      ) {
+        return false;
+      }
+    } else {
+      if (!/^[0-9a-f]{64}$/.test(sigHeader)) return false;
+      const expectedHex = signPeerRequest(req.method || 'GET', tsHeader, rawBodyStr, nonceHeader, seqHeader);
+      if (!crypto.timingSafeEqual(Buffer.from(sigHeader, 'hex'), Buffer.from(expectedHex, 'hex'))) {
+        return false;
+      }
+    }
+
+    seenPeerNonces.set(replayToken, nowMs);
+    if (seqHeader !== '') {
+      peerMaxSeq.set(senderPodId, Math.trunc(Number(seqHeader)));
+    }
+    return true;
   }
 
   async function resolveSiblingBaseUrls() {
@@ -108,7 +218,7 @@ function createPeerStateReplicator(options = {}) {
         const selfIps = getLocalIpv4Set();
         for (const ip of ips) {
           if (!selfIps.has(ip)) {
-            urls.add(`http://${ip}:${peerPort}`);
+            urls.add(`${usePeerTls ? 'https' : 'http'}://${ip}:${peerPort}`);
           }
         }
       } catch {
@@ -126,7 +236,15 @@ function createPeerStateReplicator(options = {}) {
         const lib = target.protocol === 'https:' ? https : http;
         const rawBody = bodyObj ? JSON.stringify(bodyObj) : '';
         const tsStr = String(Date.now());
-        const sigHex = signPeerRequest(method, tsStr, rawBody);
+        const nonceHex = crypto.randomBytes(16).toString('hex');
+        localPeerSeq += 1;
+        const seqStr = String(localPeerSeq);
+        const sigHex = secretValid ? signPeerRequest(method, tsStr, rawBody, nonceHex, seqStr) : '';
+        const bodyDigest = sha256Hex(rawBody);
+        const canonicalFrame = `${String(method).toUpperCase()}:${tsStr}:${nonceHex}:${seqStr}:${bodyDigest}`;
+        const edSigned = ownEdKeypair
+          ? dbrainPqc.signEd25519Message(`NOUSGENT-PEER-SYNC-v2|${podId}|${canonicalFrame}`, ownEdKeypair.seedHex)
+          : null;
 
         const req = lib.request(
           {
@@ -139,7 +257,15 @@ function createPeerStateReplicator(options = {}) {
             headers: {
               'X-Nousgent-Peer-Id': podId,
               'X-Nousgent-Peer-Timestamp': tsStr,
-              'X-Nousgent-Peer-Signature': sigHex,
+              'X-Nousgent-Peer-Nonce': nonceHex,
+              'X-Nousgent-Peer-Seq': seqStr,
+              ...(sigHex ? { 'X-Nousgent-Peer-Signature': sigHex } : {}),
+              ...(edSigned
+                ? {
+                    'X-Nousgent-Peer-Ed25519-Sig': edSigned.signatureHex,
+                    'X-Nousgent-Peer-Ed25519-Pub': edSigned.publicKeyHex
+                  }
+                : {}),
               ...(rawBody
                 ? {
                     'Content-Type': 'application/json; charset=utf-8',
@@ -253,6 +379,7 @@ function createPeerStateReplicator(options = {}) {
   return Object.freeze({
     podId,
     enabled,
+    precheckPeerHeaders,
     verifyPeerRequest,
     broadcastLocalMutation,
     reconcileWithPeers,

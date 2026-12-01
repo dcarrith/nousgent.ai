@@ -12,9 +12,9 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.8.0');
-  assert.equal(subs.dthalamus, '1.12.0');
-  assert.equal(subs.dbrain, '3.26.3');
+  assert.equal(subs.dolfactory, '1.9.0');
+  assert.equal(subs.dthalamus, '1.13.0');
+  assert.equal(subs.dbrain, '3.27.0');
   assert.equal(subs.cbrain, '3.26.3');
 
   // Default BARI starts with zero synthetic/fake counts
@@ -1717,10 +1717,1193 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     assert.ok(promV20.includes('dolfactory_vno_chaff_discarded_total{service="nousgent.ai"} '));
     assert.ok(promV20.includes('dthalamus_anti_surveillance_blocks_total{service="nousgent.ai"} '));
     assert.ok(memEngine.getAntiSurveillanceStats().antiSurveillanceAudits >= 1);
+    assert.equal(memEngine.getAntiSurveillanceStats().piriformProjectionKeyed, true);
+
+    // Cryptanalytic Mitigations Suite (WL-02, WL-04, WL-05, WL-07)
+    assert.throws(
+      () =>
+        nousgent.createNousgentEngine({
+          requireHardwareEntropy: true,
+          chaffSecret: 'nousgent-vno-chaff-seed-v1',
+          passkeyPrfSeed: '0123456789abcdef0123456789abcdef'
+        }),
+      /ERR_VAULT_DEFAULT_KEY_FORBIDDEN/
+    );
+
+    const kioskFail = memEngine.verifyLibraryKioskPosture();
+    assert.equal(kioskFail.allowed, false);
+    assert.equal(kioskFail.code, 'KIOSK_PHYSICAL_TAMPER_EXPOSURE');
+    const kioskPass = memEngine.verifyLibraryKioskPosture({
+      tpmMeasuredBoot: true,
+      luks2EncryptedWal: true,
+      iommuDmaLocked: true,
+      ephemeralTmpfsSession: true,
+      offApplianceBoardQuorum: true
+    });
+    assert.equal(kioskPass.allowed, true);
+    assert.equal(
+      memEngine.auditDthalamusAntiSurveillance({ preset: 'kiosk_posture', kioskPosture: { tpmMeasuredBoot: true } }).verdict
+        .allowed,
+      false
+    );
+
+    const dbrainCrypto = require('../packages/dbrain/lib/dbrain-core.js');
+    const dolfCrypto = require('../packages/dolfactory/lib/dolfactory-core.js');
+    const voterKp = dbrainCrypto.deriveEd25519Keypair('strict-citizen-voter-seed');
+    const keyAKp = dbrainCrypto.deriveSecp256r1Keypair('strict-library-passkey-a');
+    const keyBKp = dbrainCrypto.deriveEd25519Keypair('strict-swarm-key-b');
+    const pinnedPeerKp = dbrainCrypto.deriveEd25519Keypair('strict-pinned-es-peer');
+    const sybilPeerKp = dbrainCrypto.deriveEd25519Keypair('unpinned-sybil-es-peer');
+
+    const strictEngine = nousgent.createNousgentEngine({
+      strictCryptoQuorum: true,
+      strictPeerPinning: true,
+      requireHardwareEntropy: true,
+      chaffSecret: 'a1b2c3d4e5f60718293a4b5c6d7e8f90',
+      passkeyPrfSeed: 'f0e1d2c3b4a5968778695a4b3c2d1e0f',
+      piriformProjectionKey: '99887766554433221100ffeeddccbbaa',
+      trustedPeerPubkeys: [{ did: 'did:chia:1strictvoter', publicKeyHex: voterKp.publicKeyHex }]
+    });
+
+    assert.equal(strictEngine.registerTrustedPeerPubkey('', 'bad').ok, false);
+    assert.equal(strictEngine.registerTrustedPeerPubkey('did:chia:1badkey', 'bad').ok, false);
+    assert.equal(
+      strictEngine.registerTrustedPeerPubkey('did:chia:1strictespeer', pinnedPeerKp.publicKeyHex).ok,
+      true
+    );
+
+    // WL-04 Seam 3: Unpinned Sybil ES seed pulse rejected; pinned peer accepted; empty strict peer store rejected
+    const emptyStrictStore = nousgent.createMorphicMeshStore({ strictPeerPinning: true });
+    assert.equal(emptyStrictStore.recordEsSeedPulse({}).ok, false);
+    emptyStrictStore.close();
+
+    const makeEsEnv = (did, seedStr, pubHex) => {
+      const base = {
+        eventId: `EVT-STRICT-${did.slice(-4)}`,
+        senderDid: did,
+        specialization: 'spec:chia/dao',
+        seedHex: '0123456789abcdef',
+        zScore: 0,
+        epoch: 1,
+        timestamp: new Date().toISOString(),
+        publicKeyHex: pubHex
+      };
+      const sig = dbrainCrypto.signEd25519Message(dolfCrypto.buildEsSeedPheromonePreimage(base), seedStr);
+      return { ...base, signatureHex: sig.signatureHex };
+    };
+    const sybilPulse = strictEngine.recordEsSeedPulse(
+      makeEsEnv('did:chia:1sybil', 'unpinned-sybil-es-peer', sybilPeerKp.publicKeyHex)
+    );
+    assert.equal(sybilPulse.ok, false);
+    assert.equal(sybilPulse.reason, 'UNTRUSTED_PEER_PUBKEY');
+    const pinnedPulse = strictEngine.recordEsSeedPulse(
+      makeEsEnv('did:chia:1strictespeer', 'strict-pinned-es-peer', pinnedPeerKp.publicKeyHex)
+    );
+    assert.equal(pinnedPulse.ok, true);
+
+    // WL-04 Seam 2: Strict DAO ballot requires valid Ed25519 signature matching pinned voter DID
+    assert.equal(
+      strictEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1strictvoter',
+        support: 'FOR',
+        stakeDig: '500.000'
+      }).code,
+      'MISSING_DID_VOTE_SIGNATURE'
+    );
+    assert.equal(
+      strictEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1strictvoter',
+        support: 'FOR',
+        stakeDig: '500.000',
+        voterPublicKeyHex: sybilPeerKp.publicKeyHex
+      }).code,
+      'INVALID_DID_VOTE_SIGNATURE'
+    );
+    assert.equal(
+      strictEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1unpinnedvoter',
+        support: 'FOR',
+        stakeDig: '500.000',
+        voterSignatureHex: '0xdead'
+      }).code,
+      'INVALID_DID_VOTE_SIGNATURE'
+    );
+    const ballotPreimage = nousgent.buildDaoBallotSigningPreimage({
+      missionId: 'NGT-ORDER-01',
+      voterDid: 'did:chia:1strictvoter',
+      support: 'FOR',
+      stakeMojos: '500000'
+    });
+    const ballotSig = dbrainCrypto.signEd25519Message(ballotPreimage, voterKp.seedHex);
+    const signedVoteOk = strictEngine.castDaoVote({
+      missionId: 'NGT-ORDER-01',
+      voterDid: 'did:chia:1strictvoter',
+      support: 'FOR',
+      stakeDig: '500.000',
+      voterPublicKeyHex: voterKp.publicKeyHex,
+      voterSignatureHex: ballotSig.signatureHex
+    });
+    assert.equal(signedVoteOk.ok, true);
+
+    // Also verify unpinned-DID valid cryptographic vote path
+    const unpinnedBallotPre = nousgent.buildDaoBallotSigningPreimage({
+      missionId: 'NGT-ORDER-01',
+      voterDid: 'did:chia:1unpinnedvoter',
+      support: 'FOR',
+      stakeMojos: '250000'
+    });
+    const unpinnedSig = dbrainCrypto.signEd25519Message(unpinnedBallotPre, sybilPeerKp.seedHex);
+    assert.equal(
+      strictEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1unpinnedvoter',
+        support: 'FOR',
+        stakeDig: '250.000',
+        voterPublicKeyHex: sybilPeerKp.publicKeyHex,
+        voterSignatureHex: unpinnedSig.signatureHex
+      }).ok,
+      true
+    );
+
+    // WL-04 Seam 1: Strict Two-Key Clear-Signing requires valid secp256r1 (Key A) + Ed25519 (Key B) signatures
+    assert.equal(
+      strictEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'NOUSGENT-IL-0001'
+      }).code,
+      'MISSING_CHIP0043_CRYPTO_PROOF'
+    );
+    const clearPre = nousgent.buildClearSignCeremonyPreimage({
+      missionId: 'NGT-ORDER-01',
+      currentSignatures: 0,
+      signerCallsign: 'NOUSGENT-IL-0001'
+    });
+    const validSigA = dbrainCrypto.signSecp256r1Message(clearPre, keyAKp.seedHex);
+    const validSigB = dbrainCrypto.signEd25519Message(clearPre, keyBKp.seedHex);
+    assert.equal(
+      strictEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'NOUSGENT-IL-0001',
+        keyBSignatureHex: '0xdead'
+      }).code,
+      'INVALID_CHIP0043_CRYPTO_SIGNATURE'
+    );
+    assert.equal(
+      strictEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'NOUSGENT-IL-0001',
+        keyAPublicKeyHex: keyAKp.publicKeyHex,
+        keyASignatureHex: validSigA.signatureHex,
+        keyBSignatureHex: '0xdead'
+      }).code,
+      'INVALID_CHIP0043_CRYPTO_SIGNATURE'
+    );
+    const signedClearOk = strictEngine.submitClearSignVote({
+      missionId: 'NGT-ORDER-01',
+      keyAArmed: true,
+      keyBArmed: true,
+      signerCallsign: 'NOUSGENT-IL-0001',
+      keyAPublicKeyHex: keyAKp.publicKeyHex,
+      keyASignatureHex: validSigA.signatureHex,
+      keyBPublicKeyHex: keyBKp.publicKeyHex,
+      keyBSignatureHex: validSigB.signatureHex
+    });
+    assert.equal(signedClearOk.ok, true);
+
+    // WL-06 (Round 2): Layer-1 $DIG CAT2 Stake Lockup Proofs, Pinned dao_council Registry & WebAuthn Step-Up Reauthentication
+    assert.equal(nousgent.verifyCat2StakeLockupProof(null, 1000n), false);
+    assert.equal(nousgent.verifyCat2StakeLockupProof({ postSignageHashHex: 'bad', coinIdHex: 'bad' }, 1000n), false);
+    assert.equal(
+      nousgent.verifyCat2StakeLockupProof({ postSignageHashHex: '11'.repeat(32), coinIdHex: 'bad' }, 1000n),
+      false
+    );
+    assert.equal(
+      nousgent.verifyCat2StakeLockupProof(
+        {
+          postSignageHashHex: '11'.repeat(32),
+          coinIdHex: '22'.repeat(32),
+          parentCoinInfoHex: 'bad-parent',
+          cat2LockupPuzzleHashHex: 'bad-ph'
+        },
+        1000n
+      ),
+      false
+    );
+
+    const parentCoinHex = '0x' + '33'.repeat(32);
+    const cat2PhHex = '0x' + '44'.repeat(32);
+    const validStakeCoinId = dbrainCrypto.computeChiaCoinId(parentCoinHex, cat2PhHex, 500000n);
+    const validStakeProof = {
+      parentCoinInfoHex: parentCoinHex,
+      cat2LockupPuzzleHashHex: cat2PhHex,
+      coinIdHex: validStakeCoinId,
+      postSignageHashHex: '0x' + '55'.repeat(32)
+    };
+    assert.equal(nousgent.verifyCat2StakeLockupProof(validStakeProof, 500000n), true);
+    assert.equal(nousgent.verifyCat2StakeLockupProof(validStakeProof, 999000n), false);
+
+    const councilEngine = nousgent.createNousgentEngine({
+      strictCryptoQuorum: true,
+      requireL1StakeProof: true,
+      daoCouncilSigners: [
+        {
+          callsign: 'BOARD-TRUSTEE-1',
+          keyAPublicKeyHex: keyAKp.publicKeyHex,
+          keyBPublicKeyHex: keyBKp.publicKeyHex,
+          credentialId: 'cred-board-1',
+          transports: ['usb', 'internal']
+        },
+        {
+          callsign: 'BOARD-NO-WEBAUTHN',
+          keyAPublicKeyHex: keyAKp.publicKeyHex,
+          keyBPublicKeyHex: keyBKp.publicKeyHex
+        }
+      ]
+    });
+
+    assert.equal(councilEngine.registerDaoCouncilSigner().code, 'INVALID_COUNCIL_SIGNER_REGISTRATION');
+    assert.equal(
+      councilEngine.registerDaoCouncilSigner({ callsign: 'X', keyAPublicKeyHex: 'bad', keyBPublicKeyHex: 'bad' }).code,
+      'INVALID_COUNCIL_SIGNER_REGISTRATION'
+    );
+    assert.equal(
+      councilEngine.registerDaoCouncilSigner({
+        callsign: 'X',
+        keyAPublicKeyHex: keyAKp.publicKeyHex,
+        keyBPublicKeyHex: 'bad'
+      }).code,
+      'INVALID_COUNCIL_SIGNER_REGISTRATION'
+    );
+    assert.equal(
+      councilEngine.registerDaoCouncilSigner({
+        callsign: 'BOARD-TRUSTEE-2',
+        keyAPublicKeyHex: keyAKp.publicKeyHex,
+        keyBPublicKeyHex: keyBKp.publicKeyHex,
+        credentialId: 'cred-board-2'
+      }).ok,
+      true
+    );
+    assert.equal(
+      councilEngine.registerDaoCouncilSigner({
+        callsign: 'BOARD-TRUSTEE-3',
+        keyAPublicKeyHex: keyAKp.publicKeyHex,
+        keyBPublicKeyHex: keyBKp.publicKeyHex,
+        transports: ['internal']
+      }).ok,
+      true
+    );
+    assert.equal(councilEngine.listDaoCouncilSigners().length, 4);
+
+    // Require L1 CAT2 stake proof in castDaoVote
+    const stakeBallotPre = nousgent.buildDaoBallotSigningPreimage({
+      missionId: 'NGT-ORDER-01',
+      voterDid: 'did:chia:1stakedvoter01',
+      support: 'FOR',
+      stakeMojos: '500000'
+    });
+    const stakeBallotSig = dbrainCrypto.signEd25519Message(stakeBallotPre, keyBKp.seedHex);
+    assert.equal(
+      councilEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1stakedvoter01',
+        support: 'FOR',
+        stakeDig: '500.000',
+        voterPublicKeyHex: keyBKp.publicKeyHex,
+        voterSignatureHex: stakeBallotSig.signatureHex
+      }).code,
+      'UNVERIFIED_L1_CAT2_STAKE_PROOF'
+    );
+    assert.equal(
+      councilEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1stakedvoter01',
+        support: 'FOR',
+        stakeDig: '500.000',
+        voterPublicKeyHex: keyBKp.publicKeyHex,
+        voterSignatureHex: stakeBallotSig.signatureHex,
+        stakeProof: validStakeProof
+      }).ok,
+      true
+    );
+
+    // Pinned dao_council enforcement on direct P-256 + Ed25519 Clear-Signing
+    const ephemeralKeyA = dbrainCrypto.deriveSecp256r1Keypair('ephemeral-attacker-keyA');
+    const ephemeralKeyB = dbrainCrypto.deriveEd25519Keypair('ephemeral-attacker-keyB');
+    assert.equal(
+      councilEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'UNLISTED-ATTACKER',
+        keyAPublicKeyHex: ephemeralKeyA.publicKeyHex,
+        keyASignatureHex: '0x00',
+        keyBPublicKeyHex: ephemeralKeyB.publicKeyHex,
+        keyBSignatureHex: '0x00'
+      }).code,
+      'UNPINNED_DAO_COUNCIL_SIGNER'
+    );
+    assert.equal(
+      councilEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'BOARD-TRUSTEE-1',
+        keyAPublicKeyHex: ephemeralKeyA.publicKeyHex,
+        keyASignatureHex: '0x00',
+        keyBPublicKeyHex: keyBKp.publicKeyHex,
+        keyBSignatureHex: '0x00'
+      }).code,
+      'UNPINNED_DAO_COUNCIL_SIGNER'
+    );
+    assert.equal(
+      councilEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'BOARD-TRUSTEE-1',
+        keyAPublicKeyHex: keyAKp.publicKeyHex,
+        keyASignatureHex: '0x00',
+        keyBPublicKeyHex: ephemeralKeyB.publicKeyHex,
+        keyBSignatureHex: '0x00'
+      }).code,
+      'UNPINNED_DAO_COUNCIL_SIGNER'
+    );
+
+    const trusteePre0 = nousgent.buildClearSignCeremonyPreimage({
+      missionId: 'NGT-ORDER-01',
+      currentSignatures: 0,
+      signerCallsign: 'BOARD-TRUSTEE-1'
+    });
+    assert.equal(
+      councilEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'BOARD-TRUSTEE-1',
+        keyAPublicKeyHex: keyAKp.publicKeyHex,
+        keyASignatureHex: dbrainCrypto.signSecp256r1Message(trusteePre0, keyAKp.seedHex).signatureHex,
+        keyBPublicKeyHex: keyBKp.publicKeyHex,
+        keyBSignatureHex: dbrainCrypto.signEd25519Message(trusteePre0, keyBKp.seedHex).signatureHex
+      }).ok,
+      true
+    );
+
+    // WebAuthn step-up reauthentication challenge + assertion verification
+    const emptyAllowChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-NO-WEBAUTHN',
+      nowMs: 1000
+    });
+    assert.equal(emptyAllowChal.allowCredentials.length, 0);
+    assert.equal(councilEngine.issueClearSignWebAuthnChallenge().rpId, 'nousgent.ai');
+
+    // Prune expired challenge on next issue
+    const validWaOpts = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai',
+      nowMs: 500_000
+    });
+    assert.equal(validWaOpts.allowCredentials.length, 1);
+    assert.equal(validWaOpts.allowCredentials[0].id, 'cred-board-1');
+
+    assert.equal(
+      councilEngine.verifyWebAuthnClearSignAssertion(
+        { clientDataJsonB64Url: '!!!not-json!!!' },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'BOARD-TRUSTEE-1' }
+      ).code,
+      'INVALID_WEBAUTHN_CLIENT_DATA'
+    );
+    assert.equal(
+      councilEngine.verifyWebAuthnClearSignAssertion(
+        {
+          clientDataJsonB64Url: Buffer.from(
+            JSON.stringify({ type: 'webauthn.get', challenge: 'unknown', origin: 'https://nousgent.ai' })
+          ).toString('base64url')
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'BOARD-TRUSTEE-1' }
+      ).code,
+      'INVALID_WEBAUTHN_CHALLENGE_OR_ORIGIN'
+    );
+
+    // Wrong credentialId triggers HTTP 404 WEBAUTHN_CREDENTIAL_NOT_FOUND for signalUnknownCredential
+    const wrongCredChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    const wrongCredRes = councilEngine.submitClearSignVote({
+      missionId: 'NGT-ORDER-01',
+      keyAArmed: true,
+      keyBArmed: true,
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      webauthnAssertion: {
+        credentialId: 'unknown-cred-id',
+        authenticatorDataB64Url: '',
+        clientDataJsonB64Url: Buffer.from(
+          JSON.stringify({ type: 'webauthn.get', challenge: wrongCredChal.challenge, origin: 'https://nousgent.ai' })
+        ).toString('base64url'),
+        signatureHex: '0x00'
+      },
+      keyBSignatureHex: '0x00'
+    });
+    assert.equal(wrongCredRes.code, 'WEBAUTHN_CREDENTIAL_NOT_FOUND');
+    assert.equal(wrongCredRes.httpStatus, 404);
+
+    // Bad authenticatorData (short / wrong RP ID / missing UP bit)
+    const badAuthChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    const badAuthRes = councilEngine.submitClearSignVote({
+      missionId: 'NGT-ORDER-01',
+      keyAArmed: true,
+      keyBArmed: true,
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      webauthnAssertion: {
+        credentialId: 'cred-board-1',
+        authenticatorDataB64Url: Buffer.alloc(10).toString('base64url'),
+        clientDataJsonB64Url: Buffer.from(
+          JSON.stringify({ type: 'webauthn.get', challenge: badAuthChal.challenge, origin: 'https://nousgent.ai' })
+        ).toString('base64url'),
+        signatureHex: '0x00'
+      },
+      keyBSignatureHex: '0x00'
+    });
+    assert.equal(badAuthRes.code, 'INVALID_WEBAUTHN_AUTH_DATA');
+    assert.equal(badAuthRes.httpStatus, 403);
+
+    // Bad WebAuthn P-256 signature
+    const badSigChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    const nodeCrypto = require('node:crypto');
+    const rpIdHash = nodeCrypto.createHash('sha256').update('nousgent.ai', 'utf8').digest();
+    const authDataValidFlags = Buffer.concat([rpIdHash, Buffer.from([0x05, 0, 0, 0, 1])]);
+    assert.equal(
+      councilEngine.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-board-1',
+          authenticatorDataB64Url: authDataValidFlags.toString('base64url'),
+          clientDataJsonB64Url: Buffer.from(
+            JSON.stringify({ type: 'webauthn.get', challenge: badSigChal.challenge, origin: 'https://nousgent.ai' })
+          ).toString('base64url'),
+          signatureHex: '0xdeadbeef'
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'BOARD-TRUSTEE-1' }
+      ).code,
+      'INVALID_CHIP0043_CRYPTO_SIGNATURE'
+    );
+
+    // Full valid WebAuthn Key A (signCount=1) + bad Key B, then clone/replay detection (signCount=1), then signCount=2 success
+    const upOnlyAuthData = Buffer.concat([rpIdHash, Buffer.from([0x01, 0, 0, 0, 1])]);
+    const upOnlyChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    assert.equal(
+      councilEngine.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-board-1',
+          authenticatorDataB64Url: upOnlyAuthData.toString('base64url'),
+          clientDataJsonB64Url: Buffer.from(
+            JSON.stringify({ type: 'webauthn.get', challenge: upOnlyChal.challenge, origin: 'https://nousgent.ai' })
+          ).toString('base64url'),
+          signatureHex: '0x00'
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'BOARD-TRUSTEE-1' }
+      ).code,
+      'INVALID_WEBAUTHN_AUTH_DATA'
+    );
+
+    const okWaChal1 = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    const clientJson1 = Buffer.from(
+      JSON.stringify({ type: 'webauthn.get', challenge: okWaChal1.challenge, origin: 'https://nousgent.ai' })
+    );
+    const waSignedPayload1 = Buffer.concat([
+      authDataValidFlags,
+      nodeCrypto.createHash('sha256').update(clientJson1).digest()
+    ]);
+    const waKeyASig1 = dbrainCrypto.signSecp256r1Message(waSignedPayload1, keyAKp.seedHex);
+    assert.equal(
+      councilEngine.submitClearSignVote({
+        missionId: 'NGT-ORDER-01',
+        keyAArmed: true,
+        keyBArmed: true,
+        signerCallsign: 'BOARD-TRUSTEE-1',
+        webauthnAssertion: {
+          credentialId: 'cred-board-1',
+          authenticatorDataB64Url: authDataValidFlags.toString('base64url'),
+          clientDataJsonB64Url: clientJson1.toString('base64url'),
+          signatureHex: waKeyASig1.signatureHex
+        },
+        keyBSignatureHex: '0xdead'
+      }).code,
+      'INVALID_CHIP0043_CRYPTO_SIGNATURE'
+    );
+
+    // Replaying signCount=1 or rolling back to signCount=0 triggers WEBAUTHN_SIGN_COUNT_CLONE_DETECTED
+    const zeroRollData = Buffer.concat([rpIdHash, Buffer.from([0x05, 0, 0, 0, 0])]);
+    const zeroRollChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    assert.equal(
+      councilEngine.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-board-1',
+          authenticatorDataB64Url: zeroRollData.toString('base64url'),
+          clientDataJsonB64Url: Buffer.from(
+            JSON.stringify({ type: 'webauthn.get', challenge: zeroRollChal.challenge, origin: 'https://nousgent.ai' })
+          ).toString('base64url'),
+          signatureHex: waKeyASig1.signatureHex
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'BOARD-TRUSTEE-1' }
+      ).code,
+      'WEBAUTHN_SIGN_COUNT_CLONE_DETECTED'
+    );
+
+    const cloneChal = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    const cloneJson = Buffer.from(
+      JSON.stringify({ type: 'webauthn.get', challenge: cloneChal.challenge, origin: 'https://nousgent.ai' })
+    );
+    assert.equal(
+      councilEngine.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-board-1',
+          authenticatorDataB64Url: authDataValidFlags.toString('base64url'),
+          clientDataJsonB64Url: cloneJson.toString('base64url'),
+          signatureHex: waKeyASig1.signatureHex
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'BOARD-TRUSTEE-1' }
+      ).code,
+      'WEBAUTHN_SIGN_COUNT_CLONE_DETECTED'
+    );
+
+    const authDataSignCount2 = Buffer.concat([rpIdHash, Buffer.from([0x05, 0, 0, 0, 2])]);
+    const okWaChal2 = councilEngine.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      rpId: 'nousgent.ai'
+    });
+    const clientJson2 = Buffer.from(
+      JSON.stringify({ type: 'webauthn.get', challenge: okWaChal2.challenge, origin: 'https://nousgent.ai' })
+    );
+    const waSignedPayload2 = Buffer.concat([
+      authDataSignCount2,
+      nodeCrypto.createHash('sha256').update(clientJson2).digest()
+    ]);
+    const waKeyASig2 = dbrainCrypto.signSecp256r1Message(waSignedPayload2, keyAKp.seedHex);
+    const trusteePre1 = nousgent.buildClearSignCeremonyPreimage({
+      missionId: 'NGT-ORDER-01',
+      currentSignatures: 1,
+      signerCallsign: 'BOARD-TRUSTEE-1'
+    });
+    const waFullOk = councilEngine.submitClearSignVote({
+      missionId: 'NGT-ORDER-01',
+      keyAArmed: true,
+      keyBArmed: true,
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      webauthnAssertion: {
+        credentialId: 'cred-board-1',
+        authenticatorDataB64Url: authDataSignCount2.toString('base64url'),
+        clientDataJsonB64Url: clientJson2.toString('base64url'),
+        signatureHex: waKeyASig2.signatureHex
+      },
+      keyBSignatureHex: dbrainCrypto.signEd25519Message(trusteePre1, keyBKp.seedHex).signatureHex
+    });
+    assert.equal(waFullOk.ok, true);
+    assert.equal(waFullOk.quorumSignatures, 2);
+
+    // WL-06 (Round 3): Spent-coin rejection, full-node CoinState signature, duplicate coin nullifier, & IPv6 /64 bucketing
+    assert.equal(nousgent.canonicalizeRateLimitIpKey(''), 'ipv4:127.0.0.1');
+    assert.equal(nousgent.canonicalizeRateLimitIpKey('198.51.100.9'), 'ipv4:198.51.100.9');
+    assert.equal(nousgent.canonicalizeRateLimitIpKey('::ffff:198.51.100.9'), 'ipv4:198.51.100.9');
+    assert.equal(nousgent.canonicalizeRateLimitIpKey('::ffff:not-v4'), 'raw:::ffff:not-v4');
+    assert.equal(
+      nousgent.canonicalizeRateLimitIpKey('2001:db8:abcd:1234:1111:2222:3333:4444'),
+      nousgent.canonicalizeRateLimitIpKey('2001:db8:abcd:1234::9999')
+    );
+    assert.equal(nousgent.canonicalizeRateLimitIpKey('::1'), 'ipv6_64:0000:0000:0000:0000');
+    assert.equal(nousgent.canonicalizeRateLimitIpKey('2001:db8::'), 'ipv6_64:2001:0db8:0000:0000');
+    assert.equal(nousgent.canonicalizeRateLimitIpKey('unix:/tmp/sock'), 'raw:unix:/tmp/sock');
+
+    assert.equal(nousgent.verifyCat2StakeLockupProof({ ...validStakeProof, spentBlockIndex: 5000100 }, 500000n), false);
+    assert.equal(nousgent.verifyCat2StakeLockupProof({ ...validStakeProof, spentHeight: 5000100 }, 500000n), false);
+    const fullNodeKp = dbrainCrypto.deriveEd25519Keypair('chia-fullnode-coinstate-oracle');
+    const coinStatePre = nousgent.buildCoinStateUnspentPreimage({
+      coinIdHex: validStakeCoinId,
+      confirmedPeakHeight: 5042500,
+      postSignageHashHex: validStakeProof.postSignageHashHex
+    });
+    assert.equal(nousgent.buildCoinStateUnspentPreimage({ coinIdHex: validStakeCoinId, postSignageHashHex: validStakeProof.postSignageHashHex }).includes('peak:0'), true);
+    const fnSig = dbrainCrypto.signEd25519Message(coinStatePre, fullNodeKp.seedHex);
+    assert.equal(
+      nousgent.verifyCat2StakeLockupProof(
+        { ...validStakeProof, confirmedPeakHeight: 5042500, fullNodeSignatureHex: fnSig.signatureHex },
+        500000n,
+        { fullNodePubkeyHex: fullNodeKp.publicKeyHex }
+      ),
+      true
+    );
+    assert.equal(
+      nousgent.verifyCat2StakeLockupProof(validStakeProof, 500000n, { fullNodePubkeyHex: fullNodeKp.publicKeyHex }),
+      false
+    );
+    assert.equal(
+      nousgent.verifyCat2StakeLockupProof({ ...validStakeProof, fullNodeSignatureHex: fnSig.signatureHex }, 500000n),
+      false
+    );
+
+    // Sybil voter attempting to reuse the already-staked `validStakeProof` coin on the same mission
+    const sybilDupPre = nousgent.buildDaoBallotSigningPreimage({
+      missionId: 'NGT-ORDER-01',
+      voterDid: 'did:chia:1sybilcoinreuser',
+      support: 'FOR',
+      stakeMojos: '500000'
+    });
+    const sybilDupSig = dbrainCrypto.signEd25519Message(sybilDupPre, keyBKp.seedHex);
+    assert.equal(
+      councilEngine.castDaoVote({
+        missionId: 'NGT-ORDER-01',
+        voterDid: 'did:chia:1sybilcoinreuser',
+        support: 'FOR',
+        stakeDig: '500.000',
+        voterPublicKeyHex: keyBKp.publicKeyHex,
+        voterSignatureHex: sybilDupSig.signatureHex,
+        stakeProof: validStakeProof
+      }).code,
+      'DUPLICATE_STAKED_COIN_NULLIFIER'
+    );
+
+    // WL-02: Strict FROZEN_SERVE quorum certificate + Zero-Trust Verifiable CRDT mergeReplicaSnapshot
+    assert.equal(
+      councilEngine.advanceFrozenServePointer({ generation: 99, merkleRoot: '0x' + 'ab'.repeat(32) }).code,
+      'MISSING_FROZEN_SERVE_QUORUM_CERT'
+    );
+    assert.equal(
+      councilEngine.advanceFrozenServePointer({
+        generation: 99,
+        merkleRoot: '0x' + 'ab'.repeat(32),
+        quorumCert: { signerCallsign: 'UNLISTED', keyASignatureHex: '0x00', keyBSignatureHex: '0x00' }
+      }).code,
+      'MISSING_FROZEN_SERVE_QUORUM_CERT'
+    );
+    const fsPre = nousgent.buildFrozenServeQuorumPreimage({
+      pointerKey: 'FROZEN_SERVE',
+      pinnedGeneration: 77,
+      merkleRoot: '0x' + 'cd'.repeat(32)
+    });
+    const fsCert = {
+      signerCallsign: 'BOARD-TRUSTEE-1',
+      keyASignatureHex: dbrainCrypto.signSecp256r1Message(fsPre, keyAKp.seedHex).signatureHex,
+      keyBSignatureHex: dbrainCrypto.signEd25519Message(fsPre, keyBKp.seedHex).signatureHex
+    };
+    const fsPinned = councilEngine.advanceFrozenServePointer({
+      generation: 77,
+      merkleRoot: '0x' + 'cd'.repeat(32),
+      quorumCert: fsCert
+    });
+    assert.equal(fsPinned.pinnedGeneration, 77);
+
+    // Export full verifiable snapshot and test Zero-Trust CRDT merge into a strict sibling replica
+    const verifiableSnap = councilEngine.exportReplicaSnapshot();
+    const strictReplica = nousgent.createNousgentEngine({
+      strictCryptoQuorum: true,
+      strictPeerPinning: true,
+      requireL1StakeProof: true,
+      trustedPeerPubkeys: [{ did: 'did:chia:1strictespeer', publicKeyHex: pinnedPeerKp.publicKeyHex }],
+      daoCouncilSigners: [
+        {
+          callsign: 'BOARD-TRUSTEE-1',
+          keyAPublicKeyHex: keyAKp.publicKeyHex,
+          keyBPublicKeyHex: keyBKp.publicKeyHex,
+          credentialId: 'cred-board-1'
+        }
+      ]
+    });
+    strictReplica.mergeReplicaSnapshot(verifiableSnap);
+    assert.equal(strictReplica.getFrozenServePointer().pinnedGeneration, 77);
+    assert.equal(strictReplica.listMissions().find((m) => m.missionId === 'NGT-ORDER-01').quorumSignatures, 2);
+
+    // Inject forged Byzantine rows into strictReplica.mergeReplicaSnapshot -> all rejected!
+    strictReplica.mergeReplicaSnapshot({
+      missions: [
+        {
+          missionId: 'NGT-ORDER-01',
+          title: 'Forged Seal',
+          summary: 'x',
+          progressPct: 100,
+          rewardDig: '1.000',
+          quorumSignatures: 99,
+          quorumTarget: 3,
+          status: 'CHIP0043_QUORUM_SEALED'
+        }
+      ],
+      servingPointers: [
+        { pointerKey: 'FROZEN_SERVE', pinnedGeneration: 999, merkleRoot: '0x01', updatedAt: '2026-12-01T00:00:00Z', quorumCertJson: '{bad-json' },
+        { pointerKey: 'FROZEN_SERVE', pinnedGeneration: 999, merkleRoot: '0x01', updatedAt: '2026-12-01T00:00:00Z', quorumCertJson: '' }
+      ],
+      votes: [
+        { nullifierHash: '0xbadnullifier', missionId: 'NGT-ORDER-01', voterDid: 'did:chia:1x', support: 'FOR', weightMojos: '999999999', votedAt: '2026-12-01T00:00:00Z' },
+        {
+          nullifierHash: nousgent.computeMode2VoteNullifier('did:chia:1forged', 'NGT-ORDER-01'),
+          missionId: 'NGT-ORDER-01',
+          voterDid: 'did:chia:1forged',
+          support: 'FOR',
+          weightMojos: '999999999',
+          votedAt: '2026-12-01T00:00:00Z',
+          voterSignatureHex: ''
+        },
+        {
+          nullifierHash: nousgent.computeMode2VoteNullifier('did:chia:1badproof', 'NGT-ORDER-01'),
+          missionId: 'NGT-ORDER-01',
+          voterDid: 'did:chia:1badproof',
+          support: 'FOR',
+          weightMojos: '1000',
+          stakeMojos: '1000',
+          votedAt: '2026-12-01T00:00:00Z',
+          voterPublicKeyHex: keyBKp.publicKeyHex,
+          voterSignatureHex: dbrainCrypto.signEd25519Message(
+            nousgent.buildDaoBallotSigningPreimage({ missionId: 'NGT-ORDER-01', voterDid: 'did:chia:1badproof', support: 'FOR', stakeMojos: '1000' }),
+            keyBKp.seedHex
+          ).signatureHex,
+          stakeProofJson: '{bad-json'
+        },
+        {
+          nullifierHash: nousgent.computeMode2VoteNullifier('did:chia:1noproof', 'NGT-ORDER-01'),
+          missionId: 'NGT-ORDER-01',
+          voterDid: 'did:chia:1noproof',
+          support: 'FOR',
+          weightMojos: '1000',
+          votedAt: '2026-12-01T00:00:00Z',
+          voterPublicKeyHex: keyBKp.publicKeyHex,
+          voterSignatureHex: dbrainCrypto.signEd25519Message(
+            nousgent.buildDaoBallotSigningPreimage({ missionId: 'NGT-ORDER-01', voterDid: 'did:chia:1noproof', support: 'FOR', stakeMojos: '1000' }),
+            keyBKp.seedHex
+          ).signatureHex,
+          stakeProofJson: ''
+        }
+      ],
+      attestations: [
+        { attestationHash: '0xatt1', missionId: 'NGT-ORDER-01', signerCallsign: 'UNLISTED', signedAt: '2026-12-01T00:00:00Z', ceremonySeq: 2, keyBSignatureHex: '0x00' },
+        { attestationHash: '0xatt2', missionId: 'NGT-ORDER-01', signerCallsign: 'BOARD-TRUSTEE-1', signedAt: '2026-12-01T00:00:00Z', ceremonySeq: 2, keyBSignatureHex: '0xdead' },
+        {
+          attestationHash: '0xatt3',
+          missionId: 'NGT-ORDER-01',
+          signerCallsign: 'BOARD-TRUSTEE-1',
+          signedAt: '2026-12-01T00:00:00Z',
+          ceremonySeq: 2,
+          keyASignatureHex: '0xdead',
+          keyBSignatureHex: dbrainCrypto.signEd25519Message(
+            nousgent.buildClearSignCeremonyPreimage({ missionId: 'NGT-ORDER-01', currentSignatures: 2, signerCallsign: 'BOARD-TRUSTEE-1' }),
+            keyBKp.seedHex
+          ).signatureHex
+        }
+      ],
+      esSeedPulses: [
+        makeEsEnv('did:chia:1sybil', 'unpinned-sybil-es-peer', sybilPeerKp.publicKeyHex),
+        makeEsEnv('did:chia:1strictespeer', 'strict-pinned-es-peer', pinnedPeerKp.publicKeyHex)
+      ]
+    });
+    assert.equal(strictReplica.getFrozenServePointer().pinnedGeneration, 77);
+    assert.equal(strictReplica.listMissions().find((m) => m.missionId === 'NGT-ORDER-01').quorumSignatures, 2);
+    assert.equal(strictReplica.listEsSeedPulses().length, 1);
+
+    // Also cover strict replica without daoCouncilSigners (direct keyAPublicKeyHex/keyBPublicKeyHex path) + pinned DID mismatch on merge
+    const openCouncilStrictReplica = nousgent.createNousgentEngine({
+      strictCryptoQuorum: true,
+      trustedPeerPubkeys: [{ did: 'did:chia:1strictvoter', publicKeyHex: voterKp.publicKeyHex }]
+    });
+    openCouncilStrictReplica.mergeReplicaSnapshot({
+      votes: [
+        {
+          nullifierHash: nousgent.computeMode2VoteNullifier('did:chia:1strictvoter', 'NGT-ORDER-01'),
+          missionId: 'NGT-ORDER-01',
+          voterDid: 'did:chia:1strictvoter',
+          support: 'FOR',
+          weightMojos: '500000',
+          stakeMojos: '500000',
+          votedAt: '2026-12-01T00:00:00Z',
+          voterPublicKeyHex: sybilPeerKp.publicKeyHex,
+          voterSignatureHex: '0xdead'
+        }
+      ],
+      attestations: [
+        ...strictEngine.exportReplicaSnapshot().attestations,
+        {
+          attestationHash: '0xatt_no_keya',
+          missionId: 'NGT-ORDER-01',
+          signerCallsign: 'NOUSGENT-IL-0001',
+          signedAt: '2026-12-01T00:00:00Z',
+          ceremonySeq: 1,
+          keyBPublicKeyHex: keyBKp.publicKeyHex,
+          keyBSignatureHex: dbrainCrypto.signEd25519Message(
+            nousgent.buildClearSignCeremonyPreimage({ missionId: 'NGT-ORDER-01', currentSignatures: 1, signerCallsign: 'NOUSGENT-IL-0001' }),
+            keyBKp.seedHex
+          ).signatureHex
+        }
+      ]
+    });
+    assert.equal(openCouncilStrictReplica.listMissions().find((m) => m.missionId === 'NGT-ORDER-01').quorumSignatures, 1);
+    openCouncilStrictReplica.close();
+    strictReplica.close();
+
+    // Legacy SQLite column migration (`ensureColumnExists`) & persisted `webauthn_sign_counters` reload
+    const { DatabaseSync } = require('node:sqlite');
+    const legacyDbPath = path.join(tmpDir, 'legacy-pre-v120.sqlite');
+    const rawLegacyDb = new DatabaseSync(legacyDbPath);
+    rawLegacyDb.exec(`
+      CREATE TABLE dao_votes (
+        nullifier_hash TEXT PRIMARY KEY,
+        mission_id TEXT NOT NULL,
+        voter_did TEXT NOT NULL,
+        support TEXT NOT NULL,
+        weight_mojos TEXT NOT NULL,
+        voted_at TEXT NOT NULL
+      ) WITHOUT ROWID;
+      CREATE TABLE clear_sign_attestations (
+        attestation_hash TEXT PRIMARY KEY,
+        mission_id TEXT NOT NULL,
+        signer_callsign TEXT NOT NULL,
+        signed_at TEXT NOT NULL
+      ) WITHOUT ROWID;
+      CREATE TABLE serving_pointer (
+        pointer_key TEXT PRIMARY KEY,
+        pinned_generation INTEGER NOT NULL,
+        merkle_root TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      ) WITHOUT ROWID;
+      CREATE TABLE webauthn_sign_counters (
+        credential_id TEXT PRIMARY KEY,
+        sign_count INTEGER NOT NULL
+      ) WITHOUT ROWID;
+      INSERT INTO webauthn_sign_counters (credential_id, sign_count) VALUES ('cred-persisted-1', 7);
+    `);
+    rawLegacyDb.close();
+    const migratedStore = nousgent.createMorphicMeshStore({ dbPath: legacyDbPath });
+    migratedStore.mergeReplicaSnapshot({ esSeedPulses: [{}] });
+    assert.equal(migratedStore.exportReplicaSnapshot().missions.length, 3);
+    migratedStore.close();
+
+    // Bridged Capsule Integrity Verification (`WL-03`)
+    const { verifyBridgedCapsuleIntegrity } = require('../server/live-ecosystem-client.js');
+    assert.equal(verifyBridgedCapsuleIntegrity(null), false);
+    const sampleContent = 'Verified bridged skill capsule body';
+    const sampleHash = '0x' + nodeCrypto.createHash('sha256').update(sampleContent, 'utf8').digest('hex');
+    const signedBridgeEnv = dbrainCrypto.signHybridCapsuleEnvelope({
+      id: 'CAP-BRIDGE-1',
+      storeId: '0xstore',
+      key: 'dbrain:lobe:procedural:cap1',
+      content: sampleContent,
+      contentHash: sampleHash
+    });
+    assert.equal(
+      verifyBridgedCapsuleIntegrity({
+        id: 'CAP-BRIDGE-1',
+        storeId: '0xstore',
+        key: 'dbrain:lobe:procedural:cap1',
+        content: sampleContent,
+        contentHash: sampleHash,
+        pqcSignature: signedBridgeEnv
+      }),
+      true
+    );
+    assert.equal(
+      verifyBridgedCapsuleIntegrity({
+        id: 'CAP-BRIDGE-1',
+        content: 'tampered',
+        contentHash: sampleHash
+      }),
+      false
+    );
+    assert.equal(
+      verifyBridgedCapsuleIntegrity({
+        id: 'CAP-BRIDGE-1',
+        content: sampleContent,
+        contentHash: sampleHash,
+        pqcSignature: { ...signedBridgeEnv, hybridBindingHash: '0xdead' }
+      }),
+      false
+    );
+
+    councilEngine.close();
+    strictEngine.close();
 
     syncTarget.close();
 
     memEngine.close();
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Isolated Ring-0 Worker Process holds Phantom Vault & DAN-* keys in a separate OS V8 heap', async () => {
+  const dbrainCrypto = require('../packages/dbrain/lib/dbrain-core.js');
+  const { createIsolatedRing0Supervisor } = require('../server/ring0-isolated-worker.js');
+  const ring0Sup = createIsolatedRing0Supervisor({ enabled: true });
+  const startedWorker = await ring0Sup.start();
+  assert.equal(startedWorker.started, true);
+  assert.ok(startedWorker.pid !== process.pid);
+  const workerStatus = await ring0Sup.getStatus();
+  assert.equal(workerStatus.isolatedHeap, true);
+  assert.equal(workerStatus.vaultReady, true);
+    const danSigned = await ring0Sup.signDanReceipt('DAN-ISOLATED-TEST');
+    assert.equal(
+      dbrainCrypto.verifyEd25519Signature('DAN-ISOLATED-TEST', danSigned.signatureHex, workerStatus.danPublicKeyHex),
+      true
+    );
+    const foldedViaIpc = await ring0Sup.foldTrajectoryTail({
+      messages: [{ role: 'user', content: 'hello' }],
+      rollingHistoryMarkerIndex: 0
+    });
+    assert.ok(Array.isArray(foldedViaIpc.messages));
+    await ring0Sup.shutdown();
+    const foldedFallback = await ring0Sup.foldTrajectoryTail({
+      messages: [{ role: 'user', content: 'offline-fallback' }]
+    });
+    assert.ok(Array.isArray(foldedFallback.messages));
+});
+
+test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, CRDT WebAuthn Key-A verification, & requireFullNodeCoinState', () => {
+  const nodeCrypto = require('node:crypto');
+  const dbrainCrypto = require('../packages/dbrain/lib/dbrain-core.js');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nousgent-did-wal-'));
+  try {
+    const citizenDid = 'did:chia:1citizendaoauth01';
+    const citizenKp = dbrainCrypto.deriveEd25519Keypair('0x' + '71'.repeat(32));
+    const trusteeAKp = dbrainCrypto.deriveSecp256r1Keypair('0x' + '72'.repeat(32));
+    const trusteeBKp = dbrainCrypto.deriveEd25519Keypair('0x' + '73'.repeat(32));
+    const walKeyHex = '0x' + '84'.repeat(32);
+
+    assert.equal(
+      nousgent.verifyCat2StakeLockupProof(
+        {
+          parentCoinInfoHex: '0x' + '11'.repeat(32),
+          cat2LockupPuzzleHashHex: '0x' + '22'.repeat(32),
+          coinIdHex: dbrainCrypto.computeChiaCoinId('0x' + '11'.repeat(32), '0x' + '22'.repeat(32), 1000n),
+          postSignageHashHex: '0x' + '33'.repeat(32)
+        },
+        1000n,
+        { requireFullNodeCoinState: true }
+      ),
+      false
+    );
+
+    const authStore = nousgent.createMorphicMeshStore({
+      stateDir: tmpDir,
+      requireDidMutationAuth: true,
+      strictCryptoQuorum: true,
+      walEncryptionKeyHex: walKeyHex,
+      trustedPeerPubkeys: [{ did: citizenDid, publicKeyHex: citizenKp.publicKeyHex }],
+      daoCouncilSigners: [
+        {
+          callsign: 'TRUSTEE-WAL-1',
+          keyAPublicKeyHex: trusteeAKp.publicKeyHex,
+          keyBPublicKeyHex: trusteeBKp.publicKeyHex,
+          credentialId: 'cred-wal-1'
+        }
+      ]
+    });
+
+    // Missing, unpinned, missing not.bot proof, bad signature, and valid CHIP-0002 enlistment
+    assert.equal(authStore.enlistCitizenRig({ did: citizenDid }).code, 'INVALID_CHIP0002_DID_AUTH');
+    assert.equal(
+      authStore.enlistCitizenRig({
+        did: citizenDid,
+        didPublicKeyHex: '0x' + 'aa'.repeat(32),
+        didSignatureHex: '0x11'
+      }).code,
+      'INVALID_CHIP0002_DID_AUTH'
+    );
+    const enlistPre = nousgent.buildDidMutationSigningPreimage({
+      action: 'ENLIST_RIG',
+      did: citizenDid,
+      resourceKey: 'IL:macos-seatbelt'
+    });
+    const enlistSig = dbrainCrypto.signEd25519Message(enlistPre, '0x' + '71'.repeat(32));
+    assert.equal(
+      authStore.enlistCitizenRig({
+        did: citizenDid,
+        stateCode: 'IL',
+        executionEnv: 'macos-seatbelt',
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: enlistSig.signatureHex
+      }).code,
+      'MISSING_NOTBOT_IMT_PROOF'
+    );
+    assert.equal(
+      authStore.enlistCitizenRig({
+        did: citizenDid,
+        stateCode: 'IL',
+        executionEnv: 'macos-seatbelt',
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: '0xdead',
+        notBotProofHex: '0x' + 'ab'.repeat(32)
+      }).code,
+      'INVALID_CHIP0002_DID_AUTH'
+    );
+    assert.equal(
+      authStore.enlistCitizenRig({
+        did: citizenDid,
+        stateCode: 'IL',
+        executionEnv: 'macos-seatbelt',
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: enlistSig.signatureHex,
+        notBotProofHex: '0x' + 'ab'.repeat(32)
+      }).status,
+      'ENLISTED'
+    );
+
+    // Proposal & Blind-Spot Quest promotion under CHIP-0002 DID auth
+    assert.equal(authStore.createDaoProposal({ title: 'Unauth Prop', proposerDid: citizenDid }).code, 'INVALID_CHIP0002_DID_AUTH');
+    const propPre = nousgent.buildDidMutationSigningPreimage({
+      action: 'CREATE_PROPOSAL',
+      did: citizenDid,
+      resourceKey: 'Auth Proposal'
+    });
+    const propSig = dbrainCrypto.signEd25519Message(propPre, '0x' + '71'.repeat(32));
+    assert.equal(
+      authStore.createDaoProposal({
+        title: 'Auth Proposal',
+        proposerDid: citizenDid,
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: propSig.signatureHex
+      }).ok,
+      true
+    );
+    const qRec = authStore.recordBlindSpotQuest({
+      questId: 'QST-AUTH-01',
+      prompt: 'Solve local rural clinic triage latency'
+    });
+    assert.equal(authStore.promoteQuestToDao({ questId: qRec.quest_id, proposerDid: citizenDid }).code, 'INVALID_CHIP0002_DID_AUTH');
+    const qTitle = `Quest: Solve local rural clinic triage latency`;
+    const qSig = dbrainCrypto.signEd25519Message(
+      nousgent.buildDidMutationSigningPreimage({ action: 'CREATE_PROPOSAL', did: citizenDid, resourceKey: qTitle }),
+      '0x' + '71'.repeat(32)
+    );
+    assert.equal(
+      authStore.promoteQuestToDao({
+        questId: qRec.quest_id,
+        proposerDid: citizenDid,
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: qSig.signatureHex
+      }).ok,
+      true
+    );
+
+    // AES-256-GCM WAL-sealed WebAuthn challenge (including unknown mission fallback '0x0' & unkeyed reader reject)
+    const unkChal = authStore.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-NONEXISTENT',
+      signerCallsign: 'TRUSTEE-WAL-1',
+      rpId: 'nousgent.ai'
+    });
+    assert.match(unkChal.contextBindingHex, /^0x[0-9a-f]{64}$/);
+
+    const unkeyedReader = nousgent.createMorphicMeshStore({ stateDir: tmpDir });
+    assert.equal(
+      unkeyedReader.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-wal-1',
+          authenticatorDataB64Url: '',
+          clientDataJsonB64Url: Buffer.from(
+            JSON.stringify({ type: 'webauthn.get', challenge: unkChal.challenge, origin: 'https://nousgent.ai' })
+          ).toString('base64url'),
+          signatureHex: '0x00'
+        },
+        { expectedMissionId: 'NGT-NONEXISTENT', expectedCallsign: 'TRUSTEE-WAL-1' }
+      ).code,
+      'INVALID_WEBAUTHN_CHALLENGE_OR_ORIGIN'
+    );
+    unkeyedReader.close();
+
+    // Valid WebAuthn Clear-Sign ceremony -> persisted key_a_webauthn_json -> verified across CRDT mergeReplicaSnapshot!
+    const waChal = authStore.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'TRUSTEE-WAL-1',
+      rpId: 'nousgent.ai'
+    });
+    const rpHash = nodeCrypto.createHash('sha256').update('nousgent.ai', 'utf8').digest();
+    const waAuthBuf = Buffer.concat([rpHash, Buffer.from([0x05, 0, 0, 0, 1])]);
+    const waClientBytes = Buffer.from(
+      JSON.stringify({ type: 'webauthn.get', challenge: waChal.challenge, origin: 'https://nousgent.ai' })
+    );
+    const waSigA = dbrainCrypto.signSecp256r1Message(
+      Buffer.concat([waAuthBuf, nodeCrypto.createHash('sha256').update(waClientBytes).digest()]),
+      trusteeAKp.seedHex
+    );
+    const cerPre = nousgent.buildClearSignCeremonyPreimage({
+      missionId: 'NGT-ORDER-01',
+      currentSignatures: 0,
+      signerCallsign: 'TRUSTEE-WAL-1'
+    });
+    const waSigB = dbrainCrypto.signEd25519Message(cerPre, '0x' + '73'.repeat(32));
+    const waVoteOut = authStore.submitClearSignVote({
+      missionId: 'NGT-ORDER-01',
+      keyAArmed: true,
+      keyBArmed: true,
+      signerCallsign: 'TRUSTEE-WAL-1',
+      webauthnAssertion: {
+        credentialId: 'cred-wal-1',
+        authenticatorDataB64Url: waAuthBuf.toString('base64url'),
+        clientDataJsonB64Url: waClientBytes.toString('base64url'),
+        signatureHex: waSigA.signatureHex
+      },
+      keyBSignatureHex: waSigB.signatureHex
+    });
+    assert.equal(waVoteOut.ok, true);
+
+    const snap = authStore.exportReplicaSnapshot();
+    const replicaPeer = nousgent.createMorphicMeshStore({
+      strictCryptoQuorum: true,
+      daoCouncilSigners: [
+        {
+          callsign: 'TRUSTEE-WAL-1',
+          keyAPublicKeyHex: trusteeAKp.publicKeyHex,
+          keyBPublicKeyHex: trusteeBKp.publicKeyHex,
+          credentialId: 'cred-wal-1'
+        }
+      ]
+    });
+    // Corrupt JSON & missing Key-A signature rows rejected in mergeReplicaSnapshot
+    const corruptSnap = {
+      ...snap,
+      attestations: [
+        { ...snap.attestations[0], attestationHash: '0xcorruptjson', keyAWebauthnJson: '{not-json' },
+        { ...snap.attestations[0], attestationHash: '0xemptykeya', keyAWebauthnJson: '', keyASignatureHex: '' }
+      ]
+    };
+    replicaPeer.mergeReplicaSnapshot(corruptSnap);
+    assert.equal(replicaPeer.exportReplicaSnapshot().attestations.length, 0);
+
+    // Genuine WebAuthn FIDO2 attestation row verifies cryptographically in mergeReplicaSnapshot!
+    replicaPeer.mergeReplicaSnapshot(snap);
+    assert.equal(replicaPeer.exportReplicaSnapshot().attestations.length, 1);
+
+    replicaPeer.close();
+    authStore.close();
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

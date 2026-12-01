@@ -424,6 +424,15 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         !lbJson.rsiLeaderboard.didLeaderboard.some((d) => d.did === 'did:chia:1syntheticignored')
     );
 
+    const clearOptsRes = await request(port, '/api/nousgent/missions/clear-sign/options', {
+      method: 'POST',
+      body: { missionId: 'NGT-ORDER-01', signerCallsign: enlistJson.callsign }
+    });
+    check(
+      'WebAuthn step-up Clear-Sign options endpoint issues single-use challenge & server rpId',
+      clearOptsRes.status === 200 && JSON.parse(clearOptsRes.text).publicKey.rpId === 'nousgent.ai'
+    );
+
     const clearFail = await request(port, '/api/nousgent/missions/clear-sign', {
       method: 'POST',
       body: { missionId: 'NGT-ORDER-01', keyAArmed: false, keyBArmed: true }
@@ -746,9 +755,19 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         'X-Nousgent-Peer-Signature': postMac
       }
     });
+    const replayPeerPost = await request(port, '/api/internal/peer-sync', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      body: postPayloadObj,
+      headers: {
+        'X-Nousgent-Peer-Timestamp': peerTs,
+        'X-Nousgent-Peer-Signature': postMac
+      }
+    });
     check(
-      'StatefulSet CRDT peer-sync blocks unsigned calls (401) & reconciles HMAC-signed snapshots (200)',
+      'StatefulSet CRDT peer-sync blocks unsigned & replayed calls (401) & reconciles signed snapshots (200)',
       unauthPeerSync.status === 401 &&
+        replayPeerPost.status === 401 &&
         authPeerGet.status === 200 &&
         Array.isArray(authPeerGetJson.snapshot.missions) &&
         authPeerPost.status === 200 &&
@@ -957,9 +976,9 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.8.0' &&
-        jHuman.submodules?.dthalamus === '1.12.0' &&
-        jHuman.submodules?.dbrain === '3.26.3' &&
+      jHuman.submodules?.dolfactory === '1.9.0' &&
+        jHuman.submodules?.dthalamus === '1.13.0' &&
+        jHuman.submodules?.dbrain === '3.27.0' &&
         jHuman.submodules?.cbrain === '3.26.3' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&

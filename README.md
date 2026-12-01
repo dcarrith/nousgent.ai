@@ -33,7 +33,7 @@ Pointing `NOUSGENT_HALO_BASE_URL` at your Halo host wires **Q&A fallback**, **au
 
 ```bash
 # Example A: Ollama on AMD Ryzen AI Halo over LAN
-export NOUSGENT_HALO_BASE_URL="http://halo.local:11434/v1"
+export NOUSGENT_HALO_BASE_URL="https://halo.local:11443/v1"
 export NOUSGENT_LLM_MODEL="qwen3:32b"
 export NOUSGENT_EMBEDDING_MODEL="nomic-embed-text"
 

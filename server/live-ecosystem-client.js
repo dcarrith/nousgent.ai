@@ -12,9 +12,11 @@
  *   6. shi.liquidi.sh  (`SHI_LIQUIDISH_UPSTREAM_URL` with `Host: shi.liquidi.sh` -> `https://shi.liquidi.sh`)
  */
 
+const crypto = require('node:crypto');
 const http = require('node:http');
 const https = require('node:https');
 const zlib = require('node:zlib');
+const dbrainCore = require('../packages/dbrain/lib/dbrain-core.js');
 const { estimateCapsuleIntelligenceGain } = require('../lib/modules/morphic-mesh-and-missions.js');
 const { detectSpecializations } = require('../lib/modules/pod-bay-redteam.js');
 const { isSealedOrChaffItem } = require('../lib/modules/anti-surveillance-and-ratchet.js');
@@ -22,6 +24,26 @@ const { sanitizeAndSealOutboundHeaders } = require('../packages/dthalamus/lib/dt
 
 const RFC5737_TEST_FIXTURE_RE = /(?:198[.-]51[.-]100[.-]|203[.-]0[.-]113[.-]|192[.-]0[.-]2[.-])/;
 const INTERNAL_UI_RUNBOOK_RE = /\b(morphattributes|morphtargetinfluences|facebookexternalhit|renderorder)\b/i;
+
+function verifyBridgedCapsuleIntegrity(capsule) {
+  if (!capsule || typeof capsule !== 'object' || !capsule.id) {
+    return false;
+  }
+  if (typeof capsule.content === 'string' && typeof capsule.contentHash === 'string' && capsule.contentHash.length >= 64) {
+    const cleanExpected = capsule.contentHash.trim().replace(/^0x/i, '').toLowerCase();
+    const computed = crypto.createHash('sha256').update(capsule.content, 'utf8').digest('hex');
+    if (computed !== cleanExpected) {
+      return false;
+    }
+  }
+  if (capsule.pqcSignature && typeof capsule.pqcSignature === 'object') {
+    const check = dbrainCore.verifyHybridCapsuleEnvelope(capsule, capsule.pqcSignature);
+    if (!check.verified) {
+      return false;
+    }
+  }
+  return true;
+}
 
 function isHumanTeachCapsule(capsule) {
   const tags = Array.isArray(capsule?.tags) ? capsule.tags.map((t) => String(t).toLowerCase()) : [];
@@ -403,7 +425,15 @@ function buildCandidateTargets(clusterEnvUrl, publicOrigin, hostHeader = '', opt
 function singleHttpJsonRequest(
   baseUrl,
   pathAndQuery,
-  { method = 'GET', headers = {}, bodyStr, timeoutMs = 1800, allowPublicCommonsWrite = false }
+  {
+    method = 'GET',
+    headers = {},
+    bodyStr,
+    timeoutMs = 1800,
+    allowPublicCommonsWrite = false,
+    requireClusterTls = false,
+    clusterAuthSecret = ''
+  }
 ) {
   return new Promise((resolve, reject) => {
     const rawTarget = new URL(pathAndQuery, `${baseUrl}/`);
@@ -418,9 +448,20 @@ function singleHttpJsonRequest(
       return reject(new Error(sealed.code));
     }
     const parsed = new URL(sealed.sanitizedTargetUrl);
+    if (requireClusterTls && parsed.protocol !== 'https:') {
+      return reject(new Error('ERR_CLEARTEXT_CLUSTER_HTTP_FORBIDDEN'));
+    }
     const transport = parsed.protocol === 'https:' ? https : http;
     const reqHeaders = {
       Accept: 'application/json',
+      ...(clusterAuthSecret
+        ? {
+            'x-nousgent-cluster-signature': crypto
+              .createHmac('sha256', clusterAuthSecret)
+              .update(`${method}:${parsed.pathname}:${bodyStr || ''}`, 'utf8')
+              .digest('hex')
+          }
+        : {}),
       'Accept-Encoding': 'gzip, deflate',
       ...(bodyStr !== undefined
         ? {
@@ -1274,20 +1315,20 @@ function createLiveEcosystemClient(env = process.env) {
       );
       if (digRes.ok && digRes.data) {
         const directCap = digRes.data.capsule || (digRes.data.id ? digRes.data : null);
-        if (directCap && String(directCap.id) === cleanId) {
+        if (directCap && String(directCap.id) === cleanId && verifyBridgedCapsuleIntegrity(directCap)) {
           return directCap;
         }
       }
       const cachedCaps = lastGoodProbes.get('dbrainCapsules')?.data?.capsules;
       if (Array.isArray(cachedCaps)) {
-        const hit = cachedCaps.find((c) => c && String(c.id) === cleanId);
+        const hit = cachedCaps.find((c) => c && String(c.id) === cleanId && verifyBridgedCapsuleIntegrity(c));
         if (hit) return hit;
       }
       const listRes = await fetchJsonWithFallback(targets.dbrain, '/api/dbrain/capsules?limit=100', {
         timeoutMs: 1800
       });
       if (listRes.ok && Array.isArray(listRes.data?.capsules)) {
-        const hit = listRes.data.capsules.find((c) => c && String(c.id) === cleanId);
+        const hit = listRes.data.capsules.find((c) => c && String(c.id) === cleanId && verifyBridgedCapsuleIntegrity(c));
         if (hit) return hit;
       }
     }
@@ -1308,6 +1349,7 @@ function createLiveEcosystemClient(env = process.env) {
 
 module.exports = Object.freeze({
   formatNetspaceLabel,
+  verifyBridgedCapsuleIntegrity,
   buildEcosystemLeaderboards,
   mergeEnlistedRigsIntoRsiLeaderboard,
   createLiveEcosystemClient

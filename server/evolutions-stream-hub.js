@@ -234,8 +234,16 @@ function computeEvolutionsDigest(payload) {
   return crypto.createHash('sha256').update(JSON.stringify(compact), 'utf8').digest('hex').slice(0, 20);
 }
 
-function createEvolutionsStreamHub({ engine, liveClient, pollIntervalMs = 4000, heartbeatIntervalMs = 15000 } = {}) {
+function createEvolutionsStreamHub({
+  engine,
+  liveClient,
+  pollIntervalMs = 4000,
+  heartbeatIntervalMs = 15000,
+  maxStreamClients = 512,
+  maxStreamsPerSubnet = 4
+} = {}) {
   const clients = new Set();
+  const subnetCounts = new Map();
   let lastDigest = '';
   let pollTimer = null;
   let heartbeatTimer = null;
@@ -371,6 +379,11 @@ function createEvolutionsStreamHub({ engine, liveClient, pollIntervalMs = 4000, 
     if (!client || client.closed) return;
     client.closed = true;
     clients.delete(client);
+    if (client.subnetKey) {
+      const prev = subnetCounts.get(client.subnetKey) || 0;
+      if (prev <= 1) subnetCounts.delete(client.subnetKey);
+      else subnetCounts.set(client.subnetKey, prev - 1);
+    }
     stopTimersIfIdle();
   }
 
@@ -438,7 +451,30 @@ function createEvolutionsStreamHub({ engine, liveClient, pollIntervalMs = 4000, 
     });
   }
 
-  async function handleStreamRequest(req, res, { setSecurityHeaders, pathname, activePlane, maxFrames = 0 } = {}) {
+  async function handleStreamRequest(
+    req,
+    res,
+    { setSecurityHeaders, pathname, activePlane, maxFrames = 0, clientSubnetKey = 'default' } = {}
+  ) {
+    const activeSubnetStreams = subnetCounts.get(clientSubnetKey) || 0;
+    if (clients.size >= maxStreamClients || activeSubnetStreams >= maxStreamsPerSubnet) {
+      if (typeof setSecurityHeaders === 'function') {
+        setSecurityHeaders(res, pathname, activePlane);
+      }
+      res.writeHead(429, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store'
+      });
+      res.end(
+        JSON.stringify({
+          ok: false,
+          code: 'STREAM_CLIENT_CAP_EXCEEDED',
+          error: 'Concurrent NDJSON stream cap reached for server or /64 client subnet.'
+        })
+      );
+      return;
+    }
+
     if (typeof setSecurityHeaders === 'function') {
       setSecurityHeaders(res, pathname, activePlane);
     }
@@ -461,6 +497,7 @@ function createEvolutionsStreamHub({ engine, liveClient, pollIntervalMs = 4000, 
     const client = {
       res,
       seq: 0,
+      subnetKey: clientSubnetKey,
       maxFrames: Number.isFinite(maxFrames) && maxFrames > 0 ? Math.floor(maxFrames) : 0,
       closed: false
     };
@@ -472,6 +509,7 @@ function createEvolutionsStreamHub({ engine, liveClient, pollIntervalMs = 4000, 
     }
 
     clients.add(client);
+    subnetCounts.set(clientSubnetKey, activeSubnetStreams + 1);
     startTimersIfNeeded();
 
     const onDisconnect = () => {
@@ -493,6 +531,7 @@ function createEvolutionsStreamHub({ engine, liveClient, pollIntervalMs = 4000, 
       }
     }
     clients.clear();
+    subnetCounts.clear();
     stopTimersIfIdle();
   }
 
