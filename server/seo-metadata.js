@@ -189,7 +189,9 @@ function createHtmlMetadataRenderer({
   appVersion = '1.12.4',
   getMaskOpacityPct = () => 65
 } = {}) {
-  return function renderHtmlWithSeo(htmlTemplate, rawPathname = '/', plane = 'human_ui') {
+  return function renderHtmlWithSeo(htmlTemplate, rawPathname = '/', plane = 'human_ui', options = {}) {
+    const cspNonce = typeof options.cspNonce === 'string' ? options.cspNonce.trim() : '';
+    const nonceAttr = cspNonce ? ` nonce="${escapeAttr(cspNonce)}"` : '';
     const pathname = normalizeSeoPathname(rawPathname);
     const baseMeta = SEO_ROUTES[pathname] || SEO_ROUTES['/'];
     const activeOrigin = plane === 'm2m_ia' ? m2mOrigin : canonicalOrigin;
@@ -308,7 +310,11 @@ function createHtmlMetadataRenderer({
       )
       .replace(
         /<script\s+type="application\/ld\+json"\s+id="schemaJsonLd">[\s\S]*?<\/script>/,
-        `<script type="application/ld+json" id="schemaJsonLd">${jsonLd}</script>`
+        `<script type="application/ld+json" id="schemaJsonLd"${nonceAttr}>${jsonLd}</script>`
+      )
+      .replace(
+        /<script\s+type="module"(\s+(?:crossorigin\s+)?src="\/(?:assets\/index-[A-Za-z0-9_-]+\.js|src\/main\.tsx)">)/,
+        `<script type="module"${nonceAttr}$1`
       );
   };
 }

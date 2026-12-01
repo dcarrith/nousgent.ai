@@ -364,7 +364,17 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
 
     for (const route of ['/', '/enlist', '/ranks', '/leaderboard', '/pod-bay', '/missions']) {
       const page = await request(port, route, { host: 'nousgent.ai' });
-      check(`SSR HTML & HSTS/CSP headers on ${route}`, page.status === 200 && page.text.includes('og:image') && Boolean(page.headers['strict-transport-security']));
+      const csp = String(page.headers['content-security-policy'] || '');
+      check(
+        `SSR HTML & per-request CSP nonce + Trusted Types headers on ${route}`,
+        page.status === 200 &&
+          page.text.includes('og:image') &&
+          page.text.includes('id="schemaJsonLd" nonce="') &&
+          csp.includes("'strict-dynamic'") &&
+          csp.includes("require-trusted-types-for 'script'") &&
+          !csp.includes("script-src 'self' 'unsafe-inline'") &&
+          Boolean(page.headers['strict-transport-security'])
+      );
     }
 
     const iaHome = await request(port, '/', { host: 'ia.nousgent.ai' });
@@ -381,7 +391,16 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     check('A2A /.well-known/agent.json advertises https://ia.nousgent.ai/api/mcp', agentCard.status === 200 && agentJson.mcpEndpoint === 'https://ia.nousgent.ai/api/mcp');
 
     const enlistSh = await request(port, '/enlist.sh');
-    check('1-Command /enlist.sh shell installer served', enlistSh.status === 200 && enlistSh.text.includes('ia.nousgent.ai/api/nousgent/nodes/enlist'));
+    const enlistManifest = await request(port, '/.well-known/nousgent-enlist-manifest.json');
+    const enlistManifestJson = JSON.parse(enlistManifest.text);
+    check(
+      '1-Command /enlist.sh shell installer + SLH-DSA-v1.6 signed manifest served',
+      enlistSh.status === 200 &&
+        enlistSh.text.includes('ia.nousgent.ai/api/nousgent/nodes/enlist') &&
+        enlistManifest.status === 200 &&
+        enlistManifestJson.protocol === 'NOUSGENT-ENLIST-MANIFEST-v1.1' &&
+        enlistManifestJson.pqcSignature?.scheme === 'DBRAIN-SLH-DSA-STATELESS-v1.6'
+    );
 
     const podAirlock = await request(port, '/api/nousgent/pod-bay/challenge', {
       method: 'POST',
@@ -976,9 +995,9 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.9.0' &&
-        jHuman.submodules?.dthalamus === '1.13.0' &&
-        jHuman.submodules?.dbrain === '3.27.0' &&
+      jHuman.submodules?.dolfactory === '1.10.0' &&
+        jHuman.submodules?.dthalamus === '1.14.0' &&
+        jHuman.submodules?.dbrain === '3.28.0' &&
         jHuman.submodules?.cbrain === '3.26.3' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&

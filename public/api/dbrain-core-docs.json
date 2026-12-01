@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.27.0",
-    "engineBanner": "@dbrain/core v3.27.0",
+    "version": "3.28.0",
+    "engineBanner": "@dbrain/core v3.28.0",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",
@@ -11,9 +11,9 @@
   },
   "stats": {
     "acyclicVerified": true,
-    "totalDependencyEdges": 163,
-    "totalJsModules": 53,
-    "totalUniqueJsSymbols": 430,
+    "totalDependencyEdges": 164,
+    "totalJsModules": 54,
+    "totalUniqueJsSymbols": 441,
     "totalRustModules": 7,
     "totalRustItems": 54,
     "totalMcpTools": 8,
@@ -39,7 +39,7 @@
           "filePath": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
           "title": "Hybrid Asymmetric Classical (RFC-8032 Ed25519) & Post-Quantum (WOTS+-SHA256) Cryptography",
           "purpose": "Keyless hash digests (`SHA-512(...)`) prove data integrity against accidental corruption, but any attacker who modifies a payload can trivially recompute a matching keyless hash. True cryptographic provenance requires asymmetric private-key signing paired with zero-secret public-key verification—and long-lived cognitive memories must survive both classical adversaries and future fault-tolerant quantum computers running Shor's algorithm. This sub-module implements a zero-dependency (`node:crypto`) Hybrid Classical + Post-Quantum asymmetric signature suite: 1. Classical Asymmetric Layer (`RFC-8032 Ed25519` via RFC-8410 ASN.1 DER): 32-byte private seeds, 32-byte public keys, and deterministic 64-byte elliptic-curve Schnorr signatures verified via `crypto.verify`. 2. Post-Quantum Asymmetric Layer (`RFC-8391 / FIPS-205 WOTS+-SHA256`, `w = 16`): 67-chain Winternitz One-Time Signature Plus (`64` base-16 message nibbles + `3` monotone anti-forgery checksum nibbles) with randomized bitmask tweaks, verified strictly from the 32-byte `pqcPublicKeyHex` and 16-byte `pubSeedHex` with zero private key access.",
-          "lineCount": 1432,
+          "lineCount": 1458,
           "ownSymbolCount": 29,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js"
         },
@@ -47,8 +47,8 @@
           "filePath": "lib/pillars/pillar01/bls12-381-pairing.js",
           "title": "Implements genuine pairing-friendly `BLS12-381` curve arithmetic over `Fp`,",
           "purpose": "",
-          "lineCount": 533,
-          "ownSymbolCount": 18,
+          "lineCount": 623,
+          "ownSymbolCount": 21,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js"
         },
         {
@@ -66,6 +66,14 @@
           "lineCount": 391,
           "ownSymbolCount": 5,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/core-security-hygiene.js"
+        },
+        {
+          "filePath": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "title": "Implements Module-LWE / Module-SIS Fiat-Shamir with Aborts digital signatures over the",
+          "purpose": "",
+          "lineCount": 543,
+          "ownSymbolCount": 8,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js"
         }
       ],
       "symbols": [
@@ -76,7 +84,7 @@
           "signature": "const BLS_P",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
           "line": 21,
-          "lineCount": 533,
+          "lineCount": 623,
           "summary": "Constant BLS_P.",
           "description": "Constant BLS_P.",
           "params": [],
@@ -94,7 +102,7 @@
           "signature": "const BLS_R",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
           "line": 22,
-          "lineCount": 533,
+          "lineCount": 623,
           "summary": "Constant BLS_R.",
           "description": "Constant BLS_R.",
           "params": [],
@@ -111,8 +119,8 @@
           "isAsync": false,
           "signature": "const G1_GENERATOR",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 32,
-          "lineCount": 533,
+          "line": 39,
+          "lineCount": 623,
           "summary": "Constant G1_GENERATOR.",
           "description": "Constant G1_GENERATOR.",
           "params": [],
@@ -121,7 +129,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L32"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L39"
         },
         {
           "name": "G2_GENERATOR",
@@ -129,8 +137,8 @@
           "isAsync": false,
           "signature": "const G2_GENERATOR",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 37,
-          "lineCount": 533,
+          "line": 44,
+          "lineCount": 623,
           "summary": "Constant G2_GENERATOR.",
           "description": "Constant G2_GENERATOR.",
           "params": [],
@@ -139,7 +147,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L37"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L44"
         },
         {
           "name": "sqrtFp2",
@@ -147,8 +155,8 @@
           "isAsync": false,
           "signature": "function sqrtFp2(a)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 103,
-          "lineCount": 533,
+          "line": 110,
+          "lineCount": 623,
           "summary": "sqrtFp2()",
           "description": "sqrtFp2()",
           "params": [],
@@ -157,7 +165,25 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L103"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L110"
+        },
+        {
+          "name": "sgn0Fp2",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function sgn0Fp2(x)",
+          "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
+          "line": 335,
+          "lineCount": 623,
+          "summary": "sgn0Fp2()",
+          "description": "sgn0Fp2()",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L335"
         },
         {
           "name": "fp2IsLexLargest",
@@ -165,8 +191,8 @@
           "isAsync": false,
           "signature": "function fp2IsLexLargest(y)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 115,
-          "lineCount": 533,
+          "line": 122,
+          "lineCount": 623,
           "summary": "fp2IsLexLargest()",
           "description": "fp2IsLexLargest()",
           "params": [],
@@ -175,7 +201,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L115"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L122"
         },
         {
           "name": "g1Add",
@@ -183,8 +209,8 @@
           "isAsync": false,
           "signature": "function g1Add(p1, p2)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 189,
-          "lineCount": 533,
+          "line": 196,
+          "lineCount": 623,
           "summary": "g1Add()",
           "description": "g1Add()",
           "params": [],
@@ -193,7 +219,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L189"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L196"
         },
         {
           "name": "g2Add",
@@ -201,8 +227,8 @@
           "isAsync": false,
           "signature": "function g2Add(p1, p2)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 215,
-          "lineCount": 533,
+          "line": 226,
+          "lineCount": 623,
           "summary": "g2Add()",
           "description": "g2Add()",
           "params": [],
@@ -211,7 +237,61 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L215"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L226"
+        },
+        {
+          "name": "mapToCurveSswuG2Iso",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function mapToCurveSswuG2Iso(u)",
+          "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
+          "line": 365,
+          "lineCount": 623,
+          "summary": "mapToCurveSswuG2Iso()",
+          "description": "mapToCurveSswuG2Iso()",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L365"
+        },
+        {
+          "name": "hashToG2Rfc9380",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function hashToG2Rfc9380(msgInput, dstStr = 'BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_AUG_')",
+          "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
+          "line": 412,
+          "lineCount": 623,
+          "summary": "Normative `RFC 9380` `XMD:SHA-256` + `SSWU` + 3-isogeny hash-to-`G2`.",
+          "description": "Hashes an arbitrary message byte buffer onto `BLS12-381` prime-order subgroup `G2` strictly following normative IETF `RFC 9380` §8.8.2 (`BLS12381G2_XMD:SHA-256_SSWU_RO_`, Simplified SWU on `E'_iso` + Wahby-Boneh 3-isogeny + `h_eff` cofactor clearing).",
+          "params": [
+            {
+              "name": "msgInput",
+              "type": "Buffer|string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Raw message bytes or UTF-8 string."
+            },
+            {
+              "name": "dstStr",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "'BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_AUG_'",
+              "description": "Domain Separation Tag (`DST`)."
+            }
+          ],
+          "returns": {
+            "type": "Array",
+            "description": "Prime-order `G2` affine point `[[x0, x1], [y0, y1]]`."
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L412"
         },
         {
           "name": "compressG1Point",
@@ -219,8 +299,8 @@
           "isAsync": false,
           "signature": "function compressG1Point(pt)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 245,
-          "lineCount": 533,
+          "line": 260,
+          "lineCount": 623,
           "summary": "compressG1Point()",
           "description": "compressG1Point()",
           "params": [],
@@ -229,7 +309,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L245"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L260"
         },
         {
           "name": "decompressG1Point",
@@ -237,8 +317,8 @@
           "isAsync": false,
           "signature": "function decompressG1Point(hexOrBuf)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 257,
-          "lineCount": 533,
+          "line": 272,
+          "lineCount": 623,
           "summary": "decompressG1Point()",
           "description": "decompressG1Point()",
           "params": [],
@@ -247,7 +327,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L257"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L272"
         },
         {
           "name": "compressG2Point",
@@ -255,8 +335,8 @@
           "isAsync": false,
           "signature": "function compressG2Point(pt)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 280,
-          "lineCount": 533,
+          "line": 295,
+          "lineCount": 623,
           "summary": "compressG2Point()",
           "description": "compressG2Point()",
           "params": [],
@@ -265,7 +345,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L280"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L295"
         },
         {
           "name": "decompressG2Point",
@@ -273,8 +353,8 @@
           "isAsync": false,
           "signature": "function decompressG2Point(hexOrBuf)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 294,
-          "lineCount": 533,
+          "line": 309,
+          "lineCount": 623,
           "summary": "decompressG2Point()",
           "description": "decompressG2Point()",
           "params": [],
@@ -283,7 +363,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L294"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L309"
         },
         {
           "name": "deriveBls12381Keypair",
@@ -291,8 +371,8 @@
           "isAsync": false,
           "signature": "function deriveBls12381Keypair(secretSeed)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 393,
-          "lineCount": 533,
+          "line": 480,
+          "lineCount": 623,
           "summary": "Derives a deterministic `BLS12-381` G1/scalar keypair from secret seed material.",
           "description": "Derives a prime-order `BLS12-381` (`AugSchemeMPL`) keypair with a canonical 48-byte compressed `G1` public key (`0x` + 96 hex chars).",
           "params": [
@@ -312,7 +392,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L393"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L480"
         },
         {
           "name": "isValidBls12381G1Pubkey",
@@ -320,8 +400,8 @@
           "isAsync": false,
           "signature": "function isValidBls12381G1Pubkey(publicKeyHex)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 413,
-          "lineCount": 533,
+          "line": 500,
+          "lineCount": 623,
           "summary": "Verifies compressed 48-byte `BLS12-381` `G1` curve and prime-subgroup membership.",
           "description": "Validates that a 48-byte compressed `BLS12-381` `G1` public key lies on `y^2 = x^3 + 4` and belongs to the prime-order `r` subgroup (non-infinity).",
           "params": [
@@ -341,7 +421,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L413"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L500"
         },
         {
           "name": "signBls12381AugMessage",
@@ -349,8 +429,8 @@
           "isAsync": false,
           "signature": "function signBls12381AugMessage(message, secretSeed)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 427,
-          "lineCount": 533,
+          "line": 514,
+          "lineCount": 623,
           "summary": "Signs a message using `BLS12-381` `AugSchemeMPL` over `G2`.",
           "description": "Signs a message under Chia's `BLS12-381` `AugSchemeMPL` (`sigma = [sk] * H_G2(pk || m)`), returning a 96-byte compressed `G2` signature (`0x` + 192 hex chars).",
           "params": [
@@ -377,7 +457,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L427"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L514"
         },
         {
           "name": "verifyBls12381AugSignature",
@@ -385,8 +465,8 @@
           "isAsync": false,
           "signature": "function verifyBls12381AugSignature(message, signatureHex, publicKeyHex)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 450,
-          "lineCount": 533,
+          "line": 537,
+          "lineCount": 623,
           "summary": "Verifies a `BLS12-381` `AugSchemeMPL` `G2` signature via optimal Ate pairing.",
           "description": "Verifies a 96-byte compressed `BLS12-381` `AugSchemeMPL` `G2` signature locally via subgroup checks and the optimal Ate bilinear pairing check `e(P, H_G2(P || m)) * e(-G1, sigma) == 1`.",
           "params": [
@@ -420,7 +500,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L450"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L537"
         },
         {
           "name": "aggregateBls12381Signatures",
@@ -428,8 +508,8 @@
           "isAsync": false,
           "signature": "function aggregateBls12381Signatures(signatureHexList = [])",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 471,
-          "lineCount": 533,
+          "line": 558,
+          "lineCount": 623,
           "summary": "Aggregates `BLS12-381` `G2` signatures into one 96-byte `SpendBundle` signature.",
           "description": "Aggregates multiple 96-byte `BLS12-381` `G2` signatures into a single 96-byte `SpendBundle.aggregated_signature` element (`sum_i sigma_i` in `G2`).",
           "params": [
@@ -449,7 +529,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L471"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L558"
         },
         {
           "name": "verifyBls12381AggregateSpendBundle",
@@ -457,8 +537,8 @@
           "isAsync": false,
           "signature": "function verifyBls12381AggregateSpendBundle(pairs, aggregatedSignatureHex)",
           "sourceFile": "lib/pillars/pillar01/bls12-381-pairing.js",
-          "line": 495,
-          "lineCount": 533,
+          "line": 582,
+          "lineCount": 623,
           "summary": "Verifies a multi-input Chia `SpendBundle` `BLS12-381` `AGG_SIG_ME` aggregate signature.",
           "description": "Verifies an aggregated Chia `SpendBundle` `AGG_SIG_ME` signature across `N` `(publicKeyHex, message)` pairs via multi-pairing product `prod_i e(P_i, H_G2(P_i || m_i)) * e(-G1, aggSig) == 1`.",
           "params": [
@@ -485,7 +565,205 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L495"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/bls12-381-pairing.js#L582"
+        },
+        {
+          "name": "ML_DSA_Q",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const ML_DSA_Q",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 22,
+          "lineCount": 543,
+          "summary": "Constant ML_DSA_Q.",
+          "description": "Constant ML_DSA_Q.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L22"
+        },
+        {
+          "name": "ML_DSA_N",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const ML_DSA_N",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 23,
+          "lineCount": 543,
+          "summary": "Constant ML_DSA_N.",
+          "description": "Constant ML_DSA_N.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L23"
+        },
+        {
+          "name": "ML_DSA_K",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const ML_DSA_K",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 24,
+          "lineCount": 543,
+          "summary": "Constant ML_DSA_K.",
+          "description": "Constant ML_DSA_K.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L24"
+        },
+        {
+          "name": "ML_DSA_L",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const ML_DSA_L",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 25,
+          "lineCount": 543,
+          "summary": "Constant ML_DSA_L.",
+          "description": "Constant ML_DSA_L.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L25"
+        },
+        {
+          "name": "decomposeCoeff",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function decomposeCoeff(rInput)",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 114,
+          "lineCount": 543,
+          "summary": "decomposeCoeff()",
+          "description": "decomposeCoeff()",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L114"
+        },
+        {
+          "name": "deriveMlDsa65Keypair",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function deriveMlDsa65Keypair(seedSource)",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 359,
+          "lineCount": 543,
+          "summary": "Derives a deterministic `FIPS-204 ML-DSA-65` post-quantum lattice keypair.",
+          "description": "Derives a deterministic `FIPS-204 ML-DSA-65` (`Dilithium3`, `(k,l)=(6,5)`, `q=8380417`) Module-LWE keypair from a secret seed.",
+          "params": [
+            {
+              "name": "seedSource",
+              "type": "string|Buffer|Uint8Array",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Secret seed material."
+            }
+          ],
+          "returns": {
+            "type": "{ scheme: string, publicKeyB64Url: string, publicKeyDigestHex: string, rhoHex: string }",
+            "description": ""
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L359"
+        },
+        {
+          "name": "signMlDsa65Message",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function signMlDsa65Message(message, seedSource)",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 378,
+          "lineCount": 543,
+          "summary": "Signs a message with stateless post-quantum `FIPS-204 ML-DSA-65` lattice cryptography.",
+          "description": "Signs an arbitrary message using stateless Module-LWE / Module-SIS `FIPS-204 ML-DSA-65` Fiat-Shamir with Aborts over `R_q = Z_8380417[X]/(X^256 + 1)`.",
+          "params": [
+            {
+              "name": "message",
+              "type": "string|Buffer",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Message payload to sign."
+            },
+            {
+              "name": "seedSource",
+              "type": "string|Buffer|Uint8Array",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Signer secret seed."
+            }
+          ],
+          "returns": {
+            "type": "{ scheme: string, publicKeyB64Url: string, publicKeyDigestHex: string, signatureB64Url: string, challengeTildeHex: string, attempts: number }",
+            "description": ""
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L378"
+        },
+        {
+          "name": "verifyMlDsa65Signature",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function verifyMlDsa65Signature(message, signatureB64Url, publicKeyB64Url)",
+          "sourceFile": "lib/pillars/pillar01/ml-dsa-lattice.js",
+          "line": 486,
+          "lineCount": 543,
+          "summary": "Verifies a stateless post-quantum `FIPS-204 ML-DSA-65` lattice signature.",
+          "description": "Verifies a `FIPS-204 ML-DSA-65` lattice signature against `publicKeyB64Url` by checking `||z||_inf < gamma_1 - beta` and `SHAKE256(mu || pack(HighBits(A*z - c*t))) == c_tilde`.",
+          "params": [
+            {
+              "name": "message",
+              "type": "string|Buffer",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Signed message payload."
+            },
+            {
+              "name": "signatureB64Url",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Base64URL-encoded ML-DSA-65 signature."
+            },
+            {
+              "name": "publicKeyB64Url",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Base64URL-encoded ML-DSA-65 public key."
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "True iff norm bounds and lattice commitment equation hold."
+          },
+          "complexity": null,
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/ml-dsa-lattice.js#L486"
         },
         {
           "name": "ED25519_PKCS8_PREFIX",
@@ -493,8 +771,8 @@
           "isAsync": false,
           "signature": "const ED25519_PKCS8_PREFIX",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 62,
-          "lineCount": 1432,
+          "line": 63,
+          "lineCount": 1458,
           "summary": "16-byte RFC-8410 PKCS#8 DER header for raw 32-byte `Ed25519` private seeds.",
           "description": "RFC-8410 ASN.1 PKCS#8 DER prefix wrapping a raw 32-byte `Ed25519` private seed (`OID 1.3.101.112`) for `crypto.createPrivateKey`.",
           "params": [],
@@ -503,7 +781,7 @@
           "example": "const len = ED25519_PKCS8_PREFIX.length; // 16",
           "valueType": "Buffer",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L62"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L63"
         },
         {
           "name": "ED25519_SPKI_PREFIX",
@@ -511,8 +789,8 @@
           "isAsync": false,
           "signature": "const ED25519_SPKI_PREFIX",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 74,
-          "lineCount": 1432,
+          "line": 75,
+          "lineCount": 1458,
           "summary": "12-byte RFC-8410 SPKI DER header for raw 32-byte `Ed25519` public keys.",
           "description": "RFC-8410 ASN.1 SubjectPublicKeyInfo (`SPKI`) DER prefix wrapping a raw 32-byte `Ed25519` public key (`OID 1.3.101.112`) for `crypto.createPublicKey`.",
           "params": [],
@@ -521,7 +799,7 @@
           "example": "const len = ED25519_SPKI_PREFIX.length; // 12",
           "valueType": "Buffer",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L74"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L75"
         },
         {
           "name": "P256_PKCS8_PREFIX",
@@ -529,8 +807,8 @@
           "isAsync": false,
           "signature": "const P256_PKCS8_PREFIX",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 86,
-          "lineCount": 1432,
+          "line": 87,
+          "lineCount": 1458,
           "summary": "36-byte PKCS#8 DER header for 32-byte NIST P-256 (`secp256r1`) private scalars.",
           "description": "RFC-5915 / PKCS#8 ASN.1 DER prefix wrapping a 32-byte NIST P-256 (`secp256r1` / `prime256v1`) private scalar (`OID 1.2.840.10045.3.1.7`).",
           "params": [],
@@ -539,7 +817,7 @@
           "example": "const len = P256_PKCS8_PREFIX.length; // 36",
           "valueType": "Buffer",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L86"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L87"
         },
         {
           "name": "P256_SPKI_PREFIX",
@@ -547,8 +825,8 @@
           "isAsync": false,
           "signature": "const P256_SPKI_PREFIX",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 100,
-          "lineCount": 1432,
+          "line": 101,
+          "lineCount": 1458,
           "summary": "26-byte SPKI DER header for uncompressed 65-byte NIST P-256 public keys.",
           "description": "RFC-5480 ASN.1 SubjectPublicKeyInfo (`SPKI`) DER prefix wrapping an uncompressed 65-byte NIST P-256 (`secp256r1`) public point (`0x04 || X || Y`).",
           "params": [],
@@ -557,7 +835,7 @@
           "example": "const len = P256_SPKI_PREFIX.length; // 26",
           "valueType": "Buffer",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L100"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L101"
         },
         {
           "name": "WOTS_PLUS_CHAINS",
@@ -565,8 +843,8 @@
           "isAsync": false,
           "signature": "const WOTS_PLUS_CHAINS",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 122,
-          "lineCount": 1432,
+          "line": 123,
+          "lineCount": 1458,
           "summary": "Total `WOTS+-SHA256` (`w = 16`) hash chain count (`67`).",
           "description": "Total number of Winternitz `w = 16` hash chains in `WOTS+-SHA256`: `64` base-16 message nibbles (`256 / 4`) + `3` base-16 checksum nibbles (`67`).",
           "params": [],
@@ -575,7 +853,7 @@
           "example": "const rawSigBytes = WOTS_PLUS_CHAINS * 32; // 2144",
           "valueType": "number",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L122"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L123"
         },
         {
           "name": "normalizeSeed32",
@@ -583,8 +861,8 @@
           "isAsync": false,
           "signature": "function normalizeSeed32(seedInput = null, domain = 'dbrain-ed25519-seed-v1.3')",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 137,
-          "lineCount": 1432,
+          "line": 138,
+          "lineCount": 1458,
           "summary": "Normalizes or generates a 32-byte cryptographic seed `Buffer`.",
           "description": "Normalizes a private seed input into an exact 32-byte `Buffer`: generates 32 CSPRNG bytes when omitted, decodes exact 64-hex strings / 32-byte Buffers directly, or derives 32 bytes via `HKDF-SHA256` from arbitrary key material.",
           "params": [
@@ -611,7 +889,7 @@
           "example": "const seed32 = normalizeSeed32('0x' + '11'.repeat(32)); // 32-byte Buffer",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L137"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L138"
         },
         {
           "name": "deriveEd25519Keypair",
@@ -619,8 +897,8 @@
           "isAsync": false,
           "signature": "function deriveEd25519Keypair(seedHexOrBytes = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 167,
-          "lineCount": 1432,
+          "line": 168,
+          "lineCount": 1458,
           "summary": "Generates or deterministically derives an `RFC-8032 Ed25519` 32-byte keypair.",
           "description": "Derives an `RFC-8032 Ed25519` asymmetric keypair from a 32-byte seed (or fresh CSPRNG entropy when omitted), returning `0x`-prefixed 32-byte hex encodings of the private seed and raw public key.",
           "params": [
@@ -640,7 +918,7 @@
           "example": "const kp = deriveEd25519Keypair(); // { seedHex: '0x...', publicKeyHex: '0x...' }",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L167"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L168"
         },
         {
           "name": "signEd25519Message",
@@ -648,8 +926,8 @@
           "isAsync": false,
           "signature": "function signEd25519Message(message, seedHexOrBytes = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 195,
-          "lineCount": 1432,
+          "line": 196,
+          "lineCount": 1458,
           "summary": "Signs a message with an `RFC-8032 Ed25519` private key seed.",
           "description": "Signs a UTF-8 message string or `Buffer` using a private `RFC-8032 Ed25519` 32-byte seed and returns the 64-byte signature (`0x` + 128 hex) alongside the signer's 32-byte `publicKeyHex`.",
           "params": [
@@ -676,7 +954,7 @@
           "example": "const signed = signEd25519Message('hello dbrain', '0x' + '22'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L195"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L196"
         },
         {
           "name": "verifyEd25519Signature",
@@ -684,8 +962,8 @@
           "isAsync": false,
           "signature": "function verifyEd25519Signature(message, signatureHex, publicKeyHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 226,
-          "lineCount": 1432,
+          "line": 227,
+          "lineCount": 1458,
           "summary": "Verifies an `RFC-8032 Ed25519` signature using only the 32-byte `publicKeyHex`.",
           "description": "Verifies a 64-byte `RFC-8032 Ed25519` signature against a 32-byte public key with zero private-key knowledge, returning `false` on any malformed hex length, invalid curve point, or 1-bit message/signature modification.",
           "params": [
@@ -719,7 +997,7 @@
           "example": "const ok = verifyEd25519Signature('hello', signed.signatureHex, signed.publicKeyHex); // true",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L226"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L227"
         },
         {
           "name": "deriveSecp256r1Keypair",
@@ -727,8 +1005,8 @@
           "isAsync": false,
           "signature": "function deriveSecp256r1Keypair(seedHexOrBytes = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 254,
-          "lineCount": 1432,
+          "line": 255,
+          "lineCount": 1458,
           "summary": "Derives a NIST P-256 (`secp256r1`) keypair for `CHIP-0043` Secure Enclave / Passkey signing.",
           "description": "Derives a NIST P-256 (`secp256r1` / `prime256v1`) asymmetric keypair for `CHIP-0043` Passkey / Secure Enclave custody members, returning the 32-byte scalar seed, 33-byte SEC1 compressed public key (`02`/`03 || X`), and 65-byte uncompressed public point (`04 || X || Y`).",
           "params": [
@@ -748,7 +1026,7 @@
           "example": "const p256 = deriveSecp256r1Keypair('0x' + '44'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L254"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L255"
         },
         {
           "name": "signSecp256r1Message",
@@ -756,8 +1034,8 @@
           "isAsync": false,
           "signature": "function signSecp256r1Message(message, seedHexOrBytes = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 283,
-          "lineCount": 1432,
+          "line": 284,
+          "lineCount": 1458,
           "summary": "Signs a message with NIST P-256 (`secp256r1`) ECDSA-SHA256 (`IEEE-P1363` 64-byte `r || s`).",
           "description": "Signs a UTF-8 message string or `Buffer` with ECDSA-SHA256 over NIST P-256 (`secp256r1`, IEEE P1363 fixed-width 64-byte `r || s` encoding) for `CHIP-0043` `secp256r1_member_v1` Clear-Signing envelopes.",
           "params": [
@@ -784,7 +1062,7 @@
           "example": "const signed = signSecp256r1Message('chip0043-digest', '0x' + '55'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L283"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L284"
         },
         {
           "name": "verifySecp256r1Signature",
@@ -792,8 +1070,8 @@
           "isAsync": false,
           "signature": "function verifySecp256r1Signature(message, signatureHex, publicKeyHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 314,
-          "lineCount": 1432,
+          "line": 315,
+          "lineCount": 1458,
           "summary": "Verifies a NIST P-256 (`secp256r1`) ECDSA-SHA256 signature using only `publicKeyHex`.",
           "description": "Verifies an IEEE-P1363 64-byte NIST P-256 (`secp256r1`) ECDSA-SHA256 signature against a 33-byte compressed or 65-byte uncompressed SEC1 public key with zero private-key knowledge.",
           "params": [
@@ -827,7 +1105,7 @@
           "example": "const ok = verifySecp256r1Signature('msg', signed.signatureHex, signed.publicKeyHex);",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L314"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L315"
         },
         {
           "name": "deriveSecp256k1Keypair",
@@ -835,8 +1113,8 @@
           "isAsync": false,
           "signature": "function deriveSecp256k1Keypair(seedHexOrBytes = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 347,
-          "lineCount": 1432,
+          "line": 348,
+          "lineCount": 1458,
           "summary": "Derives a native OpenSSL `secp256k1` keypair for `CHIP-0043` hardware cold-wallet signing.",
           "description": "Derives a `secp256k1` (`OID 1.3.132.0.10`) asymmetric keypair for `CHIP-0043` Tangem NFC / Ledger hardware cold-wallet custody members, returning the 32-byte scalar, 33-byte SEC1 compressed public key, and 65-byte uncompressed public point.",
           "params": [
@@ -856,7 +1134,7 @@
           "example": "const k1 = deriveSecp256k1Keypair('0x' + '66'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L347"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L348"
         },
         {
           "name": "signSecp256k1Message",
@@ -864,8 +1142,8 @@
           "isAsync": false,
           "signature": "function signSecp256k1Message(message, seedHexOrBytes = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 376,
-          "lineCount": 1432,
+          "line": 377,
+          "lineCount": 1458,
           "summary": "Signs a message with native `secp256k1` ECDSA-SHA256 (`IEEE-P1363` 64-byte `r || s`).",
           "description": "Signs a UTF-8 message string or `Buffer` with ECDSA-SHA256 over `secp256k1` (`IEEE-P1363` fixed-width 64-byte `r || s` encoding) for `CHIP-0043` `secp256k1_member_v1` Tangem/Ledger hardware Clear-Signing envelopes.",
           "params": [
@@ -892,7 +1170,7 @@
           "example": "const signed = signSecp256k1Message('chip0043-digest', '0x' + '77'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L376"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L377"
         },
         {
           "name": "verifySecp256k1Signature",
@@ -900,8 +1178,8 @@
           "isAsync": false,
           "signature": "function verifySecp256k1Signature(message, signatureHex, publicKeyHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 407,
-          "lineCount": 1432,
+          "line": 408,
+          "lineCount": 1458,
           "summary": "Verifies a native `secp256k1` ECDSA-SHA256 signature using only `publicKeyHex`.",
           "description": "Verifies an IEEE-P1363 64-byte `secp256k1` ECDSA-SHA256 signature against a 33-byte compressed or 65-byte uncompressed SEC1 public key with zero private-key knowledge.",
           "params": [
@@ -935,7 +1213,7 @@
           "example": "const ok = verifySecp256k1Signature('msg', signed.signatureHex, signed.publicKeyHex);",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L407"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L408"
         },
         {
           "name": "computeWotsPlusBase16Digits",
@@ -943,8 +1221,8 @@
           "isAsync": false,
           "signature": "function computeWotsPlusBase16Digits(message, pubSeed16)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 441,
-          "lineCount": 1432,
+          "line": 442,
+          "lineCount": 1458,
           "summary": "Maps a message and 16-byte public seed into 67 Winternitz `w = 16` chain step counts (`0..15`).",
           "description": "Computes the 67 base-16 Winternitz (`w = 16`) chain lengths for `WOTS+-SHA256`: `64` 4-bit message digest nibbles `m_0..m_{63}` followed by `3` 4-bit checksum nibbles encoding `C = sum_{i=0}^{63} (15 - m_i)` (`0 <= C <= 960 < 4096`).",
           "params": [
@@ -971,7 +1249,7 @@
           "example": "const digits = computeWotsPlusBase16Digits('capsule-preimage', Buffer.alloc(16, 1)); // length 67",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L441"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L442"
         },
         {
           "name": "advanceWotsPlusChain",
@@ -979,8 +1257,8 @@
           "isAsync": false,
           "signature": "function advanceWotsPlusChain(startNode32, startStep, steps, pubSeed16, chainIdx)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 483,
-          "lineCount": 1432,
+          "line": 484,
+          "lineCount": 1458,
           "summary": "Advances a single `WOTS+-SHA256` chain by `steps` bitmask-tweaked SHA-256 iterations.",
           "description": "Advances a 32-byte `WOTS+-SHA256` hash-chain node from `startStep` by `steps` iterations using RFC-8391 §3.1.2 bitmask randomization: `mask = SHA-256(0x00 || pubSeed16 || u16be(chainIdx) || u8(step))` `next = SHA-256(0x01 || pubSeed16 || u16be(chainIdx) || u8(step) || (cur XOR mask))`",
           "params": [
@@ -1028,7 +1306,7 @@
           "example": "const endNode = advanceWotsPlusChain(Buffer.alloc(32), 0, 15, Buffer.alloc(16), 0);",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L483"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L484"
         },
         {
           "name": "deriveWotsPlusKeypair",
@@ -1036,8 +1314,8 @@
           "isAsync": false,
           "signature": "function deriveWotsPlusKeypair(secretSeedInput = null, pubSeedInput = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 542,
-          "lineCount": 1432,
+          "line": 543,
+          "lineCount": 1458,
           "summary": "Derives a Post-Quantum `WOTS+-SHA256` (`w = 16`) compressed 32-byte public key root.",
           "description": "Derives a Post-Quantum `WOTS+-SHA256` (`w = 16`, 67-chain) public key root (`pqcPublicKeyHex`) and 16-byte `pubSeedHex` from a 32-byte secret seed.",
           "params": [
@@ -1064,7 +1342,7 @@
           "example": "const pqKp = deriveWotsPlusKeypair('0x' + '33'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L542"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L543"
         },
         {
           "name": "signWotsPlusSha256",
@@ -1072,8 +1350,8 @@
           "isAsync": false,
           "signature": "function signWotsPlusSha256(message, secretSeedInput = null, pubSeedInput = null)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 577,
-          "lineCount": 1432,
+          "line": 578,
+          "lineCount": 1458,
           "summary": "Generates a Post-Quantum `WOTS+-SHA256` (`w = 16`) asymmetric signature (`2,144` bytes `base64url`).",
           "description": "Signs an arbitrary message with Post-Quantum `WOTS+-SHA256` (`w = 16`, 67 chains), advancing chain `i` by `b_i` steps to form the `2,144`-byte signature and continuing the remaining `15 - b_i` steps in the same single pass to emit the matching `pqcPublicKeyHex`.",
           "params": [
@@ -1107,7 +1385,7 @@
           "example": "const pqSig = signWotsPlusSha256('capsule-root', '0x' + '44'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L577"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L578"
         },
         {
           "name": "verifyWotsPlusSha256",
@@ -1115,8 +1393,8 @@
           "isAsync": false,
           "signature": "function verifyWotsPlusSha256(message, signatureBase64Url, pqcPublicKeyHex, pubSeedHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 622,
-          "lineCount": 1432,
+          "line": 623,
+          "lineCount": 1458,
           "summary": "Verifies a Post-Quantum `WOTS+-SHA256` signature purely from `pqcPublicKeyHex` and `pubSeedHex`.",
           "description": "Verifies a `2,144`-byte `WOTS+-SHA256` (`w = 16`) signature against a 32-byte `pqcPublicKeyHex` and 16-byte `pubSeedHex` with **zero private-key access**: unpacks all 67 chain nodes `\\sigma_i`, advances each by `15 - b_i` steps, folds the recovered public key root, and compares in constant time (`timingSafeEqual`).",
           "params": [
@@ -1157,7 +1435,7 @@
           "example": "const valid = verifyWotsPlusSha256('capsule-root', pqSig.signatureBase64Url, pqSig.pqcPublicKeyHex, pqSig.pubSeedHex); // true",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L622"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L623"
         },
         {
           "name": "buildCanonicalCapsuleSigningPreimage",
@@ -1165,8 +1443,8 @@
           "isAsync": false,
           "signature": "function buildCanonicalCapsuleSigningPreimage({ id, storeId, key, contentHash, merkleRoot, commitSha, authorDid = 'did:chia:txch1agent' })",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 667,
-          "lineCount": 1432,
+          "line": 668,
+          "lineCount": 1458,
           "summary": "Builds the canonical `DBRAIN-v1.3` capsule signing preimage binding content, Merkle root, and VCS commit.",
           "description": "Formats the domain-separated canonical preimage string signed by both `RFC-8032 Ed25519` and `WOTS+-SHA256` on every `DBRAIN-v1.3` cognitive capsule.",
           "params": [
@@ -1235,7 +1513,7 @@
           "example": "const preimage = buildCanonicalCapsuleSigningPreimage({ id: 'CAP-1', storeId: '0x1', key: 'k', contentHash: '0x2', merkleRoot: '0x3', commitSha: '0x4' });",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L667"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L668"
         },
         {
           "name": "signHybridCapsuleEnvelope",
@@ -1243,8 +1521,8 @@
           "isAsync": false,
           "signature": "function signHybridCapsuleEnvelope(params)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 711,
-          "lineCount": 1432,
+          "line": 712,
+          "lineCount": 1458,
           "summary": "Produces a snapshot-safe Hybrid `WOTS+-SHA256 + SHAKE256 + Ed25519` asymmetric capsule signature envelope.",
           "description": "Signs a `DBRAIN-v1.3` capsule preimage with BOTH classical `RFC-8032 Ed25519` AND Post-Quantum `RFC-8391 WOTS+-SHA256` (`w = 16`, snapshot-immune per-commit WOTS+ leaf key derived via `HKDF(signerSeed, commitSha || contentHash || otsNonce)` plus an orthogonal `SHAKE256` Keccak-sponge commitment).",
           "params": [
@@ -1334,7 +1612,7 @@
           "example": "const pqc = signHybridCapsuleEnvelope({ id: 'CAP-1', storeId: '0x1', key: 'k', contentHash: '0x2', merkleRoot: '0x3', commitSha: '0x4' });",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L711"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L712"
         },
         {
           "name": "verifyHybridCapsuleEnvelope",
@@ -1342,8 +1620,8 @@
           "isAsync": false,
           "signature": "function verifyHybridCapsuleEnvelope(params, pqcSignature)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 791,
-          "lineCount": 1432,
+          "line": 792,
+          "lineCount": 1458,
           "summary": "Public-key verifies a capsule's `contentHash`, `Ed25519` signature, `WOTS+-SHA256` signature, and sponge/binding digests.",
           "description": "Independently verifies the classical `RFC-8032 Ed25519` signature, the Post-Quantum `WOTS+-SHA256` signature, and (when present) the orthogonal `FIPS-202 SHAKE256` Keccak-sponge commitment on a `DBRAIN-v1.3` capsule.",
           "params": [
@@ -1370,7 +1648,7 @@
           "example": "const res = verifyHybridCapsuleEnvelope(capsuleParams, pqc); // { verified: true, ... }",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L791"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L792"
         },
         {
           "name": "signHybridControlFrame",
@@ -1378,8 +1656,8 @@
           "isAsync": false,
           "signature": "function signHybridControlFrame(controlPayload, signerSeed, otsEpochSalt = '0')",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 1340,
-          "lineCount": 1432,
+          "line": 1341,
+          "lineCount": 1458,
           "summary": "Signs a Ring-0 / VNO control frame with hybrid `Ed25519 + WOTS+-SHA256` PQC.",
           "description": "Signs an East-West or Ring-0 control frame (`DAN-*`, `APR-*`, VNO gossip) using a Hybrid Classical + Post-Quantum AND-gate (`RFC-8032 Ed25519` + `RFC-8391 WOTS+-SHA256` + `FIPS-202 SHAKE256` lattice/sponge commitment) so control-plane authenticity survives Shor (`WL-01`).",
           "params": [
@@ -1413,7 +1691,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1340"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1341"
         },
         {
           "name": "verifyHybridControlFrame",
@@ -1421,10 +1699,10 @@
           "isAsync": false,
           "signature": "function verifyHybridControlFrame(controlPayload, bundle, expectedEd25519PubkeyHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 1376,
-          "lineCount": 1432,
-          "summary": "Verifies a hybrid `Ed25519 + WOTS+-SHA256` control frame signature bundle.",
-          "description": "Verifies BOTH the `RFC-8032 Ed25519` signature AND the `RFC-8391 WOTS+-SHA256` post-quantum signature + `SHAKE256` commitment on a hybrid control frame (`WL-01`).",
+          "line": 1383,
+          "lineCount": 1458,
+          "summary": "Verifies a hybrid `Ed25519 + WOTS+-SHA256 + ML-DSA-65` control frame signature bundle.",
+          "description": "Verifies the `RFC-8032 Ed25519` signature, the `RFC-8391 WOTS+-SHA256` hash signature, AND the stateless Module-LWE/SIS `FIPS-204 ML-DSA-65` lattice signature on a hybrid control frame (`WL-01`).",
           "params": [
             {
               "name": "controlPayload",
@@ -1450,13 +1728,13 @@
           ],
           "returns": {
             "type": "boolean",
-            "description": "True iff both classical and post-quantum signatures verify."
+            "description": "True iff classical, hash-based, and lattice post-quantum signatures all verify."
           },
           "complexity": null,
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1376"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1383"
         },
         {
           "name": "deriveXmssRecoveryVaultTree",
@@ -1464,8 +1742,8 @@
           "isAsync": false,
           "signature": "function deriveXmssRecoveryVaultTree(secretSeedInput, leafCount = 4, persistenceOpts = {})",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 897,
-          "lineCount": 1432,
+          "line": 898,
+          "lineCount": 1458,
           "summary": "Builds a Shor-immune XMSS (`WOTS+-SHA256`) multi-leaf cold vault recovery root & signer.",
           "description": "Derives an `RFC-8391` XMSS multi-leaf Post-Quantum recovery Merkle tree (`2..16` power-of-two `WOTS+-SHA256` one-time leaves) so `CHIP-0043` `p2_dao_vault` (`ForceSingletonRecreation`) singletons can pre-commit a Shor-immune cold guardian recovery root (`xmssRootHex`) before Chia's L1 PQ opcode soft-fork.",
           "params": [
@@ -1492,7 +1770,7 @@
           "example": "const vaultPq = deriveXmssRecoveryVaultTree('0x' + '77'.repeat(32), 4);",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L897"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L898"
         },
         {
           "name": "verifyXmssRecoveryVaultReceipt",
@@ -1500,8 +1778,8 @@
           "isAsync": false,
           "signature": "function verifyXmssRecoveryVaultReceipt(vaultRecoveryMessage, receipt, expectedXmssRootHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 1305,
-          "lineCount": 1432,
+          "line": 1306,
+          "lineCount": 1458,
           "summary": "Verifies a Shor-immune XMSS (`WOTS+-SHA256`) cold vault recovery signature receipt.",
           "description": "Verifies a Post-Quantum `DBRAIN-XMSS-VAULT-RECOVERY-v1.4` cold guardian spend receipt against a pinned `expectedXmssRootHex` using strictly SHA-256 (`WOTS+` + binary Merkle authentication path), surviving Shor's algorithm on `BLS12-381`/`secp256r1`.",
           "params": [
@@ -1535,7 +1813,7 @@
           "example": "const ok = verifyXmssRecoveryVaultReceipt('rotate-custody', receipt, vaultPq.xmssRootHex);",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1305"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1306"
         },
         {
           "name": "deriveSlhDsaStatelessVaultSigner",
@@ -1543,8 +1821,8 @@
           "isAsync": false,
           "signature": "function deriveSlhDsaStatelessVaultSigner(secretSeedInput, options = {})",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 1047,
-          "lineCount": 1432,
+          "line": 1048,
+          "lineCount": 1458,
           "summary": "Builds a stateless $h = 64$ (`2^64`-instance `FORS` + 32-layer `WOTS+`) `FIPS-205 SLH-DSA` cold vault signer.",
           "description": "Derives a **stateless** hash-based Post-Quantum `FIPS-205 SLH-DSA` (`SPHINCS+` $h = 64$ virtualized hypertree: $d = 32$ layers of $4$-leaf `WOTS+-SHA256` trees spanning $2^{64}$ virtual `FORS` instances with $k = 16, t = 64$) cold guardian vault signer (`DBRAIN-SLH-DSA-STATELESS-v1.6`). Unlike narrow few-instance trees, the $2^{64}$ `FORS` instance address space reduces multi-spend `FORS` collision probability to $q_s^2 / 2^{65}$ while supporting optional `enforceSingleRootSpend` rotation guards.",
           "params": [
@@ -1571,7 +1849,7 @@
           "example": "const slh = deriveSlhDsaStatelessVaultSigner('0x' + '88'.repeat(32));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1047"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1048"
         },
         {
           "name": "verifySlhDsaStatelessVaultReceipt",
@@ -1579,8 +1857,8 @@
           "isAsync": false,
           "signature": "function verifySlhDsaStatelessVaultReceipt(vaultRecoveryMessage, receipt, expectedSlhDsaRootHex)",
           "sourceFile": "lib/pillars/pillar01/asymmetric-pqc-crypto.js",
-          "line": 1206,
-          "lineCount": 1432,
+          "line": 1207,
+          "lineCount": 1458,
           "summary": "Verifies a stateless $h = 64$ `FIPS-205 SLH-DSA` cold vault recovery receipt.",
           "description": "Public-key verifies a stateless `DBRAIN-SLH-DSA-STATELESS-v1.6` ($h = 64$, $2^{64}$ virtual `FORS` instances + 32-layer `WOTS+-SHA256` hypertree) cold guardian vault signature receipt against `expectedSlhDsaRootHex` with zero private-key knowledge and zero mutable state.",
           "params": [
@@ -1614,7 +1892,7 @@
           "example": "const ok = verifySlhDsaStatelessVaultReceipt('recover-vault', receipt, slh.slhDsaRootHex);",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1206"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar01/asymmetric-pqc-crypto.js#L1207"
         },
         {
           "name": "CHIA_CONSENSUS_CONSTANTS",
@@ -13983,7 +14261,7 @@
         "Provider-Blind Addressing: `computeDigRetrievalKeyBrowser` hashes only the rootless Contract D1 URN (`urn:dig:chia:{storeId}/{resourceKey}`) so untrusted storage mirrors can serve chunks without learning plaintext paths.",
         "Fresh CSPRNG Nonces & Salts: Every `encryptCortexContent` call draws a fresh 128-bit random salt and 96-bit random GCM IV before running 100,000 `PBKDF2-SHA256` iterations."
       ],
-      "lineCount": 525,
+      "lineCount": 536,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/dbrain-browser-crypto.js",
       "symbols": [
         {
@@ -13993,7 +14271,7 @@
           "signature": "const LOBE_META",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 54,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Canonical 5-lobe biological cognitive taxonomy metadata dictionary.",
           "description": "Canonical 5-Lobe Biological Cognitive Taxonomy display and routing metadata shared across the interactive browser UI (`dApp/`) and autonomous agent clients.",
           "params": [],
@@ -14011,7 +14289,7 @@
           "signature": "const OWASP_PBKDF2_SHA256_ITERATIONS",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 217,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Constant OWASP_PBKDF2_SHA256_ITERATIONS.",
           "description": "Constant OWASP_PBKDF2_SHA256_ITERATIONS.",
           "params": [],
@@ -14029,7 +14307,7 @@
           "signature": "const MIN_MHKDF_MEMORY_KIB",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 218,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Constant MIN_MHKDF_MEMORY_KIB.",
           "description": "Constant MIN_MHKDF_MEMORY_KIB.",
           "params": [],
@@ -14047,7 +14325,7 @@
           "signature": "const DEFAULT_MHKDF_MEMORY_KIB",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 219,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Constant DEFAULT_MHKDF_MEMORY_KIB.",
           "description": "Constant DEFAULT_MHKDF_MEMORY_KIB.",
           "params": [],
@@ -14065,7 +14343,7 @@
           "signature": "const MIN_PASSPHRASE_LENGTH",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 220,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Constant MIN_PASSPHRASE_LENGTH.",
           "description": "Constant MIN_PASSPHRASE_LENGTH.",
           "params": [],
@@ -14083,7 +14361,7 @@
           "signature": "const WEBCRYPTO_PAD_BLOCK_BYTES",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 221,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Constant WEBCRYPTO_PAD_BLOCK_BYTES.",
           "description": "Constant WEBCRYPTO_PAD_BLOCK_BYTES.",
           "params": [],
@@ -14101,7 +14379,7 @@
           "signature": "function stringToHex(str)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 103,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Converts a UTF-8 string into a lowercase hexadecimal byte string.",
           "description": "Encodes a UTF-8 JavaScript string into its lowercase hexadecimal byte representation using standard `TextEncoder` so multi-byte Unicode code points serialize deterministically.",
           "params": [
@@ -14130,7 +14408,7 @@
           "signature": "async function sha256Hex(input)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 121,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Computes a `0x`-prefixed SHA-256 digest of a UTF-8 string via WebCrypto.",
           "description": "Hashes a UTF-8 string asynchronously using WebCrypto `SubtleCrypto.digest('SHA-256')` and formats the 32-byte digest with a canonical `0x` lowercase hex prefix.",
           "params": [
@@ -14159,7 +14437,7 @@
           "signature": "function buildCanonicalDigUrn(params)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 145,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Builds a normative Contract D1 DIG URN for rooted or rootless addressing.",
           "description": "Canonicalizes a DIG Network store identifier, optional generation Merkle root, and resource path into a normative Contract D1 URN (`urn:dig:chia:{storeId}[:{rootHash}]/{resourceKey}`).",
           "params": [
@@ -14209,7 +14487,7 @@
           "signature": "async function computeDigRetrievalKeyBrowser(storeId, resourceKey)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 169,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Computes the provider-blind 32-byte `SHA-256(rootless_urn)` retrieval key via WebCrypto.",
           "description": "Derives the provider-blind 32-byte retrieval key `SHA-256(rootless_urn)` in browser and Edge runtimes so untrusted storage peers can look up encrypted chunks without observing plaintext resource paths or historical Merkle roots.",
           "params": [
@@ -14245,7 +14523,7 @@
           "signature": "function toBase64(bytes)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 189,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Encodes a `Uint8Array` into a Base64 string.",
           "description": "Converts a `Uint8Array` byte buffer into a standard Base64-encoded ASCII string without corrupting arbitrary binary byte values (`0x00`..`0xff`).",
           "params": [
@@ -14274,7 +14552,7 @@
           "signature": "function fromBase64(b64)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 208,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "Decodes a Base64 string into a `Uint8Array`.",
           "description": "Decodes a standard RFC 4648 Base64 string back into a fresh `Uint8Array` suitable for passing directly into WebCrypto `SubtleCrypto` primitives.",
           "params": [
@@ -14303,7 +14581,7 @@
           "signature": "function padPlaintextToFixedBlocks(plainBytes, blockSize = WEBCRYPTO_PAD_BLOCK_BYTES)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 235,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "padPlaintextToFixedBlocks()",
           "description": "padPlaintextToFixedBlocks()",
           "params": [],
@@ -14321,7 +14599,7 @@
           "signature": "function unpadPlaintextFromFixedBlocks(paddedBytes)",
           "sourceFile": "lib/dbrain-browser-crypto.js",
           "line": 248,
-          "lineCount": 525,
+          "lineCount": 536,
           "summary": "unpadPlaintextFromFixedBlocks()",
           "description": "unpadPlaintextFromFixedBlocks()",
           "params": [],
@@ -14338,8 +14616,8 @@
           "isAsync": true,
           "signature": "async function encryptCortexContent(plaintext, passphrase, options = {})",
           "sourceFile": "lib/dbrain-browser-crypto.js",
-          "line": 389,
-          "lineCount": 525,
+          "line": 400,
+          "lineCount": 536,
           "summary": "Encrypts Private Cortex plaintext with memory-hard `16 MiB` `MHKDF-v3` (or WebAuthn `prf`), `4 KiB` padding & `AAD`-bound `AES-256-GCM`.",
           "description": "Seals sensitive Private Cortex memory content client-side using either: 1. Hardware W3C WebAuthn `prf` raw `Uint8Array` key material (`options.prfSecretBytes`), OR 2. Memory-hard 2-pass `16 MiB` SRAM `MHKDF-v3` + `PBKDF2-SHA256` (`600,000` iterations), paired with `4,096`-byte CSPRNG block padding and `(storeId, capsuleId, lobe)` `AAD`-bound `AES-256-GCM`.",
           "params": [
@@ -14373,7 +14651,7 @@
           "example": "const sealed = await encryptCortexContent('secret memory', 'correct-horse-battery-staple');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/dbrain-browser-crypto.js#L389"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/dbrain-browser-crypto.js#L400"
         },
         {
           "name": "decryptCortexContent",
@@ -14381,8 +14659,8 @@
           "isAsync": true,
           "signature": "async function decryptCortexContent(envelope, passphrase, options = {})",
           "sourceFile": "lib/dbrain-browser-crypto.js",
-          "line": 445,
-          "lineCount": 525,
+          "line": 456,
+          "lineCount": 536,
           "summary": "Authenticates `AAD` and decrypts a `4 KiB`-padded `MHKDF-v3` or `PRF-v3` Private Cortex envelope.",
           "description": "Unpacks, verifies `AAD` context binding, enforces `>= 4 MiB` SRAM and `>= 600,000` iteration floors, and decrypts an `ENC[AES-256-GCM+MHKDF-v3]:...` or hardware `ENC[AES-256-GCM+PRF-v3]:...` Private Cortex envelope via WebCrypto.",
           "params": [
@@ -14416,7 +14694,7 @@
           "example": "const plain = await decryptCortexContent(sealed.ciphertextEnvelope, 'correct-horse-battery-staple');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/dbrain-browser-crypto.js#L445"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/dbrain-browser-crypto.js#L456"
         }
       ]
     },

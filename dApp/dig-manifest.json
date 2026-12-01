@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,17 +11,17 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-01T19:15:22.239Z",
+  "builtAt": "2026-12-01T19:56:26.857Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x11af4814336726d021615c2fba49588c202c6ed5ed8d6722bff80183cd0f3a30",
+    "manifestTreeSha256": "0xe47e4990bcab16fd7c5621cc202f951fd5dc39213273e690369a1bf5271e320e",
     "totalFiles": 23,
-    "totalBytes": 3500488
+    "totalBytes": 3511666
   },
   "files": [
     {
       "path": "api/dbrain-core-docs.json",
-      "bytes": 1061115,
-      "sha256": "3f0597a6ca717472780516d2ea478ffb6d231c026fbe2928f4c912c372ffa55c"
+      "bytes": 1072288,
+      "sha256": "8dddd26370d89e61554bf79ab6c5357b2052893e7c12a9329a18ce055e180b29"
     },
     {
       "path": "apple-touch-icon.png",
@@ -34,9 +34,9 @@
       "sha256": "c99c71ba4a84e54f50d228ea176d5a693e124545d9575e9a998495de805ac779"
     },
     {
-      "path": "assets/index-DdkCKODZ.js",
-      "bytes": 156639,
-      "sha256": "7b52b423ddec25210a93daf09f2dff2ce726a5be546f43686359a326ab3071f6"
+      "path": "assets/index-DefJvqQU.js",
+      "bytes": 156644,
+      "sha256": "fdf70c9d920517a9f6ef6ec6890825e40ca7e2965a0b169c80f4abed4453a192"
     },
     {
       "path": "assets/index-znChmGui.css",
@@ -96,7 +96,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "77f7dea544ce8d9b36642deae3d351bcfd2d0d376a0485d5e98c5a5a19939004"
+      "sha256": "c9d1a66e23cfd4909c2a6aef6e521f1325a373dc60a1a485a546db4080762cd8"
     },
     {
       "path": "logo-wordmark.svg",

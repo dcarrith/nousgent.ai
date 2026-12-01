@@ -66,8 +66,10 @@ const engine = nousgent.createNousgentEngine({
   piriformProjectionKey: resolveStrictSubkeyHex(process.env.NOUSGENT_PIRIFORM_KEY, 'piriform-lsh'),
   walEncryptionKeyHex: resolveStrictSubkeyHex(process.env.NOUSGENT_WAL_ENCRYPTION_KEY, 'wal-aes-gcm'),
   fullNodePubkeyHex: String(process.env.NOUSGENT_CHIA_FULLNODE_PUBKEY || '').trim(),
+  notBotIssuerPubkeyHex: String(process.env.NOUSGENT_NOTBOT_ISSUER_PUBKEY || '').trim(),
+  expectedImtRootHex: String(process.env.NOUSGENT_DAO_IMT_ROOT || '').trim(),
   requireFullNodeCoinState: STRICT_CRYPTO_ENABLED && Boolean(process.env.NOUSGENT_CHIA_FULLNODE_PUBKEY),
-  requireDidMutationAuth: STRICT_CRYPTO_ENABLED && process.env.NOUSGENT_REQUIRE_DID_MUTATION_AUTH === '1',
+  requireDidMutationAuth: STRICT_CRYPTO_ENABLED && process.env.NOUSGENT_REQUIRE_DID_MUTATION_AUTH !== '0',
   requireHardwareEntropy: STRICT_CRYPTO_ENABLED,
   strictCryptoQuorum: STRICT_CRYPTO_ENABLED,
   strictPeerPinning: STRICT_CRYPTO_ENABLED,
@@ -107,16 +109,19 @@ const renderHtmlWithSeo = createHtmlMetadataRenderer({
 });
 
 const recentAlertDeliveries = [];
+let cachedSignedEnlistManifest = null;
 
-// Default-ON per-IP HMAC-bucketed rate limiter + explicit TRUST_PROXY XFF guard (NoMoreSlop Layer 2)
+// Default-ON fixed-memory (512 KiB) eviction-free Count-Min Sketch rate limiter + TRUST_PROXY XFF guard (`WL-06`)
 const RATE_LIMIT_SALT = crypto.randomBytes(16);
-const rateBuckets = new Map();
-const MAX_RATE_BUCKETS = 10_000;
 const TRUST_PROXY =
   process.env.NOUSGENT_TRUST_PROXY === '1' || process.env.NOUSGENT_TRUST_PROXY === 'true';
 const RATE_LIMIT_WINDOW_MS = Math.max(1000, Number(process.env.NOUSGENT_RATE_LIMIT_WINDOW_MS || 60_000));
 const RATE_LIMIT_MCP_MAX = Math.max(10, Number(process.env.NOUSGENT_RATE_LIMIT_MCP_MAX || 180));
 const RATE_LIMIT_API_POST_MAX = Math.max(10, Number(process.env.NOUSGENT_RATE_LIMIT_POST_MAX || 120));
+const cmsRateLimiter = nousgent.createCountMinRateLimiter({
+  windowMs: RATE_LIMIT_WINDOW_MS,
+  secretSalt: RATE_LIMIT_SALT
+});
 let rateLimitedBlocksTotal = 0;
 
 function resolveClientIp(req, trustProxy = TRUST_PROXY) {
@@ -134,29 +139,9 @@ function resolveClientIp(req, trustProxy = TRUST_PROXY) {
   return String(socketIp).trim().slice(0, 96);
 }
 
-function isRateLimited(req, bucket, limit, windowMs = RATE_LIMIT_WINDOW_MS) {
-  const ip = nousgent.canonicalizeRateLimitIpKey(resolveClientIp(req));
-  const key = `${bucket}:${crypto.createHmac('sha256', RATE_LIMIT_SALT).update(ip).digest('hex')}`;
-  const now = Date.now();
-  const entry = rateBuckets.get(key);
-  if (!entry || now - entry.start > windowMs) {
-    if (rateBuckets.size >= MAX_RATE_BUCKETS) {
-      // Prune expired buckets first so IPv6 /64 rotation cannot evict active legitimate counters (`WL-06`)
-      for (const [k, rec] of rateBuckets.entries()) {
-        if (now - rec.start > windowMs) {
-          rateBuckets.delete(k);
-        }
-      }
-      if (rateBuckets.size >= MAX_RATE_BUCKETS) {
-        const oldestKey = rateBuckets.keys().next().value;
-        if (oldestKey) rateBuckets.delete(oldestKey);
-      }
-    }
-    rateBuckets.set(key, { start: now, count: 1 });
-    return false;
-  }
-  entry.count += 1;
-  if (entry.count > limit) {
+function isRateLimited(req, bucket, limit) {
+  const verdict = cmsRateLimiter.consume(bucket, resolveClientIp(req), limit);
+  if (verdict.limited) {
     rateLimitedBlocksTotal += 1;
     return true;
   }
@@ -405,12 +390,16 @@ function isCrossOriginEmbeddable(pathname) {
   );
 }
 
-function setSecurityHeaders(res, pathname = '/', plane = 'human_ui') {
+function setSecurityHeaders(res, pathname = '/', plane = 'human_ui', options = {}) {
   const embeddable = isCrossOriginEmbeddable(pathname);
+  const cspNonce = typeof options.cspNonce === 'string' ? options.cspNonce.trim() : '';
+  const scriptPolicy = cspNonce
+    ? `script-src 'self' 'nonce-${cspNonce}' 'strict-dynamic'; require-trusted-types-for 'script';`
+    : "script-src 'none';";
   res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' blob: data:; connect-src 'self' https://nousgent.ai https://ia.nousgent.ai https://dolfactory.to https://dthalamus.to https://dbrain.to https://cbrain.to https://liquidi.sh https://shi.liquidi.sh; frame-ancestors 'none'; base-uri 'self';"
+    `default-src 'self'; ${scriptPolicy} object-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' blob: data:; connect-src 'self' https://nousgent.ai https://ia.nousgent.ai https://dolfactory.to https://dthalamus.to https://dbrain.to https://cbrain.to https://liquidi.sh https://shi.liquidi.sh; frame-ancestors 'none'; base-uri 'none';`
   );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -1267,21 +1256,31 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/.well-known/nousgent-enlist-manifest.json' && req.method === 'GET') {
-      const enlistSha256 = crypto.createHash('sha256').update(ENLIST_SHELL_SCRIPT, 'utf8').digest('hex');
-      sendJson(
-        res,
-        200,
-        {
-          protocol: 'NOUSGENT-ENLIST-MANIFEST-v1.0',
+      if (!cachedSignedEnlistManifest) {
+        const dbrainPqc = require('./packages/dbrain/lib/pillars/pillar01/asymmetric-pqc-crypto.js');
+        const enlistSha256 = crypto.createHash('sha256').update(ENLIST_SHELL_SCRIPT, 'utf8').digest('hex');
+        const manifestSeed =
+          resolveStrictSubkeyHex(process.env.NOUSGENT_ENLIST_MANIFEST_SEED, 'enlist-slh-dsa') ||
+          'nousgent-enlist-manifest-slh-dsa-v1.6';
+        const slhSigner = dbrainPqc.deriveSlhDsaStatelessVaultSigner(manifestSeed);
+        const manifestPreimage = `NOUSGENT-ENLIST-MANIFEST-v1.1|version:${APP_VERSION}|origin:${CANONICAL_ORIGIN}|sha256:0x${enlistSha256}`;
+        const slhReceipt = slhSigner.signStatelessSpend(manifestPreimage);
+        cachedSignedEnlistManifest = Object.freeze({
+          protocol: 'NOUSGENT-ENLIST-MANIFEST-v1.1',
           version: APP_VERSION,
           scriptUrl: `${CANONICAL_ORIGIN}/enlist.sh`,
           sha256Hex: `0x${enlistSha256}`,
+          signingPreimage: manifestPreimage,
+          pqcSignature: Object.freeze({
+            scheme: 'DBRAIN-SLH-DSA-STATELESS-v1.6',
+            slhDsaRootHex: slhSigner.slhDsaRootHex,
+            receipt: slhReceipt
+          }),
           verificationCommand:
             `curl -fsSL ${CANONICAL_ORIGIN}/enlist.sh -o /tmp/enlist.sh && echo "${enlistSha256}  /tmp/enlist.sh" | shasum -a 256 -c - && sh /tmp/enlist.sh`
-        },
-        pathname,
-        activePlane
-      );
+        });
+      }
+      sendJson(res, 200, cachedSignedEnlistManifest, pathname, activePlane);
       return;
     }
 
@@ -1499,7 +1498,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/nodes/enlist' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16384);
       const enlisted = engine.enlistRig(body);
       if (enlisted.ok === false) {
         sendJson(res, 401, enlisted, pathname, activePlane);
@@ -1534,7 +1533,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/dao/proposals' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16384);
       const out = engine.createDaoProposal(body);
       if (out.ok) {
         await peerReplicator.broadcastLocalMutation({ reason: 'dao_proposal' });
@@ -1552,7 +1551,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/dao/vote' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16384);
       const out = engine.castDaoVote(body);
       if (out.ok) {
         await peerReplicator.broadcastLocalMutation({ reason: 'dao_vote' });
@@ -1766,7 +1765,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     async function evaluateAndQuoteTeachRequest() {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 131072);
       const liveEco = await liveClient.getLiveSnapshot();
       const evalOut = engine.evaluateTeachSubmission(body, liveEco.dbrain.liveCapsulesTotal || 100);
       if (!evalOut.ok) {
@@ -1868,7 +1867,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/missions/clear-sign/options' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16384);
       const rpHost = new URL(CANONICAL_ORIGIN).hostname;
       const publicKey = engine.issueClearSignWebAuthnChallenge({
         missionId: body && body.missionId,
@@ -1880,7 +1879,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/missions/clear-sign' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 16384);
       const out = engine.submitClearSignVote({
         ...body,
         expectedOrigin: CANONICAL_ORIGIN
@@ -2105,18 +2104,27 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/nousgent/alerts/webhook' && req.method === 'POST') {
-      const rawBody = await readRawBody(req);
-      const webhookSecret = String(process.env.NOUSGENT_ALERT_WEBHOOK_SECRET || '').trim();
+      const webhookSecret = String(
+        process.env.NOUSGENT_ALERT_WEBHOOK_SECRET ||
+          resolveStrictSubkeyHex(process.env.NOUSGENT_RING0_VAULT_KEY, 'alert-webhook') ||
+          ''
+      ).trim();
       const gotHmac = String(req.headers['x-alertmanager-signature'] || '').trim().replace(/^sha256=/i, '');
+      if ((webhookSecret || gotHmac) && (!webhookSecret || !/^[0-9a-fA-F]{64}$/.test(gotHmac))) {
+        req.resume();
+        sendJson(
+          res,
+          401,
+          { ok: false, code: 'UNAUTHORIZED_ALERT_WEBHOOK', error: 'Invalid or missing X-Alertmanager-Signature HMAC.' },
+          pathname,
+          activePlane
+        );
+        return;
+      }
+      const rawBody = await readRawBody(req, 16384);
       if (webhookSecret || gotHmac) {
-        const expectedHmac = webhookSecret
-          ? crypto.createHmac('sha256', webhookSecret).update(rawBody, 'utf8').digest('hex')
-          : '';
-        if (
-          !expectedHmac ||
-          !/^[0-9a-fA-F]{64}$/.test(gotHmac) ||
-          !crypto.timingSafeEqual(Buffer.from(expectedHmac, 'hex'), Buffer.from(gotHmac.toLowerCase(), 'hex'))
-        ) {
+        const expectedHmac = crypto.createHmac('sha256', webhookSecret).update(rawBody, 'utf8').digest('hex');
+        if (!crypto.timingSafeEqual(Buffer.from(expectedHmac, 'hex'), Buffer.from(gotHmac.toLowerCase(), 'hex'))) {
           sendJson(
             res,
             401,
@@ -2305,9 +2313,10 @@ const server = http.createServer(async (req, res) => {
       ? path.join(DIST_DIR, 'index.html')
       : path.join(__dirname, 'index.html');
     const rawHtml = fs.readFileSync(indexCandidate, 'utf8');
-    const renderedHtml = renderHtmlWithSeo(rawHtml, pathname, activePlane);
+    const cspNonce = crypto.randomBytes(16).toString('base64');
+    const renderedHtml = renderHtmlWithSeo(rawHtml, pathname, activePlane, { cspNonce });
     const htmlBuf = Buffer.from(renderedHtml, 'utf8');
-    setSecurityHeaders(res, pathname, activePlane);
+    setSecurityHeaders(res, pathname, activePlane, { cspNonce });
     res.writeHead(200, {
       'Content-Type': 'text/html; charset=utf-8',
       'Content-Length': String(htmlBuf.length),

@@ -12,9 +12,9 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.9.0');
-  assert.equal(subs.dthalamus, '1.13.0');
-  assert.equal(subs.dbrain, '3.27.0');
+  assert.equal(subs.dolfactory, '1.10.0');
+  assert.equal(subs.dthalamus, '1.14.0');
+  assert.equal(subs.dbrain, '3.28.0');
   assert.equal(subs.cbrain, '3.26.3');
 
   // Default BARI starts with zero synthetic/fake counts
@@ -2860,6 +2860,14 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
       signerCallsign: 'TRUSTEE-WAL-1'
     });
     const waSigB = dbrainCrypto.signEd25519Message(cerPre, '0x' + '73'.repeat(32));
+
+    // Issue a second challenge at seq=0 BEFORE submitting waChal so we can verify STALE_CEREMONY_SEQUENCE_MISMATCH after seq increments!
+    const staleChalAtZero = authStore.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'TRUSTEE-WAL-1',
+      rpId: 'nousgent.ai'
+    });
+
     const waVoteOut = authStore.submitClearSignVote({
       missionId: 'NGT-ORDER-01',
       keyAArmed: true,
@@ -2875,7 +2883,72 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     });
     assert.equal(waVoteOut.ok, true);
 
+    // Submitting staleChalAtZero now that quorum_signatures == 1 fails with STALE_CEREMONY_SEQUENCE_MISMATCH!
+    const staleClientBytes = Buffer.from(
+      JSON.stringify({ type: 'webauthn.get', challenge: staleChalAtZero.challenge, origin: 'https://nousgent.ai' })
+    );
+    assert.equal(
+      authStore.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-wal-1',
+          authenticatorDataB64Url: waAuthBuf.toString('base64url'),
+          clientDataJsonB64Url: staleClientBytes.toString('base64url'),
+          signatureHex: waSigA.signatureHex
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'TRUSTEE-WAL-1' }
+      ).code,
+      'STALE_CEREMONY_SEQUENCE_MISMATCH'
+    );
+    // Also exercise verifyWebAuthnClearSignAssertion when mission does not exist (liveMissionRow ? ... : 0)
+    const ghostChal = authStore.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-GHOST-99',
+      signerCallsign: 'TRUSTEE-WAL-1',
+      rpId: 'nousgent.ai'
+    });
+    const ghostClientBytes = Buffer.from(
+      JSON.stringify({ type: 'webauthn.get', challenge: ghostChal.challenge, origin: 'https://nousgent.ai' })
+    );
+    assert.equal(
+      authStore.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-wal-1',
+          authenticatorDataB64Url: Buffer.alloc(10, 0).toString('base64url'),
+          clientDataJsonB64Url: ghostClientBytes.toString('base64url'),
+          signatureHex: '0x00'
+        },
+        { expectedMissionId: 'NGT-GHOST-99', expectedCallsign: 'TRUSTEE-WAL-1' }
+      ).code,
+      'INVALID_WEBAUTHN_AUTH_DATA'
+    );
+    // Corrupt AAD/ciphertext inside webauthn_challenges -> openWalText catch returns null
+    const badTagChal = authStore.issueClearSignWebAuthnChallenge({
+      missionId: 'NGT-ORDER-01',
+      signerCallsign: 'TRUSTEE-WAL-1',
+      rpId: 'nousgent.ai'
+    });
+    const { DatabaseSync } = require('node:sqlite');
+    const rawSql = new DatabaseSync(authStore.dbPath);
+    rawSql
+      .prepare('UPDATE webauthn_challenges SET expires_at_ms = expires_at_ms + 1 WHERE challenge = ?')
+      .run(badTagChal.challenge);
+    rawSql.close();
+    assert.equal(
+      authStore.verifyWebAuthnClearSignAssertion(
+        {
+          credentialId: 'cred-wal-1',
+          authenticatorDataB64Url: waAuthBuf.toString('base64url'),
+          clientDataJsonB64Url: Buffer.from(
+            JSON.stringify({ type: 'webauthn.get', challenge: badTagChal.challenge, origin: 'https://nousgent.ai' })
+          ).toString('base64url'),
+          signatureHex: waSigA.signatureHex
+        },
+        { expectedMissionId: 'NGT-ORDER-01', expectedCallsign: 'TRUSTEE-WAL-1' }
+      ).code,
+      'INVALID_WEBAUTHN_CHALLENGE_OR_ORIGIN'
+    );
+
     const snap = authStore.exportReplicaSnapshot();
+    const parsedWa = JSON.parse(snap.attestations[0].keyAWebauthnJson);
     const replicaPeer = nousgent.createMorphicMeshStore({
       strictCryptoQuorum: true,
       daoCouncilSigners: [
@@ -2887,12 +2960,22 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
         }
       ]
     });
-    // Corrupt JSON & missing Key-A signature rows rejected in mergeReplicaSnapshot
+    // Corrupt JSON, missing Key-A, wrong rpId/proposalPh/serverNonce fallbacks rejected in mergeReplicaSnapshot
     const corruptSnap = {
       ...snap,
       attestations: [
         { ...snap.attestations[0], attestationHash: '0xcorruptjson', keyAWebauthnJson: '{not-json' },
-        { ...snap.attestations[0], attestationHash: '0xemptykeya', keyAWebauthnJson: '', keyASignatureHex: '' }
+        { ...snap.attestations[0], attestationHash: '0xemptykeya', keyAWebauthnJson: '', keyASignatureHex: '' },
+        {
+          ...snap.attestations[0],
+          attestationHash: '0xfbmeta',
+          keyAWebauthnJson: JSON.stringify({
+            ...parsedWa,
+            rpId: undefined,
+            proposalPuzzleHash: undefined,
+            serverNonceHex: undefined
+          })
+        }
       ]
     };
     replicaPeer.mergeReplicaSnapshot(corruptSnap);
@@ -2904,6 +2987,131 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
 
     replicaPeer.close();
     authStore.close();
+
+    // Count-Min Sketch fixed-memory (512 KiB) eviction-free rate limiter, not.bot IMT Merkle + issuer verification, & Teach authorDid auth
+    const cmsDefault = nousgent.createCountMinRateLimiter();
+    assert.equal(cmsDefault.staticBytes, 524288);
+    assert.equal(cmsDefault.consume('post', '203.0.113.5', 2).limited, false);
+    const cms = nousgent.createCountMinRateLimiter({
+      windowMs: 5000,
+      secretSalt: Buffer.from('0123456789abcdef0123456789abcdef', 'hex')
+    });
+    assert.equal(cms.consume('api', '2001:db8:abcd:1234::1', 2, 10000).limited, false);
+    assert.equal(cms.consume('api', '2001:db8:abcd:1234::ffff', 2, 10050).limited, false);
+    assert.equal(cms.consume('api', '2001:db8:abcd:1234::9999', 2, 10100).limited, true);
+    // Next window epoch resets sketch cleanly
+    assert.equal(cms.consume('api', '2001:db8:abcd:1234::1', 2, 16000).count, 1);
+
+    // Cryptographic not.bot Depth-32 style IMT Merkle inclusion + Ed25519 issuer verification
+    const issuerSeed = '0x' + '81'.repeat(32);
+    const issuerKp = dbrainCrypto.deriveEd25519Keypair(issuerSeed);
+    const nullifierHex = '11'.repeat(32);
+    const sibLeft = '22'.repeat(32);
+    const sibRight = '33'.repeat(32);
+    const leafHash = nodeCrypto.createHash('sha256').update(`dao-imt:leaf:v1:${nullifierHex}`, 'utf8').digest('hex');
+    const lvl1 = nodeCrypto.createHash('sha256').update(`dao-imt:node:v1:${sibLeft}:${leafHash}`, 'utf8').digest('hex');
+    const imtRootHex = nodeCrypto.createHash('sha256').update(`dao-imt:node:v1:${lvl1}:${sibRight}`, 'utf8').digest('hex');
+    const notBotPre = nousgent.buildNotBotAttestationPreimage({
+      did: citizenDid,
+      nullifierHex,
+      imtRootHex
+    });
+    const issuerSig = dbrainCrypto.signEd25519Message(notBotPre, issuerSeed);
+    const validNotBotProof = {
+      nullifierHex: `0x${nullifierHex}`,
+      imtRootHex: `0x${imtRootHex}`,
+      siblings: [
+        { position: 'left', hashHex: `0x${sibLeft}` },
+        { position: 'right', hashHex: `0x${sibRight}` }
+      ],
+      issuerPubkeyHex: issuerKp.publicKeyHex,
+      issuerSignatureHex: issuerSig.signatureHex
+    };
+    assert.equal(nousgent.verifyNotBotHumanityProof(null, citizenDid), false);
+    assert.equal(nousgent.verifyNotBotHumanityProof({ nullifierHex: '00'.repeat(32) }, citizenDid), false);
+    assert.equal(
+      nousgent.verifyNotBotHumanityProof({ ...validNotBotProof, siblings: [null] }, citizenDid),
+      false
+    );
+    assert.equal(
+      nousgent.verifyNotBotHumanityProof({ ...validNotBotProof, siblings: [{ position: 'left', hashHex: 'bad' }] }, citizenDid),
+      false
+    );
+    assert.equal(
+      nousgent.verifyNotBotHumanityProof({ ...validNotBotProof, imtRootHex: '44'.repeat(32) }, citizenDid),
+      false
+    );
+    assert.equal(nousgent.verifyNotBotHumanityProof(validNotBotProof, citizenDid), true);
+    // Also exercise structured notBotProof on an engine without pre-pinned notBotIssuerPubkeyHex
+    const dynNotBotEngine = nousgent.createNousgentEngine({
+      requireDidMutationAuth: true,
+      trustedPeerPubkeys: [{ did: citizenDid, publicKeyHex: citizenKp.publicKeyHex }]
+    });
+    assert.equal(
+      dynNotBotEngine.enlistRig({
+        stateCode: 'IL',
+        did: citizenDid,
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: enlistSig.signatureHex,
+        notBotProof: validNotBotProof
+      }).stateCode,
+      'IL'
+    );
+    dynNotBotEngine.close();
+
+    const strictTeachEngine = nousgent.createNousgentEngine({
+      requireDidMutationAuth: true,
+      notBotIssuerPubkeyHex: issuerKp.publicKeyHex,
+      expectedImtRootHex: `0x${imtRootHex}`,
+      trustedPeerPubkeys: [{ did: citizenDid, publicKeyHex: citizenKp.publicKeyHex }]
+    });
+    assert.equal(
+      strictTeachEngine.enlistRig({
+        stateCode: 'IL',
+        did: citizenDid,
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: enlistSig.signatureHex,
+        notBotProof: { ...validNotBotProof, imtRootHex: '44'.repeat(32) }
+      }).code,
+      'MISSING_NOTBOT_IMT_PROOF'
+    );
+    assert.equal(
+      strictTeachEngine.enlistRig({
+        stateCode: 'IL',
+        did: citizenDid,
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: enlistSig.signatureHex,
+        notBotProof: validNotBotProof
+      }).stateCode,
+      'IL'
+    );
+
+    // evaluateTeachSubmission enforces CHIP-0002 authorDid ownership under requireDidMutationAuth
+    assert.equal(
+      strictTeachEngine.evaluateTeachSubmission({
+        title: 'Strict Author Attribution Test',
+        content: 'Verified procedural fix for deterministic CLVM currying invariants.',
+        authorDid: citizenDid
+      }).statusCode,
+      401
+    );
+    const teachDidPre = nousgent.buildDidMutationSigningPreimage({
+      action: 'TEACH_SUBMIT',
+      did: citizenDid,
+      resourceKey: 'Strict Author Attribution Test'
+    });
+    const teachDidSig = dbrainCrypto.signEd25519Message(teachDidPre, '0x' + '71'.repeat(32));
+    assert.equal(
+      strictTeachEngine.evaluateTeachSubmission({
+        title: 'Strict Author Attribution Test',
+        content: 'Verified procedural fix for deterministic CLVM currying invariants.',
+        authorDid: citizenDid,
+        didPublicKeyHex: citizenKp.publicKeyHex,
+        didSignatureHex: teachDidSig.signatureHex
+      }).ok,
+      true
+    );
+    strictTeachEngine.close();
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
