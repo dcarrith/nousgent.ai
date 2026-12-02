@@ -1,6 +1,6 @@
 {
   "uid": "dbrain-cortex-soc-v2",
-  "title": "03 // dbrain.to & cbrain.to — 5-Lobe Chia Merkle Cortex, PQC/GDPR Security, Sleep ES & 4D Connectome",
+  "title": "03 // dbrain.to & cbrain.to \u2014 5-Lobe Chia Merkle Cortex, PQC/GDPR Security, Sleep ES & 4D Connectome",
   "description": "Dedicated cortical memory, Chia DataLayer CHIP-0035 consensus, WOTS+ post-quantum & GDPR DEK shredding, Morphic gossip, continual learning, and cbrain.to 4D connectome telemetry.",
   "tags": [
     "dbrain-five-organ-soc",
@@ -9,7 +9,8 @@
     "chia",
     "pqc",
     "gdpr",
-    "ess1"
+    "ess1",
+    "cerebreal-ecosystem"
   ],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -39,7 +40,7 @@
     {
       "id": 1,
       "type": "row",
-      "title": "Row 1 — 5-Lobe Chia DataLayer Cortex, Consensus Sync & Glymphatic Homeostasis",
+      "title": "Row 1 \u2014 5-Lobe Chia DataLayer Cortex, Consensus Sync & Glymphatic Homeostasis",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -71,7 +72,8 @@
           },
           "expr": "sum(up{job=~\"dbrain.*\"})",
           "legendFormat": "dbrain-web",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -80,7 +82,8 @@
           },
           "expr": "sum(up{job=~\"cbrain.*\"})",
           "legendFormat": "cbrain-web",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -114,7 +117,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 3,
@@ -139,7 +143,8 @@
           },
           "expr": "max(dbrain_active_stores{job=~\"dbrain.*\"})",
           "legendFormat": "Managed Stores",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -148,7 +153,8 @@
           },
           "expr": "max(nousgent_morphic_field_brains_active)",
           "legendFormat": "Sovereign Brains",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -182,7 +188,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 4,
@@ -207,7 +214,8 @@
           },
           "expr": "max(dbrain_store_capsules{job=~\"dbrain.*\"})",
           "legendFormat": "Capsules",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -216,7 +224,8 @@
           },
           "expr": "max(nousgent_dbrain_primary_generation)",
           "legendFormat": "Primary Gen #",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -250,7 +259,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 5,
@@ -275,7 +285,8 @@
           },
           "expr": "max(dbrain_l1_sync_cursor_height{job=~\"dbrain.*\"})",
           "legendFormat": "L1 Block",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -284,7 +295,8 @@
           },
           "expr": "max(dbrain_l1_discovered_stores_total{job=~\"dbrain.*\"})",
           "legendFormat": "CHIP-0035 Singletons",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -318,7 +330,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 6,
@@ -343,7 +356,8 @@
           },
           "expr": "max(dbrain_collective_health_score{job=~\"dbrain.*\"})",
           "legendFormat": "Health",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -386,7 +400,8 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 7,
@@ -411,7 +426,8 @@
           },
           "expr": "max(nousgent_chia_netspace_bytes)",
           "legendFormat": "Netspace",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -445,12 +461,13 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 8,
       "type": "row",
-      "title": "Row 2 — Sub-Millisecond Hybrid Recall, Multi-Tier Cache & cbrain.to 4D wasm32 Connectome",
+      "title": "Row 2 \u2014 Sub-Millisecond Hybrid Recall, Multi-Tier Cache & cbrain.to 4D wasm32 Connectome",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -480,27 +497,30 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "histogram_quantile(0.50, sum by (le) (rate(dbrain_recall_latency_seconds_bucket{job=~\"dbrain.*\"}[5m])))",
+          "expr": "((histogram_quantile(0.50, sum by (le) (rate(dbrain_recall_latency_seconds_bucket{job=~\"dbrain.*\"}[$__rate_interval])))) >= 0) or vector(0)",
           "legendFormat": "Recall p50",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(dbrain_recall_latency_seconds_bucket{job=~\"dbrain.*\"}[5m])))",
+          "expr": "((histogram_quantile(0.95, sum by (le) (rate(dbrain_recall_latency_seconds_bucket{job=~\"dbrain.*\"}[$__rate_interval])))) >= 0) or vector(0)",
           "legendFormat": "Recall p95",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(dbrain_recall_latency_seconds_bucket{job=~\"dbrain.*\"}[5m])))",
+          "expr": "((histogram_quantile(0.99, sum by (le) (rate(dbrain_recall_latency_seconds_bucket{job=~\"dbrain.*\"}[$__rate_interval])))) >= 0) or vector(0)",
           "legendFormat": "Recall p99",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -528,7 +548,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -547,7 +568,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 10,
@@ -572,7 +594,8 @@
           },
           "expr": "100 * sum(dbrain_node_cache_requests_total{job=~\"dbrain.*\",result=\"hit\"}) / clamp_min(sum(dbrain_node_cache_requests_total{job=~\"dbrain.*\"}), 1)",
           "legendFormat": "dbrain Hit %",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -611,7 +634,8 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 11,
@@ -636,7 +660,8 @@
           },
           "expr": "100 * sum(cbrain_cache_hits_total{job=~\"cbrain.*\"}) / clamp_min(sum(cbrain_cache_hits_total{job=~\"cbrain.*\"}) + sum(cbrain_cache_misses_total{job=~\"cbrain.*\"}), 1)",
           "legendFormat": "cbrain Hit %",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -675,7 +700,8 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 12,
@@ -700,7 +726,8 @@
           },
           "expr": "max(cbrain_wasm_spatial_bytes{job=~\"cbrain.*\"})",
           "legendFormat": "wasm32 Bytes",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -709,7 +736,8 @@
           },
           "expr": "max(nousgent_cbrain_coherence_pct)",
           "legendFormat": "Coherence %",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -743,12 +771,13 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 13,
       "type": "row",
-      "title": "Row 3 — Post-Quantum WOTS+-SHA256 + Ed25519, DID Custody & GDPR Art. 17 Crypto-Shredding",
+      "title": "Row 3 \u2014 Post-Quantum WOTS+-SHA256 + Ed25519, DID Custody & GDPR Art. 17 Crypto-Shredding",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -780,7 +809,8 @@
           },
           "expr": "max(dbrain_dek_unshredded_tombstone_anomalies{job=~\"dbrain.*\"} + dbrain_tombstone_unredacted_anomalies{job=~\"dbrain.*\"})",
           "legendFormat": "Anomalies",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -818,7 +848,8 @@
         "colorMode": "background_solid",
         "graphMode": "none",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 15,
@@ -843,7 +874,8 @@
           },
           "expr": "min(dbrain_sqlite_secure_delete_enabled{job=~\"dbrain.*\"})",
           "legendFormat": "secure_delete",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -898,7 +930,8 @@
         "colorMode": "background_solid",
         "graphMode": "none",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 16,
@@ -923,7 +956,8 @@
           },
           "expr": "max(dbrain_active_wrapped_deks{job=~\"dbrain.*\"})",
           "legendFormat": "Wrapped DEKs",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -932,7 +966,8 @@
           },
           "expr": "max(dbrain_kek_rotation_epoch{job=~\"dbrain.*\"})",
           "legendFormat": "KEK Epoch",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -941,7 +976,8 @@
           },
           "expr": "max(dbrain_gdpr_tombstones_total{job=~\"dbrain.*\"})",
           "legendFormat": "GDPR Tombstones",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -975,7 +1011,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 17,
@@ -1000,7 +1037,8 @@
           },
           "expr": "sum(dbrain_wots_ots_key_reuse_violations_total{job=~\"dbrain.*\"})",
           "legendFormat": "WOTS+ OTS Reuse",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1008,8 +1046,9 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (gate) (dbrain_capsule_pqc_verify_failures_total{job=~\"dbrain.*\"})",
-          "legendFormat": "PQC Fail · {{gate}}",
-          "refId": "B"
+          "legendFormat": "PQC Fail \u00b7 {{gate}}",
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1037,7 +1076,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -1056,7 +1096,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 18,
@@ -1080,8 +1121,9 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "max by (state) (dbrain_registered_dids{job=~\"dbrain.*\"})",
-          "legendFormat": "DID · {{state}}",
-          "refId": "A"
+          "legendFormat": "DID \u00b7 {{state}}",
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1090,7 +1132,8 @@
           },
           "expr": "sum(dbrain_custody_downgrade_blocks_total{job=~\"dbrain.*\"})",
           "legendFormat": "Downgrade Blocks",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1099,7 +1142,8 @@
           },
           "expr": "sum(dthalamus_anti_surveillance_blocks_total{job=~\"cbrain.*\"})",
           "legendFormat": "cbrain Split-View Blocks",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1108,7 +1152,8 @@
           },
           "expr": "sum(dolfactory_vno_chaff_discarded_total{job=~\"cbrain.*\"})",
           "legendFormat": "cbrain 4 KiB Chaff Drops",
-          "refId": "D"
+          "refId": "D",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1145,12 +1190,13 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 19,
       "type": "row",
-      "title": "Row 4 — Gate-0 Write Hygiene, P2P Morphic Gossip, UTXO Sequencer & Continual Learning",
+      "title": "Row 4 \u2014 Gate-0 Write Hygiene, P2P Morphic Gossip, UTXO Sequencer & Continual Learning",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1181,8 +1227,9 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (reason) (dbrain_gate0_write_rejections_total{job=~\"dbrain.*\"})",
-          "legendFormat": "Gate-0 · {{reason}}",
-          "refId": "A"
+          "legendFormat": "Gate-0 \u00b7 {{reason}}",
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1190,8 +1237,9 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (reason) (dbrain_http_write_blocks_total{job=~\"dbrain.*\"})",
-          "legendFormat": "HTTP · {{reason}}",
-          "refId": "B"
+          "legendFormat": "HTTP \u00b7 {{reason}}",
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1232,7 +1280,8 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 21,
@@ -1257,7 +1306,8 @@
           },
           "expr": "sum by (outcome) (increase(dbrain_gossip_envelopes_total{job=~\"dbrain.*\"}[10m]))",
           "legendFormat": "{{outcome}}",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1265,8 +1315,9 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (reason) (increase(dbrain_gossip_rejections_total{job=~\"dbrain.*\"}[10m]))",
-          "legendFormat": "Reject · {{reason}}",
-          "refId": "B"
+          "legendFormat": "Reject \u00b7 {{reason}}",
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1275,7 +1326,8 @@
           },
           "expr": "max(dbrain_peer_merkle_divergence_stores{job=~\"dbrain.*\"})",
           "legendFormat": "Divergent Stores",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1303,7 +1355,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -1322,7 +1375,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 22,
@@ -1347,7 +1401,8 @@
           },
           "expr": "max(dbrain_utxo_sequencer_pending_ops{job=~\"dbrain.*\"})",
           "legendFormat": "Pending Ops",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1356,7 +1411,8 @@
           },
           "expr": "max(dbrain_utxo_sequencer_oldest_pending_seconds{job=~\"dbrain.*\"})",
           "legendFormat": "Oldest Age (s)",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1384,7 +1440,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -1403,7 +1460,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 23,
@@ -1428,7 +1486,8 @@
           },
           "expr": "max(dbrain_kc_active_synapses{job=~\"dbrain.*\"})",
           "legendFormat": "2,048-KC Active Synapses",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1437,7 +1496,8 @@
           },
           "expr": "max(dbrain_spo_path_postings{job=~\"dbrain.*\"})",
           "legendFormat": "Epistemic SPO Postings",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1446,7 +1506,8 @@
           },
           "expr": "max(dbrain_plasticity_labile_capsules{job=~\"dbrain.*\"})",
           "legendFormat": "Labile Capsules",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1455,7 +1516,8 @@
           },
           "expr": "max(dbrain_es_active_policies{job=~\"dbrain.*\"})",
           "legendFormat": "12D ES Policies",
-          "refId": "D"
+          "refId": "D",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1464,7 +1526,8 @@
           },
           "expr": "sum(dbrain_es_seed_pulses_applied_total{job=~\"dbrain.*\"})",
           "legendFormat": "89B ESS1 Applied",
-          "refId": "E"
+          "refId": "E",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1473,7 +1536,8 @@
           },
           "expr": "sum(dbrain_surrogate_episodes_synthesized_total{job=~\"dbrain.*\"})",
           "legendFormat": "Surrogate Episodes",
-          "refId": "F"
+          "refId": "F",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1482,7 +1546,8 @@
           },
           "expr": "sum(dbrain_mcp_skill_reads_total{job=~\"dbrain.*\"})",
           "legendFormat": "SEP-2640 Skill Reads",
-          "refId": "G"
+          "refId": "G",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1519,7 +1584,8 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     }
   ]
 }

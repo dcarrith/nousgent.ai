@@ -1,6 +1,6 @@
 {
   "uid": "nousgent-cleanroom-soc-v1",
-  "title": "05 // nousgent.ai & ia.nousgent.ai — Flagship Bounded DRSI Mission Control, 5-Organ Bus & M2M Swarm SOC",
+  "title": "05 // nousgent.ai & ia.nousgent.ai \u2014 Flagship Bounded DRSI Mission Control, 5-Organ Bus & M2M Swarm SOC",
   "description": "Flagship Bounded DRSI Mission Control & M2M Swarm telemetry uniting BARI 5-axis readiness, 5-organ bus latencies, dual-host RPS, Pod Bay red-team defense, SEP-2640 skill firewall, and Two-Key CHIP-0043 governance.",
   "tags": [
     "dbrain-five-organ-soc",
@@ -8,7 +8,8 @@
     "ia.nousgent.ai",
     "bounded-drsi",
     "bari",
-    "chip-0043"
+    "chip-0043",
+    "cerebreal-ecosystem"
   ],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -38,7 +39,7 @@
     {
       "id": 1,
       "type": "row",
-      "title": "Row 1 — Bounded ASI Readiness Index (BARI) & 5-Organ Orthogonal Bus Health",
+      "title": "Row 1 \u2014 Bounded ASI Readiness Index (BARI) & 5-Organ Orthogonal Bus Health",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -68,9 +69,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_bari_score_pct)",
+          "expr": "max(nousgent_bari_score_pct{job=~\"nousgent.*\"})",
           "legendFormat": "BARI %",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -113,7 +115,8 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 3,
@@ -136,9 +139,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max by (axis) (nousgent_bari_axis_pct)",
+          "expr": "max by (axis) (nousgent_bari_axis_pct{job=~\"nousgent.*\"})",
           "legendFormat": "{{axis}}",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -178,7 +182,8 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 4,
@@ -201,27 +206,30 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_catastrophic_forgetting_pct)",
+          "expr": "max(nousgent_catastrophic_forgetting_pct{job=~\"nousgent.*\"})",
           "legendFormat": "Forgetting %",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_swarm_consensus_pct)",
+          "expr": "max(nousgent_swarm_consensus_pct{job=~\"nousgent.*\"})",
           "legendFormat": "Swarm Consensus %",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_upstream_organs_reachable)",
+          "expr": "max(nousgent_upstream_organs_reachable{job=~\"nousgent.*\"})",
           "legendFormat": "Organs Live / 5",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -255,7 +263,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 5,
@@ -278,9 +287,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max by (organ) (nousgent_organ_up)",
+          "expr": "max by (organ) (nousgent_organ_up{job=~\"nousgent.*\"})",
           "legendFormat": "{{organ}}",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -289,7 +299,8 @@
           },
           "expr": "min by (job) (up{job=~\"nousgent-web|dolfactory-pods-headless|dthalamus-pods-headless|dbrain-cluster-headless|cbrain-web|liquidish-pods-headless\"})",
           "legendFormat": "scrape:{{job}}",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -345,12 +356,13 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 6,
       "type": "row",
-      "title": "Row 2 — Dual-Host Plane Isolation (nousgent.ai Human UI vs ia.nousgent.ai M2M) & Organ Latencies",
+      "title": "Row 2 \u2014 Dual-Host Plane Isolation (nousgent.ai Human UI vs ia.nousgent.ai M2M) & Organ Latencies",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -380,18 +392,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(rate(nousgent_http_requests_total{plane=\"human_ui\"}[1m]))",
+          "expr": "sum(rate(nousgent_http_requests_total{job=~\"nousgent.*\",plane=\"human_ui\"}[$__rate_interval]))",
           "legendFormat": "nousgent.ai (human_ui)",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(rate(nousgent_http_requests_total{plane=\"m2m_ia\"}[1m]))",
+          "expr": "sum(rate(nousgent_http_requests_total{job=~\"nousgent.*\",plane=\"m2m_ia\"}[$__rate_interval]))",
           "legendFormat": "ia.nousgent.ai (m2m_ia)",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -419,7 +433,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -438,7 +453,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 8,
@@ -461,9 +477,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum by (host, plane) (nousgent_http_requests_total)",
+          "expr": "sum by (host, plane) (nousgent_http_requests_total{job=~\"nousgent.*\"})",
           "legendFormat": "{{host}} ({{plane}})",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -508,7 +525,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 9,
@@ -531,9 +549,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "avg by (organ) (nousgent_organ_latency_ms)",
+          "expr": "avg by (organ) (nousgent_organ_latency_ms{job=~\"nousgent.*\"})",
           "legendFormat": "{{organ}}",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -562,7 +581,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -581,12 +601,13 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 10,
       "type": "row",
-      "title": "Row 3 — 50-State Civic Morphic Mesh, Cortex Sync & Green American PoST Dividend",
+      "title": "Row 3 \u2014 50-State Civic Morphic Mesh, Cortex Sync & Green American PoST Dividend",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -616,18 +637,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_enlisted_nodes_total)",
+          "expr": "max(nousgent_enlisted_nodes_total{job=~\"nousgent.*\"})",
           "legendFormat": "Enlisted Rigs",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_active_states_count)",
+          "expr": "max(nousgent_active_states_count{job=~\"nousgent.*\"})",
           "legendFormat": "US States Active",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -661,7 +684,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 12,
@@ -684,9 +708,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_enlisted_storage_pb)",
+          "expr": "max(nousgent_enlisted_storage_pb{job=~\"nousgent.*\"})",
           "legendFormat": "PB Bonded",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -721,7 +746,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 13,
@@ -744,18 +770,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_morphic_field_brains_active)",
+          "expr": "max(nousgent_morphic_field_brains_active{job=~\"nousgent.*\"})",
           "legendFormat": "Morphic Brains",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_dbrain_live_capsules_total)",
+          "expr": "max(nousgent_dbrain_live_capsules_total{job=~\"nousgent.*\"})",
           "legendFormat": "Live Capsules",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -789,7 +817,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 14,
@@ -812,18 +841,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_dbrain_primary_generation)",
+          "expr": "max(nousgent_dbrain_primary_generation{job=~\"nousgent.*\"})",
           "legendFormat": "Live Gen #",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_frozen_serve_generation)",
+          "expr": "max(nousgent_frozen_serve_generation{job=~\"nousgent.*\"})",
           "legendFormat": "FROZEN_SERVE #",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -857,7 +888,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 15,
@@ -880,18 +912,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_megawatts_saved)",
+          "expr": "max(nousgent_megawatts_saved{job=~\"nousgent.*\"})",
           "legendFormat": "MW Saved",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_water_gallons_saved)",
+          "expr": "max(nousgent_water_gallons_saved{job=~\"nousgent.*\"})",
           "legendFormat": "Gal H2O Saved",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -925,7 +959,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 16,
@@ -948,18 +983,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_active_evolutions_streams)",
+          "expr": "sum(nousgent_active_evolutions_streams{job=~\"nousgent.*\"})",
           "legendFormat": "NDJSON Streams",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_halo_configured)",
+          "expr": "max(nousgent_halo_configured{job=~\"nousgent.*\"})",
           "legendFormat": "Halo Configured",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -993,12 +1030,13 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 17,
       "type": "row",
-      "title": "Row 4 — Pod Bay Red-Team Defense, SEP-2640 Skill Firewall, Bounded DRSI & Two-Key DAO Governance",
+      "title": "Row 4 \u2014 Pod Bay Red-Team Defense, SEP-2640 Skill Firewall, Bounded DRSI & Two-Key DAO Governance",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1028,9 +1066,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_redteam_deflections_total)",
+          "expr": "sum(nousgent_redteam_deflections_total{job=~\"nousgent.*\"})",
           "legendFormat": "Pod Bay Deflections",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1039,7 +1078,8 @@
           },
           "expr": "sum(dthalamus_anti_surveillance_blocks_total{service=\"nousgent.ai\"})",
           "legendFormat": "Anti-Surveillance Blocks",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1048,43 +1088,48 @@
           },
           "expr": "sum(dolfactory_vno_chaff_discarded_total{service=\"nousgent.ai\"})",
           "legendFormat": "VNO 4 KiB Chaff Drops",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_subharness_denials_total)",
+          "expr": "sum(nousgent_subharness_denials_total{job=~\"nousgent.*\"})",
           "legendFormat": "Sub-Harness Denials",
-          "refId": "D"
+          "refId": "D",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"verified\"})",
+          "expr": "sum(nousgent_mcp_skill_reads_total{job=~\"nousgent.*\",outcome=\"verified\"})",
           "legendFormat": "SEP-2640 Verified Reads",
-          "refId": "E"
+          "refId": "E",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"blocked\"})",
+          "expr": "sum(nousgent_mcp_skill_reads_total{job=~\"nousgent.*\",outcome=\"blocked\"})",
           "legendFormat": "SEP-2640 Trojan Blocked",
-          "refId": "F"
+          "refId": "F",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_rate_limited_blocks_total)",
+          "expr": "sum(nousgent_rate_limited_blocks_total{job=~\"nousgent.*\"})",
           "legendFormat": "HTTP 429 Rate-Limited",
-          "refId": "G"
+          "refId": "G",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1112,7 +1157,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -1131,7 +1177,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 19,
@@ -1154,27 +1201,30 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max by (status) (nousgent_missions_total)",
+          "expr": "max by (status) (nousgent_missions_total{job=~\"nousgent.*\"})",
           "legendFormat": "{{status}}",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_dao_votes_total)",
+          "expr": "sum(nousgent_dao_votes_total{job=~\"nousgent.*\"})",
           "legendFormat": "Mode-2 DAO Votes",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_clear_sign_signatures_total)",
+          "expr": "sum(nousgent_clear_sign_signatures_total{job=~\"nousgent.*\"})",
           "legendFormat": "Two-Key Signatures",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1211,7 +1261,8 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 20,
@@ -1234,45 +1285,50 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_blind_spot_quests_total)",
+          "expr": "max(nousgent_blind_spot_quests_total{job=~\"nousgent.*\"})",
           "legendFormat": "Open Blind-Spot Quests",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_ontology_coverage_checks_total)",
+          "expr": "sum(nousgent_ontology_coverage_checks_total{job=~\"nousgent.*\"})",
           "legendFormat": "Ontology Coverage Checks",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_provenance_gradings_total)",
+          "expr": "sum(nousgent_provenance_gradings_total{job=~\"nousgent.*\"})",
           "legendFormat": "3-Stage Provenance Gradings",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_anti_surveillance_audits_total)",
+          "expr": "sum(nousgent_anti_surveillance_audits_total{job=~\"nousgent.*\"})",
           "legendFormat": "Anti-Surveillance Audits",
-          "refId": "D"
+          "refId": "D",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_cryptanalysis_audits_total)",
+          "expr": "sum(nousgent_cryptanalysis_audits_total{job=~\"nousgent.*\"})",
           "legendFormat": "Cryptanalytic Suite Audits",
-          "refId": "E"
+          "refId": "E",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1281,7 +1337,8 @@
           },
           "expr": "sum(dthalamus_tpm2_verifications_total{service=\"nousgent.ai\"})",
           "legendFormat": "TPM 2.0 Kiosk Verifications",
-          "refId": "F"
+          "refId": "F",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1290,52 +1347,58 @@
           },
           "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total{service=\"nousgent.ai\"})",
           "legendFormat": "DNS-Pinned SSRF Blocks",
-          "refId": "G"
+          "refId": "G",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_biba_epistemic_demotions_total)",
+          "expr": "sum(nousgent_biba_epistemic_demotions_total{job=~\"nousgent.*\"})",
           "legendFormat": "Biba Epistemic Demotions",
-          "refId": "H"
+          "refId": "H",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_rejected_edits_total)",
+          "expr": "max(nousgent_rejected_edits_total{job=~\"nousgent.*\"})",
           "legendFormat": "Soft-HURT Blocked Edits",
-          "refId": "I"
+          "refId": "I",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_es_seed_pulses_total)",
+          "expr": "sum(nousgent_es_seed_pulses_total{job=~\"nousgent.*\"})",
           "legendFormat": "89B ESS1 Seed Pulses",
-          "refId": "J"
+          "refId": "J",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(nousgent_surrogate_episodes_total)",
+          "expr": "sum(nousgent_surrogate_episodes_total{job=~\"nousgent.*\"})",
           "legendFormat": "Surrogate Replay Episodes",
-          "refId": "K"
+          "refId": "K",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "max(nousgent_verified_antibodies_total)",
+          "expr": "max(nousgent_verified_antibodies_total{job=~\"nousgent.*\"})",
           "legendFormat": "Cross-Organ Antibodies",
-          "refId": "L"
+          "refId": "L",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1372,7 +1435,8 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     }
   ]
 }

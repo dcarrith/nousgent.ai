@@ -1,21 +1,48 @@
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
 metadata:
-  name: nousgent-web-hpa
+  name: nousgent-web-scaledobject
   namespace: dbrain
   labels:
-    app.kubernetes.io/name: nousgent
+    app: nousgent-web
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: StatefulSet
     name: nousgent-web
-  minReplicas: 2
-  maxReplicas: 6
-  metrics:
-    - type: Resource
-      resource:
-        name: cpu
-        target:
-          type: Utilization
-          averageUtilization: 75
+  pollingInterval: 15
+  cooldownPeriod: 300
+  minReplicaCount: 2
+  maxReplicaCount: 6
+  fallback:
+    failureThreshold: 3
+    replicas: 2
+  advanced:
+    restoreToOriginalReplicaCount: false
+    horizontalPodAutoscalerConfig:
+      name: keda-hpa-nousgent-web
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 30
+          policies:
+            - type: Pods
+              value: 2
+              periodSeconds: 60
+        scaleDown:
+          stabilizationWindowSeconds: 180
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-service.monitoring.svc.cluster.local:9090
+        metricName: nousgent_active_streams_and_audits
+        query: (sum(nousgent_active_evolutions_streams{job="nousgent-web"}) + sum(rate(nousgent_anti_surveillance_audits_total{job="nousgent-web"}[1m]))) or vector(0)
+        threshold: "12"
+        activationThreshold: "3"
+    - type: cpu
+      metricType: Utilization
+      metadata:
+        value: "75"

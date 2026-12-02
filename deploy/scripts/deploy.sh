@@ -156,28 +156,12 @@ kubectl apply -f "$K8S_DIR/04-issuer.yaml" || true
 kubectl apply -f "$K8S_DIR/20-service.yaml"
 kubectl apply -f "$K8S_DIR/10-deployment-web.yaml"
 kubectl apply -f "$K8S_DIR/30-ingress.yaml"
+kubectl delete hpa nousgent-web-hpa -n dbrain --ignore-not-found=true >/dev/null 2>&1 || true
 kubectl apply -f "$K8S_DIR/40-hpa.yaml"
 
-if [ "$WITH_OBSERVABILITY" = true ] && [ -f "$K8S_DIR/60-observability-stack.yaml" ]; then
-  echo -e "\n${CYAN}>>> Provisioning Standalone 5-Organ Prometheus, Alertmanager & Grafana SOC Stack...${NC}"
-  kubectl create configmap nousgent-observability-configs \
-    -n dbrain \
-    --from-file=prometheus.yml="$OBS_DIR/prometheus.yml" \
-    --from-file=prometheus-nousgent-alerts.yaml="$OBS_DIR/prometheus-nousgent-alerts.yaml" \
-    --from-file=alertmanager.yml="$OBS_DIR/alertmanager.yml" \
-    --from-file=grafana-datasources.yaml="$OBS_DIR/grafana-datasources.yaml" \
-    --from-file=grafana-dashboards-provider.yaml="$OBS_DIR/grafana-dashboards-provider.yaml" \
-    --from-file=grafana-01-dolfactory-soc-dashboard.json="$OBS_DIR/grafana-01-dolfactory-soc-dashboard.json" \
-    --from-file=grafana-02-dthalamus-soc-dashboard.json="$OBS_DIR/grafana-02-dthalamus-soc-dashboard.json" \
-    --from-file=grafana-03-dbrain-soc-dashboard.json="$OBS_DIR/grafana-03-dbrain-soc-dashboard.json" \
-    --from-file=grafana-04-liquidish-soc-dashboard.json="$OBS_DIR/grafana-04-liquidish-soc-dashboard.json" \
-    --from-file=grafana-nousgent-soc-dashboard.json="$OBS_DIR/grafana-nousgent-soc-dashboard.json" \
-    --dry-run=client -o yaml | kubectl apply -f -
-  kubectl apply -f "$K8S_DIR/60-observability-stack.yaml"
-  kubectl rollout restart deployment/nousgent-prometheus deployment/nousgent-alertmanager deployment/nousgent-grafana -n dbrain
-  kubectl rollout status deployment/nousgent-prometheus -n dbrain --timeout=120s
-  kubectl rollout status deployment/nousgent-alertmanager -n dbrain --timeout=120s
-  kubectl rollout status deployment/nousgent-grafana -n dbrain --timeout=120s
+if kubectl get ns monitoring &>/dev/null && [ -f "$OBS_DIR/provision-dashboards.sh" ]; then
+  echo -e "\n${CYAN}>>> Provisioning nousgent.ai Grafana Dashboard & Alert Rules into Consolidated 'monitoring' Stack...${NC}"
+  bash "$OBS_DIR/provision-dashboards.sh"
 fi
 
 kubectl set image statefulset/nousgent-web web="$SEMVER_IMAGE" -n dbrain

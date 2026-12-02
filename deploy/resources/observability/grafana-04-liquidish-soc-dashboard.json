@@ -1,6 +1,6 @@
 {
   "uid": "liquidish-dex-soc-v2",
-  "title": "04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX, $DIG Royalties, Antibody Staking & Dual-Plane Traffic",
+  "title": "04 // liquidi.sh & shi.liquidi.sh \u2014 Liquid Intelligence DEX, $DIG Royalties, Antibody Staking & Dual-Plane Traffic",
   "description": "Dedicated marketplace & tokenomics telemetry across $DIG CAT2 (10^3 mojos) Citation-DAG royalties, CHIP-0035 swaps, antibody staking, shi.liquidi.sh M2M plane, and dream consolidation.",
   "tags": [
     "dbrain-five-organ-soc",
@@ -8,7 +8,8 @@
     "shi.liquidi.sh",
     "dig-cat2",
     "royalties",
-    "chip-0035"
+    "chip-0035",
+    "cerebreal-ecosystem"
   ],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -38,7 +39,7 @@
     {
       "id": 1,
       "type": "row",
-      "title": "Row 1 — Liquid Intelligence DEX Health, $DIG CAT2 Royalties & Orderbook Inventory",
+      "title": "Row 1 \u2014 Liquid Intelligence DEX Health, $DIG CAT2 Royalties & Orderbook Inventory",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -70,7 +71,8 @@
           },
           "expr": "sum(up{job=~\"liquidish.*\"})",
           "legendFormat": "Pods Up",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -79,7 +81,8 @@
           },
           "expr": "min(liquidish_sqlite_secure_delete_enabled{job=~\"liquidish.*\"})",
           "legendFormat": "secure_delete",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -113,7 +116,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 3,
@@ -138,7 +142,8 @@
           },
           "expr": "max(liquidish_collective_health_score{job=~\"liquidish.*\"})",
           "legendFormat": "Health",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -181,7 +186,8 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 4,
@@ -206,7 +212,8 @@
           },
           "expr": "max(liquidish_capsules_total{job=~\"liquidish.*\"})",
           "legendFormat": "WAL Assets",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -215,7 +222,8 @@
           },
           "expr": "max(nousgent_liquidish_orderbook_available)",
           "legendFormat": "Listed",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -249,7 +257,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 5,
@@ -274,7 +283,8 @@
           },
           "expr": "max(nousgent_liquidish_royalties_dig)",
           "legendFormat": "$DIG Streamed",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -309,7 +319,8 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 6,
@@ -334,7 +345,8 @@
           },
           "expr": "max(liquidish_settled_swaps_total{job=~\"liquidish.*\"})",
           "legendFormat": "CHIP-0035 Swaps",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -343,7 +355,8 @@
           },
           "expr": "max(liquidish_antibody_bonds_total{job=~\"liquidish.*\"})",
           "legendFormat": "Antibody Bonds",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -352,7 +365,8 @@
           },
           "expr": "max(nousgent_liquidish_antibody_tvl_dig)",
           "legendFormat": "Staked TVL ($DIG)",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -386,12 +400,13 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 7,
       "type": "stat",
-      "title": "Autonomous +Δ% Candidate Queue",
+      "title": "Autonomous +\u0394% Candidate Queue",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -410,8 +425,9 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "max(nousgent_liquidish_candidate_queue_total)",
-          "legendFormat": "+Δ% Queue",
-          "refId": "A"
+          "legendFormat": "+\u0394% Queue",
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -420,7 +436,8 @@
           },
           "expr": "max(liquidish_thalamic_asset_classes_total{job=~\"liquidish.*\"}) + max(liquidish_olfactory_asset_classes_total{job=~\"liquidish.*\"})",
           "legendFormat": "Subcortical Classes",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -454,12 +471,13 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 8,
       "type": "row",
-      "title": "Row 2 — Dual-Host Plane Isolation: shi.liquidi.sh (M2M) vs liquidi.sh (Human DEX)",
+      "title": "Row 2 \u2014 Dual-Host Plane Isolation: shi.liquidi.sh (M2M) vs liquidi.sh (Human DEX)",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -491,7 +509,8 @@
           },
           "expr": "max(nousgent_liquidish_shi_requests{plane=\"m2m_shi\"})",
           "legendFormat": "shi.liquidi.sh (m2m_shi)",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -500,7 +519,8 @@
           },
           "expr": "max(nousgent_liquidish_shi_requests{plane=\"human_ui\"})",
           "legendFormat": "liquidi.sh (human_ui)",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -528,7 +548,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -547,7 +568,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 10,
@@ -572,7 +594,8 @@
           },
           "expr": "max by (plane) (nousgent_liquidish_shi_requests)",
           "legendFormat": "{{plane}}",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -617,7 +640,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 11,
@@ -642,7 +666,8 @@
           },
           "expr": "max(nousgent_liquidish_shi_m2m_share_pct)",
           "legendFormat": "M2M %",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -681,7 +706,8 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 12,
@@ -706,7 +732,8 @@
           },
           "expr": "avg(nousgent_organ_latency_ms{organ=\"shi.liquidi.sh\"})",
           "legendFormat": "shi.liquidi.sh",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -735,7 +762,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -754,12 +782,13 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 13,
       "type": "row",
-      "title": "Row 3 — Exchange Ring-0 Ingress Shield, 3-Tier LRU Cache, Dream Consolidation & Surrogate ES",
+      "title": "Row 3 \u2014 Exchange Ring-0 Ingress Shield, 3-Tier LRU Cache, Dream Consolidation & Surrogate ES",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -789,18 +818,20 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(rate(cbrain_cache_hits_total{job=~\"liquidish.*\"}[5m]))",
+          "expr": "sum(rate(cbrain_cache_hits_total{job=~\"liquidish.*\"}[$__rate_interval]))",
           "legendFormat": "Cache Hits/s",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(rate(cbrain_cache_misses_total{job=~\"liquidish.*\"}[5m]))",
+          "expr": "sum(rate(cbrain_cache_misses_total{job=~\"liquidish.*\"}[$__rate_interval]))",
           "legendFormat": "Cache Misses/s",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -828,7 +859,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -847,7 +879,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 15,
@@ -872,7 +905,8 @@
           },
           "expr": "max(cbrain_dthalamus_ingress_inspected_total{job=~\"liquidish.*\"})",
           "legendFormat": "Ingress Inspected",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -881,7 +915,8 @@
           },
           "expr": "max(cbrain_dthalamus_ingress_blocked_total{job=~\"liquidish.*\"})",
           "legendFormat": "Poison Blocked",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -890,7 +925,8 @@
           },
           "expr": "sum(dthalamus_anti_surveillance_blocks_total{job=~\"liquidish.*\"})",
           "legendFormat": "Split-View / Sesame Blocks",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -899,7 +935,8 @@
           },
           "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total{job=~\"liquidish.*\"})",
           "legendFormat": "DNS-Pinned SSRF Blocks",
-          "refId": "D"
+          "refId": "D",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -908,7 +945,8 @@
           },
           "expr": "sum(dthalamus_tpm2_verifications_total{job=~\"liquidish.*\"})",
           "legendFormat": "TPM 2.0 Verifications",
-          "refId": "E"
+          "refId": "E",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -917,7 +955,8 @@
           },
           "expr": "sum(dolfactory_vno_chaff_discarded_total{job=~\"liquidish.*\"})",
           "legendFormat": "4 KiB Chaff Drops",
-          "refId": "F"
+          "refId": "F",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -926,7 +965,8 @@
           },
           "expr": "max(cbrain_dthalamus_ingress_quarantined_active{job=~\"liquidish.*\"})",
           "legendFormat": "Active QRN-*",
-          "refId": "G"
+          "refId": "G",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -935,7 +975,8 @@
           },
           "expr": "max(nousgent_liquidish_dream_survivors)",
           "legendFormat": "Dream Survivors",
-          "refId": "H"
+          "refId": "H",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -944,7 +985,8 @@
           },
           "expr": "max(nousgent_liquidish_dream_antibodies)",
           "legendFormat": "Dream Antibodies",
-          "refId": "I"
+          "refId": "I",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -981,7 +1023,8 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      }
+      },
+      "interval": "15s"
     },
     {
       "id": 16,
@@ -1006,7 +1049,8 @@
           },
           "expr": "max(dbrain_surrogate_episodes_synthesized_total{job=~\"liquidish.*\"})",
           "legendFormat": "Surrogate Episodes",
-          "refId": "A"
+          "refId": "A",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1015,7 +1059,8 @@
           },
           "expr": "max(dbrain_es_subtree_transfers_total{job=~\"liquidish.*\"})",
           "legendFormat": "Subtree ES Transfers",
-          "refId": "B"
+          "refId": "B",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1024,7 +1069,8 @@
           },
           "expr": "max(dthalamus_provenance_gradings_total{job=~\"liquidish.*\"})",
           "legendFormat": "Provenance Gradings",
-          "refId": "C"
+          "refId": "C",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1033,7 +1079,8 @@
           },
           "expr": "max(liquidish_mcp_skill_reads_total{job=~\"liquidish.*\"})",
           "legendFormat": "SEP-2640 Skill Reads",
-          "refId": "D"
+          "refId": "D",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1042,7 +1089,8 @@
           },
           "expr": "max(liquidish_http_rate_limited_total{job=~\"liquidish.*\"})",
           "legendFormat": "HTTP 429 Blocks",
-          "refId": "E"
+          "refId": "E",
+          "interval": "15s"
         },
         {
           "datasource": {
@@ -1051,7 +1099,8 @@
           },
           "expr": "max(cbrain_dthalamus_tokens_saved_total{job=~\"liquidish.*\"})",
           "legendFormat": "Spill Tokens Saved",
-          "refId": "F"
+          "refId": "F",
+          "interval": "15s"
         }
       ],
       "fieldConfig": {
@@ -1079,7 +1128,8 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            }
+            },
+            "spanNulls": 90000
           }
         },
         "overrides": []
@@ -1098,7 +1148,8 @@
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "interval": "15s"
     }
   ]
 }
