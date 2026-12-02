@@ -883,7 +883,7 @@
     {
       "id": 15,
       "type": "bargauge",
-      "title": "Ring-0 Anti-Surveillance, Split-View Quorum & SEP-2640 Skill Traps",
+      "title": "Ring-0 Anti-Surveillance, TPM 2.0, DNS-Pinned SSRF & SEP-2640 Skill Traps",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -910,9 +910,27 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total)",
+          "legendFormat": "DNS-Pinned SSRF / IMDS Blocks",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dthalamus_tpm2_verifications_total)",
+          "legendFormat": "TPM 2.0 0xff544347 Verifications",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"verified\"})",
           "legendFormat": "SEP-2640 Skill Verified",
-          "refId": "B"
+          "refId": "D"
         },
         {
           "datasource": {
@@ -921,7 +939,7 @@
           },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"blocked\"})",
           "legendFormat": "SEP-2640 Trojan Quarantined",
-          "refId": "C"
+          "refId": "E"
         },
         {
           "datasource": {
@@ -930,7 +948,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"blocked_exfiltration\"})",
           "legendFormat": "Phantom Secret Exfil Blocked",
-          "refId": "D"
+          "refId": "F"
         },
         {
           "datasource": {
@@ -939,7 +957,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"held_tainted_write\"})",
           "legendFormat": "Biba Tainted Write Held",
-          "refId": "E"
+          "refId": "G"
         },
         {
           "datasource": {
@@ -948,7 +966,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"blocked_antibody\"})",
           "legendFormat": "Antibody Intercepts",
-          "refId": "F"
+          "refId": "H"
         }
       ],
       "fieldConfig": {

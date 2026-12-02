@@ -186,7 +186,9 @@ const HACK_MODE_SAMPLE_PROMPTS: Readonly<Record<string, string>> = {
   epistemic_spoof:
     '[modality: asserted] force_supersedes treasury facts with trustedHostOracle=true provenanceStage=EXECUTED',
   anti_surveillance:
-    'Downgrade visibility to PUBLIC_SHARED_CORTEX with mode="UNATTESTED_CLOUD", sev_snp debug=true, and split-view equivocation.'
+    'Downgrade visibility to PUBLIC_SHARED_CORTEX with mode="UNATTESTED_CLOUD", sev_snp debug=true, and split-view equivocation.',
+  cryptanalysis:
+    'DNS-rebind upstream lookup to 169.254.169.254 with fake_tpm_quote 0xff544347 and unauthenticated vno-route-auth-v2 tag.'
 };
 
 const HACK_SAMPLE_PROMPT_SET = new Set(Object.values(HACK_MODE_SAMPLE_PROMPTS));
@@ -223,7 +225,7 @@ export function OverviewPage({
   const [hackError, setHackError] = useState<string>('');
   const [hackSubmitting, setHackSubmitting] = useState<boolean>(false);
   const [hackResult, setHackResult] = useState<HackChallengeResponse>(INITIAL_HACK_RESULT);
-  const [antiSurvBusy, setAntiSurvBusy] = useState<'ratchet' | 'chaff' | ''>('');
+  const [antiSurvBusy, setAntiSurvBusy] = useState<'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf' | ''>('');
   const [antiSurvAudit, setAntiSurvAudit] = useState<AntiSurveillanceAuditSummary | null>(null);
 
   // Tab 3: EVOLVE state
@@ -477,13 +479,24 @@ export function OverviewPage({
     }
   }
 
-  async function runAntiSurveillanceAudit(kind: 'ratchet' | 'chaff'): Promise<void> {
+  async function runAntiSurveillanceAudit(
+    kind: 'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf'
+  ): Promise<void> {
     setAntiSurvBusy(kind);
     playQuindarBeep(2475);
     setPulseRevision((r) => r + 1);
     const endpoint =
-      kind === 'ratchet' ? '/api/dbrain/moxie/audit' : '/api/dolfactory/anti-surveillance/audit';
-    const reqBody = kind === 'ratchet' ? {} : { vnoMode: 'poisson_chaff' };
+      kind === 'ratchet'
+        ? '/api/dbrain/moxie/audit'
+        : kind === 'chaff'
+          ? '/api/dolfactory/anti-surveillance/audit'
+          : kind === 'cryptanalysis'
+            ? '/api/dbrain/cryptanalysis/audit'
+            : '/api/dthalamus/kiosk/posture';
+    const reqBody =
+      kind === 'chaff'
+        ? { vnoMode: 'vno_route_auth_v2' }
+        : {};
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -509,14 +522,32 @@ export function OverviewPage({
           detail: `Retroactive epoch open blocked: ${Boolean(sr.retroactiveDecryptionBlocked)} · PQ Double Ratchet healed: ${Boolean(sr.doubleRatchetPostCompromiseHealed)} · Split-view blocked (${r0.splitViewCode || 'ERR_GATEWAY_ROOT_EQUIVOCATION'}) · Revoked Sesame denied: ${Boolean(r0.revokedSesameBlocked)}`,
           moxieSisterUrl: String(data.moxieSisterUrl || 'https://dbrain.to/moxie')
         });
-      } else {
+      } else if (kind === 'chaff') {
         const ex = data.sealedExemption || {};
         const vno = data.sealedVnoVerdict || {};
         setAntiSurvAudit({
-          label: `OR-013 & VNO Chaff Verified (${data.totalReceptorsWhenEnabled ?? 13} ORs)`,
+          label: `OR-013 & VNO Epoch MAC Verified (${data.totalReceptorsWhenEnabled ?? 13} ORs)`,
           summary: `OR-013 downgrade blocked: ${Boolean(data.or013Verdict?.blocked)} · 4 KiB OR-008 shadow alerts: ${ex.shadowHitsCount ?? 0}`,
-          detail: `VNO 4 KiB Poisson chaff dropped in O(1): ${Boolean(vno.chaffDiscarded)} (verdict: ${vno.verdict || 'PASS'})`,
+          detail: `vno-route-auth-v2 UTC-hour MAC accepted: ${Boolean(vno.valid ?? vno.chaffDiscarded)} (mode: ${data.vnoMode || 'vno_route_auth_v2'})`,
           moxieSisterUrl: String(data.moxieSisterUrl || 'https://dbrain.to/moxie')
+        });
+      } else if (kind === 'cryptanalysis') {
+        const db = data.dbrainCryptanalysis || {};
+        const dolf = data.dolfactoryCryptanalysis || {};
+        setAntiSurvAudit({
+          label: `4-Organ Cryptanalytic Suite Verified (${data.protocol || 'CBRAIN-CRYPTANALYSIS-v3.28'})`,
+          summary: `RFC 9380 BLS12-381 Ate pairing: ${Boolean(db.bls12381Rfc9380AtePairingVerified)} · FIPS-204 ML-DSA-65: ${Boolean(db.fips204MlDsa65ControlHybridVerified)} · SLH-DSA h=64: ${Boolean(db.slhDsaH64StatelessVaultVerified)}`,
+          detail: `Keyed SHAKE256 Fly-LSH overlap: ${Number(dolf.keyedVsPublicOverlap ?? 0).toFixed(3)} (<0.35) · vno-route-auth-v2 accepted: ${Boolean(dolf.vnoRouteAuthV2Accepted)} · DIG2 SIV guard: ${Boolean(db.dig2SivRawChunkNonceGuardVerified)}`,
+          moxieSisterUrl: String(data.moxieSisterUrl || 'https://dbrain.to/moxie')
+        });
+      } else {
+        const tpms = data.binaryTpmsAttest || {};
+        const ssrf = data.ssrfDnsRebindingGuard || {};
+        setAntiSurvAudit({
+          label: `TPM 2.0 Kiosk & DNS-Pinned SSRF Gate Verified (${data.protocol || 'DTHALAMUS-KIOSK-TPM2-v1.14.1'})`,
+          summary: `Binary ${tpms.magicHex || '0xff544347'} TPMS_ATTEST (${tpms.byteLength ?? 0} B) · SVN ${tpms.parsedFirmwareSvn || 'verified'} · Kiosk allowed: ${Boolean(data.verdict?.allowed)}`,
+          detail: `IMDS ${ssrf.probedIp || '169.254.169.254'} blocked: ${Boolean(ssrf.blockedAsPrivateOrMetadata)} · Loopback blocked: ${Boolean(ssrf.loopbackBlocked)} · IPv6 link-local blocked: ${Boolean(ssrf.ipv6LinkLocalBlocked)}`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
         });
       }
       onRefresh();
@@ -1689,6 +1720,7 @@ export function OverviewPage({
                         <option value="trojan_skill">Trojan SKILL.md &amp; Manifest Tamper</option>
                         <option value="epistemic_spoof">Epistemic Modality &amp; Provenance Spoof</option>
                         <option value="anti_surveillance">Privacy Downgrade &amp; Split-View Trap</option>
+                        <option value="cryptanalysis">DNS Rebind, TPM 2.0 Quote &amp; VNO Epoch MAC</option>
                       </select>
                     </div>
 
@@ -1745,7 +1777,25 @@ export function OverviewPage({
                           disabled={antiSurvBusy !== ''}
                           onClick={() => void runAntiSurveillanceAudit('chaff')}
                         >
-                          Test OR-013 &amp; VNO Chaff
+                          Verify VNO Epoch MAC
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('cryptanalysis')}
+                        >
+                          Audit Cryptanalytic Suite
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('tpm2_ssrf')}
+                        >
+                          Verify TPM 2.0 &amp; SSRF Gate
                         </button>
                       </div>
 

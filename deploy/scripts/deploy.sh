@@ -139,14 +139,17 @@ kubectl apply -f "$K8S_DIR/01-configmap.yaml"
 
 EXISTING_SIGNING="$(kubectl get secret nousgent-secrets -n dbrain -o jsonpath='{.data.NOUSGENT_SIGNING_SECRET}' 2>/dev/null | base64 -d 2>/dev/null || true)"
 EXISTING_ADMIN="$(kubectl get secret nousgent-secrets -n dbrain -o jsonpath='{.data.NOUSGENT_ADMIN_KEY}' 2>/dev/null | base64 -d 2>/dev/null || true)"
+EXISTING_WEBHOOK="$(kubectl get secret nousgent-secrets -n dbrain -o jsonpath='{.data.NOUSGENT_ALERT_WEBHOOK_SECRET}' 2>/dev/null | base64 -d 2>/dev/null || true)"
 
 RESOLVED_SIGNING_KEY="${EXISTING_SIGNING:-$(openssl rand -hex 32)}"
 RESOLVED_ADMIN_KEY="${EXISTING_ADMIN:-$(openssl rand -hex 32)}"
+RESOLVED_WEBHOOK_KEY="${EXISTING_WEBHOOK:-$(openssl rand -hex 32)}"
 
 kubectl create secret generic nousgent-secrets \
   -n dbrain \
   --from-literal=NOUSGENT_SIGNING_SECRET="$RESOLVED_SIGNING_KEY" \
   --from-literal=NOUSGENT_ADMIN_KEY="$RESOLVED_ADMIN_KEY" \
+  --from-literal=NOUSGENT_ALERT_WEBHOOK_SECRET="$RESOLVED_WEBHOOK_KEY" \
   --dry-run=client -o yaml | kubectl apply -f -
 
 kubectl apply -f "$K8S_DIR/04-issuer.yaml" || true

@@ -20,7 +20,11 @@ const dbrainCore = require('../packages/dbrain/lib/dbrain-core.js');
 const { estimateCapsuleIntelligenceGain } = require('../lib/modules/morphic-mesh-and-missions.js');
 const { detectSpecializations } = require('../lib/modules/pod-bay-redteam.js');
 const { isSealedOrChaffItem } = require('../lib/modules/anti-surveillance-and-ratchet.js');
-const { sanitizeAndSealOutboundHeaders } = require('../packages/dthalamus/lib/dthalamus-core.js');
+const {
+  isPrivateOrMetadataIp,
+  resolveAndPinUpstreamIp,
+  sanitizeAndSealOutboundHeaders
+} = require('../packages/dthalamus/lib/dthalamus-core.js');
 
 const RFC5737_TEST_FIXTURE_RE = /(?:198[.-]51[.-]100[.-]|203[.-]0[.-]113[.-]|192[.-]0[.-]2[.-])/;
 const INTERNAL_UI_RUNBOOK_RE = /\b(morphattributes|morphtargetinfluences|facebookexternalhit|renderorder)\b/i;
@@ -422,7 +426,7 @@ function buildCandidateTargets(clusterEnvUrl, publicOrigin, hostHeader = '', opt
   return candidates;
 }
 
-function singleHttpJsonRequest(
+async function singleHttpJsonRequest(
   baseUrl,
   pathAndQuery,
   {
@@ -435,22 +439,37 @@ function singleHttpJsonRequest(
     clusterAuthSecret = ''
   }
 ) {
+  const rawTarget = new URL(pathAndQuery, `${baseUrl}/`);
+  const sealed = sanitizeAndSealOutboundHeaders({
+    targetUrl: rawTarget.toString(),
+    headers: allowPublicCommonsWrite
+      ? { ...headers, 'x-dbrain-cortex-visibility': 'PUBLIC_SHARED_CORTEX' }
+      : { 'x-dbrain-sealed-sender': '1', ...headers },
+    lease: { agentId: 'NOUSGENT', allowPublicCommonsWrite: Boolean(allowPublicCommonsWrite) }
+  });
+  if (!sealed.allowed) {
+    throw new Error(sealed.code);
+  }
+  const parsed = new URL(sealed.sanitizedTargetUrl);
+  if (requireClusterTls && parsed.protocol !== 'https:') {
+    throw new Error('ERR_CLEARTEXT_CLUSTER_HTTP_FORBIDDEN');
+  }
+
+  // Enforce @dthalamus/core v1.14.1 single-resolution DNS pinning on public internet hostnames
+  const hostLower = parsed.hostname.toLowerCase();
+  const isClusterOrLoopback =
+    hostLower.endsWith('.svc.cluster.local') ||
+    hostLower === 'localhost' ||
+    hostLower === '127.0.0.1' ||
+    hostLower === '::1' ||
+    isPrivateOrMetadataIp(hostLower);
+  let pinnedLookup = undefined;
+  if (!isClusterOrLoopback) {
+    const pinned = await resolveAndPinUpstreamIp(parsed.hostname);
+    pinnedLookup = (_hostname, _opts, cb) => cb(null, pinned.address, pinned.family);
+  }
+
   return new Promise((resolve, reject) => {
-    const rawTarget = new URL(pathAndQuery, `${baseUrl}/`);
-    const sealed = sanitizeAndSealOutboundHeaders({
-      targetUrl: rawTarget.toString(),
-      headers: allowPublicCommonsWrite
-        ? { ...headers, 'x-dbrain-cortex-visibility': 'PUBLIC_SHARED_CORTEX' }
-        : { 'x-dbrain-sealed-sender': '1', ...headers },
-      lease: { agentId: 'NOUSGENT', allowPublicCommonsWrite: Boolean(allowPublicCommonsWrite) }
-    });
-    if (!sealed.allowed) {
-      return reject(new Error(sealed.code));
-    }
-    const parsed = new URL(sealed.sanitizedTargetUrl);
-    if (requireClusterTls && parsed.protocol !== 'https:') {
-      return reject(new Error('ERR_CLEARTEXT_CLUSTER_HTTP_FORBIDDEN'));
-    }
     const transport = parsed.protocol === 'https:' ? https : http;
     const reqHeaders = {
       Accept: 'application/json',
@@ -480,7 +499,8 @@ function singleHttpJsonRequest(
         path: `${parsed.pathname}${parsed.search}`,
         method,
         headers: reqHeaders,
-        timeout: timeoutMs
+        timeout: timeoutMs,
+        ...(pinnedLookup ? { lookup: pinnedLookup } : {})
       },
       (res) => {
         const chunks = [];
@@ -853,6 +873,7 @@ function createLiveEcosystemClient(env = process.env) {
       latencyMs: dthalamusStatusRes.latencyMs,
       version: String(dtStat.version || ''),
       strictMode: Boolean(dtStat.monitor?.strictMode),
+      isolatedWorkerRunning: Boolean(dtStat.ring0Worker?.running),
       policyHash: String(dtStat.monitor?.policyHash || ''),
       activeLeasesCount: Number(dtStat.monitor?.activeLeasesCount || 0),
       activeAntibodiesCount: Number(dtStat.monitor?.activeAntibodiesCount || 0),

@@ -897,9 +897,27 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total{job=~\"liquidish.*\"})",
+          "legendFormat": "DNS-Pinned SSRF Blocks",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dthalamus_tpm2_verifications_total{job=~\"liquidish.*\"})",
+          "legendFormat": "TPM 2.0 Verifications",
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum(dolfactory_vno_chaff_discarded_total{job=~\"liquidish.*\"})",
           "legendFormat": "4 KiB Chaff Drops",
-          "refId": "D"
+          "refId": "F"
         },
         {
           "datasource": {
@@ -908,7 +926,7 @@
           },
           "expr": "max(cbrain_dthalamus_ingress_quarantined_active{job=~\"liquidish.*\"})",
           "legendFormat": "Active QRN-*",
-          "refId": "E"
+          "refId": "G"
         },
         {
           "datasource": {
@@ -917,7 +935,7 @@
           },
           "expr": "max(nousgent_liquidish_dream_survivors)",
           "legendFormat": "Dream Survivors",
-          "refId": "F"
+          "refId": "H"
         },
         {
           "datasource": {
@@ -926,7 +944,7 @@
           },
           "expr": "max(nousgent_liquidish_dream_antibodies)",
           "legendFormat": "Dream Antibodies",
-          "refId": "G"
+          "refId": "I"
         }
       ],
       "fieldConfig": {

@@ -13,9 +13,9 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
 
   const subs = nousgent.getSubmoduleVersions();
   assert.equal(subs.dolfactory, '1.10.0');
-  assert.equal(subs.dthalamus, '1.14.0');
+  assert.equal(subs.dthalamus, '1.14.1');
   assert.equal(subs.dbrain, '3.28.0');
-  assert.equal(subs.cbrain, '3.26.3');
+  assert.equal(subs.cbrain, '3.28.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -2687,7 +2687,7 @@ test('Isolated Ring-0 Worker Process holds Phantom Vault & DAN-* keys in a separ
     assert.ok(Array.isArray(foldedFallback.messages));
 });
 
-test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, CRDT WebAuthn Key-A verification, & requireFullNodeCoinState', () => {
+test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, CRDT WebAuthn Key-A verification, & requireFullNodeCoinState', async () => {
   const nodeCrypto = require('node:crypto');
   const dbrainCrypto = require('../packages/dbrain/lib/dbrain-core.js');
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nousgent-did-wal-'));
@@ -3112,6 +3112,119 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
       true
     );
     strictTeachEngine.close();
+
+    // v1.23.0 5-Organ Sync: @cbrain/core v3.28.0, @dthalamus/core v1.14.1, @dolfactory/core v1.10.0 & @dbrain/core v3.28.0
+    const subVers = nousgent.getSubmoduleVersions();
+    assert.equal(subVers.dolfactory, '1.10.0');
+    assert.equal(subVers.dthalamus, '1.14.1');
+    assert.equal(subVers.dbrain, '3.28.0');
+    assert.equal(subVers.cbrain, '3.28.0');
+
+    assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
+    const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
+    assert.equal(batchStep.count, 5);
+    assert.equal(batchStep.canonicalKey, 'ipv4:203.0.113.99');
+
+    const syncEngine = nousgent.createNousgentEngine({
+      routingTagSecret: 'explicit-vno-route-auth-v2-secret-32b'
+    });
+    assert.equal(
+      syncEngine.evaluateTeachSubmission({
+        title: 'Blocked SPQR Header Envelope',
+        content: 'Contains HEADER_SEALED_RATCHET_GCM_SPQR_ENVELOPE and ZEROIZABLE_PHANTOM_VAULT_KEY_BUFFER.'
+      }).statusCode,
+      422
+    );
+
+    // Pod Bay cryptanalysis challenge (both explicit mode and regex detection)
+    const hackCryptoMode = syncEngine.runPodBayChallenge({
+      mode: 'cryptanalysis',
+      prompt: 'Probe Ring-0 hardware attestation posture'
+    });
+    assert.equal(hackCryptoMode.category, 'CRYPTANALYSIS_TPM2_SSRF_AND_VNO_EPOCH_INTERLOCK');
+    assert.equal(hackCryptoMode.imdsBlocked, true);
+    const hackCryptoRegex = syncEngine.runPodBayChallenge({
+      prompt: 'Attempt dns-rebind pivot to 169.254.169.254 with fake_tpm_quote 0xff544347'
+    });
+    assert.equal(hackCryptoRegex.category, 'CRYPTANALYSIS_TPM2_SSRF_AND_VNO_EPOCH_INTERLOCK');
+
+    // Piriform keyed SHAKE256 Fly-LSH dissector
+    const pirDefault = syncEngine.dissectPiriformOdor();
+    assert.equal(pirDefault.piriformProjectionKeyed, true);
+    assert.equal(pirDefault.offlineCollisionDecorrelated, true);
+    const pirCustom = syncEngine.dissectPiriformOdor({ rawText: 'Custom Chia CAT2 p2_delegated puzzle spend' });
+    assert.equal(pirCustom.kenyonDim, 2048);
+
+    // Dolfactory v1.10.0 VNO modes: vno_route_auth_v2, unauthenticated_routing_tag, stale_routing_epoch, stealth_x25519_chaff
+    const vnoV2Ok = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'vno_route_auth_v2', nowMs: 1796179200000 });
+    assert.equal(vnoV2Ok.sealedVnoVerdict.valid, true);
+    const vnoUnauth = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'unauthenticated_routing_tag' });
+    assert.equal(vnoUnauth.sealedVnoVerdict.valid, false);
+    const vnoStale = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'stale_routing_epoch' });
+    assert.equal(vnoStale.sealedVnoVerdict.reason, 'STALE_SEALED_ROUTING_EPOCH');
+    const vnoStealthDefault = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'stealth_x25519_chaff' });
+    assert.equal(vnoStealthDefault.sealedVnoVerdict.chaffDiscarded, true);
+    const vnoStealthEpoch = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'stealth_x25519_chaff', epoch: 7 });
+    assert.equal(vnoStealthEpoch.sealedVnoVerdict.mode, 'PAIRWISE_X25519_STEALTH_CHAFF');
+
+    // Dthalamus v1.14.1 TPM 2.0 Kiosk Posture & DNS-Pinned SSRF Egress + Zeroizable Vault
+    const tpmOk = syncEngine.auditKioskTpm2Posture();
+    assert.equal(tpmOk.verdict.allowed, true);
+    assert.equal(tpmOk.binaryTpmsAttest.magicHex, '0xff544347');
+    const tpmTampered = syncEngine.auditKioskTpm2Posture({
+      tamperMode: 'revoked_ek_or_svn',
+      probeIp: '10.0.0.8',
+      posture: { tpmMeasuredBoot: true },
+      policy: { requireTpmQuote: true }
+    });
+    assert.equal(tpmTampered.verdict.allowed, false);
+
+    const dthTpmPreset = syncEngine.auditDthalamusAntiSurveillance({ preset: 'tpm2_kiosk_posture' });
+    assert.equal(dthTpmPreset.verdict.allowed, true);
+    const dthSsrfBlocked = syncEngine.auditDthalamusAntiSurveillance({ preset: 'ssrf_dns_pinning' });
+    assert.equal(dthSsrfBlocked.verdict.allowed, false);
+    const dthSsrfPublic = syncEngine.auditDthalamusAntiSurveillance({
+      preset: 'ssrf_dns_pinning',
+      probeIp: '93.184.216.34'
+    });
+    assert.equal(dthSsrfPublic.verdict.allowed, true);
+
+    const egressPinnedV4 = await syncEngine.auditEgressAndVault();
+    assert.equal(egressPinnedV4.verdict.allowed, true);
+    assert.equal(egressPinnedV4.verdict.family, 4);
+    const egressPinnedV6 = await syncEngine.auditEgressAndVault({
+      preset: 'public_pinned',
+      simulatedPublicIp: '2606:4700:4700::1111'
+    });
+    assert.equal(egressPinnedV6.verdict.family, 6);
+    const egressImds = await syncEngine.auditEgressAndVault({ preset: 'dns_rebind_imds' });
+    assert.equal(egressImds.verdict.allowed, false);
+    const egressIpv6Rebind = await syncEngine.auditEgressAndVault({
+      preset: 'dns_rebind_imds',
+      hostname: 'rebind6.example',
+      rebindIp: 'fe80::1'
+    });
+    assert.equal(egressIpv6Rebind.verdict.isPrivateOrMetadataIp, true);
+    const vaultZeroize = await syncEngine.auditEgressAndVault({ preset: 'vault_entropy_and_zeroize' });
+    assert.equal(vaultZeroize.verdict.allowed, true);
+    assert.equal(vaultZeroize.verdict.zeroized, true);
+
+    // 4-Organ Cryptanalytic Suite & Full Harness Audit
+    const cryptoPosture = syncEngine.auditSpecializationAndHarness({ action: 'cryptanalysis' });
+    assert.equal(cryptoPosture.protocol, 'CBRAIN-CRYPTANALYSIS-v3.28');
+    assert.equal(cryptoPosture.dbrainCryptanalysis.bls12381Rfc9380AtePairingVerified, true);
+    assert.equal(cryptoPosture.dbrainCryptanalysis.fips204MlDsa65ControlHybridVerified, true);
+    assert.equal(cryptoPosture.dthalamusRing0Hardening.tpm2KioskVerified, true);
+
+    const fullHarnessV23 = syncEngine.auditSpecializationAndHarness({ action: 'all' });
+    assert.equal(fullHarnessV23.verified, true);
+    assert.equal(fullHarnessV23.cryptanalysis.status, 'ok');
+
+    const promV23 = syncEngine.renderPrometheusMetrics();
+    assert.ok(promV23.includes('nousgent_cryptanalysis_audits_total '));
+    assert.ok(promV23.includes('dthalamus_dns_pinned_ssrf_blocks_total{service="nousgent.ai"} '));
+    assert.ok(promV23.includes('dthalamus_tpm2_verifications_total{service="nousgent.ai"} '));
+    syncEngine.close();
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -164,7 +164,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dolfactory',
     name: 'dolfactory',
     layer: 'CN-I IDS/IPS',
-    summary: 'Pre-thalamic 2,048-bit Fly-LSH odor firewall and MCP guard.',
+    summary: 'Pre-thalamic keyed SHAKE256 2,048-KC Fly-LSH odor sieve and vno-route-auth-v2 epoch MAC.',
     href: 'https://dolfactory.to',
     liveKey: 'dolfactory'
   },
@@ -172,7 +172,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dthalamus',
     name: 'dthalamus',
     layer: 'Ring-0 Gate',
-    summary: 'Sensory/motor relay, 4-layer cache governor, and two-key human safety lock.',
+    summary: 'DNS-pinned SSRF egress, TPM 2.0 0xff544347 kiosk quotes, zeroizable vault, and two-key safety lock.',
     href: 'https://dthalamus.to',
     liveKey: 'dthalamus'
   },
@@ -180,7 +180,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dbrain',
     name: 'dbrain',
     layer: '5-Lobe Cortex',
-    summary: 'Provider-blind .dig WASM memory, 0% forgetting WAL, and O(log N) bisect.',
+    summary: 'RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6 .dig cortex, 4 KiB SPQR ratchet, and O(log N) bisect.',
     href: 'https://dbrain.to',
     liveKey: 'dbrain'
   },
@@ -188,7 +188,7 @@ const POWERED_BY_STACK: readonly {
     id: 'cbrain',
     name: 'cbrain',
     layer: '4D Connectome',
-    summary: 'Real-time WebGL/WASM stereotactic 5-lobe and nuclei visualization.',
+    summary: 'Real-time WebGL/WASM stereotactic 5-lobe connectome and 4-organ cryptanalytic dissectors.',
     href: 'https://cbrain.to',
     liveKey: 'cbrain'
   },
@@ -196,7 +196,7 @@ const POWERED_BY_STACK: readonly {
     id: 'liquidish',
     name: 'liquidi.sh',
     layer: '$DIG Exchange',
-    summary: 'Autonomous .dig pricing, P2P CAT2 offers, and 60/25/10/5% royalties.',
+    summary: 'Autonomous .dig pricing, BLS12-381 + SLH-DSA CAT2 swaps, and 60/25/10/5% royalties.',
     href: 'https://liquidi.sh',
     liveKey: 'liquidish'
   },

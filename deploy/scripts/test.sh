@@ -996,9 +996,9 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
       jHuman.submodules?.dolfactory === '1.10.0' &&
-        jHuman.submodules?.dthalamus === '1.14.0' &&
+        jHuman.submodules?.dthalamus === '1.14.1' &&
         jHuman.submodules?.dbrain === '3.28.0' &&
-        jHuman.submodules?.cbrain === '3.26.3' &&
+        jHuman.submodules?.cbrain === '3.28.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -1686,6 +1686,88 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV20.includes('nousgent_anti_surveillance_audits_total ') &&
         metricsV20.includes('dolfactory_vno_chaff_discarded_total{service="nousgent.ai"} ') &&
         metricsV20.includes('dthalamus_anti_surveillance_blocks_total{service="nousgent.ai"} ')
+    );
+
+    const v23Headers = { 'X-Forwarded-For': '198.51.100.123' };
+    const cryptanalysisAuditRes = await request(port, '/api/dbrain/cryptanalysis/audit', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const piriformDissectRes = await request(port, '/api/dolfactory/piriform/dissect', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: { rawText: 'Verify chia-dao-v1 singleton Merkle proof and Ring-0 capability lease' }
+    });
+    const dolfVnoV2Res = await request(port, '/api/dolfactory/anti-surveillance/audit?vnoMode=vno_route_auth_v2', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const kioskPostureRes = await request(port, '/api/dthalamus/kiosk/posture', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const egressRebindRes = await request(port, '/api/dthalamus/egress/audit?preset=dns_rebind_imds', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const mcpEmptyBatch = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: []
+    });
+    const mcpOversizeBatch = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: Array.from({ length: 17 }, (_, idx) => ({ jsonrpc: '2.0', id: idx + 1, method: 'ping' }))
+    });
+    const mcpValidBatch = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: [
+        { jsonrpc: '2.0', id: 501, method: 'ping' },
+        {
+          jsonrpc: '2.0',
+          id: 502,
+          method: 'tools/call',
+          params: { name: 'nousgent_specialization_and_harness_audit', arguments: { action: 'cryptanalysis' } }
+        }
+      ]
+    });
+    const dappHtmlRes = await request(port, '/dApp/index.html', { host: 'nousgent.ai' });
+    const dappCsp = String(dappHtmlRes.headers['content-security-policy'] || '');
+    const metricsV23 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    check(
+      'v1.23.0 5-Organ Sync (CBRAIN-CRYPTANALYSIS-v3.28, Keyed SHAKE256 Fly-LSH, vno-route-auth-v2, TPM 2.0 0xff544347 Kiosk, DNS-Pinned SSRF, <=16 MCP Batching & Static /dApp SHA-256 CSP) verified',
+      cryptanalysisAuditRes.status === 200 &&
+        JSON.parse(cryptanalysisAuditRes.text).protocol === 'CBRAIN-CRYPTANALYSIS-v3.28' &&
+        JSON.parse(cryptanalysisAuditRes.text).dbrainCryptanalysis.bls12381Rfc9380AtePairingVerified === true &&
+        JSON.parse(cryptanalysisAuditRes.text).dbrainCryptanalysis.fips204MlDsa65ControlHybridVerified === true &&
+        piriformDissectRes.status === 200 &&
+        JSON.parse(piriformDissectRes.text).offlineCollisionDecorrelated === true &&
+        dolfVnoV2Res.status === 200 &&
+        JSON.parse(dolfVnoV2Res.text).sealedVnoVerdict.valid === true &&
+        kioskPostureRes.status === 200 &&
+        JSON.parse(kioskPostureRes.text).verdict.allowed === true &&
+        JSON.parse(kioskPostureRes.text).binaryTpmsAttest.magicHex === '0xff544347' &&
+        egressRebindRes.status === 200 &&
+        JSON.parse(egressRebindRes.text).verdict.allowed === false &&
+        mcpEmptyBatch.status === 400 &&
+        JSON.parse(mcpEmptyBatch.text).error.code === -32600 &&
+        mcpOversizeBatch.status === 400 &&
+        JSON.parse(mcpOversizeBatch.text).error.code === -32600 &&
+        mcpValidBatch.status === 200 &&
+        JSON.parse(mcpValidBatch.text).length === 2 &&
+        dappHtmlRes.status === 200 &&
+        dappCsp.includes("script-src 'self' 'sha256-") &&
+        !dappCsp.includes("script-src 'none'") &&
+        !dappCsp.includes("script-src 'self' 'unsafe-inline'") &&
+        metricsV23.includes('nousgent_cryptanalysis_audits_total ') &&
+        metricsV23.includes('dthalamus_dns_pinned_ssrf_blocks_total{service="nousgent.ai"} ') &&
+        metricsV23.includes('dthalamus_tpm2_verifications_total{service="nousgent.ai"} ')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

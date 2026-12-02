@@ -1270,9 +1270,36 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
+          "expr": "sum(nousgent_cryptanalysis_audits_total)",
+          "legendFormat": "Cryptanalytic Suite Audits",
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dthalamus_tpm2_verifications_total{service=\"nousgent.ai\"})",
+          "legendFormat": "TPM 2.0 Kiosk Verifications",
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total{service=\"nousgent.ai\"})",
+          "legendFormat": "DNS-Pinned SSRF Blocks",
+          "refId": "G"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
           "expr": "sum(nousgent_biba_epistemic_demotions_total)",
           "legendFormat": "Biba Epistemic Demotions",
-          "refId": "E"
+          "refId": "H"
         },
         {
           "datasource": {
@@ -1281,7 +1308,7 @@
           },
           "expr": "max(nousgent_rejected_edits_total)",
           "legendFormat": "Soft-HURT Blocked Edits",
-          "refId": "F"
+          "refId": "I"
         },
         {
           "datasource": {
@@ -1290,7 +1317,7 @@
           },
           "expr": "sum(nousgent_es_seed_pulses_total)",
           "legendFormat": "89B ESS1 Seed Pulses",
-          "refId": "G"
+          "refId": "J"
         },
         {
           "datasource": {
@@ -1299,7 +1326,7 @@
           },
           "expr": "sum(nousgent_surrogate_episodes_total)",
           "legendFormat": "Surrogate Replay Episodes",
-          "refId": "H"
+          "refId": "K"
         },
         {
           "datasource": {
@@ -1308,7 +1335,7 @@
           },
           "expr": "max(nousgent_verified_antibodies_total)",
           "legendFormat": "Cross-Organ Antibodies",
-          "refId": "I"
+          "refId": "L"
         }
       ],
       "fieldConfig": {

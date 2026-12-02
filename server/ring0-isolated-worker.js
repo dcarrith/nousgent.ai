@@ -102,7 +102,7 @@ function createIsolatedRing0Supervisor(options = {}) {
   let danPublicKeyHex = '';
   const pending = new Map();
 
-  function sendRpc(op, payload = {}, timeoutMs = 2000) {
+  function sendRpc(op, payload = {}, timeoutMs = 5000) {
     if (!child || !child.connected) {
       return Promise.reject(new Error('ERR_RING0_WORKER_DISCONNECTED'));
     }
@@ -152,10 +152,14 @@ function createIsolatedRing0Supervisor(options = {}) {
     const danBuf = options.danSeedHex
       ? Buffer.from(String(options.danSeedHex).replace(/^0x/i, ''), 'hex')
       : crypto.randomBytes(32);
-    const initRes = await sendRpc('init', {
-      masterKeyHex: masterBuf.toString('hex'),
-      danSeedHex: danBuf.toString('hex')
-    });
+    const initRes = await sendRpc(
+      'init',
+      {
+        masterKeyHex: masterBuf.toString('hex'),
+        danSeedHex: danBuf.toString('hex')
+      },
+      10000
+    );
     // Wipe key material from parent HTTP/UI V8 process immediately after IPC handoff
     masterBuf.fill(0);
     danBuf.fill(0);

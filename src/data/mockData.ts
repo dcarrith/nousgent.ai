@@ -100,45 +100,45 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '01 // SENSORY',
     domain: 'Olfactory',
     url: 'https://dolfactory.to',
-    packageName: '@dolfactory/core@1.8.0',
+    packageName: '@dolfactory/core@1.10.0',
     status: 'NOMINAL',
     latencyMs: 0.14,
-    role: 'Pre-thalamic IPS (13 ORs incl. OR-013), VNO 4 KiB Poisson chaff, and 2,048-KC Fly-LSH'
+    role: 'Pre-thalamic IPS (13 ORs incl. OR-013), keyed SHAKE256 Fly-LSH, and vno-route-auth-v2 epoch MAC'
   },
   {
     slot: '02 // RELAY',
     domain: 'Thalamus',
     url: 'https://dthalamus.to',
-    packageName: '@dthalamus/core@1.12.0',
+    packageName: '@dthalamus/core@1.14.1',
     status: 'FILTERED',
     latencyMs: 0.09,
-    role: 'Ring-0 sealed egress, >= 3 Singleton split-view quorum, Sesame leases, and SEP-2640 firewall'
+    role: 'Ring-0 DNS-pinned SSRF egress, TPM 2.0 0xff544347 kiosk gate, split-view quorum, and SEP-2640 firewall'
   },
   {
     slot: '03 // CORTEX',
     domain: 'Cortex',
     url: 'https://dbrain.to',
-    packageName: '@dbrain/core@3.26.3',
+    packageName: '@dbrain/core@3.28.0',
     status: 'BOUNDED',
     latencyMs: 0.045,
-    role: '5-lobe Chia Merkle WAL, DBRAIN-SEALED-RATCHET-v1.0 (4 KiB zero-metadata), epistemic SPO, and bisect'
+    role: '5-lobe Chia Merkle WAL, RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6, 4 KiB SPQR ratchet, and bisect'
   },
   {
     slot: '04 // CONNECTOME',
     domain: 'Connectome',
     url: 'https://cbrain.to',
-    packageName: '@cbrain/core@3.26.3',
+    packageName: '@cbrain/core@3.28.0',
     status: 'VERIFIED',
     latencyMs: 0.18,
-    role: '3D WebGL connectome, Kenyon synapse firing, and anti-surveillance/split-view dissectors'
+    role: '3D WebGL connectome, Kenyon synapse firing, and 4-organ cryptanalytic/anti-surveillance dissectors'
   },
   {
     slot: '05 // EXCHANGE',
     domain: 'Exchange',
     url: 'https://liquidi.sh',
-    packageName: 'liquidi.sh@3.26.3',
+    packageName: 'liquidi.sh@3.28.0',
     status: 'SYNCED',
     latencyMs: 0.42,
-    role: '$DIG CAT2 market, split-view settlement proofs, Sesame cutoffs, and 60/25/10/5% royalties'
+    role: '$DIG CAT2 market, BLS12-381 + SLH-DSA Clear-Sign settlement, Sesame cutoffs, and 60/25/10/5% royalties'
   }
 ];

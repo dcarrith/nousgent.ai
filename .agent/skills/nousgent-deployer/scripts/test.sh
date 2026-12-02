@@ -364,7 +364,17 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
 
     for (const route of ['/', '/enlist', '/ranks', '/leaderboard', '/pod-bay', '/missions']) {
       const page = await request(port, route, { host: 'nousgent.ai' });
-      check(`SSR HTML & HSTS/CSP headers on ${route}`, page.status === 200 && page.text.includes('og:image') && Boolean(page.headers['strict-transport-security']));
+      const csp = String(page.headers['content-security-policy'] || '');
+      check(
+        `SSR HTML & per-request CSP nonce + Trusted Types headers on ${route}`,
+        page.status === 200 &&
+          page.text.includes('og:image') &&
+          page.text.includes('id="schemaJsonLd" nonce="') &&
+          csp.includes("'strict-dynamic'") &&
+          csp.includes("require-trusted-types-for 'script'") &&
+          !csp.includes("script-src 'self' 'unsafe-inline'") &&
+          Boolean(page.headers['strict-transport-security'])
+      );
     }
 
     const iaHome = await request(port, '/', { host: 'ia.nousgent.ai' });
@@ -381,7 +391,16 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     check('A2A /.well-known/agent.json advertises https://ia.nousgent.ai/api/mcp', agentCard.status === 200 && agentJson.mcpEndpoint === 'https://ia.nousgent.ai/api/mcp');
 
     const enlistSh = await request(port, '/enlist.sh');
-    check('1-Command /enlist.sh shell installer served', enlistSh.status === 200 && enlistSh.text.includes('ia.nousgent.ai/api/nousgent/nodes/enlist'));
+    const enlistManifest = await request(port, '/.well-known/nousgent-enlist-manifest.json');
+    const enlistManifestJson = JSON.parse(enlistManifest.text);
+    check(
+      '1-Command /enlist.sh shell installer + SLH-DSA-v1.6 signed manifest served',
+      enlistSh.status === 200 &&
+        enlistSh.text.includes('ia.nousgent.ai/api/nousgent/nodes/enlist') &&
+        enlistManifest.status === 200 &&
+        enlistManifestJson.protocol === 'NOUSGENT-ENLIST-MANIFEST-v1.1' &&
+        enlistManifestJson.pqcSignature?.scheme === 'DBRAIN-SLH-DSA-STATELESS-v1.6'
+    );
 
     const podAirlock = await request(port, '/api/nousgent/pod-bay/challenge', {
       method: 'POST',
@@ -422,6 +441,15 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         lbJson.rsiLeaderboard.didLeaderboard.some((d) => d.did === 'did:chia1aegisprime' && d.derivationTokens === 85000) &&
         lbJson.rsiLeaderboard.didLeaderboard.some((d) => d.did === 'did:chia:1txcitizenkeyholder' && d.citizenCallsign === enlistJson.callsign) &&
         !lbJson.rsiLeaderboard.didLeaderboard.some((d) => d.did === 'did:chia:1syntheticignored')
+    );
+
+    const clearOptsRes = await request(port, '/api/nousgent/missions/clear-sign/options', {
+      method: 'POST',
+      body: { missionId: 'NGT-ORDER-01', signerCallsign: enlistJson.callsign }
+    });
+    check(
+      'WebAuthn step-up Clear-Sign options endpoint issues single-use challenge & server rpId',
+      clearOptsRes.status === 200 && JSON.parse(clearOptsRes.text).publicKey.rpId === 'nousgent.ai'
     );
 
     const clearFail = await request(port, '/api/nousgent/missions/clear-sign', {
@@ -746,9 +774,19 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         'X-Nousgent-Peer-Signature': postMac
       }
     });
+    const replayPeerPost = await request(port, '/api/internal/peer-sync', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      body: postPayloadObj,
+      headers: {
+        'X-Nousgent-Peer-Timestamp': peerTs,
+        'X-Nousgent-Peer-Signature': postMac
+      }
+    });
     check(
-      'StatefulSet CRDT peer-sync blocks unsigned calls (401) & reconciles HMAC-signed snapshots (200)',
+      'StatefulSet CRDT peer-sync blocks unsigned & replayed calls (401) & reconciles signed snapshots (200)',
       unauthPeerSync.status === 401 &&
+        replayPeerPost.status === 401 &&
         authPeerGet.status === 200 &&
         Array.isArray(authPeerGetJson.snapshot.missions) &&
         authPeerPost.status === 200 &&
@@ -957,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.8.0' &&
-        jHuman.submodules?.dthalamus === '1.12.0' &&
-        jHuman.submodules?.dbrain === '3.26.3' &&
-        jHuman.submodules?.cbrain === '3.26.3' &&
+      jHuman.submodules?.dolfactory === '1.10.0' &&
+        jHuman.submodules?.dthalamus === '1.14.1' &&
+        jHuman.submodules?.dbrain === '3.28.0' &&
+        jHuman.submodules?.cbrain === '3.28.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -1648,6 +1686,88 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV20.includes('nousgent_anti_surveillance_audits_total ') &&
         metricsV20.includes('dolfactory_vno_chaff_discarded_total{service="nousgent.ai"} ') &&
         metricsV20.includes('dthalamus_anti_surveillance_blocks_total{service="nousgent.ai"} ')
+    );
+
+    const v23Headers = { 'X-Forwarded-For': '198.51.100.123' };
+    const cryptanalysisAuditRes = await request(port, '/api/dbrain/cryptanalysis/audit', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const piriformDissectRes = await request(port, '/api/dolfactory/piriform/dissect', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: { rawText: 'Verify chia-dao-v1 singleton Merkle proof and Ring-0 capability lease' }
+    });
+    const dolfVnoV2Res = await request(port, '/api/dolfactory/anti-surveillance/audit?vnoMode=vno_route_auth_v2', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const kioskPostureRes = await request(port, '/api/dthalamus/kiosk/posture', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const egressRebindRes = await request(port, '/api/dthalamus/egress/audit?preset=dns_rebind_imds', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const mcpEmptyBatch = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: []
+    });
+    const mcpOversizeBatch = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: Array.from({ length: 17 }, (_, idx) => ({ jsonrpc: '2.0', id: idx + 1, method: 'ping' }))
+    });
+    const mcpValidBatch = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: [
+        { jsonrpc: '2.0', id: 501, method: 'ping' },
+        {
+          jsonrpc: '2.0',
+          id: 502,
+          method: 'tools/call',
+          params: { name: 'nousgent_specialization_and_harness_audit', arguments: { action: 'cryptanalysis' } }
+        }
+      ]
+    });
+    const dappHtmlRes = await request(port, '/dApp/index.html', { host: 'nousgent.ai' });
+    const dappCsp = String(dappHtmlRes.headers['content-security-policy'] || '');
+    const metricsV23 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    check(
+      'v1.23.0 5-Organ Sync (CBRAIN-CRYPTANALYSIS-v3.28, Keyed SHAKE256 Fly-LSH, vno-route-auth-v2, TPM 2.0 0xff544347 Kiosk, DNS-Pinned SSRF, <=16 MCP Batching & Static /dApp SHA-256 CSP) verified',
+      cryptanalysisAuditRes.status === 200 &&
+        JSON.parse(cryptanalysisAuditRes.text).protocol === 'CBRAIN-CRYPTANALYSIS-v3.28' &&
+        JSON.parse(cryptanalysisAuditRes.text).dbrainCryptanalysis.bls12381Rfc9380AtePairingVerified === true &&
+        JSON.parse(cryptanalysisAuditRes.text).dbrainCryptanalysis.fips204MlDsa65ControlHybridVerified === true &&
+        piriformDissectRes.status === 200 &&
+        JSON.parse(piriformDissectRes.text).offlineCollisionDecorrelated === true &&
+        dolfVnoV2Res.status === 200 &&
+        JSON.parse(dolfVnoV2Res.text).sealedVnoVerdict.valid === true &&
+        kioskPostureRes.status === 200 &&
+        JSON.parse(kioskPostureRes.text).verdict.allowed === true &&
+        JSON.parse(kioskPostureRes.text).binaryTpmsAttest.magicHex === '0xff544347' &&
+        egressRebindRes.status === 200 &&
+        JSON.parse(egressRebindRes.text).verdict.allowed === false &&
+        mcpEmptyBatch.status === 400 &&
+        JSON.parse(mcpEmptyBatch.text).error.code === -32600 &&
+        mcpOversizeBatch.status === 400 &&
+        JSON.parse(mcpOversizeBatch.text).error.code === -32600 &&
+        mcpValidBatch.status === 200 &&
+        JSON.parse(mcpValidBatch.text).length === 2 &&
+        dappHtmlRes.status === 200 &&
+        dappCsp.includes("script-src 'self' 'sha256-") &&
+        !dappCsp.includes("script-src 'none'") &&
+        !dappCsp.includes("script-src 'self' 'unsafe-inline'") &&
+        metricsV23.includes('nousgent_cryptanalysis_audits_total ') &&
+        metricsV23.includes('dthalamus_dns_pinned_ssrf_blocks_total{service="nousgent.ai"} ') &&
+        metricsV23.includes('dthalamus_tpm2_verifications_total{service="nousgent.ai"} ')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

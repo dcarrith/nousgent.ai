@@ -64,6 +64,7 @@ const engine = nousgent.createNousgentEngine({
   chaffSecret: resolveStrictSubkeyHex(process.env.NOUSGENT_VNO_CHAFF_SECRET, 'vno-chaff'),
   passkeyPrfSeed: resolveStrictSubkeyHex(process.env.NOUSGENT_SESAME_PRF_SEED, 'sesame-prf'),
   piriformProjectionKey: resolveStrictSubkeyHex(process.env.NOUSGENT_PIRIFORM_KEY, 'piriform-lsh'),
+  routingTagSecret: resolveStrictSubkeyHex(process.env.NOUSGENT_VNO_ROUTING_SECRET, 'vno-route-auth-v2'),
   walEncryptionKeyHex: resolveStrictSubkeyHex(process.env.NOUSGENT_WAL_ENCRYPTION_KEY, 'wal-aes-gcm'),
   fullNodePubkeyHex: String(process.env.NOUSGENT_CHIA_FULLNODE_PUBKEY || '').trim(),
   notBotIssuerPubkeyHex: String(process.env.NOUSGENT_NOTBOT_ISSUER_PUBKEY || '').trim(),
@@ -118,6 +119,7 @@ const TRUST_PROXY =
 const RATE_LIMIT_WINDOW_MS = Math.max(1000, Number(process.env.NOUSGENT_RATE_LIMIT_WINDOW_MS || 60_000));
 const RATE_LIMIT_MCP_MAX = Math.max(10, Number(process.env.NOUSGENT_RATE_LIMIT_MCP_MAX || 180));
 const RATE_LIMIT_API_POST_MAX = Math.max(10, Number(process.env.NOUSGENT_RATE_LIMIT_POST_MAX || 120));
+const MAX_JSONRPC_BATCH_SIZE = 16;
 const cmsRateLimiter = nousgent.createCountMinRateLimiter({
   windowMs: RATE_LIMIT_WINDOW_MS,
   secretSalt: RATE_LIMIT_SALT
@@ -139,8 +141,8 @@ function resolveClientIp(req, trustProxy = TRUST_PROXY) {
   return String(socketIp).trim().slice(0, 96);
 }
 
-function isRateLimited(req, bucket, limit) {
-  const verdict = cmsRateLimiter.consume(bucket, resolveClientIp(req), limit);
+function isRateLimited(req, bucket, limit, cost = 1) {
+  const verdict = cmsRateLimiter.consume(bucket, resolveClientIp(req), limit, Date.now(), cost);
   if (verdict.limited) {
     rateLimitedBlocksTotal += 1;
     return true;
@@ -390,12 +392,30 @@ function isCrossOriginEmbeddable(pathname) {
   );
 }
 
+function extractInlineScriptSha256Hashes(htmlText) {
+  const hashes = [];
+  const scriptRegex = /<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+  let match;
+  while ((match = scriptRegex.exec(htmlText)) !== null) {
+    if (match[1] && match[1].length > 0) {
+      const b64 = crypto.createHash('sha256').update(match[1], 'utf8').digest('base64');
+      hashes.push(`'sha256-${b64}'`);
+    }
+  }
+  return hashes;
+}
+
 function setSecurityHeaders(res, pathname = '/', plane = 'human_ui', options = {}) {
   const embeddable = isCrossOriginEmbeddable(pathname);
   const cspNonce = typeof options.cspNonce === 'string' ? options.cspNonce.trim() : '';
-  const scriptPolicy = cspNonce
-    ? `script-src 'self' 'nonce-${cspNonce}' 'strict-dynamic'; require-trusted-types-for 'script';`
-    : "script-src 'none';";
+  const inlineScriptHashes = Array.isArray(options.inlineScriptHashes) ? options.inlineScriptHashes : [];
+  let scriptPolicy = "script-src 'none';";
+  if (cspNonce) {
+    scriptPolicy = `script-src 'self' 'nonce-${cspNonce}' 'strict-dynamic' 'report-sample'; require-trusted-types-for 'script';`;
+  } else if (options.isStaticHtml) {
+    const hashTokens = inlineScriptHashes.length > 0 ? ` ${inlineScriptHashes.join(' ')}` : '';
+    scriptPolicy = `script-src 'self'${hashTokens} 'report-sample'; require-trusted-types-for 'script';`;
+  }
   res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   res.setHeader(
     'Content-Security-Policy',
@@ -444,14 +464,19 @@ function readRawBody(req, maxBytes = 2097152) {
   });
 }
 
-async function readJsonBody(req, maxBytes = 262144) {
+async function readJsonBody(req, maxBytes = 262144, { allowArray = false } = {}) {
   const raw = await readRawBody(req, maxBytes);
   if (!raw) return {};
+  let parsed;
   try {
-    return JSON.parse(raw);
+    parsed = JSON.parse(raw);
   } catch {
     throw Object.assign(new Error('Invalid JSON payload'), { statusCode: 400 });
   }
+  if (!allowArray && (Array.isArray(parsed) || parsed === null || typeof parsed !== 'object')) {
+    throw Object.assign(new Error('Expected JSON object payload'), { statusCode: 400 });
+  }
+  return parsed;
 }
 
 async function runAskWithLiveOrgans(body = {}) {
@@ -638,7 +663,8 @@ const MCP_TOOLS = Object.freeze([
             'subharness',
             'trojan_skill',
             'epistemic_spoof',
-            'anti_surveillance'
+            'anti_surveillance',
+            'cryptanalysis'
           ]
         },
         subcallDepth: { type: 'number' },
@@ -770,7 +796,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_specialization_and_harness_audit',
-    description: 'Audit 3-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & OR-SPEC-01..08), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), and DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases).',
+    description: 'Audit 4-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & OR-SPEC-01..08), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson/stealth chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases), and CBRAIN-CRYPTANALYSIS-v3.28 (RFC 9380 BLS12-381, ML-DSA-65, SLH-DSA-v1.6, keyed SHAKE256 Fly-LSH, vno-route-auth-v2 epoch MACs, DNS-pinned SSRF & TPM 2.0 0xff544347 kiosk quotes).',
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     inputSchema: {
       type: 'object',
@@ -785,16 +811,32 @@ const MCP_TOOLS = Object.freeze([
             'compositional_harness',
             'mcp_skills',
             'epistemic_ontology',
-            'anti_surveillance'
+            'anti_surveillance',
+            'cryptanalysis'
           ]
         },
         preset: {
           type: 'string',
-          enum: ['sealed_egress', 'public_downgrade', 'split_view_quorum', 'dream_and_sesame']
+          enum: [
+            'sealed_egress',
+            'public_downgrade',
+            'split_view_quorum',
+            'dream_and_sesame',
+            'tpm2_kiosk_posture',
+            'ssrf_dns_pinning'
+          ]
         },
         vnoMode: {
           type: 'string',
-          enum: ['poisson_chaff', 'replay_routing_tag', 'authentic_sealed']
+          enum: [
+            'poisson_chaff',
+            'stealth_x25519_chaff',
+            'vno_route_auth_v2',
+            'unauthenticated_routing_tag',
+            'stale_routing_epoch',
+            'replay_routing_tag',
+            'authentic_sealed'
+          ]
         },
         downgradePayload: { type: 'string' },
         rogueEquivocation: { type: 'boolean' },
@@ -1064,7 +1106,13 @@ function tryServeStaticFile(req, res, baseDir, relPath, pathname, plane) {
   const stat = fs.statSync(resolved);
   const ext = path.extname(resolved).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  setSecurityHeaders(res, pathname, plane);
+  const fileBuf = fs.readFileSync(resolved);
+  if (ext === '.html') {
+    const inlineScriptHashes = extractInlineScriptSha256Hashes(fileBuf.toString('utf8'));
+    setSecurityHeaders(res, pathname, plane, { isStaticHtml: true, inlineScriptHashes });
+  } else {
+    setSecurityHeaders(res, pathname, plane);
+  }
   res.writeHead(200, {
     'Content-Type': contentType,
     'Content-Length': String(stat.size),
@@ -1075,7 +1123,7 @@ function tryServeStaticFile(req, res, baseDir, relPath, pathname, plane) {
     res.end();
     return true;
   }
-  res.end(fs.readFileSync(resolved));
+  res.end(fileBuf);
   return true;
 }
 
@@ -1170,8 +1218,15 @@ const server = http.createServer(async (req, res) => {
       req.method === 'GET' &&
       (pathname === '/api/dbrain/moxie/audit' ||
         pathname === '/api/nousgent/anti-surveillance/audit' ||
+        pathname === '/api/dbrain/cryptanalysis/audit' ||
+        pathname === '/api/nousgent/cryptanalysis/audit' ||
         pathname === '/api/dolfactory/anti-surveillance/audit' ||
+        pathname === '/api/dolfactory/piriform/dissect' ||
+        pathname === '/api/nousgent/piriform/dissect' ||
         pathname === '/api/dthalamus/anti-surveillance/audit' ||
+        pathname === '/api/dthalamus/kiosk/posture' ||
+        pathname === '/api/dthalamus/tpm/verify' ||
+        pathname === '/api/dthalamus/egress/audit' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1310,6 +1365,10 @@ const server = http.createServer(async (req, res) => {
             mcpSkills: nousgent.DBRAIN_MCP_SKILLS_PROTOCOL,
             epistemicOntology: nousgent.DBRAIN_EPISTEMIC_ONTOLOGY_PROTOCOL,
             sealedRatchet: nousgent.DBRAIN_SEALED_RATCHET_PROTOCOL,
+            cryptanalysisSuite: 'CBRAIN-CRYPTANALYSIS-v3.28',
+            vnoRouteAuth: 'vno-route-auth-v2',
+            kioskAttestation: 'DTHALAMUS-KIOSK-TPM2-v1.14.1',
+            ssrfEgressGuard: 'DTHALAMUS-DNS-PINNED-EGRESS-v1.14.1',
             wirePolicy: 'SEALED_BY_DEFAULT',
             provenanceRoyaltyFloor: 'REFERENCED'
           },
@@ -1319,8 +1378,12 @@ const server = http.createServer(async (req, res) => {
             ontologyReconcileEndpoint: `${M2M_ORIGIN}/api/dbrain/ontology/reconcile`,
             dthalamusProvenanceGradeEndpoint: `${M2M_ORIGIN}/api/dthalamus/provenance/grade`,
             dbrainMoxieAuditEndpoint: `${M2M_ORIGIN}/api/dbrain/moxie/audit`,
+            dbrainCryptanalysisAuditEndpoint: `${M2M_ORIGIN}/api/dbrain/cryptanalysis/audit`,
+            dolfactoryPiriformDissectEndpoint: `${M2M_ORIGIN}/api/dolfactory/piriform/dissect`,
             dolfactoryAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dolfactory/anti-surveillance/audit`,
-            dthalamusAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit`
+            dthalamusAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit`,
+            dthalamusKioskPostureEndpoint: `${M2M_ORIGIN}/api/dthalamus/kiosk/posture`,
+            dthalamusEgressAuditEndpoint: `${M2M_ORIGIN}/api/dthalamus/egress/audit`
           },
           sisterOrgans: [
             'https://dolfactory.to',
@@ -1389,15 +1452,16 @@ const server = http.createServer(async (req, res) => {
         `- SEP-2640 Skill Catalog & Firewall Diagnostics: ${M2M_ORIGIN}/api/nousgent/mcp/skills & ${M2M_ORIGIN}/api/nousgent/mcp/skills-firewall`,
         `- Epistemic Ontology Coverage, Reconciliation & 3-Stage Provenance: ${M2M_ORIGIN}/api/dbrain/ontology/coverage, ${M2M_ORIGIN}/api/dbrain/ontology/reconcile & ${M2M_ORIGIN}/api/dthalamus/provenance/grade`,
         `- 3-Organ Anti-Surveillance & Split-View Defense (DBRAIN-SEALED-RATCHET-v1.0): ${M2M_ORIGIN}/api/dbrain/moxie/audit, ${M2M_ORIGIN}/api/dolfactory/anti-surveillance/audit & ${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit (cryptographic review at ${nousgent.MOXIE_SISTER_REVIEW_URL})`,
+        `- 4-Organ Cryptanalysis, Keyed Fly-LSH, TPM 2.0 Kiosk & DNS-Pinned SSRF (CBRAIN-CRYPTANALYSIS-v3.28): ${M2M_ORIGIN}/api/dbrain/cryptanalysis/audit, ${M2M_ORIGIN}/api/dolfactory/piriform/dissect, ${M2M_ORIGIN}/api/dthalamus/kiosk/posture & ${M2M_ORIGIN}/api/dthalamus/egress/audit`,
         `- Unbuffered NDJSON Telemetry Stream: ${M2M_ORIGIN}/api/nousgent/stream`,
         `- 1-Command Citizen Installer: curl -fsSL ${CANONICAL_ORIGIN}/enlist.sh | sh -s -- --chip=0043`,
         '',
         '## 5-Organ Orthogonal Bus',
-        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (13 ORs incl. OR-013), VNO 4 KiB Poisson Chaff & 2,048-KC Fly-LSH Immunity',
-        '2. https://dthalamus.to — Ring-0 Sealed Egress, >= 3 Singleton Split-View Quorum, Sesame Leases, Biba, SEP-2640 Firewall & Two-Key CHIP-0043 Gate',
-        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, DBRAIN-SEALED-RATCHET-v1.0 (4 KiB Zero-Metadata), Epistemic SPO & 89B ESS1 Sleep ES',
-        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory & Anti-Surveillance/Epistemic Dissectors',
-        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, Split-View Settlement Proofs, Sesame Cutoffs & 60/25/10/5% Royalties',
+        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (13 ORs incl. OR-013), Keyed SHAKE256 Fly-LSH & vno-route-auth-v2 Epoch MAC',
+        '2. https://dthalamus.to — Ring-0 DNS-Pinned SSRF Egress, TPM 2.0 0xff544347 Kiosk Gate, Split-View Quorum, Sesame Leases & Two-Key CHIP-0043 Gate',
+        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6, 4 KiB SPQR Ratchet & Epistemic SPO',
+        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory & 4-Organ Cryptanalytic/Anti-Surveillance Dissectors',
+        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, BLS12-381 + SLH-DSA Clear-Sign Settlement, Sesame Cutoffs & 60/25/10/5% Royalties',
         ''
       ].join('\n');
       setSecurityHeaders(res, pathname, activePlane);
@@ -1711,6 +1775,68 @@ const server = http.createServer(async (req, res) => {
         res,
         200,
         engine.auditDthalamusAntiSurveillance({
+          ...body,
+          ...(presetParam ? { preset: presetParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (
+      (pathname === '/api/dbrain/cryptanalysis/audit' || pathname === '/api/nousgent/cryptanalysis/audit') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      sendJson(res, 200, engine.auditCryptanalyticPosture(body), pathname, activePlane);
+      return;
+    }
+
+    if (
+      (pathname === '/api/dolfactory/piriform/dissect' || pathname === '/api/nousgent/piriform/dissect') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const rawTextParam = parsedUrl.searchParams.get('rawText') || body.rawText || undefined;
+      sendJson(
+        res,
+        200,
+        engine.dissectPiriformOdor({ ...body, ...(rawTextParam ? { rawText: rawTextParam } : {}) }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (
+      (pathname === '/api/dthalamus/kiosk/posture' || pathname === '/api/dthalamus/tpm/verify') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const probeIpParam = parsedUrl.searchParams.get('probeIp') || body.probeIp || undefined;
+      const tamperParam = parsedUrl.searchParams.get('tamperMode') || body.tamperMode || undefined;
+      sendJson(
+        res,
+        200,
+        engine.auditKioskTpm2Posture({
+          ...body,
+          ...(probeIpParam ? { probeIp: probeIpParam } : {}),
+          ...(tamperParam ? { tamperMode: tamperParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (pathname === '/api/dthalamus/egress/audit' && (req.method === 'GET' || req.method === 'POST')) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const presetParam = parsedUrl.searchParams.get('preset') || body.preset || undefined;
+      sendJson(
+        res,
+        200,
+        await engine.auditEgressAndVault({
           ...body,
           ...(presetParam ? { preset: presetParam } : {})
         }),
@@ -2109,7 +2235,11 @@ const server = http.createServer(async (req, res) => {
           resolveStrictSubkeyHex(process.env.NOUSGENT_RING0_VAULT_KEY, 'alert-webhook') ||
           ''
       ).trim();
-      const gotHmac = String(req.headers['x-alertmanager-signature'] || '').trim().replace(/^sha256=/i, '');
+      const gotHmac = String(
+        req.headers['x-alertmanager-signature'] || req.headers['x-alertmanager-signature-256'] || ''
+      )
+        .trim()
+        .replace(/^sha256=/i, '');
       if ((webhookSecret || gotHmac) && (!webhookSecret || !/^[0-9a-fA-F]{64}$/.test(gotHmac))) {
         req.resume();
         sendJson(
@@ -2270,9 +2400,43 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/mcp' && req.method === 'POST') {
-      const body = await readJsonBody(req);
+      const body = await readJsonBody(req, 262144, { allowArray: true });
       const skillsScope = parsedUrl.searchParams.get('skills') || '';
       if (Array.isArray(body)) {
+        if (body.length === 0 || body.length > MAX_JSONRPC_BATCH_SIZE) {
+          sendJson(
+            res,
+            400,
+            {
+              jsonrpc: '2.0',
+              id: null,
+              error: {
+                code: -32600,
+                message: `Invalid Request: JSON-RPC batch size must be between 1 and ${MAX_JSONRPC_BATCH_SIZE}`
+              }
+            },
+            pathname,
+            activePlane
+          );
+          return;
+        }
+        if (body.length > 1 && isRateLimited(req, 'mcp-rpc', RATE_LIMIT_MCP_MAX, body.length - 1)) {
+          setSecurityHeaders(res, pathname, activePlane);
+          res.writeHead(429, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'Retry-After': String(Math.ceil(RATE_LIMIT_WINDOW_MS / 1000))
+          });
+          res.end(
+            JSON.stringify({
+              ok: false,
+              code: 'RATE_LIMITED',
+              rateLimitedBlocksTotal,
+              error: 'Rate limit exceeded for JSON-RPC batch request.'
+            })
+          );
+          return;
+        }
         const batchOut = (await Promise.all(body.map((item) => handleMcpRpc(item, { skillsScope })))).filter(
           (item) => item !== null
         );
