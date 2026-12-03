@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.28.0",
-    "engineBanner": "@dbrain/core v3.28.0",
+    "version": "3.29.0",
+    "engineBanner": "@dbrain/core v3.29.0",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",
@@ -13,7 +13,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 164,
     "totalJsModules": 54,
-    "totalUniqueJsSymbols": 441,
+    "totalUniqueJsSymbols": 444,
     "totalRustModules": 7,
     "totalRustItems": 54,
     "totalMcpTools": 8,
@@ -4315,7 +4315,7 @@
         "Bounded Memory Footprint: Embedding (`256` entries) and Merkle leaf (`512` entries) LRU caches strictly evict least-recently-used keys so long-running agent daemons never leak heap memory.",
         "Fork-Lineage Merkle Determinism: `resolveEffectiveStoreCapsules` replays ancestral Copy-on-Write forks in generation order, overrides duplicate `keyHex` slots with newer writes, and filters reverted tombstones before sorting lexicographically by `keyHex`."
       ],
-      "lineCount": 1276,
+      "lineCount": 1337,
       "subModules": [
         {
           "filePath": "lib/pillars/pillar03/cortical-ontology-contracts.js",
@@ -5333,7 +5333,7 @@
           "signature": "const VALID_LOBES",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 64,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Set of the 5 canonical biological cognitive lobe identifiers.",
           "description": "Immutable Set of the 5 canonical biological cognitive lobes recognized by `DBRAIN-v1.3` (`'episodic'`, `'semantic'`, `'procedural'`, `'working'`, `'alignment'`).",
           "params": [],
@@ -5351,7 +5351,7 @@
           "signature": "const DBRAIN_CANONICAL_PROTOCOL",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 76,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Canonical `DBRAIN-v1.3` wire protocol version string.",
           "description": "Canonical protocol version identifier (`'DBRAIN-v1.3'`) stamped onto all newly minted capsules, VCS commits, and recall envelopes.",
           "params": [],
@@ -5369,7 +5369,7 @@
           "signature": "const LEGACY_PROTOCOL_ALIASES",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 88,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Set of legacy `DBRAIN-*` and `DIG-BRAIN-*` protocol version aliases.",
           "description": "Recognized historical protocol version strings (`DBRAIN-v1.0`..`v1.2` and `DIG-BRAIN-v1.0`..`v1.2`) that transparently upgrade to `DBRAIN-v1.3`.",
           "params": [],
@@ -5387,7 +5387,7 @@
           "signature": "function normalizeDbrainProtocol(rawProtocol = '')",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 109,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Normalizes protocol strings to `'DBRAIN-v1.3'` and transparently upgrades legacy aliases.",
           "description": "Validates a protocol version string against `DBRAIN-v1.3`, transparently upgrading recognized legacy `DBRAIN-v1.*` and `DIG-BRAIN-v1.*` envelopes while flagging unknown strings as invalid.",
           "params": [
@@ -5416,7 +5416,7 @@
           "signature": "function computeDeterministicEmbedding(text)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 165,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes an L2-normalized 8D deterministic semantic embedding vector with bounded LRU memoization.",
           "description": "Projects arbitrary UTF-8 text into a deterministic, L2-normalized 8-dimensional semantic floating-point vector in `[-1, 1]^8` by computing the 64D semantic concept/stem/subword random-hyperplane projection (`computeSemanticEmbedding64`), block-pooling onto 8 principal coordinates, and memoizing inside a 256-slot LRU cache.",
           "params": [
@@ -5445,7 +5445,7 @@
           "signature": "function computeCapsuleLeafHashHex(keyHex, contentHash)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 199,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes a memoized SHA-256 Merkle leaf hex digest for `(keyHex, contentHash)`.",
           "description": "Computes and memoizes the 64-character lowercase SHA-256 leaf digest `SHA-256(\"${keyHex}:${contentHash}\")` binding a capsule's DataLayer key to its content digest inside a 512-entry LRU cache.",
           "params": [
@@ -5481,7 +5481,7 @@
           "signature": "function getDbrainCoreCacheStats()",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 229,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Returns live hit/miss and occupancy telemetry for core embedding and Merkle LRU caches.",
           "description": "Returns live occupancy, capacity, hit count, and miss count telemetry for both `embeddingLruCache` and `merkleLeafLruCache`.",
           "params": [],
@@ -5502,7 +5502,7 @@
           "signature": "function cosineSimilarity(a, b)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 260,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes cosine similarity in `[-1, 1]` between two equal-length numeric vectors.",
           "description": "Computes the cosine similarity `(a · b) / (||a|| * ||b||)` in `[-1, 1]` between two equal-length numeric vectors, returning `0` safely for empty, mismatched, or zero-norm inputs.",
           "params": [
@@ -5538,7 +5538,7 @@
           "signature": "function computeBinaryQuantizedEmbedding1024(text)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 290,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Projects text into a 1024-bit Semantic SimHash Binary Quantized (`BQ-1024`) signature (`32 x u32`).",
           "description": "Projects arbitrary text into a 1024-bit Semantic SimHash Binary Quantized (`BQ-1024`) hyperplane sign signature (`32 x u32` = `16 x u64` = `128` bytes) over weighted synonym concept clusters, morphological stems, code identifiers, stem bigrams, and character 3-gram subwords via `computeSemanticSimHash1024`.",
           "params": [
@@ -5567,7 +5567,7 @@
           "signature": "function computeBqHammingSimilarity1024(sigA, sigB)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 307,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes normalized bitwise Hamming similarity in `[0, 1]` between two `BQ-1024` signatures.",
           "description": "Computes the normalized bitwise Hamming similarity `1 - POPCNT(sigA XOR sigB) / 1024` in `[0, 1]` between two 32-word `BQ-1024` signatures using branchless SWAR (SIMD-Within-A-Register) 32-bit population count arithmetic.",
           "params": [
@@ -5603,7 +5603,7 @@
           "signature": "function extractLshBands16x16(bqSig32)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 336,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Extracts `L = 16` Multi-Probe LSH band bucket keys from a `BQ-1024` signature.",
           "description": "Slices `L = 16` locality-sensitive hash band keys (masked to 10-bit bucket IDs `0..1023` within each 16-bit band slot) from the first 16 words of a `BQ-1024` signature so single-bit neighbor probes stay compact and cache-resident.",
           "params": [
@@ -5632,7 +5632,7 @@
           "signature": "function computeMinHashSignature16(text)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 358,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes a 16-lane 32-bit MinHash shingle signature for unbiased Jaccard estimation.",
           "description": "Computes a 16-lane 32-bit MinHash signature over normalized lexical tokens: derives two independent 32-bit SHA-256 seeds `(h1, odd h2)` per token and tracks the minimum rotated universal hash `rotl32((k + 1) * h2 + h1, (k & 15) + 1)` across `k = 0..15` lanes for unbiased Jaccard set-overlap estimation.",
           "params": [
@@ -5661,7 +5661,7 @@
           "signature": "function computeMinHashJaccard16(sigA, sigB)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 397,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes the estimated Jaccard similarity in `[0, 1]` between two `MinHash-16` signatures.",
           "description": "Estimates the token-set Jaccard similarity `|A ∩ B| / |A ∪ B|` in `[0, 1]` as the fraction of identical 32-bit lanes (`matches / 16`) between two `MinHash-16` signatures.",
           "params": [
@@ -5697,7 +5697,7 @@
           "signature": "function computeLshGrayCodeRank(bqSig32)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 424,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes a 32-bit binary-reflected Gray-code LSH locality rank (`b ^ (b >>> 1)`).",
           "description": "Folds the top 3 words of a `BQ-1024` signature into a 32-bit binary-reflected Gray-code ordering key `g = w0 ^ (w0 >>> 1)` so semantically adjacent capsules sort next to each other inside `k = 32` Beneš factoradic leaf blocks.",
           "params": [
@@ -5726,7 +5726,7 @@
           "signature": "function computeLshCanopyTopic(bqSig32)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 444,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes a 12-bit P2P LSH canopy topic (`0x000..0xfff`) and single-bit neighbor channels.",
           "description": "Projects a `BQ-1024` signature onto a 12-bit P2P gossip canopy channel (`0x000`..`0xfff`, 4,096 total topics) and derives three single-bit Hamming neighbor channels (`^ 0x001`, `^ 0x010`, `^ 0x100`) so swarm peers subscribe to only 4 channels while pruning 91.4% of irrelevant WAN gossip traffic.",
           "params": [
@@ -5755,7 +5755,7 @@
           "signature": "function buildMultiProbeLshIndex(capsules = [])",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 476,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Builds a 16-band Multi-Probe LSH inverted hash table over a capsule corpus.",
           "description": "Indexes an array of cognitive capsules into 16 independent Multi-Probe LSH band hash tables (`bandTables[0..15]`), precomputing each capsule's `BQ-1024` bit-vector, `MinHash-16` shingle sketch, Gray-code locality rank, and 12-bit P2P canopy topic.",
           "params": [
@@ -5784,7 +5784,7 @@
           "signature": "function queryMultiProbeLshIndex(lshIndex, queryText, { enableOneBitProbes = true, topK = 5 } = {})",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 542,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Executes a sub-linear Multi-Probe LSH query and re-ranks candidates by `BQ-1024 + MinHash-16`.",
           "description": "Queries a 16-band Multi-Probe LSH index in sub-linear time: probes each band's exact 10-bit bucket (weight `3`) plus optionally all 10 single-bit Hamming neighbor buckets (`baseKey ^ (1 << bit)`, weight `1` -> `16 * 11 = 176` probes), then re-ranks only the colliding candidate subset via `0.65 * BQ-1024 + 0.35 * MinHash-16`.",
           "params": [
@@ -5841,7 +5841,7 @@
           "signature": "function resolveEffectiveStoreCapsules(storeId, capsules = [], maxGeneration = null, stores = [])",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 622,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Resolves active capsules for `storeId` across Copy-on-Write fork lineage and revert tombstones.",
           "description": "Resolves the effective set of active capsules for a `storeId` at an optional `maxGeneration` ceiling: walks backwards up any Copy-on-Write `forkedFromStoreId` chain, replays ancestor-to-descendant generations in chronological order (so child writes cleanly shadow parent `keyHex` entries), excludes capsules reverted on or before `maxGeneration`, and returns the active set sorted lexicographically by `keyHex`.",
           "params": [
@@ -5891,7 +5891,7 @@
           "signature": "function computeStoreMerkleRoot(storeId, capsules = [], maxGeneration = null, stores = [])",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 683,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes the deterministic `0x`-prefixed SHA-256 Merkle root of a store at a given generation.",
           "description": "Computes the deterministic `0x`-prefixed 32-byte SHA-256 Merkle root over all active capsules in `storeId` (at `maxGeneration` or HEAD), returning `SHA-256(\"genesis:\" + storeId)` when the store has zero active capsules and duplicating odd trailing leaves during pairwise bottom-up reduction.",
           "params": [
@@ -5941,7 +5941,7 @@
           "signature": "function computeMerkleInclusionProof(capsule, capsules = [], stores = [])",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 719,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Generates and verifies a binary SHA-256 Merkle inclusion proof and sibling path for a capsule.",
           "description": "Generates and self-verifies a SHA-256 binary Merkle inclusion proof (`siblingPath` with `'left'` / `'right'` positional tags) for a specific `capsule` inside its store, comparing the folded `computedMerkleRoot` against `capsule.merkleRoot`.",
           "params": [
@@ -5984,7 +5984,7 @@
           "signature": "const ENCODING_TASK_PHASES",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 786,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Frozen 5-bit task-phase bitmask dictionary for Tulving Encoding Specificity cues.",
           "description": "Canonical 5-bit cognitive task-phase bitmask constants implementing Tulving's Encoding Specificity Principle (`0x01..0x10`) in a single byte with zero LLM calls.",
           "params": [],
@@ -6002,7 +6002,7 @@
           "signature": "function extractEncodingSpecificityCue(input = {})",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 832,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Extracts a 5-bit task-phase bitmask and spatial Entorhinal `placeGrid` cue without LLM latency.",
           "description": "Extracts a deterministic Tulving Encoding Specificity cue (`phaseMask`, `activePhases`) and Entorhinal `placeGrid` (`repo`, `pathPrefix`, `network`, `branch`) from either a capsule at mint/hydration time or an agent's active retrieval query in `< 0.01 ms`.",
           "params": [
@@ -6031,7 +6031,7 @@
           "signature": "function computeEncodingSpecificityBoost(encodingCue = {}, retrievalCue = {})",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 893,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Scores encoding-vs-retrieval task-phase and spatial `placeGrid` alignment in `[-0.04, 0.15]`.",
           "description": "Computes Tulving's Encoding Specificity retrieval boost by comparing the 5-bit cognitive `phaseMask` (`AND` + popcount Jaccard) and Entorhinal `placeGrid` coordinates encoded at memory formation against the active retrieval context.",
           "params": [
@@ -6067,7 +6067,7 @@
           "signature": "function extractDentateScopeFacets(input = {})",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 954,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Extracts version, environment, and directive-polarity facets for Dentate Gyrus pattern separation.",
           "description": "Extracts Dentate Gyrus (`DG`) orthogonal scope discriminators (`versions`, `environment`, `polarity`) so lexically near-identical capsules (`v1` vs `v2`, `testnet` vs `production`) map to separated representations instead of colliding.",
           "params": [
@@ -6096,7 +6096,7 @@
           "signature": "function computeDentatePatternSeparation(queryFacets = {}, docFacets = {})",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
           "line": 1018,
-          "lineCount": 1276,
+          "lineCount": 1337,
           "summary": "Computes Dentate Gyrus contrastive scope separation delta in `[-0.24, 0.10]`.",
           "description": "Applies hippocampal Dentate Gyrus (`DG`) contrastive pattern separation between query scope facets and candidate capsule facets, rewarding exact version/environment alignment (`+0.05` / `+0.03`) while penalizing near-miss version (`-0.14`) or environment (`-0.12`) collisions that cause cross-version agent hallucinations.",
           "params": [
@@ -6126,15 +6126,33 @@
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1018"
         },
         {
+          "name": "VALID_QUANT_SCHEMES",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const VALID_QUANT_SCHEMES",
+          "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
+          "line": 1080,
+          "lineCount": 1337,
+          "summary": "Frozen list of supported quantization schemes (`Q4_QAT`, `Q4_PTQ`, `Q6_K`, `Q8_0`, `BF16`, `FP16`, `CLOUD_FRONTIER`, `UNKNOWN`).",
+          "description": "Canonical frozen list of model quantization and precision schemes tracked in `SIM` (`simLineage.quantScheme`) and enforced by `DTHALAMUS-EPISTEMIC-ROUTING-v1.0`.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "VALID_QUANT_SCHEMES.includes('Q4_QAT'); // true",
+          "valueType": "ReadonlyArray<string>",
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1080"
+        },
+        {
           "name": "normalizeSimLineage",
           "kind": "function",
           "isAsync": false,
           "signature": "function normalizeSimLineage(rawSim = null, fallbackText = '')",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
-          "line": 1073,
-          "lineCount": 1276,
-          "summary": "Normalizes `SIM` cross-model lineage metadata (`problemClusterId`, `rationale`, `scopeKind`, `sourceModelFamily`).",
-          "description": "Normalizes a `SIM` (`arXiv:2611.18856` Self-Improvement Memory) cross-model lineage descriptor grouping capsule/harness edits by recurring problem cluster.",
+          "line": 1107,
+          "lineCount": 1337,
+          "summary": "Normalizes `SIM` cross-model lineage metadata (`problemClusterId`, `rationale`, `scopeKind`, `sourceModelFamily`, optional hardware/quant telemetry).",
+          "description": "Normalizes a `SIM` (`arXiv:2611.18856` Self-Improvement Memory) cross-model lineage descriptor grouping capsule/harness edits by recurring problem cluster, optionally recording quantization scheme, empirical tool-call exactness (`bps`), and hardware decode throughput (`achievedTokPerSec`) when explicitly supplied.",
           "params": [
             {
               "name": "rawSim",
@@ -6156,10 +6174,10 @@
             "description": "Normalized frozen `simLineage` block, or `null` when absent."
           },
           "complexity": "O(L) where L is rationale/fallback text length.",
-          "example": "const sim = normalizeSimLineage({ rationale: 'Fix JSON quote escape', sourceModelFamily: 'qwen', scopeKind: 'model_quirk' });",
+          "example": "const sim = normalizeSimLineage({ rationale: 'Fix JSON quote escape', sourceModelFamily: 'gemma', quantScheme: 'Q4_QAT', empiricalToolExactnessBps: 9940 });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1073"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1107"
         },
         {
           "name": "evaluateDentateIffPrecondition",
@@ -6167,8 +6185,8 @@
           "isAsync": false,
           "signature": "function evaluateDentateIffPrecondition(queryContext = {}, iffGuard = null)",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
-          "line": 1112,
-          "lineCount": 1276,
+          "line": 1172,
+          "lineCount": 1337,
           "summary": "Evaluates whether query/session context satisfies a capsule's `[iff]` precondition guard.",
           "description": "Evaluates a `GUARD` `[iff <condition>]` Dentate precondition guard (`#2`) against query/session execution metadata so out-of-scope capsules can be deterministically hard-filtered before entering prompt context.",
           "params": [
@@ -6195,7 +6213,7 @@
           "example": "const ok = evaluateDentateIffPrecondition({ runtime: 'python' }, { requiredRuntimes: ['python'] }); // { matched: true, guarded: true, ... }",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1112"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1172"
         },
         {
           "name": "synthesizeDentateIffScopeRepair",
@@ -6203,8 +6221,8 @@
           "isAsync": false,
           "signature": "function synthesizeDentateIffScopeRepair({ candidateCapsule = {}, helpedTasks = [], hurtTasks = [] } = {})",
           "sourceFile": "lib/pillars/pillar03-merkle-lsh-store.js",
-          "line": 1165,
-          "lineCount": 1276,
+          "line": 1225,
+          "lineCount": 1337,
           "summary": "Synthesizes a discriminative `dentateFacets.iff` precondition separating `helpedTasks` from `hurtTasks`.",
           "description": "Synthesizes an in-round `GUARD` `[iff <condition>]` Dentate scope guard (`arXiv:2611.23476` §4.4) when a candidate capsule improves `helpedTasks` while causing isolated regressions on `hurtTasks` by over-triggering outside its discriminative runtime, environment, tool, or error context.",
           "params": [
@@ -6245,7 +6263,7 @@
           "example": "const rep = synthesizeDentateIffScopeRepair({ candidateCapsule: { title: 'Async retry' }, helpedTasks: [{ runtime: 'python' }], hurtTasks: [{ runtime: 'rust' }] });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1165"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03-merkle-lsh-store.js#L1225"
         }
       ]
     },
@@ -6261,7 +6279,7 @@
         "Sub-Linear Candidate Pruning: When `invertedIndex` is supplied, full 4-signal scoring evaluates at most `candidateLimit` top hit-weighted docs.",
         "Tombstone-Clean Delta Sync: `computeMerkleKvDiff` excludes reverted commits and binds exact `hash1` (`fromGeneration`) and `hash2` (`toGeneration`) roots."
       ],
-      "lineCount": 1270,
+      "lineCount": 1401,
       "subModules": [
         {
           "filePath": "lib/pillars/pillar04/ast-bm25f-ranker.js",
@@ -6969,13 +6987,31 @@
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/llm-cache-optimizer.js#L424"
         },
         {
+          "name": "EPISTEMIC_ROUTING_PROTOCOL",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const EPISTEMIC_ROUTING_PROTOCOL",
+          "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
+          "line": 1274,
+          "lineCount": 1401,
+          "summary": "Protocol version constant for `DTHALAMUS-EPISTEMIC-ROUTING-v1.0`.",
+          "description": "Canonical protocol identifier for Epistemic- & Bandwidth-Aware Thalamic Model Routing (`DTHALAMUS-EPISTEMIC-ROUTING-v1.0`), pairing `dbrain` Merkle-pinned epistemic readiness signals with `dthalamus` Ring-0 KV-bandwidth and privacy-fence gates.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "EPISTEMIC_ROUTING_PROTOCOL === 'DTHALAMUS-EPISTEMIC-ROUTING-v1.0'; // true",
+          "valueType": "string",
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1274"
+        },
+        {
           "name": "computeLshSignBucket",
           "kind": "function",
           "isAsync": false,
           "signature": "function computeLshSignBucket(vec)",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 86,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Packs the hyperplane sign bits of a dense float embedding into an integer LSH bucket bitmask.",
           "description": "Compresses a dense floating-point embedding vector into an integer hypercube bucket bitmask by setting bit `i` (`1 << i`) whenever `vec[i] >= 0`.",
           "params": [
@@ -7004,7 +7040,7 @@
           "signature": "function buildCognitiveInvertedIndex(corpus = [])",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 108,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Builds a hybrid inverted index over lexical tokens, AST code symbols, and LSH sign buckets.",
           "description": "Pre-indexes a corpus of software-engineering / cognitive tasks into three fast lookup structures: `tokenMap` (lexical >=3-char tokens -> doc indices), `symbolMap` (lowercased AST symbols -> doc indices), and `lshBuckets` (8-bit hyperplane sign bucket -> doc indices), plus cached lowercased text and 8D embeddings.",
           "params": [
@@ -7033,7 +7069,7 @@
           "signature": "function evaluateHybridRecallQuery({ query, repo = '', symbols = [], expectedParentMerkleRoot = null, goldTaskId = null, corpus = [], invertedIndex = null, candidateLimit = 24, includeHistorical = false, nowIso = null })",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 219,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Evaluates sub-millisecond Hybrid 4-Signal Recall across lexical, semantic, AST, SPO, and Merkle signals.",
           "description": "Executes Hybrid 4-Signal Recall (`SWE-ContextBench` kernel): 1. Prunes candidates via `invertedIndex` postings (AST symbol match = `+5`, LSH sign-bucket collision = `+2`, lexical token match = `+1`) down to `candidateLimit`. 2. Computes Signal 1 (`lshSemantic`, 25%): normalized cosine similarity + repo affinity bonus. 3. Computes Signal 2 (`bm25Symbol`, 40%): query token coverage (45%) + AST symbol/path match ratio (55%). 4. Computes Signal 3 (`spoTripleGraph`, 20%): confidence-weighted Subject-Predicate-Object triple hits. 5. Computes Signal 4 (`merkleLineage`, 15%): cryptographic parent Merkle root match (`1.0` verified).",
           "params": [
@@ -7118,7 +7154,7 @@
           "signature": "function computeMerkleKvDiff({ storeId, capsules = [], fromGeneration = 1, toGeneration = 2, fullContextBaselineBytes = 409600 })",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 500,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Computes a Chia DataLayer `get_kv_diff` (`hash1 -> hash2`) delta sync payload between store generations.",
           "description": "Computes a Chia DataLayer `get_kv_diff` (`hash1 -> hash2`) incremental delta synchronization payload between `fromGeneration` and `toGeneration` for `storeId`, classifying active mutations as `'INSERT'` or `'MODIFY'` and quantifying bandwidth saved relative to resending the full agent context baseline.",
           "params": [
@@ -7182,7 +7218,7 @@
           "signature": "const ONTOLOGICAL_PREDICATE_WEIGHTS",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 554,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Frozen ontological `SPO` predicate weight table (`0.55..1.00`).",
           "description": "Canonical predicate weight dictionary distinguishing taxonomic inheritance edges (`IS_A`, `SUBCLASS_OF`, `PART_OF`, `IMPLEMENTS`) and safety constraints (`FORBIDS`) from generic associative `LINKS_TO` edges during neocortical graph retrieval.",
           "params": [],
@@ -7200,7 +7236,7 @@
           "signature": "function buildOntologicalTaxonomyClosure(capsules = [])",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 582,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Computes transitive `IS_A`/`PART_OF` ancestor closure and inherited `alignment` guardrails.",
           "description": "Builds a cycle-safe transitive `IS_A` / `PART_OF` ontological hierarchy closure across `capsules` (`maxHops = 5`) so querying a specific subtype automatically inherits architectural invariants and `alignment` guardrails attached to its parent superclasses without duplicating rules across subtypes.",
           "params": [
@@ -7229,7 +7265,7 @@
           "signature": "function applyGabaLateralInhibition(rankedItems = [], options = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 675,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Suppresses redundant same-lobe `BQ-1024` clones (`>= 0.85` Hamming similarity) to preserve top-K diversity.",
           "description": "Applies cortical `GABA` interneuron lateral inhibition across score-sorted recall candidates, suppressing near-duplicate clones within the same memory `lobe` whose `BQ-1024` Hamming similarity exceeds `similarityThreshold` (default `0.85`).",
           "params": [
@@ -7264,8 +7300,8 @@
           "isAsync": false,
           "signature": "function evaluateEpistemicQueryCoverage({ query = '', symbols = [], capsules = [], ontology = DEFAULT_CORTICAL_ONTOLOGY_CONTRACT } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1156,
-          "lineCount": 1270,
+          "line": 1163,
+          "lineCount": 1401,
           "summary": "Evaluates sub-millisecond pre-flight query concept coverage and `liquidi.sh` specialization hints.",
           "description": "Evaluates pre-flight epistemic concept & AST-symbol coverage (`check_answerable` analog) in `< 0.15 ms` with zero LLM calls, partitioning query concepts into `coveredConcepts` vs. `uncoveredConcepts` and emitting `liquidi.sh` `spec:*` discovery hints when domain knowledge is missing locally.",
           "params": [
@@ -7313,7 +7349,71 @@
           "example": "const cov = evaluateEpistemicQueryCoverage({\n  query: 'Compute dao_escrow tranche and return_on_ad_spend',\n  capsules: [{ title: 'dao_escrow SLA puzzle', content: 'Multi-tranche Chia escrow' }]\n}); // cov.coverageRatio < 1 && cov.uncoveredConcepts.includes('return_on_ad_spend')",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1156"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1163"
+        },
+        {
+          "name": "computeEpistemicRoutingSignal",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function computeEpistemicRoutingSignal({ query = '', symbols = [], capsules = [], activeSpecializations = [], ontology = DEFAULT_CORTICAL_ONTOLOGY_CONTRACT } = {})",
+          "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
+          "line": 1312,
+          "lineCount": 1401,
+          "summary": "Classifies query epistemic readiness (`REFLEX_GROUNDED` / `BALANCED_SYNTHESIS` / `NOVEL_ESCALATION`) for `dthalamus` model routing.",
+          "description": "Computes a deterministic `< 0.15 ms` epistemic routing signal (`0` LLM calls) classifying a task into `REFLEX_GROUNDED`, `BALANCED_SYNTHESIS`, or `NOVEL_ESCALATION` based on concept coverage, executed `procedural` capsules, pinned `SEP-2640` skills, and active bi-temporal `SPO` contradictions.",
+          "params": [
+            {
+              "name": "params",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Epistemic routing evaluation inputs."
+            },
+            {
+              "name": "params.query",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "''",
+              "description": "Natural-language or code task query."
+            },
+            {
+              "name": "params.symbols",
+              "type": "string[]",
+              "optional": true,
+              "defaultValue": "[]",
+              "description": "Optional AST code identifiers or entity names."
+            },
+            {
+              "name": "params.capsules",
+              "type": "Array<Object>",
+              "optional": true,
+              "defaultValue": "[]",
+              "description": "Active brain capsules in scope."
+            },
+            {
+              "name": "params.activeSpecializations",
+              "type": "string[]",
+              "optional": true,
+              "defaultValue": "[]",
+              "description": "Optional active `spec:*` filters."
+            },
+            {
+              "name": "params.ontology",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "DEFAULT_CORTICAL_ONTOLOGY_CONTRACT",
+              "description": "Active `10/10/10` cortical ontology contract."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ protocol: string, readinessTier: 'REFLEX_GROUNDED' | 'BALANCED_SYNTHESIS' | 'NOVEL_ESCALATION', routingReason: string, coverageRatio: number, extractedConcepts: string[], coveredConcepts: string[], uncoveredConcepts: string[], inferredMissingSpecializations: string[], activeSpecializations: string[], hasExecutedProceduralHit: boolean, hasPinnedSep2640Skill: boolean, activeSpoConflictCount: number, recommendedMinQuantBps: number, recommendedNextStep: string }>",
+            "description": "Frozen epistemic routing signal consumed by `@dthalamus/core`."
+          },
+          "complexity": "O(C * T) over active capsules `C` and query tokens `T` (`< 0.15 ms` typical).",
+          "example": "const sig = computeEpistemicRoutingSignal({\n  query: 'Verify dao_escrow puzzle',\n  capsules: [{ lobe: 'procedural', title: 'dao_escrow puzzle verification', executionGrade: 'EXECUTED' }]\n}); // sig.readinessTier === 'REFLEX_GROUNDED'",
+          "valueType": null,
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1312"
         },
         {
           "name": "executeNeuroOntologicalRecall",
@@ -7322,7 +7422,7 @@
           "signature": "function executeNeuroOntologicalRecall({ query, capsules = [], repo = '', activeFile = '', network = '', branch = 'main', taskPhase = '', symbols = [], expectedParentMerkleRoot = null, plasticityByCapsuleId = {}, kcBoostsByCapsuleId = {}, topK = 10,",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 735,
-          "lineCount": 1270,
+          "lineCount": 1401,
           "summary": "Runs 6-mechanism Neuro-Ontological Recall with progressive token disclosure and cross-lobe triad completion.",
           "description": "Executes the complete 6-mechanism Human-Brain Neuro-Ontological Recall pipeline in sub-millisecond deterministic compute (`0` LLM calls, `100%` Merkle/WASM intact): 1. **Tulving Encoding Specificity & Entorhinal `placeGrid`** (`phaseMask` + repo/path/network/branch). 2. **Dentate Gyrus (`DG`) Pattern Separation** (penalizing `v1` vs `v2` or `testnet` vs `production` collisions). 3. **Typed `IS_A` / `PART_OF` Ontological Inheritance** (propagating superclass rules & `alignment` guardrails). 4. **Off-Leaf Hebbian Plasticity (`LTP`/`LTD` + ACT-R)** via `plasticityByCapsuleId` sidecar boost. 5. **`GABA` Lateral Inhibition + 3-Tier Cortical Progressive Disclosure** (`TIER_1_FULL_ENGRAM`, `TIER_2_CORTICAL_SUMMARY`, `TIER_3_MICRO_GIST`). 6. **`CA3` Autoassociative Cross-Lobe Triad Completion** (`{ semantic, procedural, alignment }`).",
           "params": [
@@ -15888,7 +15988,7 @@
         "Defensive HTTP hardening: enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and a 2 MiB JSON request body cap.",
         "Instance isolation: two `createDbrainNodeServer()` instances never contaminate each other's store state or LRU caches."
       ],
-      "lineCount": 1238,
+      "lineCount": 1251,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js",
       "symbols": [
         {
@@ -15898,7 +15998,7 @@
           "signature": "const STANDALONE_HTTP_ENDPOINTS",
           "sourceFile": "lib/server/http-router.js",
           "line": 65,
-          "lineCount": 1238,
+          "lineCount": 1251,
           "summary": "Declarative catalog of standalone `dbrain` HTTP node endpoints.",
           "description": "Canonical list of HTTP endpoints exposed by a standalone `dbrain` node, surfaced both in the root discovery JSON and in generated documentation.",
           "params": [],
@@ -15916,7 +16016,7 @@
           "signature": "function sendJson(res, status, payload)",
           "sourceFile": "lib/server/http-router.js",
           "line": 116,
-          "lineCount": 1238,
+          "lineCount": 1251,
           "summary": "Write a hardened JSON HTTP response.",
           "description": "Serializes `payload` as formatted UTF-8 JSON with baseline security headers.",
           "params": [
@@ -15959,7 +16059,7 @@
           "signature": "function readJsonBody(req, maxBytes = MAX_JSON_BODY_BYTES)",
           "sourceFile": "lib/server/http-router.js",
           "line": 138,
-          "lineCount": 1238,
+          "lineCount": 1251,
           "summary": "Safely buffer and parse a bounded JSON HTTP request body.",
           "description": "Reads and parses a UTF-8 JSON HTTP request body up to `maxBytes` (default 2 MiB), returning `{}` for empty bodies and rejecting malformed or oversized payloads cleanly.",
           "params": [
@@ -15995,7 +16095,7 @@
           "signature": "function createDbrainNodeServer(options = {})",
           "sourceFile": "lib/server/http-router.js",
           "line": 196,
-          "lineCount": 1238,
+          "lineCount": 1251,
           "summary": "Create an isolated HTTP REST + MCP `2024-11-05` `dbrain` node server.",
           "description": "Creates a standalone open-source `dbrain` HTTP + MCP `2024-11-05` server configured for a `homelab`, `community`, or `city` topology profile.",
           "params": [
@@ -16069,7 +16169,7 @@
         "Every tool entry in `DBRAIN_MCP_TOOLS` includes a complete JSON Schema `inputSchema` conforming to the MCP `2024-11-05` specification.",
         "Every `serverInfo.version` response dynamically reflects `PACKAGE_VERSION` from `package.json` via `lib/adapters/pkg-meta.js`."
       ],
-      "lineCount": 645,
+      "lineCount": 658,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js",
       "symbols": [
         {
@@ -16079,7 +16179,7 @@
           "signature": "const DBRAIN_MCP_TOOLS",
           "sourceFile": "lib/server/mcp-registry.js",
           "line": 58,
-          "lineCount": 645,
+          "lineCount": 658,
           "summary": "Canonical MCP `2024-11-05` tool descriptors with JSON Schema `inputSchema`.",
           "description": "Canonical frozen list of all 7 open-source `@dbrain/core` Model Context Protocol (`2024-11-05`) tools and their JSON Schema input contracts.",
           "params": [],
@@ -16096,8 +16196,8 @@
           "isAsync": false,
           "signature": "function dispatchMcpToolCall(toolName, rawArgs = {}, state, recallCache)",
           "sourceFile": "lib/server/mcp-registry.js",
-          "line": 256,
-          "lineCount": 645,
+          "line": 261,
+          "lineCount": 658,
           "summary": "Execute an open-source `dbrain_*` MCP tool call against node state.",
           "description": "Executes a single named MCP tool (`tools/call`) against the supplied node `state`, incrementing `state.stateEpoch` whenever a write tool (`dbrain_remember`) mutates the active store.",
           "params": [
@@ -16138,7 +16238,7 @@
           "example": "const { dispatchMcpToolCall } = require('./lib/server/mcp-registry');\nconst { loadNodeProfile } = require('./lib/server/node-state');\nconst stores = dispatchMcpToolCall('dbrain_list_stores', {}, loadNodeProfile());",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L256"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L261"
         },
         {
           "name": "handleMcpJsonRpcRequest",
@@ -16146,8 +16246,8 @@
           "isAsync": false,
           "signature": "function handleMcpJsonRpcRequest(rpc, state, options = {})",
           "sourceFile": "lib/server/mcp-registry.js",
-          "line": 479,
-          "lineCount": 645,
+          "line": 492,
+          "lineCount": 658,
           "summary": "Handle an MCP `2024-11-05` JSON-RPC 2.0 envelope over HTTP or stdio.",
           "description": "Processes a full JSON-RPC 2.0 Model Context Protocol (`2024-11-05`) request (`initialize`, `notifications/initialized`, `tools/list`, or `tools/call`) and returns a spec-compliant JSON-RPC 2.0 response envelope (or `null` for one-way notifications without an `id`).",
           "params": [
@@ -16181,7 +16281,7 @@
           "example": "const { handleMcpJsonRpcRequest } = require('./lib/server/mcp-registry');\nconst { loadNodeProfile } = require('./lib/server/node-state');\nconst res = handleMcpJsonRpcRequest({ jsonrpc: '2.0', id: 1, method: 'initialize' }, loadNodeProfile());",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L479"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L492"
         }
       ]
     },
@@ -16578,7 +16678,7 @@
         "Every normalized capsule carries a verified `contentHash`, `merkleRoot`, `clearSignature`, `bpcEnvelope`, and `pqcSignature`.",
         "Recall cache keys bind to `stateEpoch`, capsule count, head capsule ID, and head `merkleRoot`, guaranteeing zero stale reads after a mint/revert."
       ],
-      "lineCount": 409,
+      "lineCount": 415,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/node-state.js",
       "symbols": [
         {
@@ -16588,7 +16688,7 @@
           "signature": "const TEMPLATES_DIR",
           "sourceFile": "lib/server/node-state.js",
           "line": 41,
-          "lineCount": 409,
+          "lineCount": 415,
           "summary": "Constant TEMPLATES_DIR.",
           "description": "Constant TEMPLATES_DIR.",
           "params": [],
@@ -16606,7 +16706,7 @@
           "signature": "function buildCapsuleSearchHaystack(cap)",
           "sourceFile": "lib/server/node-state.js",
           "line": 61,
-          "lineCount": 409,
+          "lineCount": 415,
           "summary": "Build a pre-lowercased lexical search haystack for a capsule.",
           "description": "Concatenates a capsule's searchable text fields (`title`, `summary`, `content`, and `tags`) into a single lowercased lexical haystack string.",
           "params": [
@@ -16635,7 +16735,7 @@
           "signature": "function normalizeTemplateCapsule(cap, stores)",
           "sourceFile": "lib/server/node-state.js",
           "line": 81,
-          "lineCount": 409,
+          "lineCount": 415,
           "summary": "Hydrate a raw capsule JSON object with full `DBRAIN-v1.3` cryptographic fields.",
           "description": "Normalizes a raw JSON template or disk capsule into a full `DBRAIN-v1.3` capsule record complete with SHA-256 content digest, hex key, deterministic semantic embedding vector, `CHIP-0028` Clear Signature, `BPC1` leaf metadata, and `ML-DSA-65 + Ed25519` hybrid Post-Quantum signature.",
           "params": [
@@ -16671,7 +16771,7 @@
           "signature": "function loadNodeProfile(options = {})",
           "sourceFile": "lib/server/node-state.js",
           "line": 156,
-          "lineCount": 409,
+          "lineCount": 415,
           "summary": "Load and cryptographically hydrate a Homelab, Community, or City node profile.",
           "description": "Loads a node's topology profile, DataLayer stores, and `DBRAIN-v1.3` capsules from `options.dataDir` (if initialized via `dbrain init`) or from the built-in `templates/` directory, then recomputes and attaches authentic SHA-256 Merkle roots across every store and capsule.",
           "params": [
@@ -16700,7 +16800,7 @@
           "signature": "function recallNodeCapsules(capsules, options = {})",
           "sourceFile": "lib/server/node-state.js",
           "line": 241,
-          "lineCount": 409,
+          "lineCount": 415,
           "summary": "Perform hybrid lexical + deterministic vector recall across node capsules.",
           "description": "Executes a sub-millisecond hybrid lexical + semantic cosine recall scan over a node's active (non-reverted) memory capsules, backed by an epoch-keyed bounded LRU cache.",
           "params": [
@@ -18639,20 +18739,28 @@
             "enum": [
               "qualify",
               "decide",
-              "coverage"
+              "coverage",
+              "routing"
             ],
-            "description": "Run pre-ingestion memory qualification (\"qualify\"), custom decision questions (\"decide\"), or pre-flight epistemic coverage (\"coverage\")."
+            "description": "Run pre-ingestion memory qualification (\"qualify\"), custom decision questions (\"decide\"), pre-flight epistemic coverage (\"coverage\"), or epistemic model-routing classification (\"routing\")."
           },
           "query": {
             "type": "string",
-            "description": "Candidate question or task prompt when mode=\"coverage\"."
+            "description": "Candidate question or task prompt when mode=\"coverage\" or mode=\"routing\"."
           },
           "symbols": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Optional AST code symbols or entity names when mode=\"coverage\"."
+            "description": "Optional AST code symbols or entity names when mode=\"coverage\" or mode=\"routing\"."
+          },
+          "specializations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional specialization scope filter(s) when mode=\"routing\" or mode=\"qualify\"."
           },
           "candidate": {
             "type": "object",

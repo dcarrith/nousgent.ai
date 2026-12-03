@@ -996,9 +996,9 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
       jHuman.submodules?.dolfactory === '1.10.0' &&
-        jHuman.submodules?.dthalamus === '1.14.1' &&
-        jHuman.submodules?.dbrain === '3.28.0' &&
-        jHuman.submodules?.cbrain === '3.28.0' &&
+        jHuman.submodules?.dthalamus === '1.15.0' &&
+        jHuman.submodules?.dbrain === '3.29.0' &&
+        jHuman.submodules?.cbrain === '3.29.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -1768,6 +1768,31 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV23.includes('nousgent_cryptanalysis_audits_total ') &&
         metricsV23.includes('dthalamus_dns_pinned_ssrf_blocks_total{service="nousgent.ai"} ') &&
         metricsV23.includes('dthalamus_tpm2_verifications_total{service="nousgent.ai"} ')
+    );
+
+    const routeEvalGet = await request(port, '/api/dthalamus/routing/evaluate?q=Synthesize+novel_isogeny_snark_verifier', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const mcpRouteRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 503,
+        method: 'tools/call',
+        params: { name: 'nousgent_specialization_and_harness_audit', arguments: { action: 'model_routing' } }
+      }
+    });
+    check(
+      'v1.24.0 Epistemic- & Bandwidth-Aware Thalamic Model Routing (/api/dthalamus/routing/evaluate & MCP action=model_routing, privacyFence=local_only) verified',
+      routeEvalGet.status === 200 &&
+        JSON.parse(routeEvalGet.text).cbrainProtocol === 'CBRAIN-MODEL-ROUTING-v3.29' &&
+        JSON.parse(routeEvalGet.text).haloAppliancePolicy.defaultPrivacyFence === 'local_only' &&
+        JSON.parse(routeEvalGet.text).epistemicSignal.readinessTier === 'NOVEL_ESCALATION' &&
+        mcpRouteRes.status === 200 &&
+        JSON.parse(mcpRouteRes.text).result.structuredContent.cbrainProtocol === 'CBRAIN-MODEL-ROUTING-v3.29'
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

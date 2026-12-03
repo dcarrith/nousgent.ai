@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,22 +11,22 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-02T02:47:40.841Z",
+  "builtAt": "2026-12-03T03:14:08.168Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x4ae4e3bfb79fecbadf6de4fedd4687a9fe61705a11332ae160b96d66b8764f6a",
+    "manifestTreeSha256": "0xe13fc173762ba985a1cf9b6fec18904049ceec8c662dc0fbb23149da79433888",
     "totalFiles": 24,
-    "totalBytes": 3674943
+    "totalBytes": 3683676
   },
   "files": [
     {
       "path": "api/cbrain-core-docs.json",
-      "bytes": 160974,
-      "sha256": "c96a2f697fc76ecf8a707b30fea781e8470330b0541d8ce26a42e6b364355f7d"
+      "bytes": 163343,
+      "sha256": "8b76b1425cc247eb7ad5ef8a61e7adcb3f1031ceb83777c27c2eeae363ae47ed"
     },
     {
       "path": "api/dbrain-core-docs.json",
-      "bytes": 1072288,
-      "sha256": "8dddd26370d89e61554bf79ab6c5357b2052893e7c12a9329a18ce055e180b29"
+      "bytes": 1078496,
+      "sha256": "8ec8a8698fd6e33d66427828735c0048c8ff0b6115ca5dc44d7f1cd9483429d6"
     },
     {
       "path": "apple-touch-icon.png",
@@ -34,14 +34,14 @@
       "sha256": "ff5bc6c261999264bdc32d1ebb1d40a551b0f585c6c86ac5da0ae23a359c7332"
     },
     {
-      "path": "assets/cbrain-4d-B9ssPpsx.js",
-      "bytes": 43630,
-      "sha256": "de14e5b4850ff176aaddf93e194b8ebbe6e84305917bfc585a02cfbd2c195953"
+      "path": "assets/cbrain-4d-DG5EEa8V.js",
+      "bytes": 43758,
+      "sha256": "5947bd91855e9dc3b9af15fb6aa0f2ec733c8db2625b8bbaeb07df5cd2bb1af8"
     },
     {
-      "path": "assets/index-Ngq7dk4e.js",
-      "bytes": 158917,
-      "sha256": "17cead3fc82a153be61cca01f6e46413c9bd18c381c605ebd0fea95fc32020e2"
+      "path": "assets/index-BT34sZPF.js",
+      "bytes": 158945,
+      "sha256": "b5bb3dd21dd6cf052782b476d71c21da453b1d660a37fc9b61430c5cdc5b0bba"
     },
     {
       "path": "assets/index-znChmGui.css",
@@ -101,7 +101,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "1e316d0c693cca8280e2827caa3345b11481616e9128be8387eb77460a65ce31"
+      "sha256": "8bb83334f43bce5cec238ac3a63ebfe634f14378162d591fdbfddd63142aaf68"
     },
     {
       "path": "logo-wordmark.svg",

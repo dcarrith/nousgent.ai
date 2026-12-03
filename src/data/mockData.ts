@@ -109,34 +109,34 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '02 // RELAY',
     domain: 'Thalamus',
     url: 'https://dthalamus.to',
-    packageName: '@dthalamus/core@1.14.1',
+    packageName: '@dthalamus/core@1.15.0',
     status: 'FILTERED',
     latencyMs: 0.09,
-    role: 'Ring-0 DNS-pinned SSRF egress, TPM 2.0 0xff544347 kiosk gate, split-view quorum, and SEP-2640 firewall'
+    role: 'Ring-0 epistemic & bandwidth model router, DNS-pinned SSRF egress, TPM 2.0 0xff544347 kiosk gate, and SEP-2640 firewall'
   },
   {
     slot: '03 // CORTEX',
     domain: 'Cortex',
     url: 'https://dbrain.to',
-    packageName: '@dbrain/core@3.28.0',
+    packageName: '@dbrain/core@3.29.0',
     status: 'BOUNDED',
     latencyMs: 0.045,
-    role: '5-lobe Chia Merkle WAL, RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6, 4 KiB SPQR ratchet, and bisect'
+    role: '5-lobe Chia Merkle WAL, epistemic routing readiness, RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6, and 4 KiB SPQR ratchet'
   },
   {
     slot: '04 // CONNECTOME',
     domain: 'Connectome',
     url: 'https://cbrain.to',
-    packageName: '@cbrain/core@3.28.0',
+    packageName: '@cbrain/core@3.29.0',
     status: 'VERIFIED',
     latencyMs: 0.18,
-    role: '3D WebGL connectome, Kenyon synapse firing, and 4-organ cryptanalytic/anti-surveillance dissectors'
+    role: '3D WebGL connectome, Kenyon synapse firing, and 4-organ cryptanalytic/routing dissectors'
   },
   {
     slot: '05 // EXCHANGE',
     domain: 'Exchange',
     url: 'https://liquidi.sh',
-    packageName: 'liquidi.sh@3.28.0',
+    packageName: 'liquidi.sh@3.29.0',
     status: 'SYNCED',
     latencyMs: 0.42,
     role: '$DIG CAT2 market, BLS12-381 + SLH-DSA Clear-Sign settlement, Sesame cutoffs, and 60/25/10/5% royalties'

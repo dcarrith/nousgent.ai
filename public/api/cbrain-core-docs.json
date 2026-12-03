@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.28.0",
-    "engineBanner": "@cbrain/core v3.28.0",
+    "version": "3.29.0",
+    "engineBanner": "@cbrain/core v3.29.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -14,7 +14,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 48,
     "totalJsModules": 16,
-    "totalUniqueJsSymbols": 84,
+    "totalUniqueJsSymbols": 85,
     "totalVisibilityModules": 5,
     "wasmByteLength": 589,
     "wasmKernels": [
@@ -850,8 +850,8 @@
           "filePath": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
           "title": "Module 03 Sub-Module — Pre-Thalamic `dolfactory` CN-I & 3-Organ Continual Learning Auditors",
           "purpose": "Extends **Cerebreal** Layer-4 and Layer-5 forensic dissection with deterministic auditors for: 1. `auditCbrainDolfactoryPreThalamicGate`: Dissects `@dolfactory/core` Cranial Nerve I (`CN-I`) pre-thalamic chemosensory IDS/IPS frames (`OR-001`..`OR-008` cartridges, Glomerular multi-turn leaky-integrator plume correlation `lambda = 0.72`, Tufted `IPS_INLINE` vs. Mitral `IDS_TAP_SHADOW` dispatch, Piriform `64D -> 2,048D` `w = 64` WTA `Fly-LSH` odor matching, one-trial `AB-2026-OLF-*` `$DIG` aversion imprinting, VNO MCP `tools/list` SHA-256 rug-pull pinning, and `0.92` anosmia ceiling enforcement). 2. `auditCbrainThreeOrganContinualLearning`: Dissects the 3-organ continual learning loop (`DBRAIN-CONTINUAL-LEARNING-v1.0`) spanning `@dolfactory/core` Piriform `KC->MBON` plasticity, `@dthalamus/core` `Ed25519`-signed `DAN-*` dopaminergic outcome envelopes + Biba `PAM` taint veto, `@dbrain/core` `2,048`-KC Mushroom Body `Int16` off-leaf Benna-Fusi (`fast -> med -> slow`) cascade + Causal STDP+Oja edges, and `CHIP-0035` DataLayer singleton launcher verification (`matchChiaDataLayerLauncherSpend`).",
-          "lineCount": 2089,
-          "ownSymbolCount": 14,
+          "lineCount": 2246,
+          "ownSymbolCount": 15,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js"
         },
         {
@@ -866,7 +866,7 @@
           "filePath": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
           "title": "Module 03 Sub-Module — dthalamus v0.4 6.02x HarnessTax Governor, Spill Store & Doctor Dissector",
           "purpose": "Exposes Tier-3 LRU-memoized **Cerebreal** Layer-4 and Layer-5 forensic dissectors and runtime governors aligned with `@dbrain/core v3.7.0` and `@dthalamus/core v1.1.0` (`DTHALAMUS-COSTS-v0.4`): 1. `canonicalizeCbrainJsonKeys` & `estimateCbrainTokenCount`: Recursively canonicalizes object key ordering so MCP `tools/list` prefixes stay byte-identical (`>= 95%` prompt-cache hit stability), and deterministically estimates subword token budgets (`~4 chars/token`). 2. `optimizeCbrainMcpToolsCatalog`: Compresses verbose MCP tool schemas in `'compact'` mode or switches above `jitThreshold` (`8` tools) into `'jit'` (*`Pi`-mode* lazy schema disclosure via `dthalamus_list_tools` + `dthalamus_describe_tool`), while preserving `'passthrough'` compatibility. 3. `auditCbrainHarnessTaxCosts`: Computes 25-turn coding-agent trajectory economics (`dthalamus costs`), proving a **`6.02x` cost reduction (`83.4%` savings: `$0.362` vs. `$2.18` on `claude-code-default`)** across 6 industry harness profiles. 4. `createCbrainObservationSpillGovernor`: Caps verbose tool outputs at `<= 1,500` tokens (`0ms` LLM overhead), stripping ANSI escapes, collapsing duplicate lines, preserving key diagnostic lines (`FAIL`/`Error`/`AssertionError`/`TypeError`), and indexing full raw payloads under content-addressed `SPL-<SHA256-12>` IDs. 5. `synthesizeCbrainDthalamusDoctorProposal`: Diagnoses failed or expensive agent traces (`HARNESS_TAX_SCHEMA_BLOAT`, `OBSERVATION_CONTEXT_FLOOD`, `POLICY_DENIED`, `TIER2_CLEAR_SIGN_REQUIRED`), emits Clear-Signed `dthalamus.toml` diffs for the **Cognitive Lifeguard at the Helm**, and runs counterfactual trace replay + regression locks.",
-          "lineCount": 877,
+          "lineCount": 882,
           "ownSymbolCount": 7,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js"
         },
@@ -1934,6 +1934,33 @@
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L1768"
+        },
+        {
+          "name": "auditCbrainEpistemicThalamicModelRouting",
+          "kind": "function",
+          "signature": "function auditCbrainEpistemicThalamicModelRouting(options = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 2092,
+          "summary": "Dissect 3-organ `DTHALAMUS-EPISTEMIC-ROUTING-v1.0` epistemic & KV-bandwidth model routing (`v3.29.0`).",
+          "description": "Audits Epistemic- & Bandwidth-Aware Thalamic Model Routing (`DTHALAMUS-EPISTEMIC-ROUTING-v1.0` / `v3.29.0`): 1. `@dbrain/core v3.29.0` sub-millisecond `computeEpistemicRoutingSignal` (`REFLEX_GROUNDED`, `BALANCED_SYNTHESIS`, `NOVEL_ESCALATION`) and zero-Merkle-drift `normalizeSimLineage` quantization/throughput telemetry (`Q4_QAT`, `empiricalToolExactnessBps`, `achievedTokPerSec`). 2. `@dthalamus/core v1.15.0` `computeThalamicKvBudget` (`6.48x` Thalamus-compressed KV headroom + dynamic concurrency clamping) and `selectThalamicModelRoute` (`local_only` `403 DTHALAMUS_CLOUD_ESCALATION_FORBIDDEN` fence, naive `Q4_PTQ` write-tier veto, `BigInt` `$DIG` `dao_allowance` cap, and episode-sticky prompt-cache hysteresis).",
+          "params": [
+            {
+              "name": "options",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional routing audit overrides (`query`, `rawContextTokens`, `requestedConcurrency`, `privacyFence`)."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Structured forensic `DTHALAMUS-EPISTEMIC-ROUTING-v1.0` audit report."
+          },
+          "complexity": "O(C * T) over sample capsules `C` and query tokens `T` (`< 0.5 ms`).",
+          "example": "const { auditCbrainEpistemicThalamicModelRouting } = require('@cbrain/core/modules/mod03-forensics/dolfactory-and-continual-learning');\nconst res = auditCbrainEpistemicThalamicModelRouting();\nconsole.log(res.reflexDecision.selectedTier.id, res.cloudFenceBlocked.code); // 'reflex_local_qat' 'DTHALAMUS_CLOUD_ESCALATION_FORBIDDEN'",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2092"
         }
       ]
     },
@@ -1949,7 +1976,7 @@
         "`getCbrainStackDescriptor` reflects live SemVer versions from both `@cbrain/core/package.json` and `@dbrain/core/package.json`.",
         "`clearCbrainCaches` atomically resets all Tier-1, Tier-2, and Tier-3 LRU maps and counters back to `0` (`hitRatePct = 100.0`)."
       ],
-      "lineCount": 514,
+      "lineCount": 518,
       "subModules": [],
       "symbols": [
         {
@@ -1984,7 +2011,7 @@
           "kind": "function",
           "signature": "function getCbrainCacheStats()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 326,
+          "line": 330,
           "summary": "Retrieve unified 3-Tier `@cbrain/core` cache and WebAssembly telemetry.",
           "description": "Aggregates live cache occupancy, hit/miss totals, and composite hit-rate percentage across all 3 tiers of `@cbrain/core` plus WASM bytecode size.",
           "params": [],
@@ -1996,14 +2023,14 @@
           "example": "const { getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(getCbrainCacheStats().engine); // \"cbrain-3tier-visibility-and-wasm-cache-v1.4\"",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L326"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L330"
         },
         {
           "name": "clearCbrainCaches",
           "kind": "function",
           "signature": "function clearCbrainCaches()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 372,
+          "line": 376,
           "summary": "Reset all 3 tiers of `@cbrain/core` LRU caches and telemetry counters.",
           "description": "Atomically clears all Tier-1, Tier-2, and Tier-3 `@cbrain/core` LRU caches and resets every hit/miss telemetry counter to zero.",
           "params": [],
@@ -2015,14 +2042,14 @@
           "example": "const { clearCbrainCaches, getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nclearCbrainCaches();\nconsole.log(getCbrainCacheStats().totalHits); // 0",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L372"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L376"
         },
         {
           "name": "benchmarkCbrainPerformance",
           "kind": "function",
           "signature": "function benchmarkCbrainPerformance(iterations = 200)",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 403,
+          "line": 407,
           "summary": "Run deterministic WebAssembly 3D projection and 3-Tier cache micro-benchmarks.",
           "description": "Executes a deterministic micro-benchmark measuring WebAssembly `1,200`-vertex 3D batch projection + quadratic Bézier curve evaluation alongside warm 3-Tier cache lookups (Tier-1 Host, Tier-2 Branded HTML, Tier-3 Connectome).",
           "params": [
@@ -2042,14 +2069,14 @@
           "example": "const { benchmarkCbrainPerformance } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconst res = benchmarkCbrainPerformance(20);\nconsole.log(res.vertexCountPerFrame); // 1200",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L403"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L407"
         },
         {
           "name": "buildCbrainChronologyTelemetry",
           "kind": "function",
           "signature": "function buildCbrainChronologyTelemetry(options = {})",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 468,
+          "line": 472,
           "summary": "Build the `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry snapshot.",
           "description": "Builds the canonical `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry payload shared across `cbrain.to` and `dbrain.to` (`GET /api/cbrain/chronology`).",
           "params": [
@@ -2069,7 +2096,7 @@
           "example": "const { buildCbrainChronologyTelemetry } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(buildCbrainChronologyTelemetry().wasmSpatialVerified); // true",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L468"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L472"
         }
       ]
     }

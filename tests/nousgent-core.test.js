@@ -13,9 +13,9 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
 
   const subs = nousgent.getSubmoduleVersions();
   assert.equal(subs.dolfactory, '1.10.0');
-  assert.equal(subs.dthalamus, '1.14.1');
-  assert.equal(subs.dbrain, '3.28.0');
-  assert.equal(subs.cbrain, '3.28.0');
+  assert.equal(subs.dthalamus, '1.15.0');
+  assert.equal(subs.dbrain, '3.29.0');
+  assert.equal(subs.cbrain, '3.29.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3113,12 +3113,12 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     );
     strictTeachEngine.close();
 
-    // v1.23.0 5-Organ Sync: @cbrain/core v3.28.0, @dthalamus/core v1.14.1, @dolfactory/core v1.10.0 & @dbrain/core v3.28.0
+    // v1.24.0 5-Organ Sync: @cbrain/core v3.29.0, @dthalamus/core v1.15.0, @dolfactory/core v1.10.0 & @dbrain/core v3.29.0
     const subVers = nousgent.getSubmoduleVersions();
     assert.equal(subVers.dolfactory, '1.10.0');
-    assert.equal(subVers.dthalamus, '1.14.1');
-    assert.equal(subVers.dbrain, '3.28.0');
-    assert.equal(subVers.cbrain, '3.28.0');
+    assert.equal(subVers.dthalamus, '1.15.0');
+    assert.equal(subVers.dbrain, '3.29.0');
+    assert.equal(subVers.cbrain, '3.29.0');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3219,6 +3219,26 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     const fullHarnessV23 = syncEngine.auditSpecializationAndHarness({ action: 'all' });
     assert.equal(fullHarnessV23.verified, true);
     assert.equal(fullHarnessV23.cryptanalysis.status, 'ok');
+    assert.equal(fullHarnessV23.modelRouting.status, 'ok');
+    assert.equal(fullHarnessV23.modelRouting.haloAppliancePolicy.defaultPrivacyFence, 'local_only');
+    assert.equal(fullHarnessV23.modelRouting.haloAppliancePolicy.haloModel, 'qwen3:32b-halo');
+
+    const routeAction = syncEngine.auditSpecializationAndHarness({
+      action: 'model_routing',
+      query: 'Synthesize novel_isogeny_snark_verifier'
+    });
+    assert.equal(routeAction.cbrainProtocol, 'CBRAIN-MODEL-ROUTING-v3.29');
+    assert.equal(routeAction.epistemicSignal.readinessTier, 'NOVEL_ESCALATION');
+    assert.equal(syncEngine.evaluateHaloModelRoute().status, 'ok');
+
+    const customHaloEngine = nousgent.createNousgentEngine({
+      haloModel: 'gemma4:26b-halo'
+    });
+    assert.equal(
+      customHaloEngine.evaluateHaloModelRoute().haloAppliancePolicy.haloModel,
+      'gemma4:26b-halo'
+    );
+    customHaloEngine.close();
 
     const promV23 = syncEngine.renderPrometheusMetrics();
     assert.ok(promV23.includes('nousgent_cryptanalysis_audits_total '));

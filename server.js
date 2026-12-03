@@ -812,7 +812,8 @@ const MCP_TOOLS = Object.freeze([
             'mcp_skills',
             'epistemic_ontology',
             'anti_surveillance',
-            'cryptanalysis'
+            'cryptanalysis',
+            'model_routing'
           ]
         },
         preset: {
@@ -1227,6 +1228,8 @@ const server = http.createServer(async (req, res) => {
         pathname === '/api/dthalamus/kiosk/posture' ||
         pathname === '/api/dthalamus/tpm/verify' ||
         pathname === '/api/dthalamus/egress/audit' ||
+        pathname === '/api/dthalamus/routing/evaluate' ||
+        pathname === '/api/nousgent/routing/evaluate' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1383,7 +1386,8 @@ const server = http.createServer(async (req, res) => {
             dolfactoryAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dolfactory/anti-surveillance/audit`,
             dthalamusAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit`,
             dthalamusKioskPostureEndpoint: `${M2M_ORIGIN}/api/dthalamus/kiosk/posture`,
-            dthalamusEgressAuditEndpoint: `${M2M_ORIGIN}/api/dthalamus/egress/audit`
+            dthalamusEgressAuditEndpoint: `${M2M_ORIGIN}/api/dthalamus/egress/audit`,
+            dthalamusModelRoutingEndpoint: `${M2M_ORIGIN}/api/dthalamus/routing/evaluate`
           },
           sisterOrgans: [
             'https://dolfactory.to',
@@ -1839,6 +1843,25 @@ const server = http.createServer(async (req, res) => {
         await engine.auditEgressAndVault({
           ...body,
           ...(presetParam ? { preset: presetParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (
+      (pathname === '/api/dthalamus/routing/evaluate' || pathname === '/api/nousgent/routing/evaluate') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const queryParam = parsedUrl.searchParams.get('q') || parsedUrl.searchParams.get('query') || body.query || undefined;
+      sendJson(
+        res,
+        200,
+        engine.evaluateHaloModelRoute({
+          ...body,
+          ...(queryParam ? { query: queryParam } : {})
         }),
         pathname,
         activePlane
