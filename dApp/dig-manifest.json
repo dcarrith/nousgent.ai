@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,22 +11,22 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-03T03:14:08.168Z",
+  "builtAt": "2026-12-03T18:19:54.165Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0xe13fc173762ba985a1cf9b6fec18904049ceec8c662dc0fbb23149da79433888",
+    "manifestTreeSha256": "0xe654765451d2b47839e4d6c5c7afbee4a800c48056bfce907ac3da0f9a0deca4",
     "totalFiles": 24,
-    "totalBytes": 3683676
+    "totalBytes": 3702991
   },
   "files": [
     {
       "path": "api/cbrain-core-docs.json",
-      "bytes": 163343,
-      "sha256": "8b76b1425cc247eb7ad5ef8a61e7adcb3f1031ceb83777c27c2eeae363ae47ed"
+      "bytes": 164856,
+      "sha256": "ac0743cf0b2d088b86d0bd9b7b41f1dbcf137c905c0e1cd9cdd94f7184f2047d"
     },
     {
       "path": "api/dbrain-core-docs.json",
-      "bytes": 1078496,
-      "sha256": "8ec8a8698fd6e33d66427828735c0048c8ff0b6115ca5dc44d7f1cd9483429d6"
+      "bytes": 1096291,
+      "sha256": "fd39f884ddfa6e87be5393cc066ef011d86d14a6baf2869cc3c632e800a8ff0d"
     },
     {
       "path": "apple-touch-icon.png",
@@ -39,9 +39,9 @@
       "sha256": "5947bd91855e9dc3b9af15fb6aa0f2ec733c8db2625b8bbaeb07df5cd2bb1af8"
     },
     {
-      "path": "assets/index-BT34sZPF.js",
-      "bytes": 158945,
-      "sha256": "b5bb3dd21dd6cf052782b476d71c21da453b1d660a37fc9b61430c5cdc5b0bba"
+      "path": "assets/index-6K4aGWZ2.js",
+      "bytes": 158952,
+      "sha256": "66e15e6f2e19c5f51595d70961327ccce9be61849b9171caea6bc16ab434eff8"
     },
     {
       "path": "assets/index-znChmGui.css",
@@ -101,7 +101,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "8bb83334f43bce5cec238ac3a63ebfe634f14378162d591fdbfddd63142aaf68"
+      "sha256": "685d314cf0cc0ae1e4afa52d2ec6effaf10537da51642cd3e671df5df211e676"
     },
     {
       "path": "logo-wordmark.svg",

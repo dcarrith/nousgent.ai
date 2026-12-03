@@ -813,7 +813,8 @@ const MCP_TOOLS = Object.freeze([
             'epistemic_ontology',
             'anti_surveillance',
             'cryptanalysis',
-            'model_routing'
+            'model_routing',
+            'self_improving_memory'
           ]
         },
         preset: {
@@ -1230,6 +1231,8 @@ const server = http.createServer(async (req, res) => {
         pathname === '/api/dthalamus/egress/audit' ||
         pathname === '/api/dthalamus/routing/evaluate' ||
         pathname === '/api/nousgent/routing/evaluate' ||
+        pathname === '/api/nousgent/memory/self-improving' ||
+        pathname === '/api/dthalamus/distill/export' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1387,7 +1390,8 @@ const server = http.createServer(async (req, res) => {
             dthalamusAntiSurveillanceEndpoint: `${M2M_ORIGIN}/api/dthalamus/anti-surveillance/audit`,
             dthalamusKioskPostureEndpoint: `${M2M_ORIGIN}/api/dthalamus/kiosk/posture`,
             dthalamusEgressAuditEndpoint: `${M2M_ORIGIN}/api/dthalamus/egress/audit`,
-            dthalamusModelRoutingEndpoint: `${M2M_ORIGIN}/api/dthalamus/routing/evaluate`
+            dthalamusModelRoutingEndpoint: `${M2M_ORIGIN}/api/dthalamus/routing/evaluate`,
+            nousgentSelfImprovingMemoryEndpoint: `${M2M_ORIGIN}/api/nousgent/memory/self-improving`
           },
           sisterOrgans: [
             'https://dolfactory.to',
@@ -1843,6 +1847,29 @@ const server = http.createServer(async (req, res) => {
         await engine.auditEgressAndVault({
           ...body,
           ...(presetParam ? { preset: presetParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (
+      (pathname === '/api/nousgent/memory/self-improving' || pathname === '/api/dthalamus/distill/export') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const specParam =
+        parsedUrl.searchParams.get('specialization') ||
+        parsedUrl.searchParams.get('spec') ||
+        body.specialization ||
+        undefined;
+      sendJson(
+        res,
+        200,
+        engine.evaluateHaloSelfImprovingMemory({
+          ...body,
+          ...(specParam ? { specialization: specParam } : {})
         }),
         pathname,
         activePlane

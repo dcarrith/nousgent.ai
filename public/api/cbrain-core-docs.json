@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.29.0",
-    "engineBanner": "@cbrain/core v3.29.0",
+    "version": "3.30.0",
+    "engineBanner": "@cbrain/core v3.30.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -14,7 +14,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 48,
     "totalJsModules": 16,
-    "totalUniqueJsSymbols": 85,
+    "totalUniqueJsSymbols": 86,
     "totalVisibilityModules": 5,
     "wasmByteLength": 589,
     "wasmKernels": [
@@ -850,8 +850,8 @@
           "filePath": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
           "title": "Module 03 Sub-Module — Pre-Thalamic `dolfactory` CN-I & 3-Organ Continual Learning Auditors",
           "purpose": "Extends **Cerebreal** Layer-4 and Layer-5 forensic dissection with deterministic auditors for: 1. `auditCbrainDolfactoryPreThalamicGate`: Dissects `@dolfactory/core` Cranial Nerve I (`CN-I`) pre-thalamic chemosensory IDS/IPS frames (`OR-001`..`OR-008` cartridges, Glomerular multi-turn leaky-integrator plume correlation `lambda = 0.72`, Tufted `IPS_INLINE` vs. Mitral `IDS_TAP_SHADOW` dispatch, Piriform `64D -> 2,048D` `w = 64` WTA `Fly-LSH` odor matching, one-trial `AB-2026-OLF-*` `$DIG` aversion imprinting, VNO MCP `tools/list` SHA-256 rug-pull pinning, and `0.92` anosmia ceiling enforcement). 2. `auditCbrainThreeOrganContinualLearning`: Dissects the 3-organ continual learning loop (`DBRAIN-CONTINUAL-LEARNING-v1.0`) spanning `@dolfactory/core` Piriform `KC->MBON` plasticity, `@dthalamus/core` `Ed25519`-signed `DAN-*` dopaminergic outcome envelopes + Biba `PAM` taint veto, `@dbrain/core` `2,048`-KC Mushroom Body `Int16` off-leaf Benna-Fusi (`fast -> med -> slow`) cascade + Causal STDP+Oja edges, and `CHIP-0035` DataLayer singleton launcher verification (`matchChiaDataLayerLauncherSpend`).",
-          "lineCount": 2246,
-          "ownSymbolCount": 15,
+          "lineCount": 2385,
+          "ownSymbolCount": 16,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js"
         },
         {
@@ -866,7 +866,7 @@
           "filePath": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
           "title": "Module 03 Sub-Module — dthalamus v0.4 6.02x HarnessTax Governor, Spill Store & Doctor Dissector",
           "purpose": "Exposes Tier-3 LRU-memoized **Cerebreal** Layer-4 and Layer-5 forensic dissectors and runtime governors aligned with `@dbrain/core v3.7.0` and `@dthalamus/core v1.1.0` (`DTHALAMUS-COSTS-v0.4`): 1. `canonicalizeCbrainJsonKeys` & `estimateCbrainTokenCount`: Recursively canonicalizes object key ordering so MCP `tools/list` prefixes stay byte-identical (`>= 95%` prompt-cache hit stability), and deterministically estimates subword token budgets (`~4 chars/token`). 2. `optimizeCbrainMcpToolsCatalog`: Compresses verbose MCP tool schemas in `'compact'` mode or switches above `jitThreshold` (`8` tools) into `'jit'` (*`Pi`-mode* lazy schema disclosure via `dthalamus_list_tools` + `dthalamus_describe_tool`), while preserving `'passthrough'` compatibility. 3. `auditCbrainHarnessTaxCosts`: Computes 25-turn coding-agent trajectory economics (`dthalamus costs`), proving a **`6.02x` cost reduction (`83.4%` savings: `$0.362` vs. `$2.18` on `claude-code-default`)** across 6 industry harness profiles. 4. `createCbrainObservationSpillGovernor`: Caps verbose tool outputs at `<= 1,500` tokens (`0ms` LLM overhead), stripping ANSI escapes, collapsing duplicate lines, preserving key diagnostic lines (`FAIL`/`Error`/`AssertionError`/`TypeError`), and indexing full raw payloads under content-addressed `SPL-<SHA256-12>` IDs. 5. `synthesizeCbrainDthalamusDoctorProposal`: Diagnoses failed or expensive agent traces (`HARNESS_TAX_SCHEMA_BLOAT`, `OBSERVATION_CONTEXT_FLOOD`, `POLICY_DENIED`, `TIER2_CLEAR_SIGN_REQUIRED`), emits Clear-Signed `dthalamus.toml` diffs for the **Cognitive Lifeguard at the Helm**, and runs counterfactual trace replay + regression locks.",
-          "lineCount": 882,
+          "lineCount": 887,
           "ownSymbolCount": 7,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js"
         },
@@ -1961,6 +1961,33 @@
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2092"
+        },
+        {
+          "name": "auditCbrainSelfImprovingMemory",
+          "kind": "function",
+          "signature": "function auditCbrainSelfImprovingMemory(options = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 2239,
+          "summary": "Dissect 3-organ `DBRAIN-SELF-IMPROVING-MEMORY-v1.0` registry, Pareto archetypes, multi-hop novelty & prompt-swap distillation (`v3.30.0`).",
+          "description": "Audits Sovereign Self-Improving Memory, 3-Tier Symptom Registry, Pareto Cortical Archetypes, `DAN-v1.2` 4-Axis Diagnostics & Royalty-Preserving Harness Distillation (`DBRAIN-SELF-IMPROVING-MEMORY-v1.0` + `DBRAIN-HARNESS-DISTILL-v1.0` / `v3.30.0`).",
+          "params": [
+            {
+              "name": "options",
+              "type": "Object",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional specialization, privacy fence, and destination overrides."
+            }
+          ],
+          "returns": {
+            "type": "Object",
+            "description": "Verified Self-Improving Memory & Harness Distillation audit report."
+          },
+          "complexity": "O(1) deterministic multi-organ audit across synthetic fixtures.",
+          "example": null,
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2239"
         }
       ]
     },

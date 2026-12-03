@@ -13,9 +13,9 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
 
   const subs = nousgent.getSubmoduleVersions();
   assert.equal(subs.dolfactory, '1.10.0');
-  assert.equal(subs.dthalamus, '1.15.0');
-  assert.equal(subs.dbrain, '3.29.0');
-  assert.equal(subs.cbrain, '3.29.0');
+  assert.equal(subs.dthalamus, '1.16.0');
+  assert.equal(subs.dbrain, '3.30.0');
+  assert.equal(subs.cbrain, '3.30.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3113,12 +3113,12 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     );
     strictTeachEngine.close();
 
-    // v1.24.0 5-Organ Sync: @cbrain/core v3.29.0, @dthalamus/core v1.15.0, @dolfactory/core v1.10.0 & @dbrain/core v3.29.0
+    // v1.25.0 5-Organ Sync: @cbrain/core v3.30.0, @dthalamus/core v1.16.0, @dolfactory/core v1.10.0 & @dbrain/core v3.30.0
     const subVers = nousgent.getSubmoduleVersions();
     assert.equal(subVers.dolfactory, '1.10.0');
-    assert.equal(subVers.dthalamus, '1.15.0');
-    assert.equal(subVers.dbrain, '3.29.0');
-    assert.equal(subVers.cbrain, '3.29.0');
+    assert.equal(subVers.dthalamus, '1.16.0');
+    assert.equal(subVers.dbrain, '3.30.0');
+    assert.equal(subVers.cbrain, '3.30.0');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3238,6 +3238,15 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
       customHaloEngine.evaluateHaloModelRoute().haloAppliancePolicy.haloModel,
       'gemma4:26b-halo'
     );
+    assert.equal(
+      customHaloEngine.evaluateHaloSelfImprovingMemory().haloAppliancePolicy.tier0DistillationDestination,
+      'local_host'
+    );
+    assert.equal(
+      syncEngine.auditSpecializationAndHarness({ action: 'self_improving_memory' }).cbrainProtocol,
+      'CBRAIN-SIM-HARNESS-v3.30'
+    );
+    assert.equal(fullHarnessV23.selfImprovingMemory.status, 'ok');
     customHaloEngine.close();
 
     const promV23 = syncEngine.renderPrometheusMetrics();

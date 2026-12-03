@@ -996,9 +996,9 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
       jHuman.submodules?.dolfactory === '1.10.0' &&
-        jHuman.submodules?.dthalamus === '1.15.0' &&
-        jHuman.submodules?.dbrain === '3.29.0' &&
-        jHuman.submodules?.cbrain === '3.29.0' &&
+        jHuman.submodules?.dthalamus === '1.16.0' &&
+        jHuman.submodules?.dbrain === '3.30.0' &&
+        jHuman.submodules?.cbrain === '3.30.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -1793,6 +1793,32 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(routeEvalGet.text).epistemicSignal.readinessTier === 'NOVEL_ESCALATION' &&
         mcpRouteRes.status === 200 &&
         JSON.parse(mcpRouteRes.text).result.structuredContent.cbrainProtocol === 'CBRAIN-MODEL-ROUTING-v3.29'
+    );
+
+    const simMemGet = await request(port, '/api/nousgent/memory/self-improving?specialization=spec:chia/dao', {
+      host: 'ia.nousgent.ai',
+      headers: v23Headers
+    });
+    const mcpSimRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v23Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 504,
+        method: 'tools/call',
+        params: { name: 'nousgent_specialization_and_harness_audit', arguments: { action: 'self_improving_memory' } }
+      }
+    });
+    check(
+      'v1.25.0 Self-Improving Cortical Memory & Halo Tier-0 Harness Distillation (/api/nousgent/memory/self-improving & MCP action=self_improving_memory) verified',
+      simMemGet.status === 200 &&
+        JSON.parse(simMemGet.text).protocol === 'DBRAIN-SELF-IMPROVING-MEMORY-v1.0' &&
+        JSON.parse(simMemGet.text).cbrainProtocol === 'CBRAIN-SIM-HARNESS-v3.30' &&
+        JSON.parse(simMemGet.text).haloAppliancePolicy.defaultPrivacyFence === 'local_only' &&
+        JSON.parse(simMemGet.text).haloAppliancePolicy.tier0DistillationDestination === 'local_host' &&
+        mcpSimRes.status === 200 &&
+        JSON.parse(mcpSimRes.text).result.structuredContent.cbrainProtocol === 'CBRAIN-SIM-HARNESS-v3.30'
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);
