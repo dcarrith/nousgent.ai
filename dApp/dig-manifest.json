@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.25.0",
+  "version": "1.25.1",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,11 +11,11 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-03T18:19:54.165Z",
+  "builtAt": "2026-12-04T17:28:12.838Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0xe654765451d2b47839e4d6c5c7afbee4a800c48056bfce907ac3da0f9a0deca4",
+    "manifestTreeSha256": "0x8ec2bca12787e676be181dc8bb49f89ee95d3a0a1c22f58b197f2eb091a7ea43",
     "totalFiles": 24,
-    "totalBytes": 3702991
+    "totalBytes": 3703063
   },
   "files": [
     {
@@ -26,7 +26,7 @@
     {
       "path": "api/dbrain-core-docs.json",
       "bytes": 1096291,
-      "sha256": "fd39f884ddfa6e87be5393cc066ef011d86d14a6baf2869cc3c632e800a8ff0d"
+      "sha256": "92f09f4637002e23c8994495d856e90eb65656526964416de74fa46807573f94"
     },
     {
       "path": "apple-touch-icon.png",
@@ -39,14 +39,14 @@
       "sha256": "5947bd91855e9dc3b9af15fb6aa0f2ec733c8db2625b8bbaeb07df5cd2bb1af8"
     },
     {
-      "path": "assets/index-6K4aGWZ2.js",
-      "bytes": 158952,
-      "sha256": "66e15e6f2e19c5f51595d70961327ccce9be61849b9171caea6bc16ab434eff8"
+      "path": "assets/index-DWXyMeBU.css",
+      "bytes": 44325,
+      "sha256": "5053bd68bfd19dad5d337d9789658bfe2805a54cc2f25e548ba5db737516777c"
     },
     {
-      "path": "assets/index-znChmGui.css",
-      "bytes": 44259,
-      "sha256": "fd12f127b4e1bf46f25270f9032d67606ba31fbac4415868db6a45a922e23a8b"
+      "path": "assets/index-oZu_3o6L.js",
+      "bytes": 158958,
+      "sha256": "bf28479115aa2c514393be4bf479c1009a5d4498e4f41b83ad83069284f1d3c9"
     },
     {
       "path": "assets/react-vendor-BxSl43nu.js",
@@ -101,7 +101,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "685d314cf0cc0ae1e4afa52d2ec6effaf10537da51642cd3e671df5df211e676"
+      "sha256": "36017c597ef8b688b88168040370a79c2a51cf1fcb944d3a17e0bd0d8a21e1d5"
     },
     {
       "path": "logo-wordmark.svg",

@@ -997,7 +997,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
       jHuman.submodules?.dolfactory === '1.10.0' &&
         jHuman.submodules?.dthalamus === '1.16.0' &&
-        jHuman.submodules?.dbrain === '3.30.0' &&
+        jHuman.submodules?.dbrain === '3.30.1' &&
         jHuman.submodules?.cbrain === '3.30.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
@@ -1819,6 +1819,34 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(simMemGet.text).haloAppliancePolicy.tier0DistillationDestination === 'local_host' &&
         mcpSimRes.status === 200 &&
         JSON.parse(mcpSimRes.text).result.structuredContent.cbrainProtocol === 'CBRAIN-SIM-HARNESS-v3.30'
+    );
+
+    const procCapSha = require('node:crypto')
+      .createHash('sha256')
+      .update('---\nname: clvm-min-bytes\n---\nAlways use intToClvmMinimalBytes before signing.', 'utf8')
+      .digest('hex');
+    const digGatewayOk = await request(port, '/dig/CAP-BRAIN-2026-PROC-323.json', {
+      host: 'nousgent.ai',
+      headers: v23Headers
+    });
+    const digGatewayEncBlocked = await request(port, '/dig/CAP-BRAIN-2026-ENC-323.json', {
+      host: 'nousgent.ai',
+      headers: v23Headers
+    });
+    const digGatewayBadExt = await request(port, '/dig/CAP-BRAIN-2026-PROC-323.txt', {
+      host: 'nousgent.ai',
+      headers: v23Headers
+    });
+    check(
+      'v1.25.1 Verified /dig/:id.json Capsule Gateway (200 OK on verified public capsule, fail-closed uniform 404 on encrypted/non-json, & same-origin /dig/*.json capsuleUrl) verified',
+      digGatewayOk.status === 200 &&
+        JSON.parse(digGatewayOk.text).capsule?.id === 'CAP-BRAIN-2026-PROC-323' &&
+        JSON.parse(digGatewayOk.text).canonicalDbrainUrl === 'https://dbrain.to/dig/CAP-BRAIN-2026-PROC-323.json' &&
+        digGatewayEncBlocked.status === 404 &&
+        JSON.parse(digGatewayEncBlocked.text).code === 'CAPSULE_NOT_FOUND' &&
+        digGatewayBadExt.status === 404 &&
+        typeof procCapSha === 'string' &&
+        String(liveStatusJson.liveEcosystem?.dbrain?.recentCapsules?.[0]?.capsuleUrl || '').startsWith('/dig/')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

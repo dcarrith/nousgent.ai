@@ -400,7 +400,7 @@ export function CleanroomLayout({
                           </div>
                           {ev.internalHref ? (
                             <Link to={ev.internalHref} className="mono-xs text-jade sidebar-evolution-link">
-                              Review Action<span className="visually-hidden"> for {ev.title}</span> →
+                              Review Action <span className="visually-hidden">for {ev.title} </span>→
                             </Link>
                           ) : ev.externalHref ? (
                             <a
@@ -409,7 +409,7 @@ export function CleanroomLayout({
                               rel="noreferrer"
                               className="mono-xs text-jade sidebar-evolution-link"
                             >
-                              Inspect .dig Capsule<span className="visually-hidden"> for {ev.title}</span> ↗
+                              Inspect .dig Capsule <span className="visually-hidden">for {ev.title} </span>↗
                             </a>
                           ) : null}
                         </div>

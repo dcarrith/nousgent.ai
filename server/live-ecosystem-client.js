@@ -13,6 +13,7 @@
  */
 
 const crypto = require('node:crypto');
+const dns = require('node:dns');
 const http = require('node:http');
 const https = require('node:https');
 const zlib = require('node:zlib');
@@ -601,7 +602,7 @@ function projectRecentCapsules(rawCapsules, { priceByCapId, primaryStoreId = '',
       generation: Number(c.generation || primaryStore?.generation || 0),
       merkleRoot: String(c.merkleRoot || primaryStore?.merkleRoot || ''),
       priceDig,
-      capsuleUrl: `https://dbrain.to/dig/${encodeURIComponent(String(c.id || ''))}.json`
+      capsuleUrl: `/dig/${encodeURIComponent(String(c.id || ''))}.json`
     });
     if (recentCapsules.length >= limit) break;
   }
@@ -659,9 +660,11 @@ function createLiveEcosystemClient(env = process.env) {
         )
   };
 
+  const MAX_VERIFIED_CAPSULE_CACHE = 256;
   let cachedSnapshot = null;
   let cachedAtMs = 0;
   let cachedPriceByCapId = new Map();
+  const verifiedCapsuleCache = new Map();
   let inflightPromise = null;
   let fastEvolutionsInflight = null;
   const cacheTtlMs = Number(env.NOUSGENT_UPSTREAM_CACHE_MS || 8000);
@@ -669,6 +672,52 @@ function createLiveEcosystemClient(env = process.env) {
   const monotonicFloorMs = Number(env.NOUSGENT_MONOTONIC_FLOOR_MS || 120000);
   const lastGoodProbes = new Map();
   let bestDbrainSnapshot = null;
+
+  function rememberVerifiedCapsule(cap, proof = null) {
+    if (!cap || typeof cap !== 'object' || !cap.id || cap.tombstoned || !verifyBridgedCapsuleIntegrity(cap)) {
+      return;
+    }
+    const cleanId = String(cap.id).trim();
+    if (!cleanId) return;
+    verifiedCapsuleCache.delete(cleanId);
+    while (verifiedCapsuleCache.size >= MAX_VERIFIED_CAPSULE_CACHE) {
+      const oldestKey = verifiedCapsuleCache.keys().next().value;
+      if (!oldestKey) break;
+      verifiedCapsuleCache.delete(oldestKey);
+    }
+    verifiedCapsuleCache.set(cleanId, {
+      capsule: cap,
+      proof: proof || null,
+      cachedAtIso: new Date().toISOString()
+    });
+  }
+
+  function rememberVerifiedCapsules(capsules = []) {
+    if (!Array.isArray(capsules)) return;
+    for (const c of capsules) {
+      rememberVerifiedCapsule(c);
+    }
+  }
+
+  function computeOrderbookFallbackRoyalties(orderbookCapsules = []) {
+    let totalMojos = 0n;
+    for (const item of orderbookCapsules) {
+      if (!item || (item.capsuleOrigin && item.capsuleOrigin !== 'LIVE_DBRAIN_CLUSTER')) continue;
+      const citations = Math.max(0, Math.trunc(Number(item.upstreamCitationsCount || 0)));
+      const priceDig = Number(item.priceDig || 0);
+      const bps = Math.max(0, Math.trunc(Number(item.royaltyRateBps || 0)));
+      const activatedDig = Number(item.activatedRoyaltyDig || 0);
+      const priceMojos = Number.isFinite(priceDig) && priceDig > 0 ? BigInt(Math.round(priceDig * 1000)) : 0n;
+      const perCitationMojos = (priceMojos * BigInt(bps)) / 10000n;
+      const activatedMojos = Number.isFinite(activatedDig) && activatedDig > 0 ? BigInt(Math.round(activatedDig * 1000)) : 0n;
+      totalMojos += BigInt(citations) * perCitationMojos + activatedMojos;
+    }
+    const num = Number(totalMojos) / 1000;
+    return {
+      num: Number(num.toFixed(3)),
+      formatted: `${num.toFixed(3)} $DIG`
+    };
+  }
 
   function resolveProbe(key, res, nowMs) {
     if (res && res.ok && res.data !== null && res.data !== undefined) {
@@ -752,6 +801,7 @@ function createLiveEcosystemClient(env = process.env) {
       null;
 
     const rawCapsules = Array.isArray(dbrainCapsulesRes.data?.capsules) ? dbrainCapsulesRes.data.capsules : [];
+    rememberVerifiedCapsules(rawCapsules);
     const orderbookCapsules = Array.isArray(liquidishOrderbookRes.data?.capsules)
       ? liquidishOrderbookRes.data.capsules
       : [];
@@ -918,6 +968,11 @@ function createLiveEcosystemClient(env = process.env) {
       coherencePct: Number(cbStat.driftAudit?.coherencePct || 0)
     };
 
+    const fallbackRoyalties =
+      !liqStat.metrics?.royaltiesStreamedDig && orderbookCapsules.length > 0
+        ? computeOrderbookFallbackRoyalties(orderbookCapsules)
+        : null;
+
     const liquidishLive = {
       reachable: liquidishStateRes.ok,
       shiReachable: shiTelemetryRes.ok,
@@ -930,8 +985,12 @@ function createLiveEcosystemClient(env = process.env) {
       orderbookAvailableCount: Number(liquidishOrderbookRes.data?.totalAvailable ?? liqStat.metrics?.liveCapsulesCount ?? 0),
       settledSwapsCount: Number(liqStat.metrics?.settledSwapsCount || 0),
       stakedAntibodyTvlDig: Number(liqStat.metrics?.stakedAntibodyTvlDig || 0),
-      royaltiesStreamedDig: String(liqStat.metrics?.royaltiesStreamedDig || '0.000 $DIG'),
-      royaltiesStreamedDigNum: Number(liqStat.metrics?.royaltiesStreamedDigNum || 0),
+      royaltiesStreamedDig: String(
+        liqStat.metrics?.royaltiesStreamedDig || fallbackRoyalties?.formatted || '0.000 $DIG'
+      ),
+      royaltiesStreamedDigNum: Number(
+        liqStat.metrics?.royaltiesStreamedDigNum ?? fallbackRoyalties?.num ?? 0
+      ),
       dreamSurvivingVerifiedCount: Number(
         liqStat.dreamAndBootstrap?.dreamConsolidation?.survivingVerifiedCount || 0
       ),
@@ -998,7 +1057,7 @@ function createLiveEcosystemClient(env = process.env) {
             hurtChecksCount: 0,
             autoScopedIff: highDriftRisk,
             capsuleUrl: item.dbrainCapsuleId
-              ? `https://dbrain.to/dig/${encodeURIComponent(String(item.dbrainCapsuleId))}.json`
+              ? `/dig/${encodeURIComponent(String(item.dbrainCapsuleId))}.json`
               : ''
           };
         })
@@ -1074,6 +1133,7 @@ function createLiveEcosystemClient(env = process.env) {
           }
           const dbStat = stRes.data || {};
           const rawCapsules = Array.isArray(capRes.data?.capsules) ? capRes.data.capsules : [];
+          rememberVerifiedCapsules(rawCapsules);
           const prevDb = cachedSnapshot.dbrain;
           const nextRecent =
             rawCapsules.length > 0
@@ -1303,6 +1363,7 @@ function createLiveEcosystemClient(env = process.env) {
       }
     }
     const cap = parsed?.capsule || res.data?.capsule || {};
+    rememberVerifiedCapsule(cap);
     return {
       ok: true,
       capsuleId: String(cap.id || `CAP-BRAIN-${Date.now().toString(16).toUpperCase()}`),
@@ -1321,39 +1382,126 @@ function createLiveEcosystemClient(env = process.env) {
     return { ok: res.ok, data: res.data };
   }
 
-  async function resolveCapsuleById(capsuleId) {
+  async function queryHeadlessDbrainPeersForCapsule(cleanId) {
+    if (offlineTest || !dbrainClusterUrl.includes('.svc.cluster.local')) {
+      return null;
+    }
+    const headlessHost = env.DBRAIN_HEADLESS_DNS || 'dbrain-web-headless.dbrain.svc.cluster.local';
+    let peerIps = [];
+    try {
+      peerIps = await dns.promises.resolve4(headlessHost);
+    } catch {
+      return null;
+    }
+    if (!Array.isArray(peerIps) || peerIps.length === 0) {
+      return null;
+    }
+    const probes = await Promise.all(
+      peerIps.slice(0, 12).map((ip) =>
+        singleHttpJsonRequest(`http://${ip}:3000`, `/dig/${encodeURIComponent(cleanId)}.json`, {
+          headers: { 'x-dbrain-peer-capsule-hop': '1' },
+          timeoutMs: 1500
+        }).catch(() => null)
+      )
+    );
+    for (const payload of probes) {
+      const peerCap = payload && (payload.capsule || (payload.id ? payload : null));
+      if (peerCap && String(peerCap.id) === cleanId && verifyBridgedCapsuleIntegrity(peerCap)) {
+        rememberVerifiedCapsule(peerCap, payload.proof || null);
+        return {
+          capsule: peerCap,
+          proof: payload.proof || null,
+          source: 'dbrain_headless_peer'
+        };
+      }
+    }
+    return null;
+  }
+
+  async function resolveCapsuleEnvelopeById(capsuleId, { publicOnly = false } = {}) {
     const cleanId = String(capsuleId || '')
       .trim()
       .replace(/[^A-Za-z0-9._-]/g, '');
     if (!cleanId || cleanId !== String(capsuleId || '').trim()) {
       return null;
     }
+
+    const filterVisibility = (entry) => {
+      if (!entry || !entry.capsule) return null;
+      const cap = entry.capsule;
+      if (publicOnly && (cap.encrypted === true || cap.tombstoned === true || isSealedOrChaffItem(cap))) {
+        return null;
+      }
+      return entry;
+    };
+
     if (!offlineTest) {
       const digRes = await fetchJsonWithFallback(
         targets.dbrain,
         `/dig/${encodeURIComponent(cleanId)}.json`,
-        { timeoutMs: 1500 }
+        { timeoutMs: 1800 }
       );
       if (digRes.ok && digRes.data) {
         const directCap = digRes.data.capsule || (digRes.data.id ? digRes.data : null);
         if (directCap && String(directCap.id) === cleanId && verifyBridgedCapsuleIntegrity(directCap)) {
-          return directCap;
+          rememberVerifiedCapsule(directCap, digRes.data.proof || null);
+          return filterVisibility({
+            capsule: directCap,
+            proof: digRes.data.proof || null,
+            source: 'dbrain_upstream'
+          });
         }
       }
+
+      const peerHit = await queryHeadlessDbrainPeersForCapsule(cleanId);
+      if (peerHit) {
+        return filterVisibility(peerHit);
+      }
+
+      const memHit = verifiedCapsuleCache.get(cleanId);
+      if (memHit) {
+        return filterVisibility({
+          capsule: memHit.capsule,
+          proof: memHit.proof,
+          source: 'nousgent_verified_cache'
+        });
+      }
+
       const cachedCaps = lastGoodProbes.get('dbrainCapsules')?.data?.capsules;
       if (Array.isArray(cachedCaps)) {
         const hit = cachedCaps.find((c) => c && String(c.id) === cleanId && verifyBridgedCapsuleIntegrity(c));
-        if (hit) return hit;
+        if (hit) {
+          rememberVerifiedCapsule(hit);
+          return filterVisibility({ capsule: hit, proof: null, source: 'last_good_probe' });
+        }
       }
+
       const listRes = await fetchJsonWithFallback(targets.dbrain, '/api/dbrain/capsules?limit=100', {
         timeoutMs: 1800
       });
       if (listRes.ok && Array.isArray(listRes.data?.capsules)) {
+        rememberVerifiedCapsules(listRes.data.capsules);
         const hit = listRes.data.capsules.find((c) => c && String(c.id) === cleanId && verifyBridgedCapsuleIntegrity(c));
-        if (hit) return hit;
+        if (hit) {
+          return filterVisibility({ capsule: hit, proof: null, source: 'dbrain_list_fallback' });
+        }
+      }
+    } else {
+      const offlineHit = verifiedCapsuleCache.get(cleanId);
+      if (offlineHit) {
+        return filterVisibility({
+          capsule: offlineHit.capsule,
+          proof: offlineHit.proof,
+          source: 'nousgent_verified_cache'
+        });
       }
     }
     return null;
+  }
+
+  async function resolveCapsuleById(capsuleId) {
+    const envRes = await resolveCapsuleEnvelopeById(capsuleId, { publicOnly: false });
+    return envRes ? envRes.capsule : null;
   }
 
   return Object.freeze({
@@ -1364,6 +1512,7 @@ function createLiveEcosystemClient(env = process.env) {
     mintTeachCapsule,
     forwardEsSeedPulse,
     resolveCapsuleById,
+    resolveCapsuleEnvelopeById,
     invalidateCache
   });
 }

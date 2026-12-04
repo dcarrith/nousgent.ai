@@ -1391,7 +1391,8 @@ const server = http.createServer(async (req, res) => {
             dthalamusKioskPostureEndpoint: `${M2M_ORIGIN}/api/dthalamus/kiosk/posture`,
             dthalamusEgressAuditEndpoint: `${M2M_ORIGIN}/api/dthalamus/egress/audit`,
             dthalamusModelRoutingEndpoint: `${M2M_ORIGIN}/api/dthalamus/routing/evaluate`,
-            nousgentSelfImprovingMemoryEndpoint: `${M2M_ORIGIN}/api/nousgent/memory/self-improving`
+            nousgentSelfImprovingMemoryEndpoint: `${M2M_ORIGIN}/api/nousgent/memory/self-improving`,
+            digCapsuleGatewayEndpoint: `${CANONICAL_ORIGIN}/dig/`
           },
           sisterOrgans: [
             'https://dolfactory.to',
@@ -1475,6 +1476,84 @@ const server = http.createServer(async (req, res) => {
       setSecurityHeaders(res, pathname, activePlane);
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end(text);
+      return;
+    }
+
+    if (
+      (pathname.startsWith('/dig/') || pathname.startsWith('/api/nousgent/capsules/')) &&
+      (req.method === 'GET' || req.method === 'HEAD')
+    ) {
+      if (isRateLimited(req, 'dig-capsule-read', RATE_LIMIT_API_POST_MAX)) {
+        setSecurityHeaders(res, pathname, activePlane);
+        res.writeHead(429, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'Retry-After': String(Math.ceil(RATE_LIMIT_WINDOW_MS / 1000))
+        });
+        res.end(
+          JSON.stringify({
+            ok: false,
+            code: 'RATE_LIMITED',
+            rateLimitedBlocksTotal,
+            error: 'Rate limit exceeded for .dig capsule reads. Please retry shortly.'
+          })
+        );
+        return;
+      }
+
+      const rawSegment = pathname.startsWith('/dig/')
+        ? pathname.slice('/dig/'.length)
+        : pathname.slice('/api/nousgent/capsules/'.length);
+      let decodedSeg = '';
+      try {
+        decodedSeg = decodeURIComponent(rawSegment);
+      } catch {
+        decodedSeg = '';
+      }
+      const isDigPath = pathname.startsWith('/dig/');
+      const hasValidExt = !isDigPath || decodedSeg.toLowerCase().endsWith('.json');
+      const cleanId = hasValidExt ? decodedSeg.replace(/\.json$/i, '').trim() : '';
+      if (!cleanId || decodedSeg.includes('/') || decodedSeg.includes('..') || !/^[A-Za-z0-9._-]{1,128}$/.test(cleanId)) {
+        sendJson(
+          res,
+          404,
+          { ok: false, code: 'CAPSULE_NOT_FOUND', error: 'Verified .dig capsule not found.' },
+          pathname,
+          activePlane
+        );
+        return;
+      }
+
+      const resolved = await liveClient.resolveCapsuleEnvelopeById(cleanId, { publicOnly: true });
+      if (!resolved || !resolved.capsule) {
+        sendJson(
+          res,
+          404,
+          { ok: false, code: 'CAPSULE_NOT_FOUND', error: 'Verified .dig capsule not found.' },
+          pathname,
+          activePlane
+        );
+        return;
+      }
+
+      const payloadObj = {
+        capsule: resolved.capsule,
+        proof: resolved.proof,
+        source: resolved.source,
+        canonicalDbrainUrl: `https://dbrain.to/dig/${encodeURIComponent(cleanId)}.json`
+      };
+      if (req.method === 'HEAD') {
+        const bodyBytes = Buffer.byteLength(JSON.stringify(payloadObj), 'utf8');
+        setSecurityHeaders(res, pathname, activePlane);
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Length': String(bodyBytes),
+          'Cache-Control': 'public, max-age=30'
+        });
+        res.end();
+        return;
+      }
+      sendJson(res, 200, payloadObj, pathname, activePlane);
       return;
     }
 
