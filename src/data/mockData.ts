@@ -100,7 +100,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '01 // SENSORY',
     domain: 'Olfactory',
     url: 'https://dolfactory.to',
-    packageName: '@dolfactory/core@1.10.0',
+    packageName: '@dolfactory/core@1.11.0',
     status: 'NOMINAL',
     latencyMs: 0.14,
     role: 'Pre-thalamic IPS (13 ORs incl. OR-013), keyed SHAKE256 Fly-LSH, and vno-route-auth-v2 epoch MAC'
@@ -109,7 +109,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '02 // RELAY',
     domain: 'Thalamus',
     url: 'https://dthalamus.to',
-    packageName: '@dthalamus/core@1.16.0',
+    packageName: '@dthalamus/core@1.17.0',
     status: 'FILTERED',
     latencyMs: 0.09,
     role: 'Ring-0 epistemic & bandwidth model router, DAN-v1.2 harness distiller, DNS-pinned SSRF egress, and TPM 2.0 kiosk gate'
@@ -118,7 +118,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '03 // CORTEX',
     domain: 'Cortex',
     url: 'https://dbrain.to',
-    packageName: '@dbrain/core@3.30.1',
+    packageName: '@dbrain/core@3.31.0',
     status: 'BOUNDED',
     latencyMs: 0.045,
     role: '5-lobe Chia Merkle WAL, 3-tier symptom registry, Pareto cortical archetypes, RFC 9380 BLS12-381, and 4 KiB SPQR ratchet'
@@ -127,7 +127,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '04 // CONNECTOME',
     domain: 'Connectome',
     url: 'https://cbrain.to',
-    packageName: '@cbrain/core@3.30.0',
+    packageName: '@cbrain/core@3.31.0',
     status: 'VERIFIED',
     latencyMs: 0.18,
     role: '3D WebGL connectome, Kenyon synapse firing, and 4-organ self-improving memory/routing dissectors'
@@ -136,7 +136,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '05 // EXCHANGE',
     domain: 'Exchange',
     url: 'https://liquidi.sh',
-    packageName: 'liquidi.sh@3.30.1',
+    packageName: 'liquidi.sh@3.31.0',
     status: 'SYNCED',
     latencyMs: 0.42,
     role: '$DIG CAT2 market, anti-laundering distillation Citation-DAG royalties, and BLS12-381 + SLH-DSA settlement'

@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.30.0",
-    "engineBanner": "@cbrain/core v3.30.0",
+    "version": "3.31.0",
+    "engineBanner": "@cbrain/core v3.31.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -841,8 +841,8 @@
         {
           "filePath": "lib/modules/mod03-forensics/chia-onchain-hygiene-and-dao.js",
           "title": "Module 03 Sub-Module — Chia Consensus, `chia-dao-v1` & Ring-0 On-Chain Hygiene",
-          "purpose": "Implements the `Chia-Network/chia-for-agents` anti-hallucination consensus auditors, `chia-dao-v1` (`CHIP-dcarrith-chia-dao-standard` Opus Chialisp + Rue `v0.11.0`) bytecode & curried-puzzle dissectors, and Ring-0 untrusted on-chain memo/URI sanitization directly inside `@cbrain/core` for the **Cerebreal** 5-Layer Dissector and **Cognitive Lifeguard at the Helm**: 1. `sanitizeOnChainText`: Strips ANSI escapes, BiDi directional overrides, and zero-width control chars, normalizes via NFKC, detects mixed-script Cyrillic/Greek/Latin homoglyphs and prompt-injection overrides, and wraps untrusted `REMARK`/memo strings in `[UNTRUSTED ON-CHAIN DATA]`. 2. `validateOnChainUriSafety`: Blocks SSRF via non-HTTPS schemes, userinfo credentials, localhost/internal Kubernetes DNS, private/metadata IPv4 & IPv6 ranges, and Chia RPC ports (`8555`, `8559`, `9256`, `9257`). 3. `sanitizeChiaRpcPayload`: Recursively scrubs untrusted text and URI keys across Full-Node / ChaiMCP JSON responses without mutating inputs. 4. `createDaoAllowanceBudgetTracker`: Enforces `chia-dao-v1` `dao_allowance` per-epoch spend caps (`600s` roll slack) and instant treasury revocation. 5. `auditCbrainChiaDaoAndConsensusSuite`: Verifies all 24 `chia-dao-v1` Opus & Rue `sha256tree` mod hashes, curried `p2_dao_vault`/`dao_escrow`/ `dao_allowance`/`cat_v2` puzzle hashes, and depth-32 `dao_registry` IMT. 6. `auditCbrainChiaExecHashAndHygiene`: Dissects quoted CLVM `EXEC_HASH` governance payloads alongside Ring-0 `REMARK` & URI threat screening.",
-          "lineCount": 578,
+          "purpose": "Implements the `Chia-Network/chia-for-agents` anti-hallucination consensus auditors, `chia-dao-v1` (`CHIP-dcarrith-chia-dao-standard` Chialisp 26 `*standard-cl-26*` + Rue `v0.13.1`) bytecode & curried-puzzle dissectors, and Ring-0 untrusted on-chain memo/URI sanitization directly inside `@cbrain/core` for the **Cerebreal** 5-Layer Dissector and **Cognitive Lifeguard at the Helm**: 1. `sanitizeOnChainText`: Strips ANSI escapes, BiDi directional overrides, and zero-width control chars, normalizes via NFKC, detects mixed-script Cyrillic/Greek/Latin homoglyphs and prompt-injection overrides, and wraps untrusted `REMARK`/memo strings in `[UNTRUSTED ON-CHAIN DATA]`. 2. `validateOnChainUriSafety`: Blocks SSRF via non-HTTPS schemes, userinfo credentials, localhost/internal Kubernetes DNS, private/metadata IPv4 & IPv6 ranges, and Chia RPC ports (`8555`, `8559`, `9256`, `9257`). 3. `sanitizeChiaRpcPayload`: Recursively scrubs untrusted text and URI keys across Full-Node / ChaiMCP JSON responses without mutating inputs. 4. `createDaoAllowanceBudgetTracker`: Enforces `chia-dao-v1` `dao_allowance` per-epoch spend caps (`600s` roll slack) and instant treasury revocation. 5. `auditCbrainChiaDaoAndConsensusSuite`: Verifies all 26 `chia-dao-v1` Chialisp 26 & Rue `0.13.1` `sha256tree` mod hashes, curried `p2_dao_vault`/`dao_escrow`/ `dao_allowance`/`dao_shrincs_member`/`cat_v2` puzzle hashes, and depth-32 `dao_registry` IMT. 6. `auditCbrainChiaExecHashAndHygiene`: Dissects quoted CLVM `EXEC_HASH` governance payloads alongside Ring-0 `REMARK` & URI threat screening.",
+          "lineCount": 586,
           "ownSymbolCount": 6,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/chia-onchain-hygiene-and-dao.js"
         },
@@ -1179,8 +1179,8 @@
           "signature": "function auditCbrainChiaDaoAndConsensusSuite(options = {})",
           "sourceFile": "lib/modules/mod03-forensics/chia-onchain-hygiene-and-dao.js",
           "line": 367,
-          "summary": "Dissect and verify `chia-dao-v1` Opus/Rue bytecode, curried CAT2/DAO puzzle hashes, and depth-32 IMT.",
-          "description": "Audits `@dbrain/core v3.1.0`'s `Chia-Network/chia-for-agents` pinned consensus constants and the 24-puzzle `chia-dao-v1` (`CHIP-dcarrith-chia-dao-standard`) dual-compiler suite (`12` Opus Chialisp + `12` Rue `v0.11.0`, `-4.81%` bytecode), currying `p2_dao_vault`, `dao_escrow`, `dao_allowance`, and `cat_v2` `$DIG` outer puzzle hashes alongside depth-32 `dao_registry` Indexed Merkle Tree verification.",
+          "summary": "Dissect and verify `chia-dao-v1` Chialisp 26/Rue `0.13.1` bytecode, post-quantum SHRINCS, curried CAT2/DAO puzzle hashes, and depth-32 IMT.",
+          "description": "Audits `@dbrain/core v3.31.0`'s `Chia-Network/chia-for-agents` pinned consensus constants and the 26-puzzle `chia-dao-v1` (`CHIP-dcarrith-chia-dao-standard`) dual-compiler suite (`13` Chialisp 26 `*standard-cl-26*` + `13` Rue `v0.13.1`, `-19.55%` bytecode), currying `p2_dao_vault`, `dao_escrow`, `dao_allowance`, post-quantum `dao_shrincs_member`, and `cat_v2` `$DIG` outer puzzle hashes alongside depth-32 `dao_registry` Indexed Merkle Tree verification.",
           "params": [
             {
               "name": "options",
@@ -1205,7 +1205,7 @@
           "kind": "function",
           "signature": "function auditCbrainChiaExecHashAndHygiene(options = {})",
           "sourceFile": "lib/modules/mod03-forensics/chia-onchain-hygiene-and-dao.js",
-          "line": 508,
+          "line": 516,
           "summary": "Dissect a CLVM `EXEC_HASH` condition payload and screen `REMARK` memos & URIs in Ring-0.",
           "description": "Dissects a serialized CLVM governance/spend condition list (`EXEC_HASH`) for Clear-Signing safety and `chia-dao-v1` `dao_treasury` opcode compliance (`REMARK 0x01` and 4-element `SEND_MESSAGE 0x42` mode `0x12`/`0x17` only), while running Ring-0 prompt-injection/homoglyph scrubbing on `REMARK` atoms and SSRF inspection on candidate NFT/DataLayer mirror URIs.",
           "params": [
@@ -1225,7 +1225,7 @@
           "example": "const { auditCbrainChiaExecHashAndHygiene } = require('@cbrain/core');\nconst res = auditCbrainChiaExecHashAndHygiene();\nconsole.log(res.cbrainAuditStatus); // \"VERIFIED_CLEAN_EXEC_HASH_PAYLOAD\"",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/chia-onchain-hygiene-and-dao.js#L508"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/chia-onchain-hygiene-and-dao.js#L516"
         },
         {
           "name": "auditCbrainMemoryQualification",

@@ -995,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.10.0' &&
-        jHuman.submodules?.dthalamus === '1.16.0' &&
-        jHuman.submodules?.dbrain === '3.30.1' &&
-        jHuman.submodules?.cbrain === '3.30.0' &&
+      jHuman.submodules?.dolfactory === '1.11.0' &&
+        jHuman.submodules?.dthalamus === '1.17.0' &&
+        jHuman.submodules?.dbrain === '3.31.0' &&
+        jHuman.submodules?.cbrain === '3.31.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&

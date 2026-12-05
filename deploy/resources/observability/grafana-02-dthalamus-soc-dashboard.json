@@ -1,6 +1,6 @@
 {
   "uid": "dthalamus-ring0-soc-v2",
-  "title": "02 // dthalamus.to \u2014 Ring-0 Reference Monitor, Ingress Shield, DAN-v1.1 RPE & 4-Layer Cache FinOps",
+  "title": "02 // dthalamus.to — Ring-0 Reference Monitor, Ingress Shield, DAN-v1.1 RPE & 4-Layer Cache FinOps",
   "description": "Dedicated subcortical Ring-0 telemetry across zero-ingestion web/MCP poisoning shield, Alignment Leases, Phantom Secret Vault, DAN-v1.1 RPE, SEP-2640 skill firewall, and 4-Layer Cache FinOps.",
   "tags": [
     "dbrain-five-organ-soc",
@@ -8,8 +8,7 @@
     "ring0",
     "finops",
     "dan-rpe",
-    "chip-0043",
-    "cerebreal-ecosystem"
+    "chip-0043"
   ],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -39,7 +38,7 @@
     {
       "id": 1,
       "type": "row",
-      "title": "Row 1 \u2014 Ring-0 Reference Monitor Posture, Regression Ratchet & Alignment Leases",
+      "title": "Row 1 — Ring-0 Reference Monitor Posture, Regression Ratchet & Alignment Leases",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -71,8 +70,7 @@
           },
           "expr": "sum(up{job=~\"dthalamus.*\"})",
           "legendFormat": "Pods Up",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -114,8 +112,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 3,
@@ -140,8 +137,7 @@
           },
           "expr": "min(nousgent_dthalamus_ratchet_passed)",
           "legendFormat": "Ratchet",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -196,8 +192,7 @@
         "colorMode": "background_solid",
         "graphMode": "none",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 4,
@@ -222,8 +217,7 @@
           },
           "expr": "max(dthalamus_active_antibodies{job=~\"dthalamus.*\"})",
           "legendFormat": "AB-2026-*",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -261,8 +255,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 5,
@@ -287,8 +280,7 @@
           },
           "expr": "max(dthalamus_alignment_leases{job=~\"dthalamus.*\",state=\"active\"})",
           "legendFormat": "Active Leases",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -326,8 +318,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 6,
@@ -352,8 +343,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"held_tier2_clearsign\"})",
           "legendFormat": "-32044 Holds",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -391,8 +381,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 7,
@@ -417,8 +406,7 @@
           },
           "expr": "max(dthalamus_ingress_quarantine_bytes_total{job=~\"dthalamus.*\"})",
           "legendFormat": "Quarantined",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -460,13 +448,12 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 8,
       "type": "row",
-      "title": "Row 2 \u2014 Zero-Ingestion Sensory Shield & Efferent Reference Monitor Outcomes",
+      "title": "Row 2 — Zero-Ingestion Sensory Shield & Efferent Reference Monitor Outcomes",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -498,8 +485,7 @@
           },
           "expr": "sum by (outcome) (dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\"})",
           "legendFormat": "{{outcome}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -540,8 +526,7 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 10,
@@ -564,20 +549,18 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum by (severity, threat_category) (increase(dthalamus_ingress_threats_blocked_total{job=~\"dthalamus.*\",threat_category!=\"none\"}[$__rate_interval]))",
-          "legendFormat": "Blocked \u00b7 {{severity}} {{threat_category}}",
-          "refId": "A",
-          "interval": "15s"
+          "expr": "sum by (severity, threat_category) (increase(dthalamus_ingress_threats_blocked_total{job=~\"dthalamus.*\",threat_category!=\"none\"}[5m]))",
+          "legendFormat": "Blocked · {{severity}} {{threat_category}}",
+          "refId": "A"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum by (source_class, verdict) (increase(dthalamus_ingress_inspections_total{job=~\"dthalamus.*\"}[$__rate_interval]))",
-          "legendFormat": "Inspect \u00b7 {{source_class}}->{{verdict}}",
-          "refId": "B",
-          "interval": "15s"
+          "expr": "sum by (source_class, verdict) (increase(dthalamus_ingress_inspections_total{job=~\"dthalamus.*\"}[5m]))",
+          "legendFormat": "Inspect · {{source_class}}->{{verdict}}",
+          "refId": "B"
         }
       ],
       "fieldConfig": {
@@ -605,8 +588,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -625,8 +607,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 11,
@@ -649,20 +630,18 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "((histogram_quantile(0.50, sum by (le) (rate(dthalamus_ingress_scan_duration_seconds_bucket{job=~\"dthalamus.*\"}[$__rate_interval])))) >= 0) or vector(0)",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(dthalamus_ingress_scan_duration_seconds_bucket{job=~\"dthalamus.*\"}[5m])))",
           "legendFormat": "Scan p50",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "((histogram_quantile(0.95, sum by (le) (rate(dthalamus_ingress_scan_duration_seconds_bucket{job=~\"dthalamus.*\"}[$__rate_interval])))) >= 0) or vector(0)",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(dthalamus_ingress_scan_duration_seconds_bucket{job=~\"dthalamus.*\"}[5m])))",
           "legendFormat": "Scan p95",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         },
         {
           "datasource": {
@@ -671,8 +650,7 @@
           },
           "expr": "avg(nousgent_organ_latency_ms{organ=\"dthalamus.to\"}) / 1000",
           "legendFormat": "NOUSGENT Probe",
-          "refId": "C",
-          "interval": "15s"
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -700,8 +678,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -720,13 +697,12 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 12,
       "type": "row",
-      "title": "Row 3 \u2014 Alignment Lease Lifecycle, DAN-v1.1 Dopamine RPE & SEP-2640 Skill Firewall",
+      "title": "Row 3 — Alignment Lease Lifecycle, DAN-v1.1 Dopamine RPE & SEP-2640 Skill Firewall",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -758,8 +734,7 @@
           },
           "expr": "max by (state) (dthalamus_alignment_leases{job=~\"dthalamus.*\"})",
           "legendFormat": "{{state}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -804,8 +779,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 14,
@@ -830,8 +804,7 @@
           },
           "expr": "sum by (channel) (increase(dthalamus_dopamine_rpe_events_total{job=~\"dthalamus.*\"}[15m]))",
           "legendFormat": "{{channel}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -840,8 +813,7 @@
           },
           "expr": "sum(increase(dthalamus_biba_pam_vetoes_total{job=~\"dthalamus.*\"}[15m]))",
           "legendFormat": "Biba PAM Vetoes",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         },
         {
           "datasource": {
@@ -850,8 +822,7 @@
           },
           "expr": "sum(dthalamus_biba_epistemic_demotions_total{job=~\"dthalamus.*\"})",
           "legendFormat": "Biba Epistemic Demotions",
-          "refId": "C",
-          "interval": "15s"
+          "refId": "C"
         },
         {
           "datasource": {
@@ -860,8 +831,7 @@
           },
           "expr": "sum(dthalamus_provenance_gradings_total{job=~\"dthalamus.*\"})",
           "legendFormat": "3-Stage Provenance Gradings",
-          "refId": "D",
-          "interval": "15s"
+          "refId": "D"
         }
       ],
       "fieldConfig": {
@@ -889,8 +859,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -909,8 +878,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 15,
@@ -933,30 +901,27 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(dthalamus_anti_surveillance_blocks_total{job=~\"dthalamus.*\"})",
+          "expr": "sum(dthalamus_anti_surveillance_blocks_total)",
           "legendFormat": "Anti-Surveillance & Split-View Blocks",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total{job=~\"dthalamus.*\"})",
+          "expr": "sum(dthalamus_dns_pinned_ssrf_blocks_total)",
           "legendFormat": "DNS-Pinned SSRF / IMDS Blocks",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(dthalamus_tpm2_verifications_total{job=~\"dthalamus.*\"})",
+          "expr": "sum(dthalamus_tpm2_verifications_total)",
           "legendFormat": "TPM 2.0 0xff544347 Verifications",
-          "refId": "C",
-          "interval": "15s"
+          "refId": "C"
         },
         {
           "datasource": {
@@ -965,8 +930,7 @@
           },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"verified\"})",
           "legendFormat": "SEP-2640 Skill Verified",
-          "refId": "D",
-          "interval": "15s"
+          "refId": "D"
         },
         {
           "datasource": {
@@ -975,8 +939,7 @@
           },
           "expr": "sum(nousgent_mcp_skill_reads_total{outcome=\"blocked\"})",
           "legendFormat": "SEP-2640 Trojan Quarantined",
-          "refId": "E",
-          "interval": "15s"
+          "refId": "E"
         },
         {
           "datasource": {
@@ -985,8 +948,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"blocked_exfiltration\"})",
           "legendFormat": "Phantom Secret Exfil Blocked",
-          "refId": "F",
-          "interval": "15s"
+          "refId": "F"
         },
         {
           "datasource": {
@@ -995,8 +957,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"held_tainted_write\"})",
           "legendFormat": "Biba Tainted Write Held",
-          "refId": "G",
-          "interval": "15s"
+          "refId": "G"
         },
         {
           "datasource": {
@@ -1005,8 +966,7 @@
           },
           "expr": "sum(dthalamus_reference_monitor_evaluations_total{job=~\"dthalamus.*\",outcome=\"blocked_antibody\"})",
           "legendFormat": "Antibody Intercepts",
-          "refId": "H",
-          "interval": "15s"
+          "refId": "H"
         }
       ],
       "fieldConfig": {
@@ -1043,13 +1003,12 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 16,
       "type": "row",
-      "title": "Row 4 \u2014 6.48x ThalamicTax Cost Governor, SPL-* Spills & 4-Layer LLM Cache FinOps",
+      "title": "Row 4 — 6.48x ThalamicTax Cost Governor, SPL-* Spills & 4-Layer LLM Cache FinOps",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1081,8 +1040,7 @@
           },
           "expr": "avg(dthalamus_prompt_cache_hit_ratio{job=~\"dthalamus.*\"})",
           "legendFormat": "Prompt Cache",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -1121,8 +1079,7 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 18,
@@ -1147,8 +1104,7 @@
           },
           "expr": "sum by (result) (dthalamus_cortical_response_cache_requests_total{job=~\"dthalamus.*\"})",
           "legendFormat": "{{result}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -1193,8 +1149,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 19,
@@ -1219,8 +1174,7 @@
           },
           "expr": "sum(dthalamus_observation_tokens_saved_total{job=~\"dthalamus.*\"})",
           "legendFormat": "Tokens Saved",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -1229,8 +1183,7 @@
           },
           "expr": "sum(dthalamus_observation_spills_total{job=~\"dthalamus.*\"})",
           "legendFormat": "SPL-* Spills",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         },
         {
           "datasource": {
@@ -1239,8 +1192,7 @@
           },
           "expr": "max(nousgent_dthalamus_governed_calls_total)",
           "legendFormat": "Governed Calls",
-          "refId": "C",
-          "interval": "15s"
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -1268,8 +1220,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -1288,8 +1239,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 20,
@@ -1314,8 +1264,7 @@
           },
           "expr": "sum(dthalamus_session_spend_micro_usd_total{job=~\"dthalamus.*\"}) / 1000000",
           "legendFormat": "Session Spend ($)",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -1324,8 +1273,7 @@
           },
           "expr": "sum(dthalamus_prompt_cache_thrash_alerts_total{job=~\"dthalamus.*\"})",
           "legendFormat": "Cache Thrash Alerts",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         }
       ],
       "fieldConfig": {
@@ -1354,8 +1302,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -1374,8 +1321,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "uid": "dolfactory-cn1-soc-v2",
-  "title": "01 // dolfactory.to \u2014 Cranial Nerve I Olfactory IDS/IPS, Plumes, Fly-LSH & VNO SOC",
+  "title": "01 // dolfactory.to — Cranial Nerve I Olfactory IDS/IPS, Plumes, Fly-LSH & VNO SOC",
   "description": "Dedicated pre-thalamic Cranial Nerve I telemetry across OR-001..OR-012 cartridges, 3-tier Glomerular plumes, 2,048-KC Fly-LSH Piriform memory, and VNO East-West MCP pinning.",
   "tags": [
     "dbrain-five-organ-soc",
@@ -8,8 +8,7 @@
     "cn1",
     "fly-lsh",
     "vno",
-    "sep-2640",
-    "cerebreal-ecosystem"
+    "sep-2640"
   ],
   "timezone": "browser",
   "schemaVersion": 39,
@@ -39,7 +38,7 @@
     {
       "id": 1,
       "type": "row",
-      "title": "Row 1 \u2014 Cranial Nerve I Availability, OR-001..OR-012 Cartridges & Cribriform Latency",
+      "title": "Row 1 — Cranial Nerve I Availability, OR-001..OR-012 Cartridges & Cribriform Latency",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -71,8 +70,7 @@
           },
           "expr": "sum(up{job=~\"dolfactory.*\"})",
           "legendFormat": "Pods Up",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -114,8 +112,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 3,
@@ -140,8 +137,7 @@
           },
           "expr": "max(nousgent_dolfactory_total_receptors) or sum(max by (mode) (dolfactory_active_receptors{job=~\"dolfactory.*\"}))",
           "legendFormat": "Total ORs",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -179,8 +175,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 4,
@@ -205,8 +200,7 @@
           },
           "expr": "max(dolfactory_active_receptors{job=~\"dolfactory.*\",mode=\"IPS_INLINE\"})",
           "legendFormat": "IPS Inline",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -215,8 +209,7 @@
           },
           "expr": "max(dolfactory_active_receptors{job=~\"dolfactory.*\",mode=\"IDS_TAP_SHADOW\"})",
           "legendFormat": "Shadow IDS",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         }
       ],
       "fieldConfig": {
@@ -250,8 +243,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 5,
@@ -276,8 +268,7 @@
           },
           "expr": "max(nousgent_dolfactory_imprinted_odors)",
           "legendFormat": "Imprinted Odors",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -315,8 +306,7 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 6,
@@ -339,10 +329,9 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "((histogram_quantile(0.99, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[$__rate_interval])))) >= 0) or vector(0)",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[5m])))",
           "legendFormat": "p99",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -385,8 +374,7 @@
         "orientation": "auto",
         "showThresholdLabels": false,
         "showThresholdMarkers": true
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 7,
@@ -411,8 +399,7 @@
           },
           "expr": "avg(nousgent_organ_latency_ms{organ=\"dolfactory.to\"})",
           "legendFormat": "dolfactory.to",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -455,13 +442,12 @@
         "colorMode": "value",
         "graphMode": "area",
         "justifyMode": "auto"
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 8,
       "type": "row",
-      "title": "Row 2 \u2014 Orthonasal / Retronasal Sniff Throughput, IPS Quarantines & Shadow Tap",
+      "title": "Row 2 — Orthonasal / Retronasal Sniff Throughput, IPS Quarantines & Shadow Tap",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -491,10 +477,9 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum by (plane, verdict) (rate(dolfactory_sniffs_total{job=~\"dolfactory.*\"}[$__rate_interval]))",
-          "legendFormat": "{{plane}} \u00b7 {{verdict}}",
-          "refId": "A",
-          "interval": "15s"
+          "expr": "sum by (plane, verdict) (rate(dolfactory_sniffs_total{job=~\"dolfactory.*\"}[5m]))",
+          "legendFormat": "{{plane}} · {{verdict}}",
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -522,8 +507,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -542,8 +526,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 10,
@@ -568,8 +551,7 @@
           },
           "expr": "sum by (verdict) (dolfactory_sniffs_total{job=~\"dolfactory.*\"})",
           "legendFormat": "{{verdict}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -614,8 +596,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 11,
@@ -638,10 +619,9 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum by (receptor_family, severity) (increase(dolfactory_ips_drops_total{job=~\"dolfactory.*\",receptor_family!=\"none\"}[$__rate_interval]))",
-          "legendFormat": "{{severity}} \u00b7 {{receptor_family}}",
-          "refId": "A",
-          "interval": "15s"
+          "expr": "sum by (receptor_family, severity) (increase(dolfactory_ips_drops_total{job=~\"dolfactory.*\",receptor_family!=\"none\"}[5m]))",
+          "legendFormat": "{{severity}} · {{receptor_family}}",
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -669,8 +649,7 @@
             "stacking": {
               "mode": "normal",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -689,13 +668,12 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 12,
       "type": "row",
-      "title": "Row 3 \u2014 Inline Sniff Latency Distribution & 3-Tier Glomerular Split-Payload Plumes",
+      "title": "Row 3 — Inline Sniff Latency Distribution & 3-Tier Glomerular Split-Payload Plumes",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -725,11 +703,10 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum by (le) (increase(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[$__rate_interval]))",
+          "expr": "sum by (le) (increase(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[5m]))",
           "legendFormat": "{{le}}",
           "refId": "A",
-          "format": "heatmap",
-          "interval": "15s"
+          "format": "heatmap"
         }
       ],
       "fieldConfig": {
@@ -769,8 +746,7 @@
           "show": true,
           "yHistogram": true
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 14,
@@ -793,30 +769,27 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "((histogram_quantile(0.50, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[$__rate_interval])))) >= 0) or vector(0)",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[5m])))",
           "legendFormat": "p50",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "((histogram_quantile(0.95, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[$__rate_interval])))) >= 0) or vector(0)",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[5m])))",
           "legendFormat": "p95",
-          "refId": "B",
-          "interval": "15s"
+          "refId": "B"
         },
         {
           "datasource": {
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "((histogram_quantile(0.99, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[$__rate_interval])))) >= 0) or vector(0)",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(dolfactory_sniff_duration_seconds_bucket{job=~\"dolfactory.*\"}[5m])))",
           "legendFormat": "p99",
-          "refId": "C",
-          "interval": "15s"
+          "refId": "C"
         }
       ],
       "fieldConfig": {
@@ -844,8 +817,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -864,8 +836,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 15,
@@ -889,9 +860,8 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (receptor_family) (increase(dolfactory_glomerular_plume_alerts_total{job=~\"dolfactory.*\"}[15m]))",
-          "legendFormat": "Plume \u00b7 {{receptor_family}}",
-          "refId": "A",
-          "interval": "15s"
+          "legendFormat": "Plume · {{receptor_family}}",
+          "refId": "A"
         },
         {
           "datasource": {
@@ -899,9 +869,8 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (receptor_family) (increase(dolfactory_ids_shadow_hits_total{job=~\"dolfactory.*\"}[15m]))",
-          "legendFormat": "Shadow \u00b7 {{receptor_family}}",
-          "refId": "B",
-          "interval": "15s"
+          "legendFormat": "Shadow · {{receptor_family}}",
+          "refId": "B"
         }
       ],
       "fieldConfig": {
@@ -929,8 +898,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -949,13 +917,12 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 16,
       "type": "row",
-      "title": "Row 4 \u2014 Piriform 2,048-KC Fly-LSH Immunity, VNO East-West Guard & Dopaminergic Plasticity",
+      "title": "Row 4 — Piriform 2,048-KC Fly-LSH Immunity, VNO East-West Guard & Dopaminergic Plasticity",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -987,8 +954,7 @@
           },
           "expr": "sum by (action) (dolfactory_piriform_novel_odors_total{job=~\"dolfactory.*\"})",
           "legendFormat": "{{action}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -1029,8 +995,7 @@
         "displayMode": "gradient",
         "valueMode": "color",
         "showUnfilled": true
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 18,
@@ -1053,10 +1018,9 @@
             "type": "prometheus",
             "uid": "DS_PROMETHEUS"
           },
-          "expr": "sum(dolfactory_vno_chaff_discarded_total{job=~\"dolfactory.*\"})",
+          "expr": "sum(dolfactory_vno_chaff_discarded_total)",
           "legendFormat": "4 KiB Poisson Chaff Drops",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         },
         {
           "datasource": {
@@ -1064,9 +1028,8 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum by (reason) (increase(dolfactory_vno_pheromone_rejections_total{job=~\"dolfactory.*\"}[15m]))",
-          "legendFormat": "VNO Reject \u00b7 {{reason}}",
-          "refId": "B",
-          "interval": "15s"
+          "legendFormat": "VNO Reject · {{reason}}",
+          "refId": "B"
         },
         {
           "datasource": {
@@ -1075,8 +1038,7 @@
           },
           "expr": "sum(increase(nousgent_vno_skill_audits_total[15m]))",
           "legendFormat": "SEP-2640 Audits",
-          "refId": "C",
-          "interval": "15s"
+          "refId": "C"
         },
         {
           "datasource": {
@@ -1085,8 +1047,7 @@
           },
           "expr": "sum(increase(nousgent_vno_skill_anomalies_total[15m]))",
           "legendFormat": "SEP-2640 Anomalies",
-          "refId": "D",
-          "interval": "15s"
+          "refId": "D"
         }
       ],
       "fieldConfig": {
@@ -1114,8 +1075,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -1134,8 +1094,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     },
     {
       "id": 19,
@@ -1160,8 +1119,7 @@
           },
           "expr": "sum by (channel) (increase(dolfactory_dopamine_modulations_total{job=~\"dolfactory.*\"}[15m]))",
           "legendFormat": "{{channel}}",
-          "refId": "A",
-          "interval": "15s"
+          "refId": "A"
         }
       ],
       "fieldConfig": {
@@ -1189,8 +1147,7 @@
             "stacking": {
               "mode": "none",
               "group": "A"
-            },
-            "spanNulls": 90000
+            }
           }
         },
         "overrides": []
@@ -1209,8 +1166,7 @@
           "mode": "multi",
           "sort": "desc"
         }
-      },
-      "interval": "15s"
+      }
     }
   ]
 }
