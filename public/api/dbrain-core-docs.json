@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.31.0",
-    "engineBanner": "@dbrain/core v3.31.0",
+    "version": "3.31.1",
+    "engineBanner": "@dbrain/core v3.31.1",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",

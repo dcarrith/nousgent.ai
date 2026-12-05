@@ -14,8 +14,8 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   const subs = nousgent.getSubmoduleVersions();
   assert.equal(subs.dolfactory, '1.11.0');
   assert.equal(subs.dthalamus, '1.17.0');
-  assert.equal(subs.dbrain, '3.31.0');
-  assert.equal(subs.cbrain, '3.31.0');
+  assert.equal(subs.dbrain, '3.31.1');
+  assert.equal(subs.cbrain, '3.31.1');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3117,8 +3117,8 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     const subVers = nousgent.getSubmoduleVersions();
     assert.equal(subVers.dolfactory, '1.11.0');
     assert.equal(subVers.dthalamus, '1.17.0');
-    assert.equal(subVers.dbrain, '3.31.0');
-    assert.equal(subVers.cbrain, '3.31.0');
+    assert.equal(subVers.dbrain, '3.31.1');
+    assert.equal(subVers.cbrain, '3.31.1');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
