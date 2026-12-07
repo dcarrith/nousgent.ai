@@ -996,8 +996,8 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
       jHuman.submodules?.dolfactory === '1.12.0' &&
-        jHuman.submodules?.dthalamus === '1.18.0' &&
-        jHuman.submodules?.dbrain === '3.33.0' &&
+        jHuman.submodules?.dthalamus === '1.19.1' &&
+        jHuman.submodules?.dbrain === '3.34.0' &&
         jHuman.submodules?.cbrain === '3.32.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
@@ -2021,13 +2021,13 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
-        agentCardV28.version === '1.28.1' &&
-        agentCardV28.ecosystemSync?.cerebrealAi === '1.29.1' &&
-        agentCardV28.ecosystemSync?.dolfactoryTo === '1.13.1' &&
-        agentCardV28.ecosystemSync?.dthalamusTo === '1.23.1' &&
-        agentCardV28.ecosystemSync?.dbrainTo === '3.34.0' &&
-        agentCardV28.ecosystemSync?.cbrainTo === '3.34.0' &&
-        agentCardV28.ecosystemSync?.liquidiSh === '3.34.0' &&
+        agentCardV28.version === '1.28.2' &&
+        agentCardV28.ecosystemSync?.cerebrealAi === '1.30.0' &&
+        agentCardV28.ecosystemSync?.dolfactoryTo === '1.13.2' &&
+        agentCardV28.ecosystemSync?.dthalamusTo === '1.24.0' &&
+        agentCardV28.ecosystemSync?.dbrainTo === '3.35.0' &&
+        agentCardV28.ecosystemSync?.cbrainTo === '3.35.0' &&
+        agentCardV28.ecosystemSync?.liquidiSh === '3.35.0' &&
         llmsV28.includes('DTHALAMUS-FREEHAND-BENCHMARK-v1.0') &&
         llmsV28.includes('14.94x') &&
         k8sStsV28.includes('alertmanager-webhook-secret') &&

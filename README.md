@@ -1,10 +1,10 @@
-# NOUSGENT (`v1.28.1`) — Community-Based Bounded RSI & Central SOC Plane on Chia
+# NOUSGENT (`v1.28.2`) — Community-Based Bounded RSI & Central SOC Plane on Chia
 
 <p align="center">
   <img src="./public/logo-wordmark.svg" alt="NOUSGENT — Morphic Field & Bounded RSI" width="680" />
 </p>
 
-**NOUSGENT** (`nousgent.ai` & `ia.nousgent.ai` `v1.28.1`) unites pre-cortical sensory screening (`dolfactory.to v1.13.1` / `@dolfactory/core v1.12.0`, 61 symbols), Ring-0 policy, model-routing & sandbox gating (`dthalamus.to v1.23.1` / `@dthalamus/core v1.18.0`, 19 modules / 138 symbols, 6 JIT / 12 synthetic meta-tools), a 5-lobe Chia Merkle cortex (`dbrain.to v3.34.0` / `@dbrain/core v3.33.0`, 466 symbols), live 3D connectome telemetry (`cbrain.to v3.34.0` / `@cbrain/core v3.32.0`, 87 symbols), and `$DIG` CAT2 citation royalties (`liquidi.sh v3.34.0`, `1 $DIG = 1,000 CAT2 mojos`) under `cerebreal.ai v1.29.1`, paired with local **AMD Ryzen AI Halo (`frontier_local_halo` `128 GiB`)** frontier inference, SSRF-guarded Central SOC external notification fan-out (`/api/nousgent/alerts/webhook`), neural voice synthesis, and **`chia-dao-v1` + `CHIP-0043`** governance.
+**NOUSGENT** (`nousgent.ai` & `ia.nousgent.ai` `v1.28.2`) unites pre-cortical sensory screening (`dolfactory.to v1.13.2` / `@dolfactory/core v1.12.0`, 61 symbols), Ring-0 policy, model-routing & sandbox gating (`dthalamus.to v1.24.0` / `@dthalamus/core v1.19.1`, 19 modules / 141 symbols, 6 JIT / 12 synthetic meta-tools), a 5-lobe Chia Merkle cortex (`dbrain.to v3.35.0` / `@dbrain/core v3.34.0`, 470 symbols), live 3D connectome telemetry (`cbrain.to v3.35.0` / `@cbrain/core v3.32.0`, 87 symbols), and `$DIG` CAT2 citation royalties (`liquidi.sh v3.35.0`, `1 $DIG = 1,000 CAT2 mojos`) under `cerebreal.ai v1.30.0`, paired with local **AMD Ryzen AI Halo (`frontier_local_halo` `128 GiB`)** frontier inference, SSRF-guarded Central SOC external notification fan-out (`/api/nousgent/alerts/webhook`), neural voice synthesis, and **`chia-dao-v1` + `CHIP-0043`** governance.
 
 ## Attested Dual-Metric Benchmarks (`DTHALAMUS-FREEHAND-BENCHMARK-v1.0`)
 
