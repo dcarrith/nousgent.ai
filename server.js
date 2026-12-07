@@ -1402,12 +1402,12 @@ const server = http.createServer(async (req, res) => {
             provenanceRoyaltyFloor: 'REFERENCED'
           },
           ecosystemSync: {
-            cerebrealAi: '1.29.0',
-            dolfactoryTo: '1.13.0',
-            dthalamusTo: '1.23.0',
-            dbrainTo: '3.33.0',
-            cbrainTo: '3.33.0',
-            liquidiSh: '3.33.0',
+            cerebrealAi: '1.29.1',
+            dolfactoryTo: '1.13.1',
+            dthalamusTo: '1.23.1',
+            dbrainTo: '3.34.0',
+            cbrainTo: '3.34.0',
+            liquidiSh: '3.34.0',
             nousgentAi: APP_VERSION
           },
           freehandAndHaloBenchmarks: {
@@ -1497,7 +1497,7 @@ const server = http.createServer(async (req, res) => {
     if ((pathname === '/llms.txt' || pathname === '/llms-full.txt') && req.method === 'GET') {
       const text = [
         `# NOUSGENT v${APP_VERSION} — Open-Source Bounded ASI Mission Control (nousgent.ai & ia.nousgent.ai)`,
-        `> Ecosystem Lockstep: cerebreal.ai v1.29.0 · dolfactory.to v1.13.0 (@dolfactory/core v1.12.0, 61 symbols) · dthalamus.to v1.23.0 (@dthalamus/core v1.18.0, 19 modules / 138 symbols, 6 JIT / 12 meta-tools) · dbrain.to v3.33.0 (@dbrain/core v3.32.0, 454 symbols) · cbrain.to v3.33.0 (@cbrain/core v3.32.0, 87 symbols) · liquidi.sh v3.33.0 · nousgent.ai v${APP_VERSION}`,
+        `> Ecosystem Lockstep: cerebreal.ai v1.29.1 · dolfactory.to v1.13.1 (@dolfactory/core v1.12.0, 61 symbols) · dthalamus.to v1.23.1 (@dthalamus/core v1.18.0, 19 modules / 138 symbols, 6 JIT / 12 meta-tools) · dbrain.to v3.34.0 (@dbrain/core v3.33.0, 466 symbols) · cbrain.to v3.34.0 (@cbrain/core v3.32.0, 87 symbols) · liquidi.sh v3.34.0 · nousgent.ai v${APP_VERSION}`,
         '> Attested Benchmarks (DTHALAMUS-FREEHAND-BENCHMARK-v1.0): 6.48x Turn-1 JIT ThalamicTax ($0.3077 vs $1.9949) · 14.94x 50-Turn Long-Horizon SWE ($0.4299/episode vs $6.4238 heavy harness, 3.38x cheaper than $1.4532 Unguarded Freehand arXiv:2612.02442, 3.74x cheaper than $1.6061 Meta CLM) · Sovereign Local 128 GiB Halo (frontier_local_halo) at $0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), scaling concurrent local 70B-Q4 agent slots from 5 -> 66 (13.20x), and 100% sticky >= REFERENCED $DIG Citation-DAG royalty retention across SPL-FOLD-* working-buffer folds',
         '',
         `- Primary Human Mission Control: ${CANONICAL_ORIGIN} (plane="human_ui")`,

@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.28.0",
+  "version": "1.28.1",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,11 +11,11 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-07T07:13:23.734Z",
+  "builtAt": "2026-12-07T19:32:46.707Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x78888f7c209cea3c34002666f509d50d31f57f9fa3a74f96da254f1cd951cae8",
+    "manifestTreeSha256": "0xc1054d71523efd821b0c1ea08ebe8958dedab236d7a7a2e05bd943388da8c848",
     "totalFiles": 24,
-    "totalBytes": 3707958
+    "totalBytes": 3730340
   },
   "files": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "path": "api/dbrain-core-docs.json",
-      "bytes": 1099295,
-      "sha256": "7a71c6532f5e8ff12a1bda34c72819e2d441c2de2fae19ff7416415c5ae9f178"
+      "bytes": 1121677,
+      "sha256": "398452784bcb7e79eaab48e29504976b4d1f0e249bf7ce45cdd701103fbab5f2"
     },
     {
       "path": "apple-touch-icon.png",
@@ -39,14 +39,14 @@
       "sha256": "5947bd91855e9dc3b9af15fb6aa0f2ec733c8db2625b8bbaeb07df5cd2bb1af8"
     },
     {
-      "path": "assets/index-ChHXyWhO.js",
-      "bytes": 159100,
-      "sha256": "a32a225d983b1e85fc12958647882b9ea83d073cf7ef572b4560fece726ad72e"
-    },
-    {
       "path": "assets/index-DWXyMeBU.css",
       "bytes": 44325,
       "sha256": "5053bd68bfd19dad5d337d9789658bfe2805a54cc2f25e548ba5db737516777c"
+    },
+    {
+      "path": "assets/index-qYdG-iEZ.js",
+      "bytes": 159100,
+      "sha256": "cbbd2c95483d7d7139b782c7a1023ba37c71d5367e046b9ec37b53242dcf5b53"
     },
     {
       "path": "assets/react-vendor-BxSl43nu.js",
@@ -101,7 +101,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "a41989d78a31efefafcd20611f8460d0e4a9969621dba12a9180fd339cc61a2d"
+      "sha256": "10f4529f1f3d92dd9e996ef5e77c42f737dfdb0ebee546fe6c841a291cafdacc"
     },
     {
       "path": "logo-wordmark.svg",

@@ -118,10 +118,10 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '03 // CORTEX',
     domain: 'Cortex',
     url: 'https://dbrain.to',
-    packageName: '@dbrain/core@3.32.0',
+    packageName: '@dbrain/core@3.33.0',
     status: 'BOUNDED',
     latencyMs: 0.045,
-    role: '5-lobe Chia Merkle WAL (dbrain.to v3.33.0), Pareto cortical archetypes, RFC 9380 BLS12-381, and 4 KiB SPQR ratchet'
+    role: '5-lobe Chia Merkle WAL (dbrain.to v3.34.0), Pareto cortical archetypes, RFC 9380 BLS12-381, and 4 KiB SPQR ratchet'
   },
   {
     slot: '04 // CONNECTOME',
@@ -130,13 +130,13 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     packageName: '@cbrain/core@3.32.0',
     status: 'VERIFIED',
     latencyMs: 0.18,
-    role: '3D WebGL connectome (cbrain.to v3.33.0), Kenyon synapse firing, and 4-organ Freehand working-buffer dissectors'
+    role: '3D WebGL connectome (cbrain.to v3.34.0), Kenyon synapse firing, and 4-organ Freehand working-buffer dissectors'
   },
   {
     slot: '05 // EXCHANGE',
     domain: 'Exchange',
     url: 'https://liquidi.sh',
-    packageName: 'liquidi.sh@3.33.0',
+    packageName: 'liquidi.sh@3.34.0',
     status: 'SYNCED',
     latencyMs: 0.42,
     role: '$DIG CAT2 market, 100% sticky SPL-FOLD-* Citation-DAG royalties, and BLS12-381 + SLH-DSA settlement'

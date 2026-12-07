@@ -164,7 +164,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dolfactory',
     name: 'dolfactory',
     layer: 'CN-I IDS/IPS',
-    summary: 'dolfactory.to v1.13.0 pre-thalamic keyed SHAKE256 2,048-KC Fly-LSH odor sieve and vno-route-auth-v2 epoch MAC.',
+    summary: 'dolfactory.to v1.13.1 pre-thalamic keyed SHAKE256 2,048-KC Fly-LSH odor sieve and vno-route-auth-v2 epoch MAC.',
     href: 'https://dolfactory.to',
     liveKey: 'dolfactory'
   },
@@ -172,7 +172,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dthalamus',
     name: 'dthalamus',
     layer: 'Ring-0 Gate',
-    summary: 'dthalamus.to v1.23.0: 6.48x Turn-1 JIT, 14.94x 50-turn SWE ($0.4299), and 66-slot 128 GiB Halo ($0.00 API / 76.96 Wh).',
+    summary: 'dthalamus.to v1.23.1: 6.48x Turn-1 JIT, 14.94x 50-turn SWE ($0.4299), and 66-slot 128 GiB Halo ($0.00 API / 76.96 Wh).',
     href: 'https://dthalamus.to',
     liveKey: 'dthalamus'
   },
@@ -180,7 +180,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dbrain',
     name: 'dbrain',
     layer: '5-Lobe Cortex',
-    summary: 'dbrain.to v3.33.0: RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6 .dig cortex, 4 KiB SPQR ratchet, and O(log N) bisect.',
+    summary: 'dbrain.to v3.34.0: RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6 .dig cortex, 4 KiB SPQR ratchet, and O(log N) bisect.',
     href: 'https://dbrain.to',
     liveKey: 'dbrain'
   },
@@ -188,7 +188,7 @@ const POWERED_BY_STACK: readonly {
     id: 'cbrain',
     name: 'cbrain',
     layer: '4D Connectome',
-    summary: 'cbrain.to v3.33.0: real-time WebGL/WASM stereotactic 5-lobe connectome and Freehand SPL-FOLD-* working-buffer dissectors.',
+    summary: 'cbrain.to v3.34.0: real-time WebGL/WASM stereotactic 5-lobe connectome and Freehand SPL-FOLD-* working-buffer dissectors.',
     href: 'https://cbrain.to',
     liveKey: 'cbrain'
   },
@@ -196,7 +196,7 @@ const POWERED_BY_STACK: readonly {
     id: 'liquidish',
     name: 'liquidi.sh',
     layer: '$DIG Exchange',
-    summary: 'liquidi.sh v3.33.0: autonomous .dig pricing, 100% sticky SPL-FOLD-* royalties, and 60/25/10/5% CAT2 swaps.',
+    summary: 'liquidi.sh v3.34.0: autonomous .dig pricing, 100% sticky SPL-FOLD-* royalties, and 60/25/10/5% CAT2 swaps.',
     href: 'https://liquidi.sh',
     liveKey: 'liquidish'
   },

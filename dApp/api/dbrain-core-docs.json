@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.32.0",
-    "engineBanner": "@dbrain/core v3.32.0",
+    "version": "3.33.0",
+    "engineBanner": "@dbrain/core v3.33.0",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",
@@ -11,14 +11,14 @@
   },
   "stats": {
     "acyclicVerified": true,
-    "totalDependencyEdges": 166,
-    "totalJsModules": 54,
-    "totalUniqueJsSymbols": 454,
+    "totalDependencyEdges": 175,
+    "totalJsModules": 55,
+    "totalUniqueJsSymbols": 466,
     "totalRustModules": 7,
     "totalRustItems": 54,
     "totalMcpTools": 8,
-    "totalCliCommands": 13,
-    "totalHttpEndpoints": 39
+    "totalCliCommands": 14,
+    "totalHttpEndpoints": 42
   },
   "pillars": [
     {
@@ -12917,8 +12917,17 @@
         "Deterministic 5-Lobe Classification: Explicit `frontmatter.lobe` values in `VALID_LOBES` take precedence; otherwise path/type/title heuristics deterministically classify into `episodic`, `procedural`, `alignment`, `working`, or `semantic`.",
         "Lossless Bidirectional Round-Trip: `exportCapsuleToSecondBrainMarkdown` preserves capsule body text verbatim while injecting verified `BPC` incoming `[[Backlink]]` citations and Merkle leaf provenance headers."
       ],
-      "lineCount": 632,
-      "subModules": [],
+      "lineCount": 635,
+      "subModules": [
+        {
+          "filePath": "lib/pillars/pillar10/oss-skills-commons.js",
+          "title": "3-Organ Open-Source `SKILL.md` Ingestion, Two-Tier `SEP-2640` Bundles & Claimable Maintainer Stores",
+          "purpose": "Popular open-source AI agent skill repositories (`obra/superpowers`, `mattpocock/skills`, `addyosmani/agent-skills`, `Leonxlnx/taste-skill`, `affaan-m/everything-claude-code`) contain valuable software engineering procedures, checklists, and design rubrics under permissive MIT / Apache-2.0 licenses. However, raw-importing third-party `SKILL.md` repositories faces four systemic hazards: 1. Citation-DAG Royalty Squatting — if an importer mints another author's work under their own wallet, royalties bypass the original creator. 2. Trojan Skill Directives (`OR-012`) — community repositories sometimes bundle `.bashrc` / `hooks.json` persistence, secret exfiltration, or `--dangerously-skip-permissions` sandbox bypasses. 3. Context Window Bloat — 4,000-token prose skills exhaust hot recall budgets unless condensed while keeping a `1:1` SHA-256 link to the untouched upstream file. 4. Epistemic Over-Trust — unverified external advice must never outrank first-party verified Sovereign Stack invariants until proven by Ring-0 `DAN-*` / `CHK-RCPT-*` execution outcomes. This Pillar 10 sub-module implements `DBRAIN-OSS-SKILLS-COMMONS-v1.0`: deterministic per-repository DataLayer Singleton Stores (`OPEN_BY_CITATION`, `0 $DIG` direct fee), curried `chia-dao-v1` `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vaults (`24-month` unclaimed expiry back to the 501(c)(4) Wyoming DUNA Open-Source Commons), surgical per-file IPS/Gate-0 quarantine with a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SKILL.md` compilation with `DTHALAMUS-GUARD` atomic checklist extraction, pin-by-commit-SHA delta re-sync, and `Ed25519`-verified maintainer store custody handover (`CLIENT_NON_REPUDIABLE`).",
+          "lineCount": 1148,
+          "ownSymbolCount": 12,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js"
+        }
+      ],
       "symbols": [
         {
           "name": "DEFAULT_SECOND_BRAIN_VAULT_NOTES",
@@ -12927,7 +12936,7 @@
           "signature": "const DEFAULT_SECOND_BRAIN_VAULT_NOTES",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 69,
-          "lineCount": 632,
+          "lineCount": 635,
           "summary": "Canonical 6-note starter Second Brain Markdown vault across all 5 biological lobes.",
           "description": "Starter 6-note Second Brain Markdown vault spanning all 5 biological lobes (`semantic`, `episodic`, `procedural`, `alignment`, `working`) and all 3 cryptographic visibility tiers (`PUBLIC_SHARED_CORTEX`, `PRIVATE_ZK_ENCLAVE`, `DUNA_QUORUM_SHARED`), demonstrating YAML frontmatter, Dataview `Key:: Value` entity attributes, `#hashtags`, and `[[Wikilinks]]`.",
           "params": [],
@@ -12945,7 +12954,7 @@
           "signature": "function parseSecondBrainMarkdownNote(rawMarkdown, filePath = 'untitled.md', options = {})",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 166,
-          "lineCount": 632,
+          "lineCount": 635,
           "summary": "Parses an Obsidian / `gbrain` Markdown note into YAML frontmatter, `[[wikilinks]]`, `SPO` triples, and 5-lobe metadata.",
           "description": "Parses a single Obsidian / `gbrain` Markdown file into a structured cognitive AST: extracts optional `---` YAML frontmatter, resolves `title` from frontmatter -> `# H1` heading -> filename stem, scans `[[Target#Heading|Alias]]` wikilinks, merges frontmatter and inline `#hashtags`, compiles Dataview `Key:: Value` lines and outgoing wikilinks into Subject-Predicate-Object (`SPO`) triples, classifies the note into one of the 5 biological lobes, and enforces fail-closed `PRIVATE_ZK_ENCLAVE` visibility defaults.",
           "params": [
@@ -12981,7 +12990,7 @@
           "signature": "function exportCapsuleToSecondBrainMarkdown(capsule, backlinks)",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 324,
-          "lineCount": 632,
+          "lineCount": 635,
           "summary": "Exports a compiled cognitive capsule back to lossless Obsidian / `gbrain` Markdown with verified backlinks.",
           "description": "Serializes a compiled `.dig` cognitive capsule back into an Obsidian / `gbrain` compatible `.md` file complete with cryptographic provenance YAML frontmatter (`dbrain_capsule_id`, `dbrain_lobe`, `dbrain_merkle_leaf`, `visibility`, `tags`), lossless body Markdown, and a `Verified Backlinks (dbrain.to BPC)` footer section.",
           "params": [
@@ -13017,7 +13026,7 @@
           "signature": "function compileSecondBrainVault(notesInput, options = {})",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 372,
-          "lineCount": 632,
+          "lineCount": 635,
           "summary": "Compiles a Markdown vault into content-addressed capsules, a `BENES01\\0` backlink index, and `.md` exports.",
           "description": "Compiles an entire Second Brain Markdown vault into content-addressed cognitive capsules: 1. Parses every `.md` note (defaulting to `DEFAULT_SECOND_BRAIN_VAULT_NOTES`). 2. Resolves the vault-wide directed `[[wikilink]]` graph, tracking both incoming backlinks per note and dangling `unresolvedWikilinks`. 3. Derives DataLayer `keyHex`/`valueHex` pairs and SHA-256 `leafHash` digests, tallying per-lobe and per-visibility breakdowns. 4. Computes the store Merkle root, builds a compressed `BENES01\\0` many-to-many fanout index over vault titles/SPO objects, and generates bidirectional `.md` exports.",
           "params": [
@@ -13060,7 +13069,7 @@
           "signature": "function buildSecondBrainEvolutionComparison()",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 533,
-          "lineCount": 632,
+          "lineCount": 635,
           "summary": "Builds the 3-generation Second Brain architectural comparison matrix and 5-lobe folder mapping.",
           "description": "Returns the architectural comparison matrix contrasting 3 generations of Second Brain architectures — (Gen 1) local human Markdown vaults (`Obsidian`), (Gen 2) single-owner agentic Postgres entity databases (`gbrain`), and (Gen 3) decentralized verifiable swarm cortexes (`dbrain.to DBRAIN-v1.3`) — together with the canonical folder-to-5-lobe mapping table and starter vault.",
           "params": [],
@@ -13073,6 +13082,317 @@
           "valueType": null,
           "reExported": false,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10-second-brain-vault.js#L533"
+        },
+        {
+          "name": "OSS_SKILLS_COMMONS_PROTOCOL",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const OSS_SKILLS_COMMONS_PROTOCOL",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 93,
+          "lineCount": 1148,
+          "summary": "Canonical `DBRAIN-OSS-SKILLS-COMMONS-v1.0` protocol identifier.",
+          "description": "Canonical protocol version identifier for Open-Source Skills Commons ingestion.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const proto = OSS_SKILLS_COMMONS_PROTOCOL; // 'DBRAIN-OSS-SKILLS-COMMONS-v1.0'",
+          "valueType": "string",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L93"
+        },
+        {
+          "name": "DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 104,
+          "lineCount": 1148,
+          "summary": "Default 24-month (`63,072,000` seconds) unclaimed escrow expiry window.",
+          "description": "Default 24-month (`730 * 86,400` seconds) unclaimed maintainer escrow window after which unclaimed royalties can expire back to the 501(c)(4) DUNA Commons.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const secs = DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS; // 63072000",
+          "valueType": "number",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L104"
+        },
+        {
+          "name": "DEFAULT_OSS_MAX_HOT_TOKENS",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DEFAULT_OSS_MAX_HOT_TOKENS",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 115,
+          "lineCount": 1148,
+          "summary": "Default `1,200`-token hot recall condensation threshold.",
+          "description": "Default maximum hot-context token budget (`1,200` tokens) before an imported `SKILL.md` is deterministically condensed while keeping `1:1` cold `upstream-SKILL.md`.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const limit = DEFAULT_OSS_MAX_HOT_TOKENS; // 1200",
+          "valueType": "number",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L115"
+        },
+        {
+          "name": "DEFAULT_HOSTILE_REPO_IPS_THRESHOLD",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DEFAULT_HOSTILE_REPO_IPS_THRESHOLD",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 126,
+          "lineCount": 1148,
+          "summary": "Default `0.25` (`25%`) IPS hit ratio circuit-breaker ceiling.",
+          "description": "Default hostile-repository IPS quarantine ratio (`0.25` = `25%`) above which the entire repository import aborts fail-closed.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const cap = DEFAULT_HOSTILE_REPO_IPS_THRESHOLD; // 0.25",
+          "valueType": "number",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L126"
+        },
+        {
+          "name": "normalizeGithubRepoSlug",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function normalizeGithubRepoSlug(rawRepo)",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 155,
+          "lineCount": 1148,
+          "summary": "Normalize a GitHub `owner/repo` string or URL into canonical identifiers.",
+          "description": "Normalizes a GitHub repository identifier (`'obra/superpowers'`, `'github:Leonxlnx/taste-skill'`, or `'https://github.com/mattpocock/skills.git'`) into deterministic slug, canonical key, and DataLayer store slug metadata.",
+          "params": [
+            {
+              "name": "rawRepo",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Candidate GitHub repository identifier or URL."
+            }
+          ],
+          "returns": {
+            "type": "{ owner: string, name: string, repoSlug: string, canonicalKey: string, storeSlug: string }",
+            "description": "Normalized GitHub repository identity descriptor."
+          },
+          "complexity": "O(L) where L is input string length.",
+          "example": "normalizeGithubRepoSlug('https://github.com/Leonxlnx/taste-skill');",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L155"
+        },
+        {
+          "name": "builtinOssSkillIpsScan",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function builtinOssSkillIpsScan(rawText)",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 202,
+          "lineCount": 1148,
+          "summary": "Run zero-dependency inline `OR-012` Trojan-skill and SSRF hygiene checks.",
+          "description": "Executes a zero-dependency inline pre-thalamic scan mirroring `@dolfactory/core` `OR-012-TROJAN-SKILL-DIRECTIVE`, `OR-002` prompt overrides, and `OR-004` SSRF probes so `@dbrain/core` remains fail-closed even when run standalone without `@dolfactory/core`.",
+          "params": [
+            {
+              "name": "rawText",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Raw `SKILL.md` UTF-8 text."
+            }
+          ],
+          "returns": {
+            "type": "{ allowed: boolean, triggeredRules: string[], concentration: number }",
+            "description": "Inline IPS screening verdict."
+          },
+          "complexity": "O(N) over input text length.",
+          "example": "builtinOssSkillIpsScan('# Clean TDD Skill\\nWrite a failing test first.');",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L202"
+        },
+        {
+          "name": "extractSkillGuardChecklist",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function extractSkillGuardChecklist(rawMarkdown)",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 265,
+          "lineCount": 1148,
+          "summary": "Extract `DTHALAMUS-GUARD`-compatible atomic checklist items from `SKILL.md` prose.",
+          "description": "Extracts up to 8 atomic verification checklist items from a `SKILL.md` document so imported open-source verification rubrics can lock directly into `@dthalamus/core` `dthalamus_lock_checklist` (`DTHALAMUS-GUARD` pre-mutation gates).",
+          "params": [
+            {
+              "name": "rawMarkdown",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Raw `SKILL.md` text."
+            }
+          ],
+          "returns": {
+            "type": "ReadonlyArray<{ checkId: string, description: string, layer: string, critical: boolean }>",
+            "description": "Normalized atomic checklist descriptors."
+          },
+          "complexity": "O(L) over line count.",
+          "example": "extractSkillGuardChecklist('# Verification\\n- [ ] Run unit tests with zero failures');",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L265"
+        },
+        {
+          "name": "condenseSkillMarkdownForHotContext",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function condenseSkillMarkdownForHotContext( rawMarkdown = '', { maxTokens = DEFAULT_OSS_MAX_HOT_TOKENS } = {} )",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 330,
+          "lineCount": 1148,
+          "summary": "Deterministically condense oversized `SKILL.md` payloads while keeping concise skills byte-exact.",
+          "description": "Preserves concise `SKILL.md` files (`<= maxTokens`) byte-for-byte (`isCondensed: false`) while deterministically condensing larger guides (`> maxTokens`) into high-density operational rules (`<= maxTokens`) so hot `dbrain_recall` never bloats context windows.",
+          "params": [
+            {
+              "name": "rawMarkdown",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Original UTF-8 `SKILL.md` text."
+            },
+            {
+              "name": "options",
+              "type": "{ maxTokens?: number }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Token ceiling options."
+            }
+          ],
+          "returns": {
+            "type": "{ text: string, isCondensed: boolean, rawTokens: number, hotTokens: number }",
+            "description": "Hot-tier `SKILL.md` text and token accounting."
+          },
+          "complexity": "O(L) over line count.",
+          "example": "condenseSkillMarkdownForHotContext('---\\nname: tdd\\ndescription: Red green\\n---\\n# TDD\\n1. Fail first');",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L330"
+        },
+        {
+          "name": "deriveOssRepoCommonsStore",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function deriveOssRepoCommonsStore({ repo, spdxLicense = 'MIT', commitSha = 'HEAD', network = 'testnet11', treasuryIdHex = CHIA_CONSENSUS_CONSTANTS.dig_network_constants.treasury_inner_puzzle_hash, councilArbiterIdHex = '0x' + sha256Hex('dbrain-wyoming-duna-501c4-council-arbiter-v1'), dunaVaultPuzzleHashHex = CHIA_CONSENSUS_CONSTANTS.dig_network_constants.default_standard_p2_puzzle_hash, expirySeconds = DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS, importedAtMs = Date.now() })",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 430,
+          "lineCount": 1148,
+          "summary": "Derive a deterministic per-repo DataLayer Singleton Store and curried `$DIG` `dao_escrow` vault.",
+          "description": "Derives a deterministic per-repository Chia DataLayer Singleton Store descriptor and curries a `chia-dao-v1` `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vault (`OPEN_BY_CITATION`, `0.000 $DIG` direct price, `24-month` expiry fallback to the 501(c)(4) Wyoming DUNA Open-Source Commons).",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ repo: string, spdxLicense?: string, commitSha?: string, network?: string, treasuryIdHex?: string, councilArbiterIdHex?: string, dunaVaultPuzzleHashHex?: string, expirySeconds?: number, importedAtMs?: number }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Repository and DUNA governance parameters."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Hydrated DataLayer Singleton Store object with `maintainerEscrow` metadata."
+          },
+          "complexity": "O(1) deterministic SHA-256 and CLVM hash currying.",
+          "example": "deriveOssRepoCommonsStore({ repo: 'obra/superpowers', spdxLicense: 'MIT', commitSha: 'abc1234' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L430"
+        },
+        {
+          "name": "compileOssSkillRepositoryImport",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function compileOssSkillRepositoryImport({ repo, commitSha, spdxLicense = 'MIT', files = [], existingStore = null, existingCapsules = [], olfactorySniffer = null, maxHotTokens = DEFAULT_OSS_MAX_HOT_TOKENS, hostileRepoThreshold = DEFAULT_HOSTILE_REPO_IPS_THRESHOLD, network = 'testnet11', nowMs = Date.now() })",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 587,
+          "lineCount": 1148,
+          "summary": "Compile and sanitize a pinned GitHub `SKILL.md` repository into `.dig` memory capsules.",
+          "description": "Compiles an open-source GitHub repository's `SKILL.md` files into a per-repo DataLayer Singleton Store with surgical per-file `OR-001..OR-012` + Gate-0 quarantine, a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SEP-2640` bundles, `DTHALAMUS-GUARD` checklists, `bibaTainted: true` epistemic scoping, pin-by-commit-SHA delta re-sync, and post-claim custody lock.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ repo: string, commitSha: string, spdxLicense?: string, files: Array<{ filePath: string, content: string }>, existingStore?: Record<string, any> | null, existingCapsules?: Array<Record<string, any>>, olfactorySniffer?: ((rawText: string, meta: { repo: string, filePath: string }) => { allowed: boolean, triggeredRules?: string[] }) | null, maxHotTokens?: number, hostileRepoThreshold?: number, network?: string, nowMs?: number }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Repository ingestion specification."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Structured import result (`IMPORTED`, `ABORTED_HOSTILE_REPO_CIRCUIT_BREAKER`, or `REJECTED_POST_CLAIM_CUSTODY_LOCKED`)."
+          },
+          "complexity": "O(F * L) where F is file count and L is per-file byte length.",
+          "example": "compileOssSkillRepositoryImport({\n  repo: 'obra/superpowers',\n  commitSha: 'a1b2c3d4',\n  spdxLicense: 'MIT',\n  files: [{ filePath: 'skills/tdd/SKILL.md', content: '---\\nname: tdd\\ndescription: Red-Green-Refactor\\n---\\n# TDD\\n- [ ] Run tests first' }]\n});",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L587"
+        },
+        {
+          "name": "buildOssMaintainerClaimPreimage",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function buildOssMaintainerClaimPreimage({ canonicalRepo, storeId, claimantDid, claimantPayoutAddress, proofKind })",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 978,
+          "lineCount": 1148,
+          "summary": "Build the canonical `Ed25519` claim preimage for an OSS Skills Commons store.",
+          "description": "Builds the canonical signing preimage for an upstream GitHub maintainer claiming custody and accrued `dao_escrow` `$DIG` royalties for their per-repo Singleton Store.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ canonicalRepo: string, storeId: string, claimantDid: string, claimantPayoutAddress: string, proofKind: string }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Claim preimage fields."
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "Canonical UTF-8 signing preimage."
+          },
+          "complexity": "O(1) string concatenation.",
+          "example": "buildOssMaintainerClaimPreimage({\n  canonicalRepo: 'github:obra/superpowers',\n  storeId: '0x1',\n  claimantDid: 'did:chia:1abc',\n  claimantPayoutAddress: 'txch1abc',\n  proofKind: 'repo_well_known_did'\n});",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L978"
+        },
+        {
+          "name": "verifyAndExecuteOssMaintainerClaim",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function verifyAndExecuteOssMaintainerClaim({ store, capsules = [], repo = '', claimantDid = '', claimantEd25519PublicKeyHex = '', claimantPayoutAddress = '', proofKind = '', proofUrl = '', claimantSignatureHex = '', councilApprovalSignatureHex = '', councilPublicKeyHex = '', nowMs = Date.now()",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 1015,
+          "lineCount": 1148,
+          "summary": "Verify maintainer DID + DUNA Council signatures and hand over store custody.",
+          "description": "Verifies a GitHub maintainer's `.well-known/chia-did` or signed GitHub Gist proof alongside a 501(c)(4) Wyoming DUNA Council `Ed25519` release signature, then atomically transfers ownership (`CLIENT_NON_REPUDIABLE`) and future Citation-DAG `payoutAddress` routing of the per-repo DataLayer Singleton Store to the creator.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ store: Record<string, any>, capsules?: Array<Record<string, any>>, repo?: string, claimantDid: string, claimantEd25519PublicKeyHex: string, claimantPayoutAddress: string, proofKind: string, proofUrl?: string, claimantSignatureHex: string, councilApprovalSignatureHex: string, councilPublicKeyHex: string, nowMs?: number }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Maintainer claim verification envelope."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Handover verdict (`MAINTAINER_CLAIMED` or `CLAIM_REJECTED`)."
+          },
+          "complexity": "O(C) over store capsules plus two `Ed25519` signature verifications.",
+          "example": "// Returns { status: 'CLAIM_REJECTED', reason: '...' } when signatures are missing\nverifyAndExecuteOssMaintainerClaim({ store: { storeId: '0x1', canonicalRepo: 'github:a/b' }, claimantDid: 'did:chia:1a', claimantEd25519PublicKeyHex: '', claimantPayoutAddress: 'txch1a', proofKind: 'repo_well_known_did', claimantSignatureHex: '', councilApprovalSignatureHex: '', councilPublicKeyHex: '' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L1015"
         }
       ]
     },
@@ -16360,7 +16680,7 @@
         "Defensive HTTP hardening: enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and a 2 MiB JSON request body cap.",
         "Instance isolation: two `createDbrainNodeServer()` instances never contaminate each other's store state or LRU caches."
       ],
-      "lineCount": 1251,
+      "lineCount": 1387,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js",
       "symbols": [
         {
@@ -16370,7 +16690,7 @@
           "signature": "const STANDALONE_HTTP_ENDPOINTS",
           "sourceFile": "lib/server/http-router.js",
           "line": 65,
-          "lineCount": 1251,
+          "lineCount": 1387,
           "summary": "Declarative catalog of standalone `dbrain` HTTP node endpoints.",
           "description": "Canonical list of HTTP endpoints exposed by a standalone `dbrain` node, surfaced both in the root discovery JSON and in generated documentation.",
           "params": [],
@@ -16387,8 +16707,8 @@
           "isAsync": false,
           "signature": "function sendJson(res, status, payload)",
           "sourceFile": "lib/server/http-router.js",
-          "line": 116,
-          "lineCount": 1251,
+          "line": 119,
+          "lineCount": 1387,
           "summary": "Write a hardened JSON HTTP response.",
           "description": "Serializes `payload` as formatted UTF-8 JSON with baseline security headers.",
           "params": [
@@ -16422,7 +16742,7 @@
           "example": null,
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L116"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L119"
         },
         {
           "name": "readJsonBody",
@@ -16430,8 +16750,8 @@
           "isAsync": false,
           "signature": "function readJsonBody(req, maxBytes = MAX_JSON_BODY_BYTES)",
           "sourceFile": "lib/server/http-router.js",
-          "line": 138,
-          "lineCount": 1251,
+          "line": 141,
+          "lineCount": 1387,
           "summary": "Safely buffer and parse a bounded JSON HTTP request body.",
           "description": "Reads and parses a UTF-8 JSON HTTP request body up to `maxBytes` (default 2 MiB), returning `{}` for empty bodies and rejecting malformed or oversized payloads cleanly.",
           "params": [
@@ -16458,7 +16778,7 @@
           "example": null,
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L138"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L141"
         },
         {
           "name": "createDbrainNodeServer",
@@ -16466,8 +16786,8 @@
           "isAsync": false,
           "signature": "function createDbrainNodeServer(options = {})",
           "sourceFile": "lib/server/http-router.js",
-          "line": 196,
-          "lineCount": 1251,
+          "line": 199,
+          "lineCount": 1387,
           "summary": "Create an isolated HTTP REST + MCP `2024-11-05` `dbrain` node server.",
           "description": "Creates a standalone open-source `dbrain` HTTP + MCP `2024-11-05` server configured for a `homelab`, `community`, or `city` topology profile.",
           "params": [
@@ -16487,7 +16807,7 @@
           "example": "const { createDbrainNodeServer } = require('./lib/server/http-router');\nconst { server, state } = createDbrainNodeServer({ profile: 'homelab' });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L196"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L199"
         }
       ]
     },
@@ -16666,7 +16986,7 @@
         "Zero `skills/list` Bloat: `skills/list` enumerates only the 5 static stack playbooks; procedural `.dig` capsules resolve unlisted on-demand via `skills/get` and `resources/read` with uniform `-32602` error semantics.",
         "Verbatim Frontmatter Parity: Every `Skill.frontmatter` object is parsed directly from its `SKILL.md` YAML frontmatter so host re-parse checks pass `1:1`."
       ],
-      "lineCount": 833,
+      "lineCount": 887,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js",
       "symbols": [
         {
@@ -16676,7 +16996,7 @@
           "signature": "const DBRAIN_MCP_SKILLS_PROTOCOL",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 50,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Canonical `DBRAIN-MCP-SKILLS-v1.0` protocol identifier.",
           "description": "Normative protocol identifier for `dbrain` Dual-Mode MCP Skills delivery.",
           "params": [],
@@ -16694,7 +17014,7 @@
           "signature": "const MCP_SKILLS_EXTENSION_ID",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 58,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Official `SEP-2640` extension identifier (`io.modelcontextprotocol/skills`).",
           "description": "Official Model Context Protocol `SEP-2640` Skills extension capability key.",
           "params": [],
@@ -16712,7 +17032,7 @@
           "signature": "const SUPPORTED_MCP_PROTOCOL_VERSIONS",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 66,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Ordered list of supported MCP protocol revision dates.",
           "description": "Supported MCP wire protocol versions negotiated during `initialize` and `server/discover`.",
           "params": [],
@@ -16747,7 +17067,7 @@
           "signature": "const DBRAIN_BUNDLED_MCP_SKILLS",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 381,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Canonical 5-skill `SEP-2640` manifest catalog (`skill://<name>/SKILL.md`).",
           "description": "Frozen array of all 5 `SEP-2640` `Skill` manifest entries served by `@dbrain/core`.",
           "params": [],
@@ -16765,7 +17085,7 @@
           "signature": "function negotiateMcpProtocolVersion(requestedVersion)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 94,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Negotiate a supported MCP protocol version string.",
           "description": "Negotiates the MCP protocol version returned by `initialize` or `server/discover`, echoing supported revisions (`2024-11-05`, `2025-03-26`, `2026-07-28`) and falling back to `MCP_PROTOCOL_VERSION` (`2024-11-05`) for unknown or omitted inputs.",
           "params": [
@@ -16794,7 +17114,7 @@
           "signature": "function computeSkillResourceDigest(contentText)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 110,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Compute `sha256:{hex}` digest and UTF-8 byte length for a skill resource.",
           "description": "Computes the `SEP-2640` raw-byte `sha256:{hex}` digest and UTF-8 byte `size` for a skill file's exact text payload.",
           "params": [
@@ -16823,7 +17143,7 @@
           "signature": "function parseSkillMarkdownFrontmatter(markdownText)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 131,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Parse `SKILL.md` YAML frontmatter into `{ frontmatter, body }`.",
           "description": "Deterministically parses a `SKILL.md` YAML frontmatter header (`--- ... ---`) into a frozen plain object without external dependencies or `eval`, preserving every top-level `key: value` field verbatim as required by `SEP-2640`.",
           "params": [
@@ -16852,7 +17172,7 @@
           "signature": "function projectCapsuleAsMcpSkill(capsule)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 403,
-          "lineCount": 833,
+          "lineCount": 887,
           "summary": "Project a verified `procedural` `.dig` capsule into a digest-pinned `SEP-2640` skill bundle.",
           "description": "Projects a verified, non-encrypted, non-tombstoned `procedural` `.dig` capsule into a deterministic unlisted `SEP-2640` `Skill` bundle (`skill://capsules/<id>/SKILL.md` + `skill://capsules/<id>/references/attestation.json`) with exact `sha256:{hex}` digests and byte sizes. Returns `null` for missing, non-procedural, encrypted, or tombstoned capsules so callers emit uniform `-32602` errors without leaking state.",
           "params": [
@@ -16880,8 +17200,8 @@
           "isAsync": false,
           "signature": "function listMcpSkills({ cursor = null, pageSize = 20, filterSkillNames = null, ttlMs = 300000 } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 528,
-          "lineCount": 833,
+          "line": 582,
+          "lineCount": 887,
           "summary": "Build a spec-compliant `SEP-2640` `skills/list` result object.",
           "description": "Enumerates the deterministic `SEP-2640` `skills/list` catalog with cursor pagination and required `resultType: \"complete\"`, `ttlMs`, and `cacheScope` fields.",
           "params": [
@@ -16901,7 +17221,7 @@
           "example": "listMcpSkills({ pageSize: 2 });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L528"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L582"
         },
         {
           "name": "getMcpSkillByUri",
@@ -16909,8 +17229,8 @@
           "isAsync": false,
           "signature": "function getMcpSkillByUri(uri, { capsules = [], filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 577,
-          "lineCount": 833,
+          "line": 631,
+          "lineCount": 887,
           "summary": "Resolve a `SEP-2640` `skills/get` entry by `SKILL.md` URI.",
           "description": "Resolves a single `SEP-2640` `skills/get` request by exact `SKILL.md` URI across both the 5 static bundled skills and unlisted verified `procedural` `.dig` capsules (`skill://capsules/<capsuleId>/SKILL.md`), returning standard `-32602` on unknown URIs.",
           "params": [
@@ -16937,7 +17257,7 @@
           "example": "getMcpSkillByUri('skill://dbrain-second-brain/SKILL.md');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L577"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L631"
         },
         {
           "name": "listMcpSkillResources",
@@ -16945,8 +17265,8 @@
           "isAsync": false,
           "signature": "function listMcpSkillResources({ filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 627,
-          "lineCount": 833,
+          "line": 681,
+          "lineCount": 887,
           "summary": "Build standard MCP `resources/list` entries for bundled `skill://` files.",
           "description": "Lists all bundled `skill://` files as standard MCP `Resource` descriptors (`resources/list`) so clients without `SEP-2640` (`list_resources` / `read_resource` in Antigravity, Cursor, and Claude Desktop) can discover and read every skill file.",
           "params": [
@@ -16966,7 +17286,7 @@
           "example": "listMcpSkillResources();",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L627"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L681"
         },
         {
           "name": "readMcpSkillResource",
@@ -16974,8 +17294,8 @@
           "isAsync": false,
           "signature": "function readMcpSkillResource(uri, { capsules = [], filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 663,
-          "lineCount": 833,
+          "line": 717,
+          "lineCount": 887,
           "summary": "Read a `skill://` file for MCP `resources/read`.",
           "description": "Reads an individual `skill://` file via standard MCP `resources/read` across both bundled stack skills and unlisted procedural capsules (`skill://capsules/<id>/*`), returning `-32602` (`Invalid params`) when the URI is not served.",
           "params": [
@@ -17002,7 +17322,7 @@
           "example": "readMcpSkillResource('skill://chia-consensus-safety/SKILL.md');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L663"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L717"
         },
         {
           "name": "readMcpSkillDirectory",
@@ -17010,8 +17330,8 @@
           "isAsync": false,
           "signature": "function readMcpSkillDirectory(uri, { capsules = [], filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 729,
-          "lineCount": 833,
+          "line": 783,
+          "lineCount": 887,
           "summary": "List direct child resources of a `skill://` directory (`SEP-2640` `resources/directory/read`).",
           "description": "Implements `SEP-2640` `resources/directory/read` (`directoryRead: true`), listing direct child resources of `skill://<name>`, `skill://<name>/references`, `skill://capsules/<id>`, or `skill://capsules/<id>/references` and returning `-32602` when the URI does not exist or names a file rather than a directory.",
           "params": [
@@ -17038,7 +17358,7 @@
           "example": "readMcpSkillDirectory('skill://dbrain-second-brain/references');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L729"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L783"
         }
       ]
     },
@@ -17050,7 +17370,7 @@
         "Every normalized capsule carries a verified `contentHash`, `merkleRoot`, `clearSignature`, `bpcEnvelope`, and `pqcSignature`.",
         "Recall cache keys bind to `stateEpoch`, capsule count, head capsule ID, and head `merkleRoot`, guaranteeing zero stale reads after a mint/revert."
       ],
-      "lineCount": 452,
+      "lineCount": 465,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/node-state.js",
       "symbols": [
         {
@@ -17060,7 +17380,7 @@
           "signature": "const TEMPLATES_DIR",
           "sourceFile": "lib/server/node-state.js",
           "line": 41,
-          "lineCount": 452,
+          "lineCount": 465,
           "summary": "Constant TEMPLATES_DIR.",
           "description": "Constant TEMPLATES_DIR.",
           "params": [],
@@ -17078,7 +17398,7 @@
           "signature": "function buildCapsuleSearchHaystack(cap)",
           "sourceFile": "lib/server/node-state.js",
           "line": 61,
-          "lineCount": 452,
+          "lineCount": 465,
           "summary": "Build a pre-lowercased lexical search haystack for a capsule.",
           "description": "Concatenates a capsule's searchable text fields (`title`, `summary`, `content`, and `tags`) into a single lowercased lexical haystack string.",
           "params": [
@@ -17107,7 +17427,7 @@
           "signature": "function normalizeTemplateCapsule(cap, stores)",
           "sourceFile": "lib/server/node-state.js",
           "line": 81,
-          "lineCount": 452,
+          "lineCount": 465,
           "summary": "Hydrate a raw capsule JSON object with full `DBRAIN-v1.3` cryptographic fields.",
           "description": "Normalizes a raw JSON template or disk capsule into a full `DBRAIN-v1.3` capsule record complete with SHA-256 content digest, hex key, deterministic semantic embedding vector, `CHIP-0028` Clear Signature, `BPC1` leaf metadata, and `ML-DSA-65 + Ed25519` hybrid Post-Quantum signature.",
           "params": [
@@ -17143,7 +17463,7 @@
           "signature": "function loadNodeProfile(options = {})",
           "sourceFile": "lib/server/node-state.js",
           "line": 156,
-          "lineCount": 452,
+          "lineCount": 465,
           "summary": "Load and cryptographically hydrate a Homelab, Community, or City node profile.",
           "description": "Loads a node's topology profile, DataLayer stores, and `DBRAIN-v1.3` capsules from `options.dataDir` (if initialized via `dbrain init`) or from the built-in `templates/` directory, then recomputes and attaches authentic SHA-256 Merkle roots across every store and capsule.",
           "params": [
@@ -17172,7 +17492,7 @@
           "signature": "function recallNodeCapsules(capsules, options = {})",
           "sourceFile": "lib/server/node-state.js",
           "line": 241,
-          "lineCount": 452,
+          "lineCount": 465,
           "summary": "Perform hybrid lexical + deterministic vector recall across node capsules.",
           "description": "Executes a sub-millisecond hybrid lexical + semantic cosine recall scan over a node's active (non-reverted) memory capsules, backed by an epoch-keyed bounded LRU cache.",
           "params": [
@@ -19383,6 +19703,9 @@
     "POST /api/dbrain/bootstrap",
     "GET  /api/dbrain/docs",
     "GET  /api/dbrain/mcp/skills",
+    "GET  /api/dbrain/oss/stores",
+    "POST /api/dbrain/oss/import",
+    "POST /api/dbrain/oss/claim",
     "POST /api/mcp (MCP 2024-11-05 .. 2026-07-28 + SEP-2640 Skills JSON-RPC 2.0)"
   ],
   "cliCommands": [
@@ -19657,6 +19980,40 @@
       ],
       "sourceFile": "cli/commands/audit.mjs",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/cli/commands/audit.mjs"
+    },
+    {
+      "name": "oss",
+      "usage": "dbrain oss [--action <stores|import>] [--repo <owner/repo>] [--commit <sha>] [--license <spdx>] [--dir <path>]",
+      "summary": "Import open-source SKILL.md repos into per-repo OPEN_BY_CITATION stores with Claimable Maintainer dao_escrow vaults.",
+      "flags": [
+        {
+          "flag": "--action",
+          "defaultValue": "stores",
+          "description": "Operation to execute: stores | import."
+        },
+        {
+          "flag": "--repo",
+          "defaultValue": "",
+          "description": "Upstream GitHub owner/repo slug (required for import)."
+        },
+        {
+          "flag": "--commit",
+          "defaultValue": "HEAD",
+          "description": "Pinned upstream Git commit SHA."
+        },
+        {
+          "flag": "--license",
+          "defaultValue": "MIT",
+          "description": "Upstream SPDX license identifier (e.g. MIT, Apache-2.0)."
+        },
+        {
+          "flag": "--dir",
+          "defaultValue": "",
+          "description": "Local directory containing SKILL.md files to scan and compile."
+        }
+      ],
+      "sourceFile": "cli/commands/oss.mjs",
+      "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/cli/commands/oss.mjs"
     },
     {
       "name": "docs",
