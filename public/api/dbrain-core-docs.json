@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.31.1",
-    "engineBanner": "@dbrain/core v3.31.1",
+    "version": "3.32.0",
+    "engineBanner": "@dbrain/core v3.32.0",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",
@@ -13,7 +13,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 166,
     "totalJsModules": 54,
-    "totalUniqueJsSymbols": 453,
+    "totalUniqueJsSymbols": 454,
     "totalRustModules": 7,
     "totalRustItems": 54,
     "totalMcpTools": 8,
@@ -6380,7 +6380,7 @@
         "Sub-Linear Candidate Pruning: When `invertedIndex` is supplied, full 4-signal scoring evaluates at most `candidateLimit` top hit-weighted docs.",
         "Tombstone-Clean Delta Sync: `computeMerkleKvDiff` excludes reverted commits and binds exact `hash1` (`fromGeneration`) and `hash2` (`toGeneration`) roots."
       ],
-      "lineCount": 1525,
+      "lineCount": 1538,
       "subModules": [
         {
           "filePath": "lib/pillars/pillar04/ast-bm25f-ranker.js",
@@ -7212,7 +7212,7 @@
           "signature": "const EPISTEMIC_ROUTING_PROTOCOL",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 1397,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Protocol version constant for `DTHALAMUS-EPISTEMIC-ROUTING-v1.0`.",
           "description": "Canonical protocol identifier for Epistemic- & Bandwidth-Aware Thalamic Model Routing (`DTHALAMUS-EPISTEMIC-ROUTING-v1.0`), pairing `dbrain` Merkle-pinned epistemic readiness signals with `dthalamus` Ring-0 KV-bandwidth and privacy-fence gates.",
           "params": [],
@@ -7224,13 +7224,31 @@
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1397"
         },
         {
+          "name": "FREEHAND_CORTICAL_EXACTNESS_FLOOR_BPS",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const FREEHAND_CORTICAL_EXACTNESS_FLOOR_BPS",
+          "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
+          "line": 1410,
+          "lineCount": 1538,
+          "summary": "`FREEHAND_CORTICAL` empirical tool-exactness floor in basis points (`9750`).",
+          "description": "Minimum attested `simLineage.empiricalToolExactnessBps` (`97.50%` = `9,750` bps) required for `@dthalamus/core` (`DTHALAMUS-FREEHAND-CORTEX-v1.0`) to unlock `FREEHAND_CORTICAL` elastic scaffold mode on frontier tiers.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "FREEHAND_CORTICAL_EXACTNESS_FLOOR_BPS === 9750; // true",
+          "valueType": "number",
+          "reExported": false,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1410"
+        },
+        {
           "name": "computeLshSignBucket",
           "kind": "function",
           "isAsync": false,
           "signature": "function computeLshSignBucket(vec)",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 86,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Packs the hyperplane sign bits of a dense float embedding into an integer LSH bucket bitmask.",
           "description": "Compresses a dense floating-point embedding vector into an integer hypercube bucket bitmask by setting bit `i` (`1 << i`) whenever `vec[i] >= 0`.",
           "params": [
@@ -7259,7 +7277,7 @@
           "signature": "function buildCognitiveInvertedIndex(corpus = [])",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 108,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Builds a hybrid inverted index over lexical tokens, AST code symbols, and LSH sign buckets.",
           "description": "Pre-indexes a corpus of software-engineering / cognitive tasks into three fast lookup structures: `tokenMap` (lexical >=3-char tokens -> doc indices), `symbolMap` (lowercased AST symbols -> doc indices), and `lshBuckets` (8-bit hyperplane sign bucket -> doc indices), plus cached lowercased text and 8D embeddings.",
           "params": [
@@ -7288,7 +7306,7 @@
           "signature": "function evaluateHybridRecallQuery({ query, repo = '', symbols = [], expectedParentMerkleRoot = null, goldTaskId = null, corpus = [], invertedIndex = null, candidateLimit = 24, includeHistorical = false, nowIso = null })",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 219,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Evaluates sub-millisecond Hybrid 4-Signal Recall across lexical, semantic, AST, SPO, and Merkle signals.",
           "description": "Executes Hybrid 4-Signal Recall (`SWE-ContextBench` kernel): 1. Prunes candidates via `invertedIndex` postings (AST symbol match = `+5`, LSH sign-bucket collision = `+2`, lexical token match = `+1`) down to `candidateLimit`. 2. Computes Signal 1 (`lshSemantic`, 25%): normalized cosine similarity + repo affinity bonus. 3. Computes Signal 2 (`bm25Symbol`, 40%): query token coverage (45%) + AST symbol/path match ratio (55%). 4. Computes Signal 3 (`spoTripleGraph`, 20%): confidence-weighted Subject-Predicate-Object triple hits. 5. Computes Signal 4 (`merkleLineage`, 15%): cryptographic parent Merkle root match (`1.0` verified).",
           "params": [
@@ -7373,7 +7391,7 @@
           "signature": "function computeMerkleKvDiff({ storeId, capsules = [], fromGeneration = 1, toGeneration = 2, fullContextBaselineBytes = 409600 })",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 500,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Computes a Chia DataLayer `get_kv_diff` (`hash1 -> hash2`) delta sync payload between store generations.",
           "description": "Computes a Chia DataLayer `get_kv_diff` (`hash1 -> hash2`) incremental delta synchronization payload between `fromGeneration` and `toGeneration` for `storeId`, classifying active mutations as `'INSERT'` or `'MODIFY'` and quantifying bandwidth saved relative to resending the full agent context baseline.",
           "params": [
@@ -7437,7 +7455,7 @@
           "signature": "const ONTOLOGICAL_PREDICATE_WEIGHTS",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 554,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Frozen ontological `SPO` predicate weight table (`0.55..1.00`).",
           "description": "Canonical predicate weight dictionary distinguishing taxonomic inheritance edges (`IS_A`, `SUBCLASS_OF`, `PART_OF`, `IMPLEMENTS`) and safety constraints (`FORBIDS`) from generic associative `LINKS_TO` edges during neocortical graph retrieval.",
           "params": [],
@@ -7455,7 +7473,7 @@
           "signature": "function buildOntologicalTaxonomyClosure(capsules = [])",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 582,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Computes transitive `IS_A`/`PART_OF` ancestor closure and inherited `alignment` guardrails.",
           "description": "Builds a cycle-safe transitive `IS_A` / `PART_OF` ontological hierarchy closure across `capsules` (`maxHops = 5`) so querying a specific subtype automatically inherits architectural invariants and `alignment` guardrails attached to its parent superclasses without duplicating rules across subtypes.",
           "params": [
@@ -7484,7 +7502,7 @@
           "signature": "function applyGabaLateralInhibition(rankedItems = [], options = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 675,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Suppresses redundant same-lobe `BQ-1024` clones (`>= 0.85` Hamming similarity) to preserve top-K diversity.",
           "description": "Applies cortical `GABA` interneuron lateral inhibition across score-sorted recall candidates, suppressing near-duplicate clones within the same memory `lobe` whose `BQ-1024` Hamming similarity exceeds `similarityThreshold` (default `0.85`).",
           "params": [
@@ -7520,7 +7538,7 @@
           "signature": "function evaluateEpistemicQueryCoverage({ query = '', symbols = [], capsules = [], ontology = DEFAULT_CORTICAL_ONTOLOGY_CONTRACT } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 1286,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Evaluates sub-millisecond pre-flight query concept coverage and `liquidi.sh` specialization hints.",
           "description": "Evaluates pre-flight epistemic concept & AST-symbol coverage (`check_answerable` analog) in `< 0.15 ms` with zero LLM calls, partitioning query concepts into `coveredConcepts` vs. `uncoveredConcepts` and emitting `liquidi.sh` `spec:*` discovery hints when domain knowledge is missing locally.",
           "params": [
@@ -7576,10 +7594,10 @@
           "isAsync": false,
           "signature": "function computeEpistemicRoutingSignal({ query = '', symbols = [], capsules = [], activeSpecializations = [], ontology = DEFAULT_CORTICAL_ONTOLOGY_CONTRACT } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1435,
-          "lineCount": 1525,
-          "summary": "Classifies query epistemic readiness (`REFLEX_GROUNDED` / `BALANCED_SYNTHESIS` / `NOVEL_ESCALATION`) for `dthalamus` model routing.",
-          "description": "Computes a deterministic `< 0.15 ms` epistemic routing signal (`0` LLM calls) classifying a task into `REFLEX_GROUNDED`, `BALANCED_SYNTHESIS`, or `NOVEL_ESCALATION` based on concept coverage, executed `procedural` capsules, pinned `SEP-2640` skills, and active bi-temporal `SPO` contradictions.",
+          "line": 1434,
+          "lineCount": 1538,
+          "summary": "Classifies query epistemic readiness (`REFLEX_GROUNDED` / `BALANCED_SYNTHESIS` / `NOVEL_ESCALATION`) and `FREEHAND_CORTICAL` eligibility.",
+          "description": "Computes a deterministic `< 0.15 ms` epistemic routing signal (`0` LLM calls) classifying a task into `REFLEX_GROUNDED`, `BALANCED_SYNTHESIS`, or `NOVEL_ESCALATION` based on concept coverage, executed `procedural` capsules, pinned `SEP-2640` skills, active bi-temporal `SPO` contradictions, and `FREEHAND_CORTICAL` empirical tool-exactness eligibility.",
           "params": [
             {
               "name": "params",
@@ -7625,14 +7643,14 @@
             }
           ],
           "returns": {
-            "type": "Readonly<{ protocol: string, readinessTier: 'REFLEX_GROUNDED' | 'BALANCED_SYNTHESIS' | 'NOVEL_ESCALATION', routingReason: string, coverageRatio: number, extractedConcepts: string[], coveredConcepts: string[], uncoveredConcepts: string[], inferredMissingSpecializations: string[], activeSpecializations: string[], hasExecutedProceduralHit: boolean, hasPinnedSep2640Skill: boolean, activeSpoConflictCount: number, recommendedMinQuantBps: number, recommendedNextStep: string }>",
+            "type": "Object",
             "description": "Frozen epistemic routing signal consumed by `@dthalamus/core`."
           },
           "complexity": "O(C * T) over active capsules `C` and query tokens `T` (`< 0.15 ms` typical).",
           "example": "const sig = computeEpistemicRoutingSignal({\n  query: 'Verify dao_escrow puzzle',\n  capsules: [{ lobe: 'procedural', title: 'dao_escrow puzzle verification', executionGrade: 'EXECUTED' }]\n}); // sig.readinessTier === 'REFLEX_GROUNDED'",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1435"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1434"
         },
         {
           "name": "computeMultiHopEntityResidual",
@@ -7641,7 +7659,7 @@
           "signature": "function computeMultiHopEntityResidual({ capsules = [], seenCapsuleIds = [], hopIndex = 1, allowSeenCapsules = false } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 1183,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Computes multi-hop seen-capsule demotion and 1-hop SPO bridge-entity novelty boost.",
           "description": "Computes Entity-Residual Multi-Hop Novelty weights (`GEPA` HotpotQA hop-2 anti-paraphrase operator): on `hopIndex >= 2`, demotes already-seen capsule IDs (`-0.14`) while boosting unseen capsules (`+0.09`) connected via 1-hop `SPO` bridge entities (`subject` / `object`) from hop-1 hits.",
           "params": [
@@ -7698,7 +7716,7 @@
           "signature": "function executeNeuroOntologicalRecall({ query, capsules = [], repo = '', activeFile = '', network = '', branch = 'main', taskPhase = '', symbols = [], expectedParentMerkleRoot = null, plasticityByCapsuleId = {}, kcBoostsByCapsuleId = {}, topK = 10,",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
           "line": 735,
-          "lineCount": 1525,
+          "lineCount": 1538,
           "summary": "Runs 6-mechanism Neuro-Ontological Recall with progressive token disclosure and cross-lobe triad completion.",
           "description": "Executes the complete 6-mechanism Human-Brain Neuro-Ontological Recall pipeline in sub-millisecond deterministic compute (`0` LLM calls, `100%` Merkle/WASM intact): 1. **Tulving Encoding Specificity & Entorhinal `placeGrid`** (`phaseMask` + repo/path/network/branch). 2. **Dentate Gyrus (`DG`) Pattern Separation** (penalizing `v1` vs `v2` or `testnet` vs `production` collisions). 3. **Typed `IS_A` / `PART_OF` Ontological Inheritance** (propagating superclass rules & `alignment` guardrails). 4. **Off-Leaf Hebbian Plasticity (`LTP`/`LTD` + ACT-R)** via `plasticityByCapsuleId` sidecar boost. 5. **`GABA` Lateral Inhibition + 3-Tier Cortical Progressive Disclosure** (`TIER_1_FULL_ENGRAM`, `TIER_2_CORTICAL_SUMMARY`, `TIER_3_MICRO_GIST`). 6. **`CA3` Autoassociative Cross-Lobe Triad Completion** (`{ semantic, procedural, alignment }`).",
           "params": [
@@ -17850,7 +17868,7 @@
         "Portable `WITHOUT ROWID` B-Tree Indexing: Zero reliance on optional SQLite compile flags (`ENABLE_FTS5`), guaranteeing portability on stock Node 22+.",
         "True Per-Capsule DEK Key-Shredding: `persistTombstoneErasure` permanently deletes the capsule's wrapped `AES-256-GCM` DEK, removes all inverted/LSH index postings, nulls neural vector BLOBs, and checkpoints the WAL journal."
       ],
-      "lineCount": 2628,
+      "lineCount": 2714,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js",
       "symbols": [
         {
@@ -17860,7 +17878,7 @@
           "signature": "function coalesceSingletonChangelistOps(queuedRows = [])",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 105,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Coalesces queued DataLayer `insert`/`delete` operations per `keyHex` into a single atomic spend changelist.",
           "description": "Coalesces an ordered sequence of queued Chia DataLayer KV operations for a single Singleton `storeId` into a minimal conflict-free changelist (`<= 1` action per `keyHex`), preventing redundant L1 coin spends and mempool UTXO collisions when multiple agents update or delete keys within the same block.",
           "params": [
@@ -17889,7 +17907,7 @@
           "signature": "function encodeNeuralFloat32Blob(vector = null)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 140,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Encodes a dense neural embedding vector into a packed little-endian `Float32` `Buffer`.",
           "description": "Packs a numeric dense vector (`number[]` or `Float32Array`) into a compact little-endian IEEE-754 `Float32` SQLite `BLOB` (`Buffer` of `4 * D` bytes).",
           "params": [
@@ -17918,7 +17936,7 @@
           "signature": "function decodeNeuralFloat32Blob(blob = null)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 163,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Decodes a SQLite little-endian `Float32` `BLOB` into a `Float32Array`.",
           "description": "Unpacks a SQLite `BLOB` (`Buffer` or `Uint8Array`) produced by `encodeNeuralFloat32Blob` back into a native `Float32Array`.",
           "params": [
@@ -17947,7 +17965,7 @@
           "signature": "function cosineSimilarityFloat32(vecA, vecB)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 188,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Computes cosine similarity between two equal-dimension dense `Float32` vectors.",
           "description": "Computes exact cosine similarity across full-dimension neural vectors (`384D`, `768D`, `1536D`, etc.) stored as `Float32Array` or numeric arrays.",
           "params": [
@@ -17983,7 +18001,7 @@
           "signature": "function tokenizeSearchTerms(text = '', maxUniqueTerms = 96)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 219,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Tokenizes text into normalized terms and BM25-ready relative term frequencies.",
           "description": "Extracts normalized alphanumeric search tokens (`length >= 2`) and relative term frequencies (`tf`) for disk-backed SQLite `WITHOUT ROWID` B-tree BM25 indexing without relying on `FTS5`.",
           "params": [
@@ -18019,7 +18037,7 @@
           "signature": "function extractTextLshBands16(text = '')",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 253,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Extracts 16 deterministic 16-bit LSH band bucket hashes from text shingles.",
           "description": "Computes 16 deterministic 16-bit Locality-Sensitive Hashing (LSH) band buckets (`bandIdx: 0..15`, `bucketHash: 4-hex-char`) from overlapping token/character shingles so SQLite `WITHOUT ROWID` B-trees can narrow candidate capsules in `O(log N)` disk seeks.",
           "params": [
@@ -18048,7 +18066,7 @@
           "signature": "function buildDidCustodyProofPreimage(did, ed25519PublicKeyHex)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 307,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Builds the `DBRAIN-DID-CUSTODY-v1.3` ownership proof preimage for `DID -> PubKey` pinning.",
           "description": "Builds the canonical domain-separated UTF-8 signing preimage used by clients to prove ownership of an `RFC-8032 Ed25519` public key for a Chia DID when registering in `did_custody_registry`.",
           "params": [
@@ -18084,7 +18102,7 @@
           "signature": "function createSqliteWalBrainStore(options = {})",
           "sourceFile": "lib/server/sqlite-wal-store.js",
           "line": 331,
-          "lineCount": 2628,
+          "lineCount": 2714,
           "summary": "Creates a disk-indexed SQLite `WAL` brain store with B-tree BM25/LSH, per-capsule DEK shredding, and DID custody registry.",
           "description": "Opens and initializes a disk-indexed SQLite `WAL` persistent brain database (on disk or `:memory:`), creates store, capsule, `WITHOUT ROWID` B-tree BM25/LSH index, per-capsule `AES-256-GCM` DEK keyring, `DID -> PubKey` custody registry, GDPR tombstone, and Singleton UTXO sequencer tables.",
           "params": [
