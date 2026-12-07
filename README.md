@@ -1,10 +1,23 @@
-# NOUSGENT (`v1.12.4`) — Community-Based Bounded RSI on Chia
+# NOUSGENT (`v1.28.0`) — Community-Based Bounded RSI & Central SOC Plane on Chia
 
 <p align="center">
   <img src="./public/logo-wordmark.svg" alt="NOUSGENT — Morphic Field & Bounded RSI" width="680" />
 </p>
 
-**NOUSGENT** unites pre-cortical sensory screening (`@dolfactory/core`), Ring-0 policy & sandbox gating (`@dthalamus/core`), a 5-lobe Chia Merkle cortex (`@dbrain/core`), live 3D connectome telemetry (`@cbrain/core`), and `$DIG` CAT2 citation royalties (`1 $DIG = 1,000 CAT2 mojos`), paired with optional local **AMD Ryzen AI Halo** frontier inference, neural voice synthesis, and **`chia-dao-v1` + `CHIP-0043`** governance.
+**NOUSGENT** (`nousgent.ai` & `ia.nousgent.ai` `v1.28.0`) unites pre-cortical sensory screening (`dolfactory.to v1.13.0` / `@dolfactory/core v1.12.0`, 61 symbols), Ring-0 policy, model-routing & sandbox gating (`dthalamus.to v1.23.0` / `@dthalamus/core v1.18.0`, 19 modules / 138 symbols, 6 JIT / 12 synthetic meta-tools), a 5-lobe Chia Merkle cortex (`dbrain.to v3.33.0` / `@dbrain/core v3.32.0`, 454 symbols), live 3D connectome telemetry (`cbrain.to v3.33.0` / `@cbrain/core v3.32.0`, 87 symbols), and `$DIG` CAT2 citation royalties (`liquidi.sh v3.33.0`, `1 $DIG = 1,000 CAT2 mojos`) under `cerebreal.ai v1.29.0`, paired with local **AMD Ryzen AI Halo (`frontier_local_halo` `128 GiB`)** frontier inference, SSRF-guarded Central SOC external notification fan-out (`/api/nousgent/alerts/webhook`), neural voice synthesis, and **`chia-dao-v1` + `CHIP-0043`** governance.
+
+## Attested Dual-Metric Benchmarks (`DTHALAMUS-FREEHAND-BENCHMARK-v1.0`)
+
+- **Turn-1 JIT `ThalamicTax` (25-Turn Baseline)**: **`6.48x`** (`\$0.3077` vs `\$1.9949`).
+- **50-Turn Long-Horizon SWE Episode**:
+  - **Cloud Frontier API**: **`\$0.4299`/episode** (`14.94x` compound reduction vs `\$6.4238` heavy harness, `3.38x` cheaper than `\$1.4532` Unguarded *Freehand* `arXiv:2612.02442`, `3.74x` cheaper than `\$1.6061` Meta *CLM*).
+  - **Sovereign Local `128 GiB` Halo (`frontier_local_halo`)**: **`\$0.00` cloud API spend + `76.96 Wh`/episode** local energy, **`12.55x` peak INT4 KV reduction** (`1,192 MB` vs `14,961 MB`), scaling concurrent local `70B-Q4` agent slots from **`5` -> `66` (`13.20x` slot gain)**, with **`100%` sticky `>= REFERENCED` `$DIG` Citation-DAG royalty retention** across `SPL-FOLD-*` working-buffer folds.
+
+## Central SOC Alertmanager Sink & SSRF-Guarded External Relay (`/api/nousgent/alerts/webhook`)
+
+`nousgent-web` acts as the Sovereign AI Stack's central SOC webhook sink (`nousgent-soc-webhook`), receiving `organ="nousgent"` alerts, cluster-wide `severity="critical"` alerts, and `sovereign-default-sink` notifications:
+- Enforces `403 EXTERNAL_INGRESS_ALERT_WEBHOOK_FORBIDDEN` on unauthenticated `x-forwarded-for` / `x-real-ip` external Ingress requests and constant-time `401 UNAUTHORIZED_ALERT_WEBHOOK` verification against `ALERTMANAGER_WEBHOOK_BEARER_TOKEN` (`Secret/alertmanager-webhook-secret`, `optional: true`).
+- Fans out formatted notifications (`4000 ms` bounded timeout, DNS-pinned `https:`-only SSRF guard blocking `localhost`, RFC-1918/IMDS/loopback/IPv6-ULA/link-local/`::ffff:` CIDRs, and Chia daemon ports `8555/8559/9256/9257`) across optional `Secret/alertmanager-external-webhooks` channels (`ALERT_SLACK_WEBHOOK_URL`, `ALERT_DISCORD_WEBHOOK_URL`, `ALERT_PAGERDUTY_ROUTING_KEY` -> `https://events.pagerduty.com/v2/enqueue`, and `ALERT_GENERIC_WEBHOOK_URL`), exporting `nousgent_external_alert_relays_total{channel,outcome}` to `/metrics`. When unset, performs a deterministic no-op (`skipped: true`).
 
 ## Quickstart
 

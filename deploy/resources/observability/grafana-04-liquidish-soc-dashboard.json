@@ -1099,6 +1099,117 @@
           "sort": "desc"
         }
       }
+    },
+    {
+      "id": 17,
+      "type": "row",
+      "title": "Row 4 — SPL-FOLD-* Sticky $DIG Royalty Retention, A2A Escrow Clawbacks & Alertmanager SOC Sink",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 21
+      }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Sticky SPL-FOLD-* $DIG Royalty Citations, Alertmanager Webhooks & A2A Escrow Clawbacks",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(liquidish_sticky_fold_royalty_citations_total{job=~\"liquidish.*\"})",
+          "legendFormat": "Sticky SPL-FOLD-* Citations",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (status) (liquidish_alerts_webhook_received_total{job=~\"liquidish.*\"})",
+          "legendFormat": "Alert Webhook · {{status}}",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(liquidish_escrow_canary_clawbacks_total{job=~\"liquidish.*\"})",
+          "legendFormat": "A2A Escrow Clawbacks",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(liquidish_nodejs_heap_used_bytes{job=~\"liquidish.*\"}) / 1048576",
+          "legendFormat": "V8 Heap Used (MiB)",
+          "refId": "D"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
     }
   ]
 }

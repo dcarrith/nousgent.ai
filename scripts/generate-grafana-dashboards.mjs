@@ -944,6 +944,21 @@ function buildLiquidishDashboard() {
     }
   ]);
 
+  b.addRow('Row 4 — SPL-FOLD-* Sticky $DIG Royalty Retention, A2A Escrow Clawbacks & Alertmanager SOC Sink');
+  b.addRowPanels(7, [
+    {
+      w: 24,
+      type: 'timeseries',
+      title: 'Sticky SPL-FOLD-* $DIG Royalty Citations, Alertmanager Webhooks & A2A Escrow Clawbacks',
+      targets: [
+        { expr: 'sum(liquidish_sticky_fold_royalty_citations_total{job=~"liquidish.*"})', legend: 'Sticky SPL-FOLD-* Citations' },
+        { expr: 'sum by (status) (liquidish_alerts_webhook_received_total{job=~"liquidish.*"})', legend: 'Alert Webhook · {{status}}' },
+        { expr: 'sum(liquidish_escrow_canary_clawbacks_total{job=~"liquidish.*"})', legend: 'A2A Escrow Clawbacks' },
+        { expr: 'max(liquidish_nodejs_heap_used_bytes{job=~"liquidish.*"}) / 1048576', legend: 'V8 Heap Used (MiB)' }
+      ]
+    }
+  ]);
+
   return wrapDashboard({
     uid: 'liquidish-dex-soc-v2',
     title: '04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX, $DIG Royalties, Antibody Staking & Dual-Plane Traffic',
@@ -1143,6 +1158,31 @@ function buildNousgentDashboard() {
         { expr: 'max(nousgent_verified_antibodies_total)', legend: 'Cross-Organ Antibodies' }
       ],
       thresholds: [{ color: 'purple', value: null }, { color: 'green', value: 1 }]
+    }
+  ]);
+
+  b.addRow('Row 5 — Central SOC External Notification Relay & Cross-Organ Freehand Working-Buffer Health');
+  b.addRowPanels(7, [
+    {
+      w: 12,
+      type: 'timeseries',
+      title: 'Central SOC Outbound Alert Relays (Slack / Discord / PagerDuty / Generic) & Inbound Sink',
+      targets: [
+        { expr: 'sum by (channel, outcome) (nousgent_external_alert_relays_total)', legend: '{{channel}} · {{outcome}}' },
+        { expr: 'sum by (status) (nousgent_alerts_webhook_received_total)', legend: 'Inbound Alertmanager · {{status}}' }
+      ]
+    },
+    {
+      w: 12,
+      type: 'bargauge',
+      title: 'Cross-Organ Freehand Cortical Scaffold & SPL-FOLD-* Working-Buffer Health',
+      targets: [
+        { expr: 'sum(nousgent_freehand_working_buffer_audits_total)', legend: 'Freehand / Working-Buffer Audits' },
+        { expr: 'sum(nousgent_working_buffer_quarantines_total)', legend: 'SPL-FOLD-* Quarantines' },
+        { expr: 'max(nousgent_dthalamus_governed_calls_total)', legend: 'dthalamus Governed Calls' },
+        { expr: 'sum(liquidish_sticky_fold_royalty_citations_total{job=~"liquidish.*"})', legend: 'Sticky SPL-FOLD-* $DIG Citations' }
+      ],
+      thresholds: [{ color: 'blue', value: null }, { color: 'green', value: 1 }]
     }
   ]);
 

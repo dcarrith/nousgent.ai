@@ -3258,3 +3258,444 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress Auth & Freehand Working-Buffer', async () => {
+  const crypto = require('node:crypto');
+  const { EventEmitter } = require('node:events');
+
+  // 1. verifyNousgentAlertWebhookAuth: defaults, Bearer, external Ingress 403, 401 mismatch, and backwards-compatible HMAC
+  const defaultInCluster = nousgent.verifyNousgentAlertWebhookAuth();
+  assert.equal(defaultInCluster.allowed, true);
+  assert.equal(defaultInCluster.statusCode, 200);
+  assert.equal(defaultInCluster.authMode, 'IN_CLUSTER_UNAUTHENTICATED');
+
+  const bearerVerifiedInCluster = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { authorization: 'Bearer soc-secret-token-2026' },
+    bearerTokenSecret: 'soc-secret-token-2026'
+  });
+  assert.equal(bearerVerifiedInCluster.allowed, true);
+  assert.equal(bearerVerifiedInCluster.authMode, 'BEARER_TOKEN_VERIFIED');
+
+  const bearerVerifiedViaIngress = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: {
+      authorization: 'bearer   soc-secret-token-2026  ',
+      'x-forwarded-for': '203.0.113.55'
+    },
+    bearerTokenSecret: 'soc-secret-token-2026'
+  });
+  assert.equal(bearerVerifiedViaIngress.allowed, true);
+  assert.equal(bearerVerifiedViaIngress.statusCode, 200);
+
+  const xffBlockedNoAuth = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { 'x-forwarded-for': '203.0.113.55' },
+    bearerTokenSecret: 'soc-secret-token-2026'
+  });
+  assert.equal(xffBlockedNoAuth.allowed, false);
+  assert.equal(xffBlockedNoAuth.statusCode, 403);
+  assert.equal(xffBlockedNoAuth.code, 'EXTERNAL_INGRESS_ALERT_WEBHOOK_FORBIDDEN');
+
+  const realIpBlockedWrongBearer = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: {
+      authorization: 'Bearer wrong-token-same-len!',
+      'x-real-ip': '198.51.100.77'
+    },
+    bearerTokenSecret: 'soc-secret-token-2026'
+  });
+  assert.equal(realIpBlockedWrongBearer.allowed, false);
+  assert.equal(realIpBlockedWrongBearer.statusCode, 403);
+  assert.equal(realIpBlockedWrongBearer.code, 'EXTERNAL_INGRESS_ALERT_WEBHOOK_FORBIDDEN');
+
+  const inClusterMissingBearer = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { authorization: 'Basic dXNlcjpwYXNz' },
+    bearerTokenSecret: 'soc-secret-token-2026'
+  });
+  assert.equal(inClusterMissingBearer.allowed, false);
+  assert.equal(inClusterMissingBearer.statusCode, 401);
+  assert.equal(inClusterMissingBearer.code, 'UNAUTHORIZED_ALERT_WEBHOOK');
+
+  const inClusterShortBearer = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { authorization: 'Bearer short' },
+    bearerTokenSecret: 'soc-secret-token-2026'
+  });
+  assert.equal(inClusterShortBearer.allowed, false);
+  assert.equal(inClusterShortBearer.statusCode, 401);
+
+  const rawSample = JSON.stringify({ status: 'firing', alerts: [] });
+  const hmacUnconfiguredHeader = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { 'x-alertmanager-signature': 'aa'.repeat(32) },
+    rawBody: rawSample
+  });
+  assert.equal(hmacUnconfiguredHeader.allowed, false);
+  assert.equal(hmacUnconfiguredHeader.statusCode, 401);
+
+  const hmacInvalidHex = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { 'x-alertmanager-signature': 'not-64-hex' },
+    hmacWebhookSecret: 'hmac-secret-key',
+    rawBody: rawSample
+  });
+  assert.equal(hmacInvalidHex.allowed, false);
+  assert.equal(hmacInvalidHex.statusCode, 401);
+
+  const hmacWrongDigest = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { 'x-alertmanager-signature-256': `sha256=${'ff'.repeat(32)}` },
+    hmacWebhookSecret: 'hmac-secret-key',
+    rawBody: rawSample
+  });
+  assert.equal(hmacWrongDigest.allowed, false);
+  assert.equal(hmacWrongDigest.statusCode, 401);
+
+  const validHmacHex = crypto.createHmac('sha256', 'hmac-secret-key').update(rawSample, 'utf8').digest('hex');
+  const hmacValid = nousgent.verifyNousgentAlertWebhookAuth({
+    headers: { 'x-alertmanager-signature-256': `sha256=${validHmacHex}` },
+    hmacWebhookSecret: 'hmac-secret-key',
+    rawBody: rawSample
+  });
+  assert.equal(hmacValid.allowed, true);
+  assert.equal(hmacValid.statusCode, 200);
+  assert.equal(hmacValid.authMode, 'HMAC_SHA256_VERIFIED');
+
+  // 2. isForbiddenSocEgressIp & validateSocOutboundWebhookUrl SSRF Guard
+  assert.equal(nousgent.isForbiddenSocEgressIp(), true);
+  assert.equal(nousgent.isForbiddenSocEgressIp('::ffff:127.0.0.1'), true);
+  assert.equal(nousgent.isForbiddenSocEgressIp('[::ffff:7f00:1]'), true);
+  assert.equal(nousgent.isForbiddenSocEgressIp('93.184.216.34'), false);
+
+  assert.equal((await nousgent.validateSocOutboundWebhookUrl('')).reason, 'INVALID_WEBHOOK_URL');
+  assert.equal((await nousgent.validateSocOutboundWebhookUrl()).reason, 'INVALID_WEBHOOK_URL');
+  assert.equal(
+    (await nousgent.validateSocOutboundWebhookUrl('http://hooks.slack.com/services/T/B/X')).reason,
+    'HTTPS_SCHEME_REQUIRED'
+  );
+  assert.equal(
+    (await nousgent.validateSocOutboundWebhookUrl('https://user@hooks.slack.com/services/T/B/X')).reason,
+    'CREDENTIALS_IN_URL_FORBIDDEN'
+  );
+  assert.equal(
+    (await nousgent.validateSocOutboundWebhookUrl('https://:pass@hooks.slack.com/services/T/B/X')).reason,
+    'CREDENTIALS_IN_URL_FORBIDDEN'
+  );
+  for (const chiaPort of [8555, 8559, 9256, 9257]) {
+    const portRes = await nousgent.validateSocOutboundWebhookUrl(`https://hooks.example.com:${chiaPort}/hook`);
+    assert.equal(portRes.allowed, false);
+    assert.equal(portRes.reason, 'CHIA_DAEMON_PORT_FORBIDDEN');
+  }
+  assert.equal((await nousgent.validateSocOutboundWebhookUrl('https://localhost/hook')).reason, 'LOCALHOST_FORBIDDEN');
+  assert.equal(
+    (await nousgent.validateSocOutboundWebhookUrl('https://relay.localhost/hook')).reason,
+    'LOCALHOST_FORBIDDEN'
+  );
+
+  for (const blockedLiteral of [
+    'https://127.0.0.1/hook',
+    'https://0.0.0.0/hook',
+    'https://10.0.0.8/hook',
+    'https://172.16.4.2/hook',
+    'https://192.168.1.10/hook',
+    'https://169.254.169.254/latest/meta-data',
+    'https://[::1]/hook',
+    'https://[fc00::1]/hook',
+    'https://[fe80::1]/hook',
+    'https://[::ffff:127.0.0.1]/hook'
+  ]) {
+    const res = await nousgent.validateSocOutboundWebhookUrl(blockedLiteral);
+    assert.equal(res.allowed, false, `Expected SSRF block for ${blockedLiteral}`);
+    assert.equal(res.reason, 'PRIVATE_OR_LOOPBACK_IP_FORBIDDEN');
+  }
+
+  const publicLiteralOk = await nousgent.validateSocOutboundWebhookUrl('https://93.184.216.34:8443/hook');
+  assert.equal(publicLiteralOk.allowed, true);
+  assert.equal(publicLiteralOk.pinnedAddress, '93.184.216.34');
+  assert.equal(publicLiteralOk.pinnedFamily, 4);
+
+  const dnsFail = await nousgent.validateSocOutboundWebhookUrl('https://unreachable.invalid/hook', {
+    dnsLookupFn: async () => {
+      throw new Error('ENOTFOUND');
+    }
+  });
+  assert.equal(dnsFail.allowed, false);
+  assert.equal(dnsFail.reason, 'DNS_LOOKUP_FAILED:ENOTFOUND');
+
+  const dnsEmptyRebind = await nousgent.validateSocOutboundWebhookUrl('https://empty.example/hook', {
+    dnsLookupFn: async () => null
+  });
+  assert.equal(dnsEmptyRebind.allowed, false);
+  assert.equal(dnsEmptyRebind.reason, 'DNS_REBIND_PRIVATE_OR_METADATA_IP_FORBIDDEN');
+
+  const dnsImdsRebind = await nousgent.validateSocOutboundWebhookUrl('https://rebind.example/hook', {
+    dnsLookupFn: async () => ({ address: '169.254.169.254', family: 4 })
+  });
+  assert.equal(dnsImdsRebind.allowed, false);
+  assert.equal(dnsImdsRebind.reason, 'DNS_REBIND_PRIVATE_OR_METADATA_IP_FORBIDDEN');
+
+  const dnsPublicV6 = await nousgent.validateSocOutboundWebhookUrl('https://hooks6.example/hook', {
+    dnsLookupFn: async () => ({ address: '2606:4700:4700::1111', family: 6 })
+  });
+  assert.equal(dnsPublicV6.allowed, true);
+  assert.equal(dnsPublicV6.pinnedFamily, 6);
+
+  const dnsPublicV4 = await nousgent.validateSocOutboundWebhookUrl('https://hooks4.example/hook', {
+    dnsLookupFn: async () => ({ address: '93.184.216.34', family: 4 })
+  });
+  assert.equal(dnsPublicV4.allowed, true);
+  assert.equal(dnsPublicV4.pinnedFamily, 4);
+
+  // 3. summarizeAlertmanagerEnvelope, formatSocChannelPayload & defaultSocWebhookTransport
+  const envFromNull = nousgent.summarizeAlertmanagerEnvelope(null);
+  assert.equal(envFromNull.status, 'firing');
+  assert.equal(envFromNull.firingCount, 1);
+  assert.equal(envFromNull.resolvedCount, 0);
+
+  const envFromArr = nousgent.summarizeAlertmanagerEnvelope(['invalid']);
+  assert.equal(envFromArr.alertname, 'SovereignStackAlert');
+
+  const envEmptyResolved = nousgent.summarizeAlertmanagerEnvelope({
+    status: 'resolved',
+    alerts: []
+  });
+  assert.equal(envEmptyResolved.status, 'resolved');
+  assert.equal(envEmptyResolved.resolvedCount, 1);
+
+  const envMixed = nousgent.summarizeAlertmanagerEnvelope({
+    groupKey: 'grp:liquidish:drift',
+    commonLabels: { alertname: 'LiquidishEscrowCanaryDriftOrClawback', organ: 'liquidish', severity: 'critical' },
+    commonAnnotations: { summary: 'Escrow canary drift threshold exceeded' },
+    alerts: [{ status: 'firing' }, { status: 'resolved' }, null]
+  });
+  assert.equal(envMixed.alertsCount, 3);
+  assert.equal(envMixed.firingCount, 2);
+  assert.equal(envMixed.resolvedCount, 1);
+
+  const envFirstFallbacks = nousgent.summarizeAlertmanagerEnvelope({
+    alerts: [
+      {
+        status: 'resolved',
+        labels: { alertname: 'DthalamusFoldNotice', organ: 'dthalamus', severity: 'info' },
+        annotations: { summary: 'Fold audit resolved cleanly' }
+      }
+    ]
+  });
+  assert.equal(envFirstFallbacks.status, 'resolved');
+  assert.equal(envFirstFallbacks.organ, 'dthalamus');
+
+  const envNullFirst = nousgent.summarizeAlertmanagerEnvelope({ alerts: [null] });
+  assert.equal(envNullFirst.alertname, 'SovereignStackAlert');
+
+  assert.equal(nousgent.formatSocChannelPayload('slack', { status: 'resolved' }).attachments[0].color, 'good');
+  assert.equal(
+    nousgent.formatSocChannelPayload('slack', { commonLabels: { severity: 'critical' } }).attachments[0].color,
+    'danger'
+  );
+  assert.equal(
+    nousgent.formatSocChannelPayload('slack', { commonLabels: { severity: 'warning' } }).attachments[0].color,
+    'warning'
+  );
+  assert.equal(nousgent.formatSocChannelPayload('discord', { status: 'resolved' }).embeds[0].color, 5763719);
+  assert.equal(
+    nousgent.formatSocChannelPayload('discord', { commonLabels: { severity: 'critical' } }).embeds[0].color,
+    15548997
+  );
+  assert.equal(
+    nousgent.formatSocChannelPayload('discord', { commonLabels: { severity: 'warning' } }).embeds[0].color,
+    16705372
+  );
+  assert.equal(
+    nousgent.formatSocChannelPayload('pagerduty', { status: 'resolved', commonLabels: { severity: 'info' } }, { routingKey: 'rk-1' })
+      .event_action,
+    'resolve'
+  );
+  assert.equal(
+    nousgent.formatSocChannelPayload('pagerduty', { commonLabels: { severity: 'custom_sev' } }, { routingKey: 'rk-2' })
+      .payload.severity,
+    'error'
+  );
+  assert.deepEqual(nousgent.formatSocChannelPayload('generic', { hello: 'world' }), { hello: 'world' });
+
+  // Exercise defaultSocWebhookTransport (both default transportOverride=null short-circuit and mock 200 transport)
+  const blockedTransportRes = await nousgent.defaultSocWebhookTransport({
+    url: 'https://hooks.slack.com/services/T0/B0/X0',
+    payload: { text: 'test' },
+    timeoutMs: 300,
+    pinnedAddress: '127.0.0.1',
+    pinnedFamily: 4
+  });
+  assert.equal(blockedTransportRes.status, 403);
+
+  const mockTransport = {
+    request(_opts, onRes) {
+      const req = new EventEmitter();
+      req.write = () => {};
+      req.destroy = () => {};
+      req.end = () => {
+        const res = new EventEmitter();
+        res.statusCode = 202;
+        res.headers = { 'content-type': 'text/plain; charset=utf-8' };
+        res.setEncoding = () => {};
+        onRes(res);
+        res.emit('data', 'accepted');
+        res.emit('end');
+      };
+      return req;
+    }
+  };
+  const okTransportRes = await nousgent.defaultSocWebhookTransport({
+    url: 'https://hooks.slack.com/services/T0/B0/X0',
+    payload: { text: 'ok' },
+    timeoutMs: 300,
+    pinnedAddress: '93.184.216.34',
+    pinnedFamily: 4,
+    transportOverride: mockTransport
+  });
+  assert.equal(okTransportRes.status, 202);
+  assert.equal(okTransportRes.bodyText, 'accepted');
+
+  // 4. createNousgentSocAlertRelay: deterministic no-op when unset, 4-channel fan-out, SSRF block & error handling
+  const defaultRelay = nousgent.createNousgentSocAlertRelay();
+  const savedAlertEnv = {
+    ALERT_SLACK_WEBHOOK_URL: process.env.ALERT_SLACK_WEBHOOK_URL,
+    ALERT_DISCORD_WEBHOOK_URL: process.env.ALERT_DISCORD_WEBHOOK_URL,
+    ALERT_PAGERDUTY_ROUTING_KEY: process.env.ALERT_PAGERDUTY_ROUTING_KEY,
+    ALERT_GENERIC_WEBHOOK_URL: process.env.ALERT_GENERIC_WEBHOOK_URL
+  };
+  delete process.env.ALERT_SLACK_WEBHOOK_URL;
+  delete process.env.ALERT_DISCORD_WEBHOOK_URL;
+  delete process.env.ALERT_PAGERDUTY_ROUTING_KEY;
+  delete process.env.ALERT_GENERIC_WEBHOOK_URL;
+  try {
+    const noopFromProcessEnv = await defaultRelay.relayAlertPayload();
+    assert.deepEqual(noopFromProcessEnv, {
+      configuredChannels: [],
+      delivered: 0,
+      skipped: true
+    });
+  } finally {
+    for (const [k, v] of Object.entries(savedAlertEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+
+  const capturedDeliveries = [];
+  const customRelay = nousgent.createNousgentSocAlertRelay({
+    timeoutMs: 1200,
+    pagerDutyEventsUrl: 'https://events.pagerduty.com/v2/enqueue',
+    env: {},
+    dnsLookupFn: async () => ({ address: '93.184.216.34', family: 4 }),
+    transportFn: async (call) => {
+      capturedDeliveries.push(call);
+      return { status: 200, bodyText: 'ok' };
+    }
+  });
+
+  const noopExplicit = await customRelay.relayAlertPayload({ status: 'resolved', alerts: [] });
+  assert.equal(noopExplicit.skipped, true);
+  assert.equal(noopExplicit.delivered, 0);
+
+  const fanoutAllOk = await customRelay.relayAlertPayload(
+    {
+      status: 'firing',
+      groupKey: 'grp:nousgent:critical',
+      commonLabels: { alertname: 'NousgentPodDown', organ: 'nousgent', severity: 'critical' },
+      commonAnnotations: { summary: 'Primary NOUSGENT pod down' },
+      alerts: [{ status: 'firing' }]
+    },
+    {
+      env: {
+        ALERT_SLACK_WEBHOOK_URL: 'https://hooks.slack.com/services/T1/B1/S1',
+        ALERT_DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/123/abc',
+        ALERT_PAGERDUTY_ROUTING_KEY: 'pd-routing-key-xyz',
+        ALERT_GENERIC_WEBHOOK_URL: 'https://soc.example.org/alerts/v4'
+      }
+    }
+  );
+  assert.equal(fanoutAllOk.skipped, false);
+  assert.equal(fanoutAllOk.delivered, 4);
+  assert.deepEqual(fanoutAllOk.configuredChannels, ['slack', 'discord', 'pagerduty', 'generic']);
+  assert.equal(capturedDeliveries.length, 4);
+  assert.equal(capturedDeliveries[2].url, 'https://events.pagerduty.com/v2/enqueue');
+  assert.equal(capturedDeliveries[2].payload.routing_key, 'pd-routing-key-xyz');
+
+  // Exercise SSRF blocks + HTTP 500 + null resp + Error throw + raw string throw via runtimeOpts overrides
+  const fanoutFailures = await customRelay.relayAlertPayload(
+    { status: 'firing' },
+    {
+      timeoutMs: 500,
+      pagerDutyEventsUrl: 'https://169.254.169.254/v2/enqueue',
+      dnsLookupFn: async () => ({ address: '93.184.216.34', family: 4 }),
+      env: {
+        ALERT_SLACK_WEBHOOK_URL: 'https://127.0.0.1/slack-loopback',
+        ALERT_DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/500/fail',
+        ALERT_PAGERDUTY_ROUTING_KEY: 'pd-imds-blocked',
+        ALERT_GENERIC_WEBHOOK_URL: 'https://soc.example.org/null-resp'
+      },
+      transportFn: async ({ channel }) => {
+        if (channel === 'discord') return { status: 500, bodyText: 'err' };
+        return null;
+      }
+    }
+  );
+  assert.equal(fanoutFailures.delivered, 0);
+  assert.equal(fanoutFailures.results[0].outcome, 'ssrf_blocked');
+  assert.equal(fanoutFailures.results[1].outcome, 'failed');
+  assert.equal(fanoutFailures.results[1].error, 'HTTP_500');
+  assert.equal(fanoutFailures.results[2].outcome, 'ssrf_blocked');
+  assert.equal(fanoutFailures.results[3].status, 502);
+
+  const fanoutThrows = await customRelay.relayAlertPayload(
+    { status: 'firing' },
+    {
+      env: {
+        ALERT_SLACK_WEBHOOK_URL: 'https://hooks.slack.com/services/T1/B1/ThrowErr',
+        ALERT_DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/123/ThrowStr'
+      },
+      transportFn: async ({ channel }) => {
+        if (channel === 'slack') throw new Error('ECONNRESET');
+        throw 'RAW_TRANSPORT_ABORT';
+      }
+    }
+  );
+  assert.equal(fanoutThrows.results[0].error, 'ECONNRESET');
+  assert.equal(fanoutThrows.results[1].error, 'RAW_TRANSPORT_ABORT');
+
+  // 5. Engine integration: socAlertRelayOptions, evaluateFreehandWorkingBuffer & Prometheus metrics
+  const v28Engine = nousgent.createNousgentEngine({
+    socAlertRelayOptions: {
+      timeoutMs: 900,
+      env: {}
+    }
+  });
+  const baseFreehand = v28Engine.evaluateFreehandWorkingBuffer();
+  assert.equal(baseFreehand.status, 'ok');
+  assert.equal(baseFreehand.freehandBenchmarkHeadline.protocol, 'DTHALAMUS-FREEHAND-BENCHMARK-v1.0');
+  assert.equal(baseFreehand.evaluatedEdit, undefined);
+
+  const cleanEditFreehand = v28Engine.evaluateFreehandWorkingBuffer({
+    summaryText: 'Folded verified unit test trace with sticky CAP-123 citation.'
+  });
+  assert.equal(cleanEditFreehand.evaluatedEdit.allowed, true);
+
+  const spineBlockedFreehand = v28Engine.evaluateFreehandWorkingBuffer({
+    targetTurnRole: 'system_prompt'
+  });
+  assert.equal(spineBlockedFreehand.evaluatedEdit.allowed, false);
+
+  const sesameBlockedFreehand = v28Engine.evaluateFreehandWorkingBuffer({
+    sesameRevoked: true
+  });
+  assert.equal(sesameBlockedFreehand.evaluatedEdit.allowed, false);
+
+  const mcpFreehandAudit = v28Engine.auditSpecializationAndHarness({
+    action: 'freehand_working_buffer'
+  });
+  assert.equal(mcpFreehandAudit.freehandBenchmarkHeadline.stickyFoldRoyaltyRetentionPct, 100);
+
+  const relayEngineNoop = await v28Engine.relaySocAlertWebhook({ status: 'firing' });
+  assert.equal(relayEngineNoop.skipped, true);
+  assert.equal(v28Engine.getSocAlertRelayStats().webhookReceived.firing, 1);
+
+  const promV28 = v28Engine.renderPrometheusMetrics();
+  assert.ok(promV28.includes('nousgent_external_alert_relays_total{channel="slack",outcome="delivered"} 0'));
+  assert.ok(promV28.includes('nousgent_alerts_webhook_received_total{status="firing"} 1'));
+  assert.ok(promV28.includes('nousgent_freehand_working_buffer_audits_total 5'));
+  assert.ok(promV28.includes('nousgent_working_buffer_quarantines_total 2'));
+  v28Engine.close();
+});

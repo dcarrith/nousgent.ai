@@ -79,9 +79,28 @@ groups:
         for: 1m
         labels:
           severity: warning
+          organ: nousgent
           plane: api-rate-limiter
         annotations:
           summary: "Elevated HTTP 429 rate-limited blocks on POST /api/* or POST /api/mcp"
+      - alert: NousgentExternalAlertRelayFailure
+        expr: sum(increase(nousgent_external_alert_relays_total{outcome=~"failed|ssrf_blocked"}[5m])) > 0
+        for: 0m
+        labels:
+          severity: warning
+          organ: nousgent
+          plane: soc-external-relay
+        annotations:
+          summary: "Central SOC external notification relay recorded an outbound failure or SSRF block"
+      - alert: NousgentFreehandWorkingBufferQuarantine
+        expr: sum(increase(nousgent_working_buffer_quarantines_total[5m])) > 0
+        for: 0m
+        labels:
+          severity: critical
+          organ: nousgent
+          plane: freehand-working-buffer
+        annotations:
+          summary: "Ring-0 or OR-001..013 quarantined a retronasal SPL-FOLD-* working-buffer self-brainwashing or spine edit"
 
   - name: dbrain_five_organ_stack_soc_rules
     interval: 15s
@@ -150,3 +169,12 @@ groups:
           plane: ring0-anti-surveillance
         annotations:
           summary: "Ring-0 blocked >10 privacy downgrades, gateway split-view equivocations, or revoked Sesame leases in 5m"
+      - alert: LiquidishEscrowCanaryDriftOrClawback
+        expr: sum(increase(liquidish_escrow_canary_clawbacks_total{job=~"liquidish.*"}[5m])) > 0
+        for: 0m
+        labels:
+          severity: critical
+          organ: liquidish
+          plane: liquidish-dex
+        annotations:
+          summary: "shi.liquidi.sh dao_escrow recorded >5% cbrain.to Canary drift or post-deadline buyer clawback"

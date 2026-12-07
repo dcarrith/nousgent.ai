@@ -112,7 +112,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     packageName: '@dthalamus/core@1.18.0',
     status: 'FILTERED',
     latencyMs: 0.09,
-    role: 'Ring-0 epistemic & bandwidth model router, DAN-v1.2 harness distiller, DNS-pinned SSRF egress, and TPM 2.0 kiosk gate'
+    role: 'Ring-0 6.48x Turn-1 JIT, 14.94x 50-turn Freehand scaffold ($0.4299/ep), 66-slot 128 GiB Halo ($0.00 API / 76.96 Wh), and DNS-pinned SSRF gate'
   },
   {
     slot: '03 // CORTEX',
@@ -121,7 +121,7 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     packageName: '@dbrain/core@3.32.0',
     status: 'BOUNDED',
     latencyMs: 0.045,
-    role: '5-lobe Chia Merkle WAL, 3-tier symptom registry, Pareto cortical archetypes, RFC 9380 BLS12-381, and 4 KiB SPQR ratchet'
+    role: '5-lobe Chia Merkle WAL (dbrain.to v3.33.0), Pareto cortical archetypes, RFC 9380 BLS12-381, and 4 KiB SPQR ratchet'
   },
   {
     slot: '04 // CONNECTOME',
@@ -130,15 +130,15 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     packageName: '@cbrain/core@3.32.0',
     status: 'VERIFIED',
     latencyMs: 0.18,
-    role: '3D WebGL connectome, Kenyon synapse firing, and 4-organ self-improving memory/routing dissectors'
+    role: '3D WebGL connectome (cbrain.to v3.33.0), Kenyon synapse firing, and 4-organ Freehand working-buffer dissectors'
   },
   {
     slot: '05 // EXCHANGE',
     domain: 'Exchange',
     url: 'https://liquidi.sh',
-    packageName: 'liquidi.sh@3.32.0',
+    packageName: 'liquidi.sh@3.33.0',
     status: 'SYNCED',
     latencyMs: 0.42,
-    role: '$DIG CAT2 market, anti-laundering distillation Citation-DAG royalties, and BLS12-381 + SLH-DSA settlement'
+    role: '$DIG CAT2 market, 100% sticky SPL-FOLD-* Citation-DAG royalties, and BLS12-381 + SLH-DSA settlement'
   }
 ];

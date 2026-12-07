@@ -263,9 +263,9 @@ const upstreamServer = http.createServer((req, res) => {
   res.end(JSON.stringify({ error: 'not found' }));
 });
 
-function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = null, headers = {} } = {}) {
+function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = null, rawBody = null, headers = {} } = {}) {
   return new Promise((resolve, reject) => {
-    const payload = body ? JSON.stringify(body) : null;
+    const payload = rawBody !== null ? String(rawBody) : body ? JSON.stringify(body) : null;
     const req = http.request(
       {
         hostname: '127.0.0.1',
@@ -1358,13 +1358,13 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       );
     });
     check(
-      'v1.18.0 5-Organ Split-Out Grafana 11 SOC Dashboards (dolfactory, dthalamus, dbrain, liquidish, nousgent · 79 panels), 17 Alerts & 46 Metric Families verified',
+      'v1.28.0 5-Organ Split-Out Grafana 11 SOC Dashboards (dolfactory, dthalamus, dbrain, liquidish, nousgent · 82 panels), 21 Alerts & Prometheus Telemetry verified',
       obsCatalogRes.status === 200 &&
         parsedCatalog.dashboardsCount === 5 &&
-        parsedCatalog.totalVisualizationPanels === 79 &&
+        parsedCatalog.totalVisualizationPanels === 82 &&
         parsedCatalog.scrapeJobs.length === 6 &&
         obsAlertsRes.status === 200 &&
-        parsedAlerts.rulesCount === 18 &&
+        parsedAlerts.rulesCount === 21 &&
         obsUnknownRes.status === 404 &&
         dashResponses.every((r) => r.status === 200) &&
         allDashValid &&
@@ -1847,6 +1847,199 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         digGatewayBadExt.status === 404 &&
         typeof procCapSha === 'string' &&
         String(liveStatusJson.liveEcosystem?.dbrain?.recentCapsules?.[0]?.capsuleUrl || '').startsWith('/dig/')
+    );
+
+    // Check [56]: v1.28.0 Central SOC External Notification Relay (/api/nousgent/alerts/webhook):
+    // Deterministic no-op when unset, 403 external Ingress fence, 401 Bearer mismatch, 400 malformed JSON, & SSRF loopback/IMDS blocks
+    const savedSocEnv = {
+      ALERTMANAGER_WEBHOOK_BEARER_TOKEN: process.env.ALERTMANAGER_WEBHOOK_BEARER_TOKEN,
+      ALERT_SLACK_WEBHOOK_URL: process.env.ALERT_SLACK_WEBHOOK_URL,
+      ALERT_DISCORD_WEBHOOK_URL: process.env.ALERT_DISCORD_WEBHOOK_URL,
+      ALERT_PAGERDUTY_ROUTING_KEY: process.env.ALERT_PAGERDUTY_ROUTING_KEY,
+      ALERT_GENERIC_WEBHOOK_URL: process.env.ALERT_GENERIC_WEBHOOK_URL
+    };
+    let socNoopRes;
+    let socXff403Res;
+    let socRealIpGet403Res;
+    let socWrongBearer401Res;
+    let socBadJson400Res;
+    let socSsrf200Res;
+    let socReadyGetRes;
+    try {
+      delete process.env.ALERTMANAGER_WEBHOOK_BEARER_TOKEN;
+      delete process.env.ALERT_SLACK_WEBHOOK_URL;
+      delete process.env.ALERT_DISCORD_WEBHOOK_URL;
+      delete process.env.ALERT_PAGERDUTY_ROUTING_KEY;
+      delete process.env.ALERT_GENERIC_WEBHOOK_URL;
+
+      socNoopRes = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'POST',
+        host: 'ia.nousgent.ai',
+        body: {
+          status: 'firing',
+          commonLabels: { alertname: 'NousgentNoopProbe', organ: 'nousgent', severity: 'warning' },
+          alerts: [{ status: 'firing' }]
+        }
+      });
+
+      process.env.ALERTMANAGER_WEBHOOK_BEARER_TOKEN = 'e2e-soc-bearer-token-v128';
+      socXff403Res = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'POST',
+        host: 'ia.nousgent.ai',
+        headers: { 'X-Forwarded-For': '198.51.100.201' },
+        body: { status: 'firing' }
+      });
+      socRealIpGet403Res = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'GET',
+        host: 'ia.nousgent.ai',
+        headers: { 'X-Real-IP': '198.51.100.202' }
+      });
+      socWrongBearer401Res = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'POST',
+        host: 'ia.nousgent.ai',
+        headers: { Authorization: 'Bearer wrong-token-v128' },
+        body: { status: 'firing' }
+      });
+      socBadJson400Res = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'POST',
+        host: 'ia.nousgent.ai',
+        headers: {
+          Authorization: 'Bearer e2e-soc-bearer-token-v128',
+          'X-Forwarded-For': '198.51.100.203'
+        },
+        rawBody: '{malformed-alertmanager-json'
+      });
+
+      process.env.ALERT_SLACK_WEBHOOK_URL = 'https://127.0.0.1/slack-ssrf-loopback';
+      process.env.ALERT_DISCORD_WEBHOOK_URL = 'https://169.254.169.254/discord-imds-pivot';
+      socSsrf200Res = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'POST',
+        host: 'ia.nousgent.ai',
+        headers: {
+          Authorization: 'Bearer e2e-soc-bearer-token-v128',
+          'X-Forwarded-For': '198.51.100.204'
+        },
+        body: {
+          status: 'firing',
+          commonLabels: { alertname: 'LiquidishEscrowCanaryDriftOrClawback', organ: 'liquidish', severity: 'critical' },
+          alerts: [{ status: 'firing' }]
+        }
+      });
+      socReadyGetRes = await request(port, '/api/nousgent/alerts/webhook', {
+        method: 'GET',
+        host: 'ia.nousgent.ai',
+        headers: { Authorization: 'Bearer e2e-soc-bearer-token-v128' }
+      });
+    } finally {
+      for (const [k, v] of Object.entries(savedSocEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+    const socNoopJson = JSON.parse(socNoopRes.text);
+    const socSsrfJson = JSON.parse(socSsrf200Res.text);
+    const socReadyJson = JSON.parse(socReadyGetRes.text);
+    check(
+      'v1.28.0 Central SOC Alertmanager Sink (/api/nousgent/alerts/webhook: no-op skip, 403 Ingress fence, 401 Bearer check, 400 JSON guard & SSRF loopback/IMDS blocks) verified',
+      socNoopRes.status === 200 &&
+        socNoopJson.externalRelay?.skipped === true &&
+        socNoopJson.externalRelay?.delivered === 0 &&
+        Array.isArray(socNoopJson.externalRelay?.configuredChannels) &&
+        socNoopJson.externalRelay.configuredChannels.length === 0 &&
+        socXff403Res.status === 403 &&
+        JSON.parse(socXff403Res.text).code === 'EXTERNAL_INGRESS_ALERT_WEBHOOK_FORBIDDEN' &&
+        socRealIpGet403Res.status === 403 &&
+        JSON.parse(socRealIpGet403Res.text).code === 'EXTERNAL_INGRESS_ALERT_WEBHOOK_FORBIDDEN' &&
+        socWrongBearer401Res.status === 401 &&
+        JSON.parse(socWrongBearer401Res.text).code === 'UNAUTHORIZED_ALERT_WEBHOOK' &&
+        socBadJson400Res.status === 400 &&
+        JSON.parse(socBadJson400Res.text).code === 'MALFORMED_ALERT_WEBHOOK_JSON' &&
+        socSsrf200Res.status === 200 &&
+        socSsrfJson.authMode === 'BEARER_TOKEN_VERIFIED' &&
+        socSsrfJson.externalRelay?.skipped === false &&
+        socSsrfJson.externalRelay?.delivered === 0 &&
+        socSsrfJson.externalRelay?.results?.every((r) => r.outcome === 'ssrf_blocked') &&
+        socReadyGetRes.status === 200 &&
+        socReadyJson.bearerAuthConfigured === true &&
+        socReadyJson.recorded >= 2
+    );
+
+    // Check [57]: v1.28.0 Freehand Working-Buffer Audit, Ecosystem Sync Discovery, K8s Secret Mounts & PromQL-vs-/metrics Parity
+    const v28Headers = { 'X-Forwarded-For': '198.51.100.205' };
+    const wbGetRes = await request(port, '/api/dthalamus/working-buffer/audit', {
+      host: 'ia.nousgent.ai',
+      headers: v28Headers
+    });
+    const wbPostQuarantineRes = await request(port, '/api/dthalamus/working-buffer/audit', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v28Headers,
+      body: { targetTurnRole: 'system_prompt' }
+    });
+    const mcpWbRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v28Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 528,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'freehand_working_buffer' }
+        }
+      }
+    });
+    const agentCardV28 = JSON.parse((await request(port, '/.well-known/agent.json', { host: 'ia.nousgent.ai' })).text);
+    const llmsV28 = (await request(port, '/llms.txt', { host: 'ia.nousgent.ai' })).text;
+    const metricsV28 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    const k8sStsV28 = fsLocal.readFileSync('./deploy/resources/k8s/10-deployment-web.yaml', 'utf8');
+    const alertsYamlV28 = fsLocal.readFileSync('./deploy/resources/observability/prometheus-nousgent-alerts.yaml', 'utf8');
+    const nousgentDashV28 = JSON.parse(
+      fsLocal.readFileSync('./deploy/resources/observability/grafana-nousgent-soc-dashboard.json', 'utf8')
+    );
+    const exposedMetricNames = new Set(
+      [...metricsV28.matchAll(/^([a-zA-Z_:][a-zA-Z0-9_:]*)(?:\{|\s)/gm)].map((m) => m[1])
+    );
+    const promqlExprs = [
+      ...nousgentDashV28.panels.flatMap((p) => (p.targets || []).map((t) => t.expr)),
+      ...[...alertsYamlV28.matchAll(/expr:\s*(.+)/g)].map((m) => m[1])
+    ];
+    const referencedNousgentMetrics = new Set();
+    for (const exprStr of promqlExprs) {
+      for (const m of String(exprStr || '').matchAll(/\bnousgent_[a-zA-Z0-9_]+\b/g)) {
+        referencedNousgentMetrics.add(m[0]);
+      }
+    }
+    const missingPromqlMetrics = [...referencedNousgentMetrics].filter((m) => !exposedMetricNames.has(m));
+    check(
+      'v1.28.0 Freehand Working-Buffer Audit, Ecosystem Sync (v1.29/v1.13/v1.23/v3.33), K8s Alert Secrets & 100% PromQL-vs-/metrics Parity verified',
+      wbGetRes.status === 200 &&
+        JSON.parse(wbGetRes.text).freehandBenchmarkHeadline?.protocol === 'DTHALAMUS-FREEHAND-BENCHMARK-v1.0' &&
+        wbPostQuarantineRes.status === 403 &&
+        JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.allowed === false &&
+        JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
+        mcpWbRes.status === 200 &&
+        JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
+        agentCardV28.version === '1.28.0' &&
+        agentCardV28.ecosystemSync?.cerebrealAi === '1.29.0' &&
+        agentCardV28.ecosystemSync?.dolfactoryTo === '1.13.0' &&
+        agentCardV28.ecosystemSync?.dthalamusTo === '1.23.0' &&
+        agentCardV28.ecosystemSync?.dbrainTo === '3.33.0' &&
+        agentCardV28.ecosystemSync?.cbrainTo === '3.33.0' &&
+        agentCardV28.ecosystemSync?.liquidiSh === '3.33.0' &&
+        llmsV28.includes('DTHALAMUS-FREEHAND-BENCHMARK-v1.0') &&
+        llmsV28.includes('14.94x') &&
+        k8sStsV28.includes('alertmanager-webhook-secret') &&
+        k8sStsV28.includes('alertmanager-external-webhooks') &&
+        k8sStsV28.includes('ALERT_PAGERDUTY_ROUTING_KEY') &&
+        metricsV28.includes('nousgent_external_alert_relays_total{channel="slack",outcome="ssrf_blocked"} 1') &&
+        metricsV28.includes('nousgent_external_alert_relays_total{channel="discord",outcome="ssrf_blocked"} 1') &&
+        metricsV28.includes('nousgent_alerts_webhook_received_total{status="firing"} ') &&
+        metricsV28.includes('nousgent_freehand_working_buffer_audits_total ') &&
+        metricsV28.includes('nousgent_working_buffer_quarantines_total 1') &&
+        referencedNousgentMetrics.size >= 40 &&
+        missingPromqlMetrics.length === 0
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

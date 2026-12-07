@@ -258,6 +258,24 @@ const NOUSGENT_ALERT_RULES_CATALOG = Object.freeze([
     severity: 'critical',
     plane: 'ring0-anti-surveillance',
     expr: 'sum(increase(dthalamus_anti_surveillance_blocks_total[5m])) > 10'
+  },
+  {
+    alert: 'NousgentExternalAlertRelayFailure',
+    severity: 'warning',
+    plane: 'soc-external-relay',
+    expr: 'sum(increase(nousgent_external_alert_relays_total{outcome=~"failed|ssrf_blocked"}[5m])) > 0'
+  },
+  {
+    alert: 'NousgentFreehandWorkingBufferQuarantine',
+    severity: 'critical',
+    plane: 'freehand-working-buffer',
+    expr: 'sum(increase(nousgent_working_buffer_quarantines_total[5m])) > 0'
+  },
+  {
+    alert: 'LiquidishEscrowCanaryDriftOrClawback',
+    severity: 'critical',
+    plane: 'liquidish-dex',
+    expr: 'sum(increase(liquidish_escrow_canary_clawbacks_total{job=~"liquidish.*"}[5m])) > 0'
   }
 ]);
 
@@ -814,7 +832,8 @@ const MCP_TOOLS = Object.freeze([
             'anti_surveillance',
             'cryptanalysis',
             'model_routing',
-            'self_improving_memory'
+            'self_improving_memory',
+            'freehand_working_buffer'
           ]
         },
         preset: {
@@ -1233,6 +1252,8 @@ const server = http.createServer(async (req, res) => {
         pathname === '/api/nousgent/routing/evaluate' ||
         pathname === '/api/nousgent/memory/self-improving' ||
         pathname === '/api/dthalamus/distill/export' ||
+        pathname === '/api/dthalamus/working-buffer/audit' ||
+        pathname === '/api/nousgent/memory/working-buffer' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1375,8 +1396,28 @@ const server = http.createServer(async (req, res) => {
             vnoRouteAuth: 'vno-route-auth-v2',
             kioskAttestation: 'DTHALAMUS-KIOSK-TPM2-v1.14.1',
             ssrfEgressGuard: 'DTHALAMUS-DNS-PINNED-EGRESS-v1.14.1',
+            freehandBenchmark: 'DTHALAMUS-FREEHAND-BENCHMARK-v1.0',
+            centralSocRelay: 'NOUSGENT-SOC-EXTERNAL-RELAY-v1.28.0',
             wirePolicy: 'SEALED_BY_DEFAULT',
             provenanceRoyaltyFloor: 'REFERENCED'
+          },
+          ecosystemSync: {
+            cerebrealAi: '1.29.0',
+            dolfactoryTo: '1.13.0',
+            dthalamusTo: '1.23.0',
+            dbrainTo: '3.33.0',
+            cbrainTo: '3.33.0',
+            liquidiSh: '3.33.0',
+            nousgentAi: APP_VERSION
+          },
+          freehandAndHaloBenchmarks: {
+            protocol: 'DTHALAMUS-FREEHAND-BENCHMARK-v1.0',
+            turn1JitThalamicTax: '6.48x ($0.3077 vs $1.9949)',
+            episode50TurnCloudUsd:
+              '$0.4299 (14.94x vs $6.4238 heavy harness; 3.38x vs $1.4532 Unguarded Freehand arXiv:2612.02442; 3.74x vs $1.6061 Meta CLM)',
+            frontierLocalHalo128Gib:
+              '$0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), 5 -> 66 concurrent 70B-Q4 agent slots (13.20x)',
+            stickyFoldRoyaltyRetentionPct: 100
           },
           moxieReviewSisterUrl: nousgent.MOXIE_SISTER_REVIEW_URL,
           transports: {
@@ -1392,6 +1433,8 @@ const server = http.createServer(async (req, res) => {
             dthalamusEgressAuditEndpoint: `${M2M_ORIGIN}/api/dthalamus/egress/audit`,
             dthalamusModelRoutingEndpoint: `${M2M_ORIGIN}/api/dthalamus/routing/evaluate`,
             nousgentSelfImprovingMemoryEndpoint: `${M2M_ORIGIN}/api/nousgent/memory/self-improving`,
+            dthalamusWorkingBufferEndpoint: `${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
+            centralSocAlertWebhookEndpoint: `${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
             digCapsuleGatewayEndpoint: `${CANONICAL_ORIGIN}/dig/`
           },
           sisterOrgans: [
@@ -1453,10 +1496,14 @@ const server = http.createServer(async (req, res) => {
 
     if ((pathname === '/llms.txt' || pathname === '/llms-full.txt') && req.method === 'GET') {
       const text = [
-        '# NOUSGENT — Open-Source Bounded ASI Mission Control (nousgent.ai & ia.nousgent.ai)',
+        `# NOUSGENT v${APP_VERSION} — Open-Source Bounded ASI Mission Control (nousgent.ai & ia.nousgent.ai)`,
+        `> Ecosystem Lockstep: cerebreal.ai v1.29.0 · dolfactory.to v1.13.0 (@dolfactory/core v1.12.0, 61 symbols) · dthalamus.to v1.23.0 (@dthalamus/core v1.18.0, 19 modules / 138 symbols, 6 JIT / 12 meta-tools) · dbrain.to v3.33.0 (@dbrain/core v3.32.0, 454 symbols) · cbrain.to v3.33.0 (@cbrain/core v3.32.0, 87 symbols) · liquidi.sh v3.33.0 · nousgent.ai v${APP_VERSION}`,
+        '> Attested Benchmarks (DTHALAMUS-FREEHAND-BENCHMARK-v1.0): 6.48x Turn-1 JIT ThalamicTax ($0.3077 vs $1.9949) · 14.94x 50-Turn Long-Horizon SWE ($0.4299/episode vs $6.4238 heavy harness, 3.38x cheaper than $1.4532 Unguarded Freehand arXiv:2612.02442, 3.74x cheaper than $1.6061 Meta CLM) · Sovereign Local 128 GiB Halo (frontier_local_halo) at $0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), scaling concurrent local 70B-Q4 agent slots from 5 -> 66 (13.20x), and 100% sticky >= REFERENCED $DIG Citation-DAG royalty retention across SPL-FOLD-* working-buffer folds',
         '',
         `- Primary Human Mission Control: ${CANONICAL_ORIGIN} (plane="human_ui")`,
         `- Dedicated Autonomous A2A / M2M Swarm Plane: ${M2M_ORIGIN} (plane="m2m_ia")`,
+        `- Central SOC Alertmanager Sink & SSRF-Guarded External Relay (Slack / Discord / PagerDuty / Generic): ${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
+        `- Freehand Cortical Scaffold & SPL-FOLD-* Working-Buffer Audit: ${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
         `- MCP 2024-11-05 / 2025-03-26 / 2026-07-28 + SEP-2640 Skills Endpoint: ${M2M_ORIGIN}/api/mcp`,
         `- SEP-2640 Skill Catalog & Firewall Diagnostics: ${M2M_ORIGIN}/api/nousgent/mcp/skills & ${M2M_ORIGIN}/api/nousgent/mcp/skills-firewall`,
         `- Epistemic Ontology Coverage, Reconciliation & 3-Stage Provenance: ${M2M_ORIGIN}/api/dbrain/ontology/coverage, ${M2M_ORIGIN}/api/dbrain/ontology/reconcile & ${M2M_ORIGIN}/api/dthalamus/provenance/grade`,
@@ -1934,6 +1981,24 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (
+      (pathname === '/api/dthalamus/working-buffer/audit' ||
+        pathname === '/api/nousgent/memory/working-buffer') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const depthParam = parsedUrl.searchParams.get('subharnessDepth');
+      const kvBlockParam = parsedUrl.searchParams.get('kvPageBlockTokens');
+      const out = engine.evaluateFreehandWorkingBuffer({
+        ...body,
+        ...(depthParam !== null ? { subharnessDepth: Number(depthParam) } : {}),
+        ...(kvBlockParam !== null ? { kvPageBlockTokens: Number(kvBlockParam) } : {})
+      });
+      const status = out.evaluatedEdit && !out.evaluatedEdit.allowed ? out.evaluatedEdit.httpStatus : 200;
+      sendJson(res, status, out, pathname, activePlane);
+      return;
+    }
+
+    if (
       (pathname === '/api/nousgent/memory/self-improving' || pathname === '/api/dthalamus/distill/export') &&
       (req.method === 'GET' || req.method === 'POST')
     ) {
@@ -2266,6 +2331,7 @@ const server = http.createServer(async (req, res) => {
           observability: NOUSGENT_OBSERVABILITY_STACK,
           rulesCount: NOUSGENT_ALERT_RULES_CATALOG.length,
           rules: NOUSGENT_ALERT_RULES_CATALOG,
+          externalRelayStats: engine.getSocAlertRelayStats(),
           recentDeliveries: recentAlertDeliveries
         },
         pathname,
@@ -2358,46 +2424,120 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (pathname === '/api/nousgent/alerts/webhook' && req.method === 'POST') {
+    if (pathname === '/api/nousgent/alerts/webhook' && (req.method === 'POST' || req.method === 'GET')) {
+      const bearerTokenSecret = String(
+        process.env.ALERTMANAGER_WEBHOOK_BEARER_TOKEN || ''
+      ).trim();
       const webhookSecret = String(
         process.env.NOUSGENT_ALERT_WEBHOOK_SECRET ||
           resolveStrictSubkeyHex(process.env.NOUSGENT_RING0_VAULT_KEY, 'alert-webhook') ||
           ''
       ).trim();
-      const gotHmac = String(
-        req.headers['x-alertmanager-signature'] || req.headers['x-alertmanager-signature-256'] || ''
-      )
-        .trim()
-        .replace(/^sha256=/i, '');
-      if ((webhookSecret || gotHmac) && (!webhookSecret || !/^[0-9a-fA-F]{64}$/.test(gotHmac))) {
-        req.resume();
+
+      if (req.method === 'GET') {
+        const getVerdict = nousgent.verifyNousgentAlertWebhookAuth({
+          headers: req.headers,
+          bearerTokenSecret,
+          hmacWebhookSecret: webhookSecret,
+          rawBody: ''
+        });
+        if (!getVerdict.allowed) {
+          sendJson(
+            res,
+            getVerdict.statusCode,
+            {
+              ok: false,
+              code: getVerdict.code,
+              authMode: getVerdict.authMode,
+              error: getVerdict.error
+            },
+            pathname,
+            activePlane
+          );
+          return;
+        }
         sendJson(
           res,
-          401,
-          { ok: false, code: 'UNAUTHORIZED_ALERT_WEBHOOK', error: 'Invalid or missing X-Alertmanager-Signature HMAC.' },
+          200,
+          {
+            ok: true,
+            status: 'NOUSGENT_CENTRAL_SOC_SINK_READY',
+            version: APP_VERSION,
+            authMode: getVerdict.authMode,
+            bearerAuthConfigured: Boolean(bearerTokenSecret),
+            recorded: recentAlertDeliveries.length,
+            externalRelayStats: engine.getSocAlertRelayStats()
+          },
           pathname,
           activePlane
         );
         return;
       }
-      const rawBody = await readRawBody(req, 16384);
-      if (webhookSecret || gotHmac) {
-        const expectedHmac = crypto.createHmac('sha256', webhookSecret).update(rawBody, 'utf8').digest('hex');
-        if (!crypto.timingSafeEqual(Buffer.from(expectedHmac, 'hex'), Buffer.from(gotHmac.toLowerCase(), 'hex'))) {
+
+      const rawBody = await readRawBody(req, 65536);
+      const authVerdict = nousgent.verifyNousgentAlertWebhookAuth({
+        headers: req.headers,
+        bearerTokenSecret,
+        hmacWebhookSecret: webhookSecret,
+        rawBody
+      });
+      if (!authVerdict.allowed) {
+        sendJson(
+          res,
+          authVerdict.statusCode,
+          {
+            ok: false,
+            code: authVerdict.code,
+            authMode: authVerdict.authMode,
+            error: authVerdict.error
+          },
+          pathname,
+          activePlane
+        );
+        return;
+      }
+
+      let body = {};
+      if (rawBody && rawBody.trim()) {
+        try {
+          body = JSON.parse(rawBody);
+        } catch {
           sendJson(
             res,
-            401,
-            { ok: false, code: 'UNAUTHORIZED_ALERT_WEBHOOK', error: 'Invalid or missing X-Alertmanager-Signature HMAC.' },
+            400,
+            {
+              ok: false,
+              code: 'MALFORMED_ALERT_WEBHOOK_JSON',
+              error: 'Alertmanager webhook payload must be valid UTF-8 JSON.'
+            },
             pathname,
             activePlane
           );
           return;
         }
       }
-      const body = rawBody ? JSON.parse(rawBody) : {};
-      recentAlertDeliveries.unshift({ receivedAt: new Date().toISOString(), payload: body });
+
+      const externalRelay = await engine.relaySocAlertWebhook(body);
+      recentAlertDeliveries.unshift({
+        receivedAt: new Date().toISOString(),
+        authMode: authVerdict.authMode,
+        payload: body,
+        externalRelay
+      });
       if (recentAlertDeliveries.length > 32) recentAlertDeliveries.pop();
-      sendJson(res, 200, { ok: true, recorded: recentAlertDeliveries.length }, pathname, activePlane);
+      sendJson(
+        res,
+        200,
+        {
+          ok: true,
+          status: 'NOUSGENT_SOC_ALERT_ACCEPTED',
+          authMode: authVerdict.authMode,
+          recorded: recentAlertDeliveries.length,
+          externalRelay
+        },
+        pathname,
+        activePlane
+      );
       return;
     }
 

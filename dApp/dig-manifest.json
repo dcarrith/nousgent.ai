@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,11 +11,11 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-07T05:35:06.670Z",
+  "builtAt": "2026-12-07T07:10:14.480Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x346c64341844232ab5d813250ed36baf4f125c3c973ffabbb8fde921c20fe5e3",
+    "manifestTreeSha256": "0x78888f7c209cea3c34002666f509d50d31f57f9fa3a74f96da254f1cd951cae8",
     "totalFiles": 24,
-    "totalBytes": 3707816
+    "totalBytes": 3707958
   },
   "files": [
     {
@@ -39,14 +39,14 @@
       "sha256": "5947bd91855e9dc3b9af15fb6aa0f2ec733c8db2625b8bbaeb07df5cd2bb1af8"
     },
     {
+      "path": "assets/index-ChHXyWhO.js",
+      "bytes": 159100,
+      "sha256": "a32a225d983b1e85fc12958647882b9ea83d073cf7ef572b4560fece726ad72e"
+    },
+    {
       "path": "assets/index-DWXyMeBU.css",
       "bytes": 44325,
       "sha256": "5053bd68bfd19dad5d337d9789658bfe2805a54cc2f25e548ba5db737516777c"
-    },
-    {
-      "path": "assets/index-DxqmTvYQ.js",
-      "bytes": 158958,
-      "sha256": "e42b94221ecbafc6f671ea8b2f3591451e433a73dc65728bd139468b1c45fd32"
     },
     {
       "path": "assets/react-vendor-BxSl43nu.js",
@@ -101,7 +101,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "31e429e8a49f06164bac66dd33e9af01effe4585ba233155c30765bd8e8211c1"
+      "sha256": "a41989d78a31efefafcd20611f8460d0e4a9969621dba12a9180fd339cc61a2d"
     },
     {
       "path": "logo-wordmark.svg",
