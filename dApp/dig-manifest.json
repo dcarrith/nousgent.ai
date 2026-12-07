@@ -11,7 +11,7 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-07T04:59:35.078Z",
+  "builtAt": "2026-12-07T05:35:06.670Z",
   "contentAddressing": {
     "manifestTreeSha256": "0x346c64341844232ab5d813250ed36baf4f125c3c973ffabbb8fde921c20fe5e3",
     "totalFiles": 24,
