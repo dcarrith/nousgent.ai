@@ -814,7 +814,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_specialization_and_harness_audit',
-    description: 'Audit 4-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & OR-SPEC-01..08), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson/stealth chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases), and CBRAIN-CRYPTANALYSIS-v3.28 (RFC 9380 BLS12-381, ML-DSA-65, SLH-DSA-v1.6, keyed SHAKE256 Fly-LSH, vno-route-auth-v2 epoch MACs, DNS-pinned SSRF & TPM 2.0 0xff544347 kiosk quotes).',
+    description: 'Audit 4-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & 31 OR-SPEC-01..08 rules), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson/stealth chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases), CBRAIN-CRYPTANALYSIS-v3.28 (RFC 9380 BLS12-381, ML-DSA-65, SLH-DSA-v1.6, keyed SHAKE256 Fly-LSH, vno-route-auth-v2 epoch MACs, DNS-pinned SSRF & TPM 2.0 0xff544347 kiosk quotes), CBRAIN-OSS-GREP-v3.33 (OSS Skills & ShareAlike Commons, Claimable Maintainer dao_escrow vaults, ReDoS-safe dolfactory/dthalamus/dbrain grep & Thymic pass^k), and DBRAIN-OSS-UPSTREAM-PR-v1.0 (Ring-0 -32044 Clear-Signing, DAN-* autonomous threshold & retronasal DLP).',
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     inputSchema: {
       type: 'object',
@@ -833,7 +833,9 @@ const MCP_TOOLS = Object.freeze([
             'cryptanalysis',
             'model_routing',
             'self_improving_memory',
-            'freehand_working_buffer'
+            'freehand_working_buffer',
+            'oss_commons_grep',
+            'oss_upstream_pr'
           ]
         },
         preset: {
@@ -844,7 +846,11 @@ const MCP_TOOLS = Object.freeze([
             'split_view_quorum',
             'dream_and_sesame',
             'tpm2_kiosk_posture',
-            'ssrf_dns_pinning'
+            'ssrf_dns_pinning',
+            'staged_clear_sign',
+            'autonomous_threshold',
+            'outbound_dlp_block',
+            'clear_signed_approved'
           ]
         },
         vnoMode: {
@@ -865,7 +871,10 @@ const MCP_TOOLS = Object.freeze([
         deviceId: { type: 'string' },
         specialization: { type: 'string' },
         targetSpecialization: { type: 'string' },
-        bibaTainted: { type: 'boolean' }
+        bibaTainted: { type: 'boolean' },
+        pattern: { type: 'string' },
+        fixedStrings: { type: 'boolean' },
+        excludeShareAlike: { type: 'boolean' }
       }
     }
   },
@@ -1254,6 +1263,14 @@ const server = http.createServer(async (req, res) => {
         pathname === '/api/dthalamus/distill/export' ||
         pathname === '/api/dthalamus/working-buffer/audit' ||
         pathname === '/api/nousgent/memory/working-buffer' ||
+        pathname === '/api/nousgent/oss/grep-audit' ||
+        pathname === '/api/dbrain/oss/audit' ||
+        pathname === '/api/nousgent/oss/upstream-pr/evaluate' ||
+        pathname === '/api/dthalamus/oss/upstream-pr-gate' ||
+        pathname === '/api/dolfactory/grep' ||
+        pathname === '/api/dthalamus/grep' ||
+        pathname === '/api/dbrain/grep' ||
+        pathname === '/api/dbrain/read' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1397,17 +1414,23 @@ const server = http.createServer(async (req, res) => {
             kioskAttestation: 'DTHALAMUS-KIOSK-TPM2-v1.14.1',
             ssrfEgressGuard: 'DTHALAMUS-DNS-PINNED-EGRESS-v1.14.1',
             freehandBenchmark: 'DTHALAMUS-FREEHAND-BENCHMARK-v1.0',
+            ossSkillsCommons: 'DBRAIN-OSS-SKILLS-COMMONS-v1.0',
+            ossUpstreamPrLoop: 'DBRAIN-OSS-UPSTREAM-PR-v1.0',
+            corticalLineGrep: 'DBRAIN-CORTICAL-GREP-v1.0',
+            thalamicSpillGrep: 'DTHALAMUS-GREP-v1.0',
+            olfactoryLineGrep: 'DOLFACTORY-GREP-v1.0',
+            thymicPassHatK: 'DOLFACTORY-REPLAY-PASS-HAT-K-v1.0',
             centralSocRelay: 'NOUSGENT-SOC-EXTERNAL-RELAY-v1.28.0',
             wirePolicy: 'SEALED_BY_DEFAULT',
             provenanceRoyaltyFloor: 'REFERENCED'
           },
           ecosystemSync: {
-            cerebrealAi: '1.30.0',
-            dolfactoryTo: '1.13.2',
-            dthalamusTo: '1.24.0',
-            dbrainTo: '3.35.0',
-            cbrainTo: '3.35.0',
-            liquidiSh: '3.35.0',
+            cerebrealAi: '1.31.1',
+            dolfactoryTo: '1.14.0',
+            dthalamusTo: '1.26.0',
+            dbrainTo: '3.39.0',
+            cbrainTo: '3.36.0',
+            liquidiSh: '3.36.0',
             nousgentAi: APP_VERSION
           },
           freehandAndHaloBenchmarks: {
@@ -1434,6 +1457,12 @@ const server = http.createServer(async (req, res) => {
             dthalamusModelRoutingEndpoint: `${M2M_ORIGIN}/api/dthalamus/routing/evaluate`,
             nousgentSelfImprovingMemoryEndpoint: `${M2M_ORIGIN}/api/nousgent/memory/self-improving`,
             dthalamusWorkingBufferEndpoint: `${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
+            nousgentOssGrepAuditEndpoint: `${M2M_ORIGIN}/api/nousgent/oss/grep-audit`,
+            dthalamusOssUpstreamPrGateEndpoint: `${M2M_ORIGIN}/api/dthalamus/oss/upstream-pr-gate`,
+            dolfactoryGrepEndpoint: `${M2M_ORIGIN}/api/dolfactory/grep`,
+            dthalamusGrepEndpoint: `${M2M_ORIGIN}/api/dthalamus/grep`,
+            dbrainGrepEndpoint: `${M2M_ORIGIN}/api/dbrain/grep`,
+            dbrainReadEndpoint: `${M2M_ORIGIN}/api/dbrain/read`,
             centralSocAlertWebhookEndpoint: `${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
             digCapsuleGatewayEndpoint: `${CANONICAL_ORIGIN}/dig/`
           },
@@ -1497,13 +1526,15 @@ const server = http.createServer(async (req, res) => {
     if ((pathname === '/llms.txt' || pathname === '/llms-full.txt') && req.method === 'GET') {
       const text = [
         `# NOUSGENT v${APP_VERSION} — Open-Source Bounded ASI Mission Control (nousgent.ai & ia.nousgent.ai)`,
-        `> Ecosystem Lockstep: cerebreal.ai v1.30.0 · dolfactory.to v1.13.2 (@dolfactory/core v1.12.0, 61 symbols) · dthalamus.to v1.24.0 (@dthalamus/core v1.19.1, 19 modules / 141 symbols, 6 JIT / 12 meta-tools) · dbrain.to v3.35.0 (@dbrain/core v3.34.0, 470 symbols) · cbrain.to v3.35.0 (@cbrain/core v3.32.0, 87 symbols) · liquidi.sh v3.35.0 · nousgent.ai v${APP_VERSION}`,
+        `> Ecosystem Lockstep: cerebreal.ai v1.31.1 · dolfactory.to v1.14.0 (@dolfactory/core v1.13.0, 14 modules / 67 symbols) · dthalamus.to v1.26.0 (@dthalamus/core v1.21.0, 19 modules / 150 symbols, 6 JIT / 13 meta-tools) · dbrain.to v3.39.0 (@dbrain/core v3.37.0, 57 modules / 490 symbols) · cbrain.to v3.36.0 (@cbrain/core v3.33.0, 16 modules / 88 symbols) · liquidi.sh v3.36.0 · nousgent.ai v${APP_VERSION}`,
         '> Attested Benchmarks (DTHALAMUS-FREEHAND-BENCHMARK-v1.0): 6.48x Turn-1 JIT ThalamicTax ($0.3077 vs $1.9949) · 14.94x 50-Turn Long-Horizon SWE ($0.4299/episode vs $6.4238 heavy harness, 3.38x cheaper than $1.4532 Unguarded Freehand arXiv:2612.02442, 3.74x cheaper than $1.6061 Meta CLM) · Sovereign Local 128 GiB Halo (frontier_local_halo) at $0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), scaling concurrent local 70B-Q4 agent slots from 5 -> 66 (13.20x), and 100% sticky >= REFERENCED $DIG Citation-DAG royalty retention across SPL-FOLD-* working-buffer folds',
         '',
         `- Primary Human Mission Control: ${CANONICAL_ORIGIN} (plane="human_ui")`,
         `- Dedicated Autonomous A2A / M2M Swarm Plane: ${M2M_ORIGIN} (plane="m2m_ia")`,
         `- Central SOC Alertmanager Sink & SSRF-Guarded External Relay (Slack / Discord / PagerDuty / Generic): ${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
         `- Freehand Cortical Scaffold & SPL-FOLD-* Working-Buffer Audit: ${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
+        `- ReDoS-Safe Line-Addressed 3-Organ Grep & Read (DOLFACTORY-GREP-v1.0 / DTHALAMUS-GREP-v1.0 / DBRAIN-CORTICAL-GREP-v1.0): ${M2M_ORIGIN}/api/dolfactory/grep, ${M2M_ORIGIN}/api/dthalamus/grep, ${M2M_ORIGIN}/api/dbrain/grep & ${M2M_ORIGIN}/api/dbrain/read`,
+        `- 4-Organ OSS Skills Commons, ShareAlike (OPEN_SHAREALIKE_COMMONS) & Ring-0 -32044 Upstream Auto-PR Gate (DBRAIN-OSS-UPSTREAM-PR-v1.0): ${M2M_ORIGIN}/api/nousgent/oss/grep-audit & ${M2M_ORIGIN}/api/dthalamus/oss/upstream-pr-gate`,
         `- MCP 2024-11-05 / 2025-03-26 / 2026-07-28 + SEP-2640 Skills Endpoint: ${M2M_ORIGIN}/api/mcp`,
         `- SEP-2640 Skill Catalog & Firewall Diagnostics: ${M2M_ORIGIN}/api/nousgent/mcp/skills & ${M2M_ORIGIN}/api/nousgent/mcp/skills-firewall`,
         `- Epistemic Ontology Coverage, Reconciliation & 3-Stage Provenance: ${M2M_ORIGIN}/api/dbrain/ontology/coverage, ${M2M_ORIGIN}/api/dbrain/ontology/reconcile & ${M2M_ORIGIN}/api/dthalamus/provenance/grade`,
@@ -1513,11 +1544,11 @@ const server = http.createServer(async (req, res) => {
         `- 1-Command Citizen Installer: curl -fsSL ${CANONICAL_ORIGIN}/enlist.sh | sh -s -- --chip=0043`,
         '',
         '## 5-Organ Orthogonal Bus',
-        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (13 ORs incl. OR-013), Keyed SHAKE256 Fly-LSH & vno-route-auth-v2 Epoch MAC',
-        '2. https://dthalamus.to — Ring-0 DNS-Pinned SSRF Egress, TPM 2.0 0xff544347 Kiosk Gate, Split-View Quorum, Sesame Leases & Two-Key CHIP-0043 Gate',
-        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, RFC 9380 BLS12-381, ML-DSA-65 + SLH-DSA-v1.6, 4 KiB SPQR Ratchet & Epistemic SPO',
-        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory & 4-Organ Cryptanalytic/Anti-Surveillance Dissectors',
-        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, BLS12-381 + SLH-DSA Clear-Sign Settlement, Sesame Cutoffs & 60/25/10/5% Royalties',
+        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (13 ORs + 31 OR-SPEC Rules), Keyed SHAKE256 Fly-LSH, Olfactory Grep & Thymic pass^k Gate',
+        '2. https://dthalamus.to — Ring-0 6.48x JIT / 14.94x Freehand Relay, ReDoS-Safe Spill Grep, -32044 OSS Auto-PR Gate, TPM 2.0 Kiosk & DNS-Pinned SSRF',
+        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, Line-Addressed Cortical Grep/Read, OSS Skills & ShareAlike Commons, BLS12-381 & 4 KiB SPQR Ratchet',
+        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory, 4-Organ OSS Commons/Line-Grep, Freehand & Cryptanalytic/Anti-Surveillance Dissectors',
+        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, Claimable Maintainer dao_escrow Vaults, REFERENCED Grep/Read Royalties & BLS12-381 Settlement',
         ''
       ].join('\n');
       setSecurityHeaders(res, pathname, activePlane);
@@ -2037,6 +2068,120 @@ const server = http.createServer(async (req, res) => {
         pathname,
         activePlane
       );
+      return;
+    }
+
+    if (
+      (pathname === '/api/nousgent/oss/grep-audit' || pathname === '/api/dbrain/oss/audit') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const patternParam = parsedUrl.searchParams.get('pattern') || body.pattern || undefined;
+      const olfPatternParam = parsedUrl.searchParams.get('olfactoryPattern') || body.olfactoryPattern || undefined;
+      sendJson(
+        res,
+        200,
+        engine.auditOssCommonsAndLineGrep({
+          ...body,
+          ...(patternParam ? { pattern: patternParam } : {}),
+          ...(olfPatternParam ? { olfactoryPattern: olfPatternParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (
+      (pathname === '/api/nousgent/oss/upstream-pr/evaluate' ||
+        pathname === '/api/dthalamus/oss/upstream-pr-gate') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const presetParam = parsedUrl.searchParams.get('preset') || body.preset || undefined;
+      const repoParam = parsedUrl.searchParams.get('repo') || body.repo || undefined;
+      const spdxParam = parsedUrl.searchParams.get('spdxLicense') || body.spdxLicense || undefined;
+      sendJson(
+        res,
+        200,
+        engine.evaluateOssUpstreamPrGovernance({
+          ...body,
+          ...(presetParam ? { preset: presetParam } : {}),
+          ...(repoParam ? { repo: repoParam } : {}),
+          ...(spdxParam ? { spdxLicense: spdxParam } : {})
+        }),
+        pathname,
+        activePlane
+      );
+      return;
+    }
+
+    if (
+      (pathname === '/api/dolfactory/grep' ||
+        pathname === '/api/dthalamus/grep' ||
+        pathname === '/api/dbrain/grep') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const pattern =
+        body.pattern !== undefined
+          ? body.pattern
+          : (parsedUrl.searchParams.get('pattern') ?? parsedUrl.searchParams.get('q') ?? undefined);
+      const fixedStrings =
+        body.fixedStrings !== undefined
+          ? Boolean(body.fixedStrings)
+          : parsedUrl.searchParams.get('fixedStrings') === 'true' ||
+            parsedUrl.searchParams.get('F') === '1';
+      const ignoreCase =
+        body.ignoreCase !== undefined
+          ? Boolean(body.ignoreCase)
+          : parsedUrl.searchParams.get('ignoreCase') === 'true' ||
+            parsedUrl.searchParams.get('i') === '1';
+      const commonOpts = {
+        ...body,
+        ...(pattern !== undefined ? { pattern } : {}),
+        fixedStrings,
+        ignoreCase
+      };
+      let out;
+      if (pathname === '/api/dolfactory/grep') {
+        out = engine.grepOlfactoryCorpus(commonOpts);
+      } else if (pathname === '/api/dthalamus/grep') {
+        out = engine.grepThalamicSpills(body.spills, commonOpts);
+      } else {
+        const excludeShareAlike =
+          body.excludeShareAlike !== undefined
+            ? Boolean(body.excludeShareAlike)
+            : parsedUrl.searchParams.get('excludeShareAlike') === 'true';
+        const lobeParam = parsedUrl.searchParams.get('lobe') || body.lobe || undefined;
+        out = engine.grepCorticalCapsules(body.capsules, {
+          ...commonOpts,
+          ...(lobeParam ? { lobe: lobeParam } : {}),
+          excludeShareAlike
+        });
+      }
+      sendJson(res, out.ok ? 200 : 400, out, pathname, activePlane);
+      return;
+    }
+
+    if (pathname === '/api/dbrain/read' && (req.method === 'GET' || req.method === 'POST')) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const targetParam =
+        body.target ??
+        parsedUrl.searchParams.get('target') ??
+        body.capsuleId ??
+        parsedUrl.searchParams.get('capsuleId') ??
+        undefined;
+      const startParam = parsedUrl.searchParams.get('startLine') ?? body.startLine ?? undefined;
+      const endParam = parsedUrl.searchParams.get('endLine') ?? body.endLine ?? undefined;
+      const out = engine.readCorticalCapsuleWindow(body.capsules, {
+        ...body,
+        ...(targetParam !== undefined ? { target: targetParam } : {}),
+        ...(startParam !== undefined ? { startLine: Number(startParam) } : {}),
+        ...(endParam !== undefined ? { endLine: Number(endParam) } : {})
+      });
+      const status = out.found ? 200 : out.code === 'CAPSULE_NOT_FOUND' ? 404 : 400;
+      sendJson(res, status, out, pathname, activePlane);
       return;
     }
 

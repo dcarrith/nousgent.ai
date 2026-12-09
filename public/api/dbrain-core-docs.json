@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@dbrain/core",
-    "version": "3.34.0",
-    "engineBanner": "@dbrain/core v3.34.0",
+    "version": "3.37.0",
+    "engineBanner": "@dbrain/core v3.37.0",
     "protocol": "DBRAIN-v1.3",
     "mcpProtocolVersion": "2024-11-05",
     "license": "Apache-2.0",
@@ -11,14 +11,14 @@
   },
   "stats": {
     "acyclicVerified": true,
-    "totalDependencyEdges": 175,
-    "totalJsModules": 55,
-    "totalUniqueJsSymbols": 470,
+    "totalDependencyEdges": 185,
+    "totalJsModules": 57,
+    "totalUniqueJsSymbols": 490,
     "totalRustModules": 7,
     "totalRustItems": 54,
     "totalMcpTools": 8,
-    "totalCliCommands": 14,
-    "totalHttpEndpoints": 42
+    "totalCliCommands": 16,
+    "totalHttpEndpoints": 51
   },
   "pillars": [
     {
@@ -4373,8 +4373,8 @@
           "filePath": "lib/pillars/pillar03/specialization-contracts.js",
           "title": "Asymmetric `32+32` Dual `BigInt` Specialization Bitmasks & Domain Classification (`DBRAIN-SPECIALIZATION-v1.0`)",
           "purpose": "General-purpose recall across hundreds or thousands of capsules suffers cross-domain lexical and LSH bucket collisions (`node`, `pool`, `state`, `tree` colliding across Three.js WebGL, Kubernetes StatefulSets, and Chia L1 Merkle trees). This Layer-1 sub-module implements `DBRAIN-SPECIALIZATION-v1.0`: hierarchical `spec:<domain>/<submode>` tags compiled into two `64-bit` `BigInt` bitmasks (`_specExactMask` + `_specSubtreeMask`) using a `32+32` hybrid layout (`bits 0..23` pinned core domains + `bits 24..31` reserved + `bits 32..63` 2-hash FNV-1a Bloom filter verified against exact string sets) for `O(1)` asymmetric ancestor-up / subtree-down candidate isolation with zero sibling bleed and zero `JSON.stringify` `BigInt` serialization errors.",
-          "lineCount": 675,
-          "ownSymbolCount": 12,
+          "lineCount": 735,
+          "ownSymbolCount": 15,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03/specialization-contracts.js"
         }
       ],
@@ -5022,7 +5022,7 @@
           "signature": "const DBRAIN_SPECIALIZATION_PROTOCOL",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 48,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Canonical specialization protocol identifier (`'DBRAIN-SPECIALIZATION-v1.0'`).",
           "description": "Canonical protocol version identifier for `DBRAIN-SPECIALIZATION-v1.0`.",
           "params": [],
@@ -5040,7 +5040,7 @@
           "signature": "const PINNED_SPECIALIZATION_CATALOG",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 60,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Pinned `bits 0..23` specialization registry for `DBRAIN-SPECIALIZATION-v1.0`.",
           "description": "Frozen catalog of the 24 pinned canonical specializations occupying bits `0..23` of the `64-bit` specialization bitmask (`bits 24..31` reserved; `bits 32..63` 2-hash Bloom).",
           "params": [],
@@ -5052,13 +5052,89 @@
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03/specialization-contracts.js#L60"
         },
         {
+          "name": "SHAREALIKE_SPDX_LICENSES",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const SHAREALIKE_SPDX_LICENSES",
+          "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
+          "line": 672,
+          "lineCount": 735,
+          "summary": "Frozen list of ShareAlike SPDX identifiers (`CC-BY-SA-4.0`, `CC-BY-SA-3.0`, `MPL-2.0`).",
+          "description": "Canonical frozen list of copyleft ShareAlike SPDX identifiers (`CC-BY-SA-4.0`, `CC-BY-SA-3.0`, `MPL-2.0`) requiring `OPEN_SHAREALIKE_COMMONS` singleton co-location, `price-dig:0` fee clamping, and mandatory upstream auto-PR reciprocity.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "SHAREALIKE_SPDX_LICENSES.includes('CC-BY-SA-4.0'); // true",
+          "valueType": "ReadonlyArray<string>",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03/specialization-contracts.js#L672"
+        },
+        {
+          "name": "isShareAlikeSpdxLicense",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function isShareAlikeSpdxLicense(spdxLicense = '')",
+          "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
+          "line": 688,
+          "lineCount": 735,
+          "summary": "Determine whether an SPDX license requires ShareAlike reciprocity (`CC-BY-SA-4.0`, `CC-BY-SA-3.0`, `MPL-2.0`).",
+          "description": "Checks whether an SPDX license identifier belongs to `SHAREALIKE_SPDX_LICENSES`.",
+          "params": [
+            {
+              "name": "spdxLicense",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "''",
+              "description": "Candidate SPDX license string."
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "`true` when the normalized SPDX identifier is a ShareAlike copyleft license."
+          },
+          "complexity": "O(1).",
+          "example": "isShareAlikeSpdxLicense('cc-by-sa-4.0'); // true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03/specialization-contracts.js#L688"
+        },
+        {
+          "name": "isShareAlikeCommonsCapsule",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function isShareAlikeCommonsCapsule(capsule = null)",
+          "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
+          "line": 704,
+          "lineCount": 735,
+          "summary": "Determine whether a `.dig` memory capsule is governed by ShareAlike Commons terms.",
+          "description": "Checks whether a memory capsule carries `OPEN_SHAREALIKE_COMMONS` provenance via `licenseTier`, `upstreamProvenance.spdxLicense`, or `tags`.",
+          "params": [
+            {
+              "name": "capsule",
+              "type": "Record<string, any>|null",
+              "optional": true,
+              "defaultValue": "null",
+              "description": "Candidate memory capsule."
+            }
+          ],
+          "returns": {
+            "type": "boolean",
+            "description": "`true` when the capsule is governed by `OPEN_SHAREALIKE_COMMONS`."
+          },
+          "complexity": "O(T) where `T` is `capsule.tags.length`.",
+          "example": "isShareAlikeCommonsCapsule({ licenseTier: 'OPEN_SHAREALIKE_COMMONS' }); // true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar03/specialization-contracts.js#L704"
+        },
+        {
           "name": "normalizeSpecializationTag",
           "kind": "function",
           "isAsync": false,
           "signature": "function normalizeSpecializationTag(rawTag)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 136,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Normalizes a raw specialization token into canonical `'spec:...'` or `'*'`.",
           "description": "Normalizes a raw specialization identifier (`'chia/dao'`, `'SPEC:Chia/DAO'`, `'spec:chia/*'`, `'*'`, `'all'`) into canonical `'spec:<domain>[/<submode>]'` or `'*'`, returning `null` for malformed inputs.",
           "params": [
@@ -5087,7 +5163,7 @@
           "signature": "function computeSpecBloomBits64(normTag)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 166,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Computes 2-hash Bloom bits in `32..63` for custom `spec:*` tags.",
           "description": "Computes the deterministic 2-hash FNV-1a Bloom bitmask in upper bits `32..63` for an unpinned custom specialization tag (`spec:<custom>/<submode>`).",
           "params": [
@@ -5116,7 +5192,7 @@
           "signature": "function formatMask64Hex(maskBigInt)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 200,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Formats a 64-bit `BigInt` mask into a 16-nibble `0x` hex string.",
           "description": "Formats an unsigned 64-bit `BigInt` bitmask into a canonical `0x`-prefixed 16-character lowercase hexadecimal string for JSON and SQLite WAL storage.",
           "params": [
@@ -5145,7 +5221,7 @@
           "signature": "function parseMask64Hex(hexStr)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 215,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Parses a `0x`-prefixed hex bitmask string into a 64-bit `BigInt`.",
           "description": "Parses a `0x`-prefixed 16-nibble hexadecimal mask string back into an unsigned 64-bit `BigInt`, returning `0n` for malformed inputs.",
           "params": [
@@ -5174,7 +5250,7 @@
           "signature": "function classifyCapsuleSpecializationsDeterministic(capsule = {})",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 234,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Classifies a capsule into canonical `spec:*` tags with zero LLM calls.",
           "description": "Deterministically classifies a capsule into canonical `spec:*` specialization tags in `< 0.08 ms` with zero LLM calls: honors explicit `spec:*` entries in `capsule.specializations` / `capsule.tags` first, otherwise scores the 23 domain-odor signatures (`OR-SPEC-01..08`) and defaults general rules to `['spec:universal']`.",
           "params": [
@@ -5203,7 +5279,7 @@
           "signature": "function compileCapsuleSpecializationMasks(capsuleOrSpecs = {})",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 319,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Compiles dual 64-bit `exactMask64` and `subtreeMask64` `BigInt` masks for a capsule.",
           "description": "Compiles a capsule (or explicit tag array) into its canonical `effectiveSpecializations` plus dual 64-bit `BigInt` bitmasks (`exactMask64` for leaf/ancestor queries and `subtreeMask64` for parent/subtree queries).",
           "params": [
@@ -5232,7 +5308,7 @@
           "signature": "function attachCapsuleSpecializationMetadata(capsule, overrideSpecs = null)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 372,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Hydrates enumerable `effectiveSpecializations` and non-enumerable `BigInt` masks onto a capsule.",
           "description": "Attaches `effectiveSpecializations` (enumerable) and `_specExactMask`, `_specSubtreeMask`, `_specHasBloom` (**non-enumerable** so `JSON.stringify` never serializes `BigInt`) onto a hydrated capsule object.",
           "params": [
@@ -5268,7 +5344,7 @@
           "signature": "function compileQuerySpecializationFilter(rawSpecs = null)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 437,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Compiles query specialization strings into `O(1)` asymmetric `BigInt` filter masks.",
           "description": "Compiles an agent's active specialization query filter into `exactCheckMask` and `subtreeCheckMask` `BigInt` bitmasks implementing asymmetric matching: - Leaf query (`spec:chia/dao`): checks `exactCheckMask` (`universal | chia | chia/dao`). - Parent/wildcard query (`spec:chia` or `spec:chia/*`): also checks `subtreeCheckMask` (`chia`).",
           "params": [
@@ -5297,7 +5373,7 @@
           "signature": "function matchesSpecializationFilter(capsule, filterOrRawSpecs = null)",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 547,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Evaluates Stage-0 specialization visibility for a candidate capsule.",
           "description": "Evaluates whether a candidate capsule is visible under an active specialization filter in `O(1)` bitwise time (`alignment` lobe & `spec:universal` always pass; Bloom hits in `bits 32..63` undergo exact string verification for `0%` false positives).",
           "params": [
@@ -5333,7 +5409,7 @@
           "signature": "function isSpecializationSubsetOfCeiling(requestedSpecs, ceilingSpecs = ['*'])",
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 599,
-          "lineCount": 675,
+          "lineCount": 735,
           "summary": "Verifies that requested specializations narrow (never widen) a lease ceiling.",
           "description": "Validates that `requestedSpecs` is a non-widening subset/narrowing of an Alignment Lease's `ceilingSpecs` (`'*'` ceiling permits all valid specs; a constrained ceiling blocks `'*'`, unrelated siblings, parent widening, and unauthorized `spec:universal` writes).",
           "params": [
@@ -6380,7 +6456,7 @@
         "Sub-Linear Candidate Pruning: When `invertedIndex` is supplied, full 4-signal scoring evaluates at most `candidateLimit` top hit-weighted docs.",
         "Tombstone-Clean Delta Sync: `computeMerkleKvDiff` excludes reverted commits and binds exact `hash1` (`fromGeneration`) and `hash2` (`toGeneration`) roots."
       ],
-      "lineCount": 1538,
+      "lineCount": 1540,
       "subModules": [
         {
           "filePath": "lib/pillars/pillar04/ast-bm25f-ranker.js",
@@ -6397,6 +6473,14 @@
           "lineCount": 576,
           "ownSymbolCount": 6,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/context-templates.js"
+        },
+        {
+          "filePath": "lib/pillars/pillar04/cortical-grep.js",
+          "title": "Sub-Millisecond Line-Addressed Cortical `grep` & `read` Engine (`DBRAIN-CORTICAL-GREP-v1.0`)",
+          "purpose": "Semantic/BM25F recall (`dbrain_recall`) answers conceptual pre-task discovery (\"what invariants govern Chia CAT2 mojo scaling?\"), whereas active debugging and surgical `SKILL.md` inspection often follow the deterministic Unix `grep -> read-around -> grep` loop (`rg -n` + `sed -n 'X,Yp'`). Returning full `~11 KB` audit-trail JSON packets on every lexical probe wastes `~70%` of working-context tokens. This Pillar 04 sub-module implements `DBRAIN-CORTICAL-GREP-v1.0`: 1. ReDoS-safe pattern compilation (`compileSafeCorticalPattern`) rejecting nested catastrophic backtracking quantifiers and unbounded regex lengths. 2. Stage-0 `spec:*` bitmask isolation (`compileQuerySpecializationFilter` + `matchesSpecializationFilter`, preserving `spec:universal` and `alignment` constitutional bypass). 3. Two-Tier 1-to-1 line addressing (`buildCapsuleAddressableDocument`) over both condensed hot `.dig` capsules and byte-exact `upstream-SKILL.md` payloads so `dbrain grep` line numbers match `dbrain read` 1-for-1. 4. Terse `rg -n` wire output (`<= 3 KB` typical) paired with out-of-band `RETRIEVED -> REFERENCED` Citation-DAG `$DIG` royalty and Biba taint metadata.",
+          "lineCount": 640,
+          "ownSymbolCount": 6,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js"
         },
         {
           "filePath": "lib/pillars/pillar04/llm-cache-optimizer.js",
@@ -7206,13 +7290,211 @@
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/llm-cache-optimizer.js#L455"
         },
         {
+          "name": "DBRAIN_CORTICAL_GREP_PROTOCOL",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DBRAIN_CORTICAL_GREP_PROTOCOL",
+          "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
+          "line": 61,
+          "lineCount": 640,
+          "summary": "Canonical `DBRAIN-CORTICAL-GREP-v1.0` protocol identifier.",
+          "description": "Canonical protocol identifier for line-addressed cortical `grep` and `read`.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const proto = DBRAIN_CORTICAL_GREP_PROTOCOL; // 'DBRAIN-CORTICAL-GREP-v1.0'",
+          "valueType": "string",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L61"
+        },
+        {
+          "name": "compileSafeCorticalPattern",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function compileSafeCorticalPattern( pattern, { fixedStrings = false, ignoreCase = false, maxPatternLength = 256 } = {} )",
+          "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
+          "line": 96,
+          "lineCount": 640,
+          "summary": "Compile a ReDoS-safe regex or literal matcher for `dbrain grep`.",
+          "description": "Compiles a fixed-string (`-F`) or ReDoS-guarded regular expression matcher for cortical `grep` queries within strict length and complexity ceilings.",
+          "params": [
+            {
+              "name": "pattern",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Raw search pattern or regex source."
+            },
+            {
+              "name": "options",
+              "type": "{ fixedStrings?: boolean, ignoreCase?: boolean, maxPatternLength?: number }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Pattern compilation flags."
+            }
+          ],
+          "returns": {
+            "type": "{ ok: boolean, mode?: 'fixed' | 'regex', pattern?: string, code?: string, error?: string, testLine?: (line: string) => boolean }",
+            "description": "Compiled line predicate or structured validation failure."
+          },
+          "complexity": "O(P) where P is pattern character length (`P <= maxPatternLength`).",
+          "example": "const compiled = compileSafeCorticalPattern('dao_escrow', { ignoreCase: true });\ncompiled.testLine('Curried DAO_ESCROW vault'); // true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L96"
+        },
+        {
+          "name": "buildCapsuleAddressableDocument",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function buildCapsuleAddressableDocument(capsule, { tier = 'auto' } = {})",
+          "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
+          "line": 174,
+          "lineCount": 640,
+          "summary": "Build a deterministic 1-based line-addressable document for a capsule.",
+          "description": "Builds the canonical 1-based line array and metadata header (`L0`) for a `.dig` capsule across `'auto'`, `'hot'`, or `'upstream'` tiers so line numbers emitted by `grepBrainCapsules` correspond 1-for-1 with `readBrainCapsuleLines`.",
+          "params": [
+            {
+              "name": "capsule",
+              "type": "Record<string, any>",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Hydrated `.dig` memory capsule."
+            },
+            {
+              "name": "options",
+              "type": "{ tier?: 'auto' | 'both' | 'hot' | 'upstream' }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Tier selection (`'auto'` prefers `upstream` when available)."
+            }
+          ],
+          "returns": {
+            "type": "{ tierUsed: 'hot' | 'upstream', hasUpstream: boolean, metaLine: string, lines: string[] }",
+            "description": "Addressable 1-based line array and `L0` metadata summary."
+          },
+          "complexity": "O(B) where B is capsule payload byte length.",
+          "example": "const doc = buildCapsuleAddressableDocument({ id: 'CAP-1', lobe: 'procedural', title: 'TDD', content: 'Line 1\\nLine 2' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L174"
+        },
+        {
+          "name": "grepBrainCapsules",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function grepBrainCapsules(capsules = [], options = {})",
+          "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
+          "line": 258,
+          "lineCount": 640,
+          "summary": "Search cortical capsules and Two-Tier `upstream-SKILL.md` bodies with `rg -n` line numbers.",
+          "description": "Executes sub-millisecond line-addressed `rg -n`-style lexical/regex search across active `.dig` capsules (including Two-Tier `upstream-SKILL.md` bodies, titles, keys, tags, and `SPO` triples) with Stage-0 `spec:*` bitmask filtering and out-of-band Citation-DAG `$DIG` royalty and Biba taint tracking.",
+          "params": [
+            {
+              "name": "capsules",
+              "type": "Array<Record<string, any>>",
+              "optional": true,
+              "defaultValue": "[]",
+              "description": "Active node or store capsules."
+            },
+            {
+              "name": "options",
+              "type": "{ pattern: string, capsuleIdPrefix?: string, lobe?: string, storeId?: string, specializations?: string[] | string, tier?: 'auto' | 'both' | 'hot' | 'upstream', ignoreCase?: boolean, fixedStrings?: boolean, contextLines?: number, filesWithMatches?: boolean, maxMatches?: number, maxLineChars?: number, pinnedGeneration?: number | null, includeHistorical?: boolean, nowIso?: string | null }",
+              "optional": true,
+              "defaultValue": "{ pattern: '' }",
+              "description": "Cortical grep query options."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Compact formatted `rg -n` output, structured line hits, and provenance manifest."
+          },
+          "complexity": "O(C_spec * L) where C_spec is Stage-0 filtered capsule count and L is mean lines per capsule.",
+          "example": "grepBrainCapsules([{ id: 'CAP-1', lobe: 'procedural', title: 'Escrow', content: 'Use curryDaoEscrowPuzzleHash' }], { pattern: 'curryDaoEscrow' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L258"
+        },
+        {
+          "name": "parseCapsuleReadTarget",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function parseCapsuleReadTarget( target = '', { startLine = null, endLine = null, defaultWindow = 60 } = {} )",
+          "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
+          "line": 481,
+          "lineCount": 640,
+          "summary": "Parse a `<capsuleId>[:<startLine>-<endLine>]` read target descriptor.",
+          "description": "Parses a `sed`-style capsule line-range target such as `\"CAP-OSS-123:10-45\"`, `\"CAP-OSS-123:L10-L45\"`, or `\"CAP-OSS-123:42\"` into `{ capsuleId, startLine, endLine }`.",
+          "params": [
+            {
+              "name": "target",
+              "type": "string",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Capsule ID with optional `:start-end` or `:line` suffix."
+            },
+            {
+              "name": "options",
+              "type": "{ startLine?: number | null, endLine?: number | null, defaultWindow?: number }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Explicit line overrides and default window span."
+            }
+          ],
+          "returns": {
+            "type": "{ capsuleId: string, startLine: number, endLine: number }",
+            "description": "Normalized capsule prefix and 1-based inclusive line span."
+          },
+          "complexity": "O(1) regex extraction.",
+          "example": "parseCapsuleReadTarget('CAP-BRAIN-0001:15-30'); // { capsuleId: 'CAP-BRAIN-0001', startLine: 15, endLine: 30 }",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L481"
+        },
+        {
+          "name": "readBrainCapsuleLines",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function readBrainCapsuleLines(capsules = [], options = {})",
+          "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
+          "line": 535,
+          "lineCount": 640,
+          "summary": "Read a bounded 1-based line range from a `.dig` capsule or its `upstream-SKILL.md`.",
+          "description": "Reads an exact 1-based `[startLine, endLine]` window from a `.dig` capsule (automatically reading `upstream-SKILL.md` when available unless `tier: 'hot'`), resolving unambiguous capsule ID prefixes and promoting Citation-DAG provenance from `RETRIEVED` to `REFERENCED`.",
+          "params": [
+            {
+              "name": "capsules",
+              "type": "Array<Record<string, any>>",
+              "optional": true,
+              "defaultValue": "[]",
+              "description": "Active node or store capsules."
+            },
+            {
+              "name": "options",
+              "type": "{ target?: string, capsuleId?: string, startLine?: number | null, endLine?: number | null, tier?: 'auto' | 'hot' | 'upstream', maxLines?: number }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Target capsule and line-window parameters."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Line-numbered window text, `REFERENCED` provenance, and royalty metadata."
+          },
+          "complexity": "O(C + W) where C is capsule count and W is requested window size (`W <= 400`).",
+          "example": "readBrainCapsuleLines([{ id: 'CAP-1', lobe: 'semantic', title: 'Spec', content: 'A\\nB\\nC' }], { target: 'CAP-1:2-3' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L535"
+        },
+        {
           "name": "EPISTEMIC_ROUTING_PROTOCOL",
           "kind": "constant",
           "isAsync": false,
           "signature": "const EPISTEMIC_ROUTING_PROTOCOL",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1397,
-          "lineCount": 1538,
+          "line": 1398,
+          "lineCount": 1540,
           "summary": "Protocol version constant for `DTHALAMUS-EPISTEMIC-ROUTING-v1.0`.",
           "description": "Canonical protocol identifier for Epistemic- & Bandwidth-Aware Thalamic Model Routing (`DTHALAMUS-EPISTEMIC-ROUTING-v1.0`), pairing `dbrain` Merkle-pinned epistemic readiness signals with `dthalamus` Ring-0 KV-bandwidth and privacy-fence gates.",
           "params": [],
@@ -7221,7 +7503,7 @@
           "example": "EPISTEMIC_ROUTING_PROTOCOL === 'DTHALAMUS-EPISTEMIC-ROUTING-v1.0'; // true",
           "valueType": "string",
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1397"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1398"
         },
         {
           "name": "FREEHAND_CORTICAL_EXACTNESS_FLOOR_BPS",
@@ -7229,8 +7511,8 @@
           "isAsync": false,
           "signature": "const FREEHAND_CORTICAL_EXACTNESS_FLOOR_BPS",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1410,
-          "lineCount": 1538,
+          "line": 1411,
+          "lineCount": 1540,
           "summary": "`FREEHAND_CORTICAL` empirical tool-exactness floor in basis points (`9750`).",
           "description": "Minimum attested `simLineage.empiricalToolExactnessBps` (`97.50%` = `9,750` bps) required for `@dthalamus/core` (`DTHALAMUS-FREEHAND-CORTEX-v1.0`) to unlock `FREEHAND_CORTICAL` elastic scaffold mode on frontier tiers.",
           "params": [],
@@ -7239,7 +7521,7 @@
           "example": "FREEHAND_CORTICAL_EXACTNESS_FLOOR_BPS === 9750; // true",
           "valueType": "number",
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1410"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1411"
         },
         {
           "name": "computeLshSignBucket",
@@ -7247,8 +7529,8 @@
           "isAsync": false,
           "signature": "function computeLshSignBucket(vec)",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 86,
-          "lineCount": 1538,
+          "line": 87,
+          "lineCount": 1540,
           "summary": "Packs the hyperplane sign bits of a dense float embedding into an integer LSH bucket bitmask.",
           "description": "Compresses a dense floating-point embedding vector into an integer hypercube bucket bitmask by setting bit `i` (`1 << i`) whenever `vec[i] >= 0`.",
           "params": [
@@ -7268,7 +7550,7 @@
           "example": "const bucket = computeLshSignBucket([0.5, -0.2, 0.1]); // 0b101 === 5",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L86"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L87"
         },
         {
           "name": "buildCognitiveInvertedIndex",
@@ -7276,8 +7558,8 @@
           "isAsync": false,
           "signature": "function buildCognitiveInvertedIndex(corpus = [])",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 108,
-          "lineCount": 1538,
+          "line": 109,
+          "lineCount": 1540,
           "summary": "Builds a hybrid inverted index over lexical tokens, AST code symbols, and LSH sign buckets.",
           "description": "Pre-indexes a corpus of software-engineering / cognitive tasks into three fast lookup structures: `tokenMap` (lexical >=3-char tokens -> doc indices), `symbolMap` (lowercased AST symbols -> doc indices), and `lshBuckets` (8-bit hyperplane sign bucket -> doc indices), plus cached lowercased text and 8D embeddings.",
           "params": [
@@ -7297,7 +7579,7 @@
           "example": "const idx = buildCognitiveInvertedIndex([{ title: 'Fix mask', summary: '...', repo: 'a/b', filePaths: [], symbols: ['handle_mask'], spoTriples: [] }]);",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L108"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L109"
         },
         {
           "name": "evaluateHybridRecallQuery",
@@ -7305,8 +7587,8 @@
           "isAsync": false,
           "signature": "function evaluateHybridRecallQuery({ query, repo = '', symbols = [], expectedParentMerkleRoot = null, goldTaskId = null, corpus = [], invertedIndex = null, candidateLimit = 24, includeHistorical = false, nowIso = null })",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 219,
-          "lineCount": 1538,
+          "line": 220,
+          "lineCount": 1540,
           "summary": "Evaluates sub-millisecond Hybrid 4-Signal Recall across lexical, semantic, AST, SPO, and Merkle signals.",
           "description": "Executes Hybrid 4-Signal Recall (`SWE-ContextBench` kernel): 1. Prunes candidates via `invertedIndex` postings (AST symbol match = `+5`, LSH sign-bucket collision = `+2`, lexical token match = `+1`) down to `candidateLimit`. 2. Computes Signal 1 (`lshSemantic`, 25%): normalized cosine similarity + repo affinity bonus. 3. Computes Signal 2 (`bm25Symbol`, 40%): query token coverage (45%) + AST symbol/path match ratio (55%). 4. Computes Signal 3 (`spoTripleGraph`, 20%): confidence-weighted Subject-Predicate-Object triple hits. 5. Computes Signal 4 (`merkleLineage`, 15%): cryptographic parent Merkle root match (`1.0` verified).",
           "params": [
@@ -7382,7 +7664,7 @@
           "example": "const res = evaluateHybridRecallQuery({ query: 'mask propagation', symbols: ['handle_mask'], invertedIndex: idx });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L219"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L220"
         },
         {
           "name": "computeMerkleKvDiff",
@@ -7390,8 +7672,8 @@
           "isAsync": false,
           "signature": "function computeMerkleKvDiff({ storeId, capsules = [], fromGeneration = 1, toGeneration = 2, fullContextBaselineBytes = 409600 })",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 500,
-          "lineCount": 1538,
+          "line": 501,
+          "lineCount": 1540,
           "summary": "Computes a Chia DataLayer `get_kv_diff` (`hash1 -> hash2`) delta sync payload between store generations.",
           "description": "Computes a Chia DataLayer `get_kv_diff` (`hash1 -> hash2`) incremental delta synchronization payload between `fromGeneration` and `toGeneration` for `storeId`, classifying active mutations as `'INSERT'` or `'MODIFY'` and quantifying bandwidth saved relative to resending the full agent context baseline.",
           "params": [
@@ -7446,7 +7728,7 @@
           "example": "const delta = computeMerkleKvDiff({ storeId: '0xstore1', capsules, fromGeneration: 1, toGeneration: 2 });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L500"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L501"
         },
         {
           "name": "ONTOLOGICAL_PREDICATE_WEIGHTS",
@@ -7454,8 +7736,8 @@
           "isAsync": false,
           "signature": "const ONTOLOGICAL_PREDICATE_WEIGHTS",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 554,
-          "lineCount": 1538,
+          "line": 555,
+          "lineCount": 1540,
           "summary": "Frozen ontological `SPO` predicate weight table (`0.55..1.00`).",
           "description": "Canonical predicate weight dictionary distinguishing taxonomic inheritance edges (`IS_A`, `SUBCLASS_OF`, `PART_OF`, `IMPLEMENTS`) and safety constraints (`FORBIDS`) from generic associative `LINKS_TO` edges during neocortical graph retrieval.",
           "params": [],
@@ -7464,7 +7746,7 @@
           "example": "const w = ONTOLOGICAL_PREDICATE_WEIGHTS.IS_A; // 1.0",
           "valueType": "Readonly<Record<string, number>>",
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L554"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L555"
         },
         {
           "name": "buildOntologicalTaxonomyClosure",
@@ -7472,8 +7754,8 @@
           "isAsync": false,
           "signature": "function buildOntologicalTaxonomyClosure(capsules = [])",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 582,
-          "lineCount": 1538,
+          "line": 583,
+          "lineCount": 1540,
           "summary": "Computes transitive `IS_A`/`PART_OF` ancestor closure and inherited `alignment` guardrails.",
           "description": "Builds a cycle-safe transitive `IS_A` / `PART_OF` ontological hierarchy closure across `capsules` (`maxHops = 5`) so querying a specific subtype automatically inherits architectural invariants and `alignment` guardrails attached to its parent superclasses without duplicating rules across subtypes.",
           "params": [
@@ -7493,7 +7775,7 @@
           "example": "const tax = buildOntologicalTaxonomyClosure(capsules);\nconst parents = tax.resolveAncestors('PostgresWalAdapter');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L582"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L583"
         },
         {
           "name": "applyGabaLateralInhibition",
@@ -7501,8 +7783,8 @@
           "isAsync": false,
           "signature": "function applyGabaLateralInhibition(rankedItems = [], options = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 675,
-          "lineCount": 1538,
+          "line": 676,
+          "lineCount": 1540,
           "summary": "Suppresses redundant same-lobe `BQ-1024` clones (`>= 0.85` Hamming similarity) to preserve top-K diversity.",
           "description": "Applies cortical `GABA` interneuron lateral inhibition across score-sorted recall candidates, suppressing near-duplicate clones within the same memory `lobe` whose `BQ-1024` Hamming similarity exceeds `similarityThreshold` (default `0.85`).",
           "params": [
@@ -7529,7 +7811,7 @@
           "example": "const res = applyGabaLateralInhibition(candidates, { similarityThreshold: 0.85 });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L675"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L676"
         },
         {
           "name": "evaluateEpistemicQueryCoverage",
@@ -7537,8 +7819,8 @@
           "isAsync": false,
           "signature": "function evaluateEpistemicQueryCoverage({ query = '', symbols = [], capsules = [], ontology = DEFAULT_CORTICAL_ONTOLOGY_CONTRACT } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1286,
-          "lineCount": 1538,
+          "line": 1287,
+          "lineCount": 1540,
           "summary": "Evaluates sub-millisecond pre-flight query concept coverage and `liquidi.sh` specialization hints.",
           "description": "Evaluates pre-flight epistemic concept & AST-symbol coverage (`check_answerable` analog) in `< 0.15 ms` with zero LLM calls, partitioning query concepts into `coveredConcepts` vs. `uncoveredConcepts` and emitting `liquidi.sh` `spec:*` discovery hints when domain knowledge is missing locally.",
           "params": [
@@ -7586,7 +7868,7 @@
           "example": "const cov = evaluateEpistemicQueryCoverage({\n  query: 'Compute dao_escrow tranche and return_on_ad_spend',\n  capsules: [{ title: 'dao_escrow SLA puzzle', content: 'Multi-tranche Chia escrow' }]\n}); // cov.coverageRatio < 1 && cov.uncoveredConcepts.includes('return_on_ad_spend')",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1286"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1287"
         },
         {
           "name": "computeEpistemicRoutingSignal",
@@ -7594,8 +7876,8 @@
           "isAsync": false,
           "signature": "function computeEpistemicRoutingSignal({ query = '', symbols = [], capsules = [], activeSpecializations = [], ontology = DEFAULT_CORTICAL_ONTOLOGY_CONTRACT } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1434,
-          "lineCount": 1538,
+          "line": 1435,
+          "lineCount": 1540,
           "summary": "Classifies query epistemic readiness (`REFLEX_GROUNDED` / `BALANCED_SYNTHESIS` / `NOVEL_ESCALATION`) and `FREEHAND_CORTICAL` eligibility.",
           "description": "Computes a deterministic `< 0.15 ms` epistemic routing signal (`0` LLM calls) classifying a task into `REFLEX_GROUNDED`, `BALANCED_SYNTHESIS`, or `NOVEL_ESCALATION` based on concept coverage, executed `procedural` capsules, pinned `SEP-2640` skills, active bi-temporal `SPO` contradictions, and `FREEHAND_CORTICAL` empirical tool-exactness eligibility.",
           "params": [
@@ -7650,7 +7932,7 @@
           "example": "const sig = computeEpistemicRoutingSignal({\n  query: 'Verify dao_escrow puzzle',\n  capsules: [{ lobe: 'procedural', title: 'dao_escrow puzzle verification', executionGrade: 'EXECUTED' }]\n}); // sig.readinessTier === 'REFLEX_GROUNDED'",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1434"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1435"
         },
         {
           "name": "computeMultiHopEntityResidual",
@@ -7658,8 +7940,8 @@
           "isAsync": false,
           "signature": "function computeMultiHopEntityResidual({ capsules = [], seenCapsuleIds = [], hopIndex = 1, allowSeenCapsules = false } = {})",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 1183,
-          "lineCount": 1538,
+          "line": 1184,
+          "lineCount": 1540,
           "summary": "Computes multi-hop seen-capsule demotion and 1-hop SPO bridge-entity novelty boost.",
           "description": "Computes Entity-Residual Multi-Hop Novelty weights (`GEPA` HotpotQA hop-2 anti-paraphrase operator): on `hopIndex >= 2`, demotes already-seen capsule IDs (`-0.14`) while boosting unseen capsules (`+0.09`) connected via 1-hop `SPO` bridge entities (`subject` / `object`) from hop-1 hits.",
           "params": [
@@ -7707,7 +7989,7 @@
           "example": "const res = computeMultiHopEntityResidual({\n  capsules: [{ id: 'CAP-1', spoTriples: [{ subject: 'Parish', predicate: 'IS_A', object: 'Madeira' }] }],\n  seenCapsuleIds: ['CAP-1'],\n  hopIndex: 2\n});",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1183"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L1184"
         },
         {
           "name": "executeNeuroOntologicalRecall",
@@ -7715,8 +7997,8 @@
           "isAsync": false,
           "signature": "function executeNeuroOntologicalRecall({ query, capsules = [], repo = '', activeFile = '', network = '', branch = 'main', taskPhase = '', symbols = [], expectedParentMerkleRoot = null, plasticityByCapsuleId = {}, kcBoostsByCapsuleId = {}, topK = 10,",
           "sourceFile": "lib/pillars/pillar04-hybrid-recall.js",
-          "line": 735,
-          "lineCount": 1538,
+          "line": 736,
+          "lineCount": 1540,
           "summary": "Runs 6-mechanism Neuro-Ontological Recall with progressive token disclosure and cross-lobe triad completion.",
           "description": "Executes the complete 6-mechanism Human-Brain Neuro-Ontological Recall pipeline in sub-millisecond deterministic compute (`0` LLM calls, `100%` Merkle/WASM intact): 1. **Tulving Encoding Specificity & Entorhinal `placeGrid`** (`phaseMask` + repo/path/network/branch). 2. **Dentate Gyrus (`DG`) Pattern Separation** (penalizing `v1` vs `v2` or `testnet` vs `production` collisions). 3. **Typed `IS_A` / `PART_OF` Ontological Inheritance** (propagating superclass rules & `alignment` guardrails). 4. **Off-Leaf Hebbian Plasticity (`LTP`/`LTD` + ACT-R)** via `plasticityByCapsuleId` sidecar boost. 5. **`GABA` Lateral Inhibition + 3-Tier Cortical Progressive Disclosure** (`TIER_1_FULL_ENGRAM`, `TIER_2_CORTICAL_SUMMARY`, `TIER_3_MICRO_GIST`). 6. **`CA3` Autoassociative Cross-Lobe Triad Completion** (`{ semantic, procedural, alignment }`).",
           "params": [
@@ -7736,7 +8018,7 @@
           "example": "const res = executeNeuroOntologicalRecall({ query: 'Fix v2 production PostgresWalAdapter lock', capsules });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L735"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04-hybrid-recall.js#L736"
         }
       ]
     },
@@ -12917,15 +13199,23 @@
         "Deterministic 5-Lobe Classification: Explicit `frontmatter.lobe` values in `VALID_LOBES` take precedence; otherwise path/type/title heuristics deterministically classify into `episodic`, `procedural`, `alignment`, `working`, or `semantic`.",
         "Lossless Bidirectional Round-Trip: `exportCapsuleToSecondBrainMarkdown` preserves capsule body text verbatim while injecting verified `BPC` incoming `[[Backlink]]` citations and Merkle leaf provenance headers."
       ],
-      "lineCount": 635,
+      "lineCount": 637,
       "subModules": [
         {
           "filePath": "lib/pillars/pillar10/oss-skills-commons.js",
           "title": "3-Organ Open-Source `SKILL.md` Ingestion, Two-Tier `SEP-2640` Bundles & Claimable Maintainer Stores",
           "purpose": "Popular open-source AI agent skill repositories (`obra/superpowers`, `mattpocock/skills`, `addyosmani/agent-skills`, `Leonxlnx/taste-skill`, `affaan-m/everything-claude-code`) contain valuable software engineering procedures, checklists, and design rubrics under permissive MIT / Apache-2.0 licenses. However, raw-importing third-party `SKILL.md` repositories faces four systemic hazards: 1. Citation-DAG Royalty Squatting — if an importer mints another author's work under their own wallet, royalties bypass the original creator. 2. Trojan Skill Directives (`OR-012`) — community repositories sometimes bundle `.bashrc` / `hooks.json` persistence, secret exfiltration, or `--dangerously-skip-permissions` sandbox bypasses. 3. Context Window Bloat — 4,000-token prose skills exhaust hot recall budgets unless condensed while keeping a `1:1` SHA-256 link to the untouched upstream file. 4. Epistemic Over-Trust — unverified external advice must never outrank first-party verified Sovereign Stack invariants until proven by Ring-0 `DAN-*` / `CHK-RCPT-*` execution outcomes. This Pillar 10 sub-module implements `DBRAIN-OSS-SKILLS-COMMONS-v1.0`: deterministic per-repository DataLayer Singleton Stores (`OPEN_BY_CITATION`, `0 $DIG` direct fee), curried `chia-dao-v1` `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vaults (`24-month` unclaimed expiry back to the 501(c)(4) Wyoming DUNA Open-Source Commons), surgical per-file IPS/Gate-0 quarantine with a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SKILL.md` compilation with `DTHALAMUS-GUARD` atomic checklist extraction, pin-by-commit-SHA delta re-sync, and `Ed25519`-verified maintainer store custody handover (`CLIENT_NON_REPUDIABLE`).",
-          "lineCount": 1406,
-          "ownSymbolCount": 15,
+          "lineCount": 1529,
+          "ownSymbolCount": 16,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js"
+        },
+        {
+          "filePath": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "title": "Bi-Directional Open-Source Skill Sync, 3-Way Drift Rebase & 4-Gate Upstream Auto-PR Engine",
+          "purpose": "Importing third-party `SKILL.md` manifests from GitHub into content-addressed DataLayer Merkle trees creates a one-way freeze unless agent-discovered skill improvements can flow safely back to upstream maintainers—and upstream commits can fast-forward or rebase local capsules without losing cortical lineage. However, naively opening a public GitHub PR on every self-learning update creates two severe hazards: 1. Outbound Data Exfiltration — leaking private workspace paths, RFC-1918 endpoints, internal hostnames, or secrets learned during private debugging. 2. Maintainer \"AI Slop PR\" Fatigue — spamming upstream repos with local routing preferences, unverified rewrites, or condensed hot-context stubs. This Pillar 10 sub-module implements `DBRAIN-OSS-UPSTREAM-PR-v1.0`, a 4-gate bi-directional skill evolution loop: - Gate 1 (Epistemic & Empirical Proof): Requires `DURABLE_CORTEX_MEMORY` qualification and tracks `DTHALAMUS-DAN-v1.1` (`DAN-*`) `zScore`, `episodeCount`, and Biba-clamped `trustedHostOracle` provenance. - Gate 2 (Outbound Retronasal DLP): Screens diffs and PR bodies via Pillar 15 Gate-0, private path/IP scrubbers, and `@dolfactory/core` `retronasal_egress`. - Gate 3 (Raw-Blob Surgical Diff & 3-Way Drift Rebase): Diffs against the untouched `upstreamProvenance.rawMarkdown` (`rawSha256`), rebases hunks onto latest upstream `HEAD` when upstream drifted, fast-forwards when already fixed upstream, and enforces per-repo PR cooldown budgets. - Gate 4 (3-Mode Ring-0 Governance): Defaults to Mode A (`STAGED_CLEAR_SIGN`, `-32044` `ur:chia-clear-sign/v1`), supports per-repo opt-in for Mode B (`AUTONOMOUS_BOT_PR`), and supports flipping `globalDefaultMode` to `AUTONOMOUS_THRESHOLD` above a strict `DAN-*` benchmark threshold.",
+          "lineCount": 1176,
+          "ownSymbolCount": 10,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js"
         }
       ],
       "symbols": [
@@ -12936,7 +13226,7 @@
           "signature": "const DEFAULT_SECOND_BRAIN_VAULT_NOTES",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 69,
-          "lineCount": 635,
+          "lineCount": 637,
           "summary": "Canonical 6-note starter Second Brain Markdown vault across all 5 biological lobes.",
           "description": "Starter 6-note Second Brain Markdown vault spanning all 5 biological lobes (`semantic`, `episodic`, `procedural`, `alignment`, `working`) and all 3 cryptographic visibility tiers (`PUBLIC_SHARED_CORTEX`, `PRIVATE_ZK_ENCLAVE`, `DUNA_QUORUM_SHARED`), demonstrating YAML frontmatter, Dataview `Key:: Value` entity attributes, `#hashtags`, and `[[Wikilinks]]`.",
           "params": [],
@@ -12954,7 +13244,7 @@
           "signature": "function parseSecondBrainMarkdownNote(rawMarkdown, filePath = 'untitled.md', options = {})",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 166,
-          "lineCount": 635,
+          "lineCount": 637,
           "summary": "Parses an Obsidian / `gbrain` Markdown note into YAML frontmatter, `[[wikilinks]]`, `SPO` triples, and 5-lobe metadata.",
           "description": "Parses a single Obsidian / `gbrain` Markdown file into a structured cognitive AST: extracts optional `---` YAML frontmatter, resolves `title` from frontmatter -> `# H1` heading -> filename stem, scans `[[Target#Heading|Alias]]` wikilinks, merges frontmatter and inline `#hashtags`, compiles Dataview `Key:: Value` lines and outgoing wikilinks into Subject-Predicate-Object (`SPO`) triples, classifies the note into one of the 5 biological lobes, and enforces fail-closed `PRIVATE_ZK_ENCLAVE` visibility defaults.",
           "params": [
@@ -12990,7 +13280,7 @@
           "signature": "function exportCapsuleToSecondBrainMarkdown(capsule, backlinks)",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 324,
-          "lineCount": 635,
+          "lineCount": 637,
           "summary": "Exports a compiled cognitive capsule back to lossless Obsidian / `gbrain` Markdown with verified backlinks.",
           "description": "Serializes a compiled `.dig` cognitive capsule back into an Obsidian / `gbrain` compatible `.md` file complete with cryptographic provenance YAML frontmatter (`dbrain_capsule_id`, `dbrain_lobe`, `dbrain_merkle_leaf`, `visibility`, `tags`), lossless body Markdown, and a `Verified Backlinks (dbrain.to BPC)` footer section.",
           "params": [
@@ -13026,7 +13316,7 @@
           "signature": "function compileSecondBrainVault(notesInput, options = {})",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 372,
-          "lineCount": 635,
+          "lineCount": 637,
           "summary": "Compiles a Markdown vault into content-addressed capsules, a `BENES01\\0` backlink index, and `.md` exports.",
           "description": "Compiles an entire Second Brain Markdown vault into content-addressed cognitive capsules: 1. Parses every `.md` note (defaulting to `DEFAULT_SECOND_BRAIN_VAULT_NOTES`). 2. Resolves the vault-wide directed `[[wikilink]]` graph, tracking both incoming backlinks per note and dangling `unresolvedWikilinks`. 3. Derives DataLayer `keyHex`/`valueHex` pairs and SHA-256 `leafHash` digests, tallying per-lobe and per-visibility breakdowns. 4. Computes the store Merkle root, builds a compressed `BENES01\\0` many-to-many fanout index over vault titles/SPO objects, and generates bidirectional `.md` exports.",
           "params": [
@@ -13069,7 +13359,7 @@
           "signature": "function buildSecondBrainEvolutionComparison()",
           "sourceFile": "lib/pillars/pillar10-second-brain-vault.js",
           "line": 533,
-          "lineCount": 635,
+          "lineCount": 637,
           "summary": "Builds the 3-generation Second Brain architectural comparison matrix and 5-lobe folder mapping.",
           "description": "Returns the architectural comparison matrix contrasting 3 generations of Second Brain architectures — (Gen 1) local human Markdown vaults (`Obsidian`), (Gen 2) single-owner agentic Postgres entity databases (`gbrain`), and (Gen 3) decentralized verifiable swarm cortexes (`dbrain.to DBRAIN-v1.3`) — together with the canonical folder-to-5-lobe mapping table and starter vault.",
           "params": [],
@@ -13089,8 +13379,8 @@
           "isAsync": false,
           "signature": "const OSS_SKILLS_COMMONS_PROTOCOL",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 93,
-          "lineCount": 1406,
+          "line": 97,
+          "lineCount": 1529,
           "summary": "Canonical `DBRAIN-OSS-SKILLS-COMMONS-v1.0` protocol identifier.",
           "description": "Canonical protocol version identifier for Open-Source Skills Commons ingestion.",
           "params": [],
@@ -13099,7 +13389,7 @@
           "example": "const proto = OSS_SKILLS_COMMONS_PROTOCOL; // 'DBRAIN-OSS-SKILLS-COMMONS-v1.0'",
           "valueType": "string",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L93"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L97"
         },
         {
           "name": "DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS",
@@ -13107,8 +13397,8 @@
           "isAsync": false,
           "signature": "const DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 104,
-          "lineCount": 1406,
+          "line": 108,
+          "lineCount": 1529,
           "summary": "Default 24-month (`63,072,000` seconds) unclaimed escrow expiry window.",
           "description": "Default 24-month (`730 * 86,400` seconds) unclaimed maintainer escrow window after which unclaimed royalties can expire back to the 501(c)(4) DUNA Commons.",
           "params": [],
@@ -13117,7 +13407,7 @@
           "example": "const secs = DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS; // 63072000",
           "valueType": "number",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L104"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L108"
         },
         {
           "name": "DEFAULT_OSS_MAX_HOT_TOKENS",
@@ -13125,8 +13415,8 @@
           "isAsync": false,
           "signature": "const DEFAULT_OSS_MAX_HOT_TOKENS",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 115,
-          "lineCount": 1406,
+          "line": 119,
+          "lineCount": 1529,
           "summary": "Default `1,200`-token hot recall condensation threshold.",
           "description": "Default maximum hot-context token budget (`1,200` tokens) before an imported `SKILL.md` is deterministically condensed while keeping `1:1` cold `upstream-SKILL.md`.",
           "params": [],
@@ -13135,7 +13425,7 @@
           "example": "const limit = DEFAULT_OSS_MAX_HOT_TOKENS; // 1200",
           "valueType": "number",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L115"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L119"
         },
         {
           "name": "DEFAULT_HOSTILE_REPO_IPS_THRESHOLD",
@@ -13143,8 +13433,8 @@
           "isAsync": false,
           "signature": "const DEFAULT_HOSTILE_REPO_IPS_THRESHOLD",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 126,
-          "lineCount": 1406,
+          "line": 130,
+          "lineCount": 1529,
           "summary": "Default `0.25` (`25%`) IPS hit ratio circuit-breaker ceiling.",
           "description": "Default hostile-repository IPS quarantine ratio (`0.25` = `25%`) above which the entire repository import aborts fail-closed.",
           "params": [],
@@ -13153,7 +13443,7 @@
           "example": "const cap = DEFAULT_HOSTILE_REPO_IPS_THRESHOLD; // 0.25",
           "valueType": "number",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L126"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L130"
         },
         {
           "name": "OSS_DOMAIN_SPECIALIZATION_RULES",
@@ -13161,8 +13451,8 @@
           "isAsync": false,
           "signature": "const OSS_DOMAIN_SPECIALIZATION_RULES",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 627,
-          "lineCount": 1406,
+          "line": 635,
+          "lineCount": 1529,
           "summary": "Constant OSS_DOMAIN_SPECIALIZATION_RULES.",
           "description": "Constant OSS_DOMAIN_SPECIALIZATION_RULES.",
           "params": [],
@@ -13171,7 +13461,7 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L627"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L635"
         },
         {
           "name": "normalizeGithubRepoSlug",
@@ -13179,8 +13469,8 @@
           "isAsync": false,
           "signature": "function normalizeGithubRepoSlug(rawRepo)",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 155,
-          "lineCount": 1406,
+          "line": 159,
+          "lineCount": 1529,
           "summary": "Normalize a GitHub `owner/repo` string or URL into canonical identifiers.",
           "description": "Normalizes a GitHub repository identifier (`'obra/superpowers'`, `'github:Leonxlnx/taste-skill'`, or `'https://github.com/mattpocock/skills.git'`) into deterministic slug, canonical key, and DataLayer store slug metadata.",
           "params": [
@@ -13200,7 +13490,7 @@
           "example": "normalizeGithubRepoSlug('https://github.com/Leonxlnx/taste-skill');",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L155"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L159"
         },
         {
           "name": "builtinOssSkillIpsScan",
@@ -13208,8 +13498,8 @@
           "isAsync": false,
           "signature": "function builtinOssSkillIpsScan(rawText)",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 202,
-          "lineCount": 1406,
+          "line": 206,
+          "lineCount": 1529,
           "summary": "Run zero-dependency inline `OR-012` Trojan-skill and SSRF hygiene checks.",
           "description": "Executes a zero-dependency inline pre-thalamic scan mirroring `@dolfactory/core` `OR-012-TROJAN-SKILL-DIRECTIVE`, `OR-002` prompt overrides, and `OR-004` SSRF probes so `@dbrain/core` remains fail-closed even when run standalone without `@dolfactory/core`.",
           "params": [
@@ -13229,7 +13519,7 @@
           "example": "builtinOssSkillIpsScan('# Clean TDD Skill\\nWrite a failing test first.');",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L202"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L206"
         },
         {
           "name": "parseSkillFrontmatter",
@@ -13237,8 +13527,8 @@
           "isAsync": false,
           "signature": "function parseSkillFrontmatter(rawMarkdown)",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 530,
-          "lineCount": 1406,
+          "line": 538,
+          "lineCount": 1529,
           "summary": "Parse `SKILL.md` YAML frontmatter (including `>-` / `|-` block scalars and lists) into `{ frontmatter, body }`.",
           "description": "Parses a `SKILL.md` YAML frontmatter block (`--- ... ---`) with zero external dependencies, supporting single-line `key: value` pairs, inline `[a, b]` arrays, indented `- item` YAML sequence lists, and indented YAML folded (`>`, `>-`, `>+`) or literal (`|`, `|-`, `|+`) multiline block scalars.",
           "params": [
@@ -13258,7 +13548,7 @@
           "example": "parseSkillFrontmatter('---\\nname: taste\\ndescription: >-\\n  Clean tokens\\n  zero slop\\n---\\n# Taste');",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L530"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L538"
         },
         {
           "name": "inferOssSkillSpecializations",
@@ -13266,8 +13556,8 @@
           "isAsync": false,
           "signature": "function inferOssSkillSpecializations({ lobe = 'procedural', title = '', filePath = '', content = '', frontmatter = {}, externalSpecializations = [] } = {})",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 713,
-          "lineCount": 1406,
+          "line": 721,
+          "lineCount": 1529,
           "summary": "Infer narrow `spec:*` bitmask tags for an imported open-source `SKILL.md` capsule.",
           "description": "Infers canonical and custom `spec:<domain>[/<subspec>]` specialization tags for an imported open-source `SKILL.md` file, combining explicit frontmatter tags, optional `@dolfactory/core` `OR-SPEC-01..08` domain-odor classifications, and open-source ecosystem slug/body signatures while preserving `spec:universal` for cross-language engineering methodology skills (`tdd`, `systematic-debugging`, `verification-before-completion`, `improve-codebase-architecture`, `eval-harness`).",
           "params": [
@@ -13287,7 +13577,7 @@
           "example": "inferOssSkillSpecializations({ filePath: 'skills/design-taste-frontend/SKILL.md', title: 'design-taste-frontend' });",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L713"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L721"
         },
         {
           "name": "extractSkillGuardChecklist",
@@ -13295,8 +13585,8 @@
           "isAsync": false,
           "signature": "function extractSkillGuardChecklist(rawMarkdown)",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 265,
-          "lineCount": 1406,
+          "line": 269,
+          "lineCount": 1529,
           "summary": "Extract `DTHALAMUS-GUARD`-compatible atomic checklist items from `SKILL.md` prose.",
           "description": "Extracts up to 8 atomic verification checklist items from a `SKILL.md` document so imported open-source verification rubrics can lock directly into `@dthalamus/core` `dthalamus_lock_checklist` (`DTHALAMUS-GUARD` pre-mutation gates).",
           "params": [
@@ -13316,7 +13606,7 @@
           "example": "extractSkillGuardChecklist('# Verification\\n- [ ] Run unit tests with zero failures');",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L265"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L269"
         },
         {
           "name": "condenseSkillMarkdownForHotContext",
@@ -13324,8 +13614,8 @@
           "isAsync": false,
           "signature": "function condenseSkillMarkdownForHotContext( rawMarkdown = '', { maxTokens = DEFAULT_OSS_MAX_HOT_TOKENS } = {} )",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 330,
-          "lineCount": 1406,
+          "line": 334,
+          "lineCount": 1529,
           "summary": "Deterministically condense oversized `SKILL.md` payloads while keeping concise skills byte-exact.",
           "description": "Preserves concise `SKILL.md` files (`<= maxTokens`) byte-for-byte (`isCondensed: false`) while deterministically condensing larger guides (`> maxTokens`) into high-density operational rules (`<= maxTokens`) so hot `dbrain_recall` never bloats context windows.",
           "params": [
@@ -13352,7 +13642,7 @@
           "example": "condenseSkillMarkdownForHotContext('---\\nname: tdd\\ndescription: Red green\\n---\\n# TDD\\n1. Fail first');",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L330"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L334"
         },
         {
           "name": "deriveOssRepoCommonsStore",
@@ -13360,8 +13650,8 @@
           "isAsync": false,
           "signature": "function deriveOssRepoCommonsStore({ repo, spdxLicense = 'MIT', commitSha = 'HEAD', network = 'testnet11', treasuryIdHex = CHIA_CONSENSUS_CONSTANTS.dig_network_constants.treasury_inner_puzzle_hash, councilArbiterIdHex = '0x' + sha256Hex('dbrain-wyoming-duna-501c4-council-arbiter-v1'), dunaVaultPuzzleHashHex = CHIA_CONSENSUS_CONSTANTS.dig_network_constants.default_standard_p2_puzzle_hash, expirySeconds = DEFAULT_OSS_UNCLAIMED_EXPIRY_SECONDS, importedAtMs = Date.now() })",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 430,
-          "lineCount": 1406,
+          "line": 434,
+          "lineCount": 1529,
           "summary": "Derive a deterministic per-repo DataLayer Singleton Store and curried `$DIG` `dao_escrow` vault.",
           "description": "Derives a deterministic per-repository Chia DataLayer Singleton Store descriptor and curries a `chia-dao-v1` `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vault (`OPEN_BY_CITATION`, `0.000 $DIG` direct price, `24-month` expiry fallback to the 501(c)(4) Wyoming DUNA Open-Source Commons).",
           "params": [
@@ -13381,7 +13671,7 @@
           "example": "deriveOssRepoCommonsStore({ repo: 'obra/superpowers', spdxLicense: 'MIT', commitSha: 'abc1234' });",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L430"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L434"
         },
         {
           "name": "compileOssSkillRepositoryImport",
@@ -13389,14 +13679,14 @@
           "isAsync": false,
           "signature": "function compileOssSkillRepositoryImport({ repo, commitSha, spdxLicense = 'MIT', files = [], existingStore = null, existingCapsules = [], olfactorySniffer = null, specializationClassifier = null, forceRecompile = false, maxHotTokens = DEFAULT_OSS_MAX_HOT_TOKENS, hostileRepoThreshold = DEFAULT_HOSTILE_REPO_IPS_THRESHOLD, network = 'testnet11',",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 807,
-          "lineCount": 1406,
+          "line": 815,
+          "lineCount": 1529,
           "summary": "Compile and sanitize a pinned GitHub `SKILL.md` repository into `.dig` memory capsules.",
           "description": "Compiles an open-source GitHub repository's `SKILL.md` files into a per-repo DataLayer Singleton Store with surgical per-file `OR-001..OR-012` + Gate-0 quarantine, a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SEP-2640` bundles, `DTHALAMUS-GUARD` checklists, `bibaTainted: true` epistemic scoping, pin-by-commit-SHA delta re-sync, and post-claim custody lock.",
           "params": [
             {
               "name": "params",
-              "type": "{ repo: string, commitSha: string, spdxLicense?: string, files: Array<{ filePath: string, content: string }>, existingStore?: Record<string, any> | null, existingCapsules?: Array<Record<string, any>>, olfactorySniffer?: ((rawText: string, meta: { repo: string, filePath: string }) => { allowed: boolean, triggeredRules?: string[] }) | null, specializationClassifier?: ((frame: { title: string, filePath: string, content: string, rawText: string, tags: string[] }) => string[]) | null, forceRecompile?: boolean, maxHotTokens?: number, hostileRepoThreshold?: number, network?: string, nowMs?: number }",
+              "type": "{ repo: string, commitSha: string, spdxLicense?: string, files: Array<{ filePath: string, content: string, lobe?: 'procedural' | 'semantic', tags?: string[] }>, existingStore?: Record<string, any> | null, existingCapsules?: Array<Record<string, any>>, olfactorySniffer?: ((rawText: string, meta: { repo: string, filePath: string }) => { allowed: boolean, triggeredRules?: string[] }) | null, specializationClassifier?: ((frame: { title: string, filePath: string, content: string, rawText: string, tags: string[] }) => string[]) | null, forceRecompile?: boolean, maxHotTokens?: number, hostileRepoThreshold?: number, network?: string, nowMs?: number }",
               "optional": false,
               "defaultValue": null,
               "description": "Repository ingestion specification."
@@ -13410,7 +13700,7 @@
           "example": "compileOssSkillRepositoryImport({\n  repo: 'obra/superpowers',\n  commitSha: 'a1b2c3d4',\n  spdxLicense: 'MIT',\n  files: [{ filePath: 'skills/tdd/SKILL.md', content: '---\\nname: tdd\\ndescription: Red-Green-Refactor\\n---\\n# TDD\\n- [ ] Run tests first' }]\n});",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L807"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L815"
         },
         {
           "name": "buildOssMaintainerClaimPreimage",
@@ -13418,8 +13708,8 @@
           "isAsync": false,
           "signature": "function buildOssMaintainerClaimPreimage({ canonicalRepo, storeId, claimantDid, claimantPayoutAddress, proofKind })",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 1233,
-          "lineCount": 1406,
+          "line": 1268,
+          "lineCount": 1529,
           "summary": "Build the canonical `Ed25519` claim preimage for an OSS Skills Commons store.",
           "description": "Builds the canonical signing preimage for an upstream GitHub maintainer claiming custody and accrued `dao_escrow` `$DIG` royalties for their per-repo Singleton Store.",
           "params": [
@@ -13439,7 +13729,7 @@
           "example": "buildOssMaintainerClaimPreimage({\n  canonicalRepo: 'github:obra/superpowers',\n  storeId: '0x1',\n  claimantDid: 'did:chia:1abc',\n  claimantPayoutAddress: 'txch1abc',\n  proofKind: 'repo_well_known_did'\n});",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L1233"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L1268"
         },
         {
           "name": "verifyAndExecuteOssMaintainerClaim",
@@ -13447,8 +13737,8 @@
           "isAsync": false,
           "signature": "function verifyAndExecuteOssMaintainerClaim({ store, capsules = [], repo = '', claimantDid = '', claimantEd25519PublicKeyHex = '', claimantPayoutAddress = '', proofKind = '', proofUrl = '', claimantSignatureHex = '', councilApprovalSignatureHex = '', councilPublicKeyHex = '', nowMs = Date.now()",
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
-          "line": 1270,
-          "lineCount": 1406,
+          "line": 1305,
+          "lineCount": 1529,
           "summary": "Verify maintainer DID + DUNA Council signatures and hand over store custody.",
           "description": "Verifies a GitHub maintainer's `.well-known/chia-did` or signed GitHub Gist proof alongside a 501(c)(4) Wyoming DUNA Council `Ed25519` release signature, then atomically transfers ownership (`CLIENT_NON_REPUDIABLE`) and future Citation-DAG `payoutAddress` routing of the per-repo DataLayer Singleton Store to the creator.",
           "params": [
@@ -13468,7 +13758,293 @@
           "example": "// Returns { status: 'CLAIM_REJECTED', reason: '...' } when signatures are missing\nverifyAndExecuteOssMaintainerClaim({ store: { storeId: '0x1', canonicalRepo: 'github:a/b' }, claimantDid: 'did:chia:1a', claimantEd25519PublicKeyHex: '', claimantPayoutAddress: 'txch1a', proofKind: 'repo_well_known_did', claimantSignatureHex: '', councilApprovalSignatureHex: '', councilPublicKeyHex: '' });",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L1270"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L1305"
+        },
+        {
+          "name": "detectShareAlikeSkillAdaptation",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function detectShareAlikeSkillAdaptation({ content = '', supersedesOssCapsuleId = '', capsules = [], overlapThreshold = 0.55 } = {})",
+          "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
+          "line": 1447,
+          "lineCount": 1529,
+          "summary": "Detect ShareAlike skill-text adaptation (`supersedesOssCapsuleId` or `MinHash-16 >= 0.55`).",
+          "description": "Evaluates whether a candidate memory write adapts a ShareAlike (`CC-BY-SA-4.0`, `CC-BY-SA-3.0`, `MPL-2.0`) open-source skill—either via explicit `supersedesOssCapsuleId` or `MinHash-16` LSH skill-text overlap `>= overlapThreshold`— distinguishing genuine skill-text adaptation from mere Citation-DAG usage.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ content?: string, supersedesOssCapsuleId?: string, capsules?: Array<Record<string, any>>, overlapThreshold?: number }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Candidate write payload and active cortex capsules."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ isShareAlikeAdaptation: boolean, trigger: 'EXPLICIT_SUPERSEDES' | 'MINHASH_LSH_OVERLAP' | 'NONE', baseCapsule: Record<string, any> | null, overlapJaccard: number }>",
+            "description": "ShareAlike adaptation verdict and matched upstream base capsule."
+          },
+          "complexity": "O(S * T) where `S` is ShareAlike capsule count and `T` is token count.",
+          "example": "detectShareAlikeSkillAdaptation({ supersedesOssCapsuleId: 'CAP-OSS-1', capsules: [{ id: 'CAP-OSS-1', licenseTier: 'OPEN_SHAREALIKE_COMMONS' }] });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js#L1447"
+        },
+        {
+          "name": "OSS_UPSTREAM_PR_PROTOCOL",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const OSS_UPSTREAM_PR_PROTOCOL",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 83,
+          "lineCount": 1176,
+          "summary": "Canonical `DBRAIN-OSS-UPSTREAM-PR-v1.0` protocol identifier.",
+          "description": "Canonical protocol version identifier for bi-directional OSS skill upstream PRs.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const proto = OSS_UPSTREAM_PR_PROTOCOL; // 'DBRAIN-OSS-UPSTREAM-PR-v1.0'",
+          "valueType": "string",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L83"
+        },
+        {
+          "name": "OSS_UPSTREAM_GOVERNANCE_MODES",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const OSS_UPSTREAM_GOVERNANCE_MODES",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 98,
+          "lineCount": 1176,
+          "summary": "Frozen list of valid `DBRAIN-OSS-UPSTREAM-PR-v1.0` governance modes.",
+          "description": "Supported Ring-0 governance modes for upstream OSS skill pull requests: - `'STAGED_CLEAR_SIGN'` (Mode A, default): Stages verified diffs for human Clear-Signing. - `'AUTONOMOUS_BOT_PR'` (Mode B, per-repo opt-in): Auto-dispatches when `DAN-*` & diff gates pass. - `'AUTONOMOUS_THRESHOLD'` (Global threshold flip): Auto-dispatches across repos above strict `DAN-*` thresholds. - `'LOCAL_ONLY_DISABLED'`: Never proposes upstream PRs; keeps all improvements as local overlays.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const modes = OSS_UPSTREAM_GOVERNANCE_MODES;",
+          "valueType": "ReadonlyArray<string>",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L98"
+        },
+        {
+          "name": "DEFAULT_OSS_UPSTREAM_PR_POLICY",
+          "kind": "constant",
+          "isAsync": false,
+          "signature": "const DEFAULT_OSS_UPSTREAM_PR_POLICY",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 132,
+          "lineCount": 1176,
+          "summary": "Canonical default `DBRAIN-OSS-UPSTREAM-PR-v1.0` governance policy.",
+          "description": "Default bi-directional OSS upstream PR governance policy: Mode A (`STAGED_CLEAR_SIGN`) globally, strict `DAN-*` `zScore >= 1.5` across `>= 5` trusted-oracle episodes, `<= 80` changed lines, and a `168`-hour (`7`-day) per-repository PR cooldown.",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const mode = DEFAULT_OSS_UPSTREAM_PR_POLICY.globalDefaultMode; // 'STAGED_CLEAR_SIGN'",
+          "valueType": "Readonly<{ globalDefaultMode: string, minDanZScore: number, minEpisodeCount: number, maxChangedLines: number, perRepoCooldownHours: number, requireTrustedHostOracle: boolean, repoOverrides: Readonly<Record<string, string>> }>",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L132"
+        },
+        {
+          "name": "normalizeOssUpstreamPrPolicy",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function normalizeOssUpstreamPrPolicy(rawPolicy = {})",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 180,
+          "lineCount": 1176,
+          "summary": "Normalize a `DBRAIN-OSS-UPSTREAM-PR-v1.0` governance policy configuration.",
+          "description": "Normalizes and bounds an upstream OSS PR governance policy object, canonicalizing per-repository overrides (`github:<owner>/<repo>`) and clamping `DAN-*` thresholds.",
+          "params": [
+            {
+              "name": "rawPolicy",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Partial or unvalidated policy input."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ protocol: string, globalDefaultMode: string, minDanZScore: number, minEpisodeCount: number, maxChangedLines: number, perRepoCooldownHours: number, requireTrustedHostOracle: boolean, repoOverrides: Readonly<Record<string, string>> }>",
+            "description": "Frozen, validated governance policy."
+          },
+          "complexity": "O(R) where R is the number of entries in `repoOverrides`.",
+          "example": "const p = normalizeOssUpstreamPrPolicy({ globalDefaultMode: 'AUTONOMOUS_THRESHOLD', minDanZScore: 2.0 });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L180"
+        },
+        {
+          "name": "resolveEffectiveRepoPrGovernance",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function resolveEffectiveRepoPrGovernance({ policy = {}, repo, spdxLicense = '' })",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 248,
+          "lineCount": 1176,
+          "summary": "Resolve effective upstream PR governance mode for a GitHub repository.",
+          "description": "Resolves the effective upstream PR governance mode for a target GitHub repository, giving precedence to per-repo overrides (e.g. Mode B `'AUTONOMOUS_BOT_PR'`) over `globalDefaultMode` (Mode A `'STAGED_CLEAR_SIGN'` or `'AUTONOMOUS_THRESHOLD'`).",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ policy?: Record<string, any>, repo: string }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Policy and target repo slug."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ canonicalRepo: string, repoSlug: string, effectiveMode: string, source: 'REPO_OVERRIDE' | 'GLOBAL_DEFAULT', policy: Record<string, any> }>",
+            "description": "Resolved repository governance mode and normalized policy."
+          },
+          "complexity": "O(R) policy normalization + O(1) lookup.",
+          "example": "resolveEffectiveRepoPrGovernance({ repo: 'morluto/rea', policy: { repoOverrides: { 'morluto/rea': 'AUTONOMOUS_BOT_PR' } } });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L248"
+        },
+        {
+          "name": "screenOutboundSkillPatchDlp",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function screenOutboundSkillPatchDlp({ patchText = '', prBodyText = '', workspaceMarkers = [], retronasalSniffer = null } = {})",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 287,
+          "lineCount": 1176,
+          "summary": "Screen an outbound OSS skill PR diff and body for secrets, private paths, and egress odors.",
+          "description": "Screens an outbound unified skill diff and PR description against Pillar 15 Gate-0 secret detection, private local filesystem paths, RFC-1918 / internal network hosts, custom workspace markers, and optional `@dolfactory/core` `retronasal_egress` receptor inspection.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ patchText?: string, prBodyText?: string, workspaceMarkers?: string[], retronasalSniffer?: ((text: string) => { allowed: boolean, triggeredRules?: string[] }) | null }",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Outbound PR artifact text and optional `dolfactory` sniffer."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ clean: boolean, findings: ReadonlyArray<string> }>",
+            "description": "DLP verdict and triggered rule codes."
+          },
+          "complexity": "O(N + M) where N is text byte length and M is `workspaceMarkers.length`.",
+          "example": "const res = screenOutboundSkillPatchDlp({ patchText: '+Use standard flags', prBodyText: 'Fixes edge case' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L287"
+        },
+        {
+          "name": "computeSurgicalUnifiedSkillDiff",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function computeSurgicalUnifiedSkillDiff({ filePath, baseRawMarkdown, updatedRawMarkdown, upstreamHeadMarkdown = null })",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 417,
+          "lineCount": 1176,
+          "summary": "Compute a surgical unified `SKILL.md` diff with 3-way upstream `HEAD` drift rebase.",
+          "description": "Computes a surgical unified diff from `baseRawMarkdown` to `updatedRawMarkdown`, optionally rebasing the hunk onto `upstreamHeadMarkdown` when the upstream GitHub repository has advanced ahead of `pinnedCommitSha`, and checks YAML frontmatter parity.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ filePath: string, baseRawMarkdown: string, updatedRawMarkdown: string, upstreamHeadMarkdown?: string | null }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Base, improved, and optional current upstream `HEAD` Markdown blobs."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ status: 'CLEAN_PATCH' | 'REBASED_ONTO_UPSTREAM_HEAD' | 'ALREADY_APPLIED_UPSTREAM' | 'NO_CHANGES' | 'CONFLICT_UPSTREAM_DRIFT' | 'INVALID_FRONTMATTER', unifiedDiff: string, mergedMarkdown: string, addedLines: number, removedLines: number, changedLines: number, upstreamDrifted: boolean }>",
+            "description": "Rebase verdict, unified diff, line delta counts, and merged Markdown payload."
+          },
+          "complexity": "O(L) where L is line count of the Markdown document.",
+          "example": "computeSurgicalUnifiedSkillDiff({ filePath: 'SKILL.md', baseRawMarkdown: '# A\\nold', updatedRawMarkdown: '# A\\nnew' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L417"
+        },
+        {
+          "name": "buildEvidenceCarryingOssPrBody",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function buildEvidenceCarryingOssPrBody({ repoSlug, filePath, improvementSummary, failureSymptomFixed = '', baseCapsuleId, baseCommitSha, targetBaseCommitSha, merkleRoot = '', danZScore, episodeCount, changedLines, spdxLicense = ''",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 574,
+          "lineCount": 1176,
+          "summary": "Build an evidence-carrying GitHub PR title and body for an improved OSS skill.",
+          "description": "Formats an evidence-carrying GitHub pull request title and Markdown body detailing the observed failure mode, `DTHALAMUS-DAN-v1.1` empirical verification metrics, cryptographic `.dig` Merkle lineage, and Claimable Maintainer Vault attribution.",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ repoSlug: string, filePath: string, improvementSummary: string, failureSymptomFixed?: string, baseCapsuleId: string, baseCommitSha: string, targetBaseCommitSha: string, merkleRoot?: string, danZScore: number, episodeCount: number, changedLines: number }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Provenance and benchmark metadata."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ prTitle: string, prBody: string }>",
+            "description": "Formatted PR title and Markdown body."
+          },
+          "complexity": "O(1) string template formatting.",
+          "example": "buildEvidenceCarryingOssPrBody({ repoSlug: 'a/b', filePath: 'SKILL.md', improvementSummary: 'Clarify timeout flag', baseCapsuleId: 'CAP-OSS-1', baseCommitSha: '1234567890ab', targetBaseCommitSha: '1234567890ab', danZScore: 1.8, episodeCount: 6, changedLines: 4 });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L574"
+        },
+        {
+          "name": "synthesizeOssUpstreamPrCandidate",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function synthesizeOssUpstreamPrCandidate({ baseCapsule, improvedMarkdown, improvementSummary, failureSymptomFixed = '', danEvidence = {}, upstreamHeadCommitSha = '', upstreamHeadMarkdown = null, policy = {}, existingCandidates = [], workspaceMarkers = [], retronasalSniffer = null, nowMs = Date.now()",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 652,
+          "lineCount": 1176,
+          "summary": "Run the 4-gate `DBRAIN-OSS-UPSTREAM-PR-v1.0` synthesizer on an improved OSS skill.",
+          "description": "Synthesizes and screens an upstream GitHub pull request candidate when an imported `CAP-OSS-*` capsule is improved during continual learning or sleep-time consolidation, enforcing all 4 gates (Epistemic Proof, Retronasal DLP, 3-Way Drift Rebase + Cooldown, and Mode A / Mode B / `AUTONOMOUS_THRESHOLD` Ring-0 Governance).",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ baseCapsule: Record<string, any>, improvedMarkdown: string, improvementSummary: string, failureSymptomFixed?: string, danEvidence?: { zScore?: number, episodeCount?: number, trustedHostOracle?: boolean, bibaTainted?: boolean }, upstreamHeadCommitSha?: string, upstreamHeadMarkdown?: string | null, policy?: Record<string, any>, existingCandidates?: Array<Record<string, any>>, workspaceMarkers?: string[], retronasalSniffer?: ((text: string) => { allowed: boolean, triggeredRules?: string[] }) | null, nowMs?: number }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Base `CAP-OSS-*` capsule, improved full Markdown, `DAN-*` evidence, and policy."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Candidate synthesis result and governance dispatch state."
+          },
+          "complexity": "O(L + C) where L is document line count and C is `existingCandidates.length`.",
+          "example": "// Returns { status: 'REJECTED_NOT_OSS_PROVENANCE_CAPSULE' } when baseCapsule lacks upstreamProvenance\nsynthesizeOssUpstreamPrCandidate({ baseCapsule: {}, improvedMarkdown: '# X', improvementSummary: 'test' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L652"
+        },
+        {
+          "name": "reconcileOssUpstreamPrLifecycle",
+          "kind": "function",
+          "isAsync": false,
+          "signature": "function reconcileOssUpstreamPrLifecycle({ store, capsules = [], candidate, resolution, mergedCommitSha = '', prUrl = '', prNumber = 0, approverDid = '', maxHotTokens = 1200, nowMs = Date.now() })",
+          "sourceFile": "lib/pillars/pillar10/oss-upstream-pr-loop.js",
+          "line": 936,
+          "lineCount": 1176,
+          "summary": "Reconcile an OSS upstream PR candidate across dispatch, merge, decline, or fast-forward.",
+          "description": "Reconciles the lifecycle of a synthesized OSS upstream PR candidate across human/bot dispatch (`'APPROVE_DISPATCH'`), upstream maintainer merge (`'MERGED_UPSTREAM'`), maintainer rejection (`'CLOSED_DECLINED'`), or clean upstream fast-forward (`'FAST_FORWARD_UPSTREAM'`).",
+          "params": [
+            {
+              "name": "params",
+              "type": "{ store: Record<string, any>, capsules?: Array<Record<string, any>>, candidate: Record<string, any>, resolution: 'APPROVE_DISPATCH' | 'MERGED_UPSTREAM' | 'CLOSED_DECLINED' | 'FAST_FORWARD_UPSTREAM', mergedCommitSha?: string, prUrl?: string, prNumber?: number, approverDid?: string, maxHotTokens?: number, nowMs?: number }",
+              "optional": false,
+              "defaultValue": null,
+              "description": "Store, store capsules, candidate record, and lifecycle resolution event."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Updated candidate and (when merged/fast-forwarded) updated store & capsules."
+          },
+          "complexity": "O(C) over store capsules when recomputing store Merkle root on upstream merge.",
+          "example": "reconcileOssUpstreamPrLifecycle({ store: { storeId: '0x1' }, candidate: { candidateId: 'OSS-PR-1' }, resolution: 'CLOSED_DECLINED' });",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-upstream-pr-loop.js#L936"
         }
       ]
     },
@@ -16813,7 +17389,7 @@
         "Defensive HTTP hardening: enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and a 2 MiB JSON request body cap.",
         "Instance isolation: two `createDbrainNodeServer()` instances never contaminate each other's store state or LRU caches."
       ],
-      "lineCount": 1391,
+      "lineCount": 1555,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js",
       "symbols": [
         {
@@ -16823,7 +17399,7 @@
           "signature": "const STANDALONE_HTTP_ENDPOINTS",
           "sourceFile": "lib/server/http-router.js",
           "line": 65,
-          "lineCount": 1391,
+          "lineCount": 1555,
           "summary": "Declarative catalog of standalone `dbrain` HTTP node endpoints.",
           "description": "Canonical list of HTTP endpoints exposed by a standalone `dbrain` node, surfaced both in the root discovery JSON and in generated documentation.",
           "params": [],
@@ -16840,8 +17416,8 @@
           "isAsync": false,
           "signature": "function sendJson(res, status, payload)",
           "sourceFile": "lib/server/http-router.js",
-          "line": 119,
-          "lineCount": 1391,
+          "line": 128,
+          "lineCount": 1555,
           "summary": "Write a hardened JSON HTTP response.",
           "description": "Serializes `payload` as formatted UTF-8 JSON with baseline security headers.",
           "params": [
@@ -16875,7 +17451,7 @@
           "example": null,
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L119"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L128"
         },
         {
           "name": "readJsonBody",
@@ -16883,8 +17459,8 @@
           "isAsync": false,
           "signature": "function readJsonBody(req, maxBytes = MAX_JSON_BODY_BYTES)",
           "sourceFile": "lib/server/http-router.js",
-          "line": 141,
-          "lineCount": 1391,
+          "line": 150,
+          "lineCount": 1555,
           "summary": "Safely buffer and parse a bounded JSON HTTP request body.",
           "description": "Reads and parses a UTF-8 JSON HTTP request body up to `maxBytes` (default 2 MiB), returning `{}` for empty bodies and rejecting malformed or oversized payloads cleanly.",
           "params": [
@@ -16911,7 +17487,7 @@
           "example": null,
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L141"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L150"
         },
         {
           "name": "createDbrainNodeServer",
@@ -16919,8 +17495,8 @@
           "isAsync": false,
           "signature": "function createDbrainNodeServer(options = {})",
           "sourceFile": "lib/server/http-router.js",
-          "line": 199,
-          "lineCount": 1391,
+          "line": 208,
+          "lineCount": 1555,
           "summary": "Create an isolated HTTP REST + MCP `2024-11-05` `dbrain` node server.",
           "description": "Creates a standalone open-source `dbrain` HTTP + MCP `2024-11-05` server configured for a `homelab`, `community`, or `city` topology profile.",
           "params": [
@@ -16940,7 +17516,7 @@
           "example": "const { createDbrainNodeServer } = require('./lib/server/http-router');\nconst { server, state } = createDbrainNodeServer({ profile: 'homelab' });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L199"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/http-router.js#L208"
         }
       ]
     },
@@ -16994,7 +17570,7 @@
         "Every tool entry in `DBRAIN_MCP_TOOLS` includes a complete JSON Schema `inputSchema` conforming to the MCP `2024-11-05` specification.",
         "Every `serverInfo.version` response dynamically reflects `PACKAGE_VERSION` from `package.json` via `lib/adapters/pkg-meta.js`."
       ],
-      "lineCount": 708,
+      "lineCount": 795,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js",
       "symbols": [
         {
@@ -17004,7 +17580,7 @@
           "signature": "const DBRAIN_MCP_TOOLS",
           "sourceFile": "lib/server/mcp-registry.js",
           "line": 58,
-          "lineCount": 708,
+          "lineCount": 795,
           "summary": "Canonical MCP `2024-11-05` tool descriptors with JSON Schema `inputSchema`.",
           "description": "Canonical frozen list of all 7 open-source `@dbrain/core` Model Context Protocol (`2024-11-05`) tools and their JSON Schema input contracts.",
           "params": [],
@@ -17021,8 +17597,8 @@
           "isAsync": false,
           "signature": "function dispatchMcpToolCall(toolName, rawArgs = {}, state, recallCache)",
           "sourceFile": "lib/server/mcp-registry.js",
-          "line": 287,
-          "lineCount": 708,
+          "line": 303,
+          "lineCount": 795,
           "summary": "Execute an open-source `dbrain_*` MCP tool call against node state.",
           "description": "Executes a single named MCP tool (`tools/call`) against the supplied node `state`, incrementing `state.stateEpoch` whenever a write tool (`dbrain_remember`) mutates the active store.",
           "params": [
@@ -17063,7 +17639,7 @@
           "example": "const { dispatchMcpToolCall } = require('./lib/server/mcp-registry');\nconst { loadNodeProfile } = require('./lib/server/node-state');\nconst stores = dispatchMcpToolCall('dbrain_list_stores', {}, loadNodeProfile());",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L287"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L303"
         },
         {
           "name": "handleMcpJsonRpcRequest",
@@ -17071,8 +17647,8 @@
           "isAsync": false,
           "signature": "function handleMcpJsonRpcRequest(rpc, state, options = {})",
           "sourceFile": "lib/server/mcp-registry.js",
-          "line": 542,
-          "lineCount": 708,
+          "line": 629,
+          "lineCount": 795,
           "summary": "Handle an MCP `2024-11-05` JSON-RPC 2.0 envelope over HTTP or stdio.",
           "description": "Processes a full JSON-RPC 2.0 Model Context Protocol (`2024-11-05`) request (`initialize`, `notifications/initialized`, `tools/list`, or `tools/call`) and returns a spec-compliant JSON-RPC 2.0 response envelope (or `null` for one-way notifications without an `id`).",
           "params": [
@@ -17106,7 +17682,7 @@
           "example": "const { handleMcpJsonRpcRequest } = require('./lib/server/mcp-registry');\nconst { loadNodeProfile } = require('./lib/server/node-state');\nconst res = handleMcpJsonRpcRequest({ jsonrpc: '2.0', id: 1, method: 'initialize' }, loadNodeProfile());",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L542"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-registry.js#L629"
         }
       ]
     },
@@ -17119,7 +17695,7 @@
         "Zero `skills/list` Bloat: `skills/list` enumerates only the 5 static stack playbooks; procedural `.dig` capsules resolve unlisted on-demand via `skills/get` and `resources/read` with uniform `-32602` error semantics.",
         "Verbatim Frontmatter Parity: Every `Skill.frontmatter` object is parsed directly from its `SKILL.md` YAML frontmatter so host re-parse checks pass `1:1`."
       ],
-      "lineCount": 934,
+      "lineCount": 935,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js",
       "symbols": [
         {
@@ -17129,7 +17705,7 @@
           "signature": "const DBRAIN_MCP_SKILLS_PROTOCOL",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 50,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Canonical `DBRAIN-MCP-SKILLS-v1.0` protocol identifier.",
           "description": "Normative protocol identifier for `dbrain` Dual-Mode MCP Skills delivery.",
           "params": [],
@@ -17147,7 +17723,7 @@
           "signature": "const MCP_SKILLS_EXTENSION_ID",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 58,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Official `SEP-2640` extension identifier (`io.modelcontextprotocol/skills`).",
           "description": "Official Model Context Protocol `SEP-2640` Skills extension capability key.",
           "params": [],
@@ -17165,7 +17741,7 @@
           "signature": "const SUPPORTED_MCP_PROTOCOL_VERSIONS",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 66,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Ordered list of supported MCP protocol revision dates.",
           "description": "Supported MCP wire protocol versions negotiated during `initialize` and `server/discover`.",
           "params": [],
@@ -17200,7 +17776,7 @@
           "signature": "const DBRAIN_BUNDLED_MCP_SKILLS",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 428,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Canonical 5-skill `SEP-2640` manifest catalog (`skill://<name>/SKILL.md`).",
           "description": "Frozen array of all 5 `SEP-2640` `Skill` manifest entries served by `@dbrain/core`.",
           "params": [],
@@ -17218,7 +17794,7 @@
           "signature": "function negotiateMcpProtocolVersion(requestedVersion)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 94,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Negotiate a supported MCP protocol version string.",
           "description": "Negotiates the MCP protocol version returned by `initialize` or `server/discover`, echoing supported revisions (`2024-11-05`, `2025-03-26`, `2026-07-28`) and falling back to `MCP_PROTOCOL_VERSION` (`2024-11-05`) for unknown or omitted inputs.",
           "params": [
@@ -17247,7 +17823,7 @@
           "signature": "function computeSkillResourceDigest(contentText)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 110,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Compute `sha256:{hex}` digest and UTF-8 byte length for a skill resource.",
           "description": "Computes the `SEP-2640` raw-byte `sha256:{hex}` digest and UTF-8 byte `size` for a skill file's exact text payload.",
           "params": [
@@ -17276,7 +17852,7 @@
           "signature": "function parseSkillMarkdownFrontmatter(markdownText)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 131,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Parse `SKILL.md` YAML frontmatter into `{ frontmatter, body }`.",
           "description": "Deterministically parses a `SKILL.md` YAML frontmatter header (`--- ... ---`) into a frozen plain object without external dependencies or `eval`, preserving every top-level `key: value` field verbatim as required by `SEP-2640`.",
           "params": [
@@ -17305,7 +17881,7 @@
           "signature": "function projectCapsuleAsMcpSkill(capsule)",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 450,
-          "lineCount": 934,
+          "lineCount": 935,
           "summary": "Project a verified `procedural` `.dig` capsule into a digest-pinned `SEP-2640` skill bundle.",
           "description": "Projects a verified, non-encrypted, non-tombstoned `procedural` `.dig` capsule into a deterministic unlisted `SEP-2640` `Skill` bundle (`skill://capsules/<id>/SKILL.md` + `skill://capsules/<id>/references/attestation.json`) with exact `sha256:{hex}` digests and byte sizes. Returns `null` for missing, non-procedural, encrypted, or tombstoned capsules so callers emit uniform `-32602` errors without leaking state.",
           "params": [
@@ -17333,8 +17909,8 @@
           "isAsync": false,
           "signature": "function listMcpSkills({ cursor = null, pageSize = 20, filterSkillNames = null, ttlMs = 300000 } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 629,
-          "lineCount": 934,
+          "line": 630,
+          "lineCount": 935,
           "summary": "Build a spec-compliant `SEP-2640` `skills/list` result object.",
           "description": "Enumerates the deterministic `SEP-2640` `skills/list` catalog with cursor pagination and required `resultType: \"complete\"`, `ttlMs`, and `cacheScope` fields.",
           "params": [
@@ -17354,7 +17930,7 @@
           "example": "listMcpSkills({ pageSize: 2 });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L629"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L630"
         },
         {
           "name": "getMcpSkillByUri",
@@ -17362,8 +17938,8 @@
           "isAsync": false,
           "signature": "function getMcpSkillByUri(uri, { capsules = [], filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 678,
-          "lineCount": 934,
+          "line": 679,
+          "lineCount": 935,
           "summary": "Resolve a `SEP-2640` `skills/get` entry by `SKILL.md` URI.",
           "description": "Resolves a single `SEP-2640` `skills/get` request by exact `SKILL.md` URI across both the 5 static bundled skills and unlisted verified `procedural` `.dig` capsules (`skill://capsules/<capsuleId>/SKILL.md`), returning standard `-32602` on unknown URIs.",
           "params": [
@@ -17390,7 +17966,7 @@
           "example": "getMcpSkillByUri('skill://dbrain-second-brain/SKILL.md');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L678"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L679"
         },
         {
           "name": "listMcpSkillResources",
@@ -17398,8 +17974,8 @@
           "isAsync": false,
           "signature": "function listMcpSkillResources({ filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 728,
-          "lineCount": 934,
+          "line": 729,
+          "lineCount": 935,
           "summary": "Build standard MCP `resources/list` entries for bundled `skill://` files.",
           "description": "Lists all bundled `skill://` files as standard MCP `Resource` descriptors (`resources/list`) so clients without `SEP-2640` (`list_resources` / `read_resource` in Antigravity, Cursor, and Claude Desktop) can discover and read every skill file.",
           "params": [
@@ -17419,7 +17995,7 @@
           "example": "listMcpSkillResources();",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L728"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L729"
         },
         {
           "name": "readMcpSkillResource",
@@ -17427,8 +18003,8 @@
           "isAsync": false,
           "signature": "function readMcpSkillResource(uri, { capsules = [], filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 764,
-          "lineCount": 934,
+          "line": 765,
+          "lineCount": 935,
           "summary": "Read a `skill://` file for MCP `resources/read`.",
           "description": "Reads an individual `skill://` file via standard MCP `resources/read` across both bundled stack skills and unlisted procedural capsules (`skill://capsules/<id>/*`), returning `-32602` (`Invalid params`) when the URI is not served.",
           "params": [
@@ -17455,7 +18031,7 @@
           "example": "readMcpSkillResource('skill://chia-consensus-safety/SKILL.md');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L764"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L765"
         },
         {
           "name": "readMcpSkillDirectory",
@@ -17463,8 +18039,8 @@
           "isAsync": false,
           "signature": "function readMcpSkillDirectory(uri, { capsules = [], filterSkillNames = null } = {})",
           "sourceFile": "lib/server/mcp-skills-catalog.js",
-          "line": 830,
-          "lineCount": 934,
+          "line": 831,
+          "lineCount": 935,
           "summary": "List direct child resources of a `skill://` directory (`SEP-2640` `resources/directory/read`).",
           "description": "Implements `SEP-2640` `resources/directory/read` (`directoryRead: true`), listing direct child resources of `skill://<name>`, `skill://<name>/references`, `skill://capsules/<id>`, or `skill://capsules/<id>/references` and returning `-32602` when the URI does not exist or names a file rather than a directory.",
           "params": [
@@ -17491,7 +18067,7 @@
           "example": "readMcpSkillDirectory('skill://dbrain-second-brain/references');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L830"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/mcp-skills-catalog.js#L831"
         }
       ]
     },
@@ -17503,7 +18079,7 @@
         "Every normalized capsule carries a verified `contentHash`, `merkleRoot`, `clearSignature`, `bpcEnvelope`, and `pqcSignature`.",
         "Recall cache keys bind to `stateEpoch`, capsule count, head capsule ID, and head `merkleRoot`, guaranteeing zero stale reads after a mint/revert."
       ],
-      "lineCount": 465,
+      "lineCount": 467,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/node-state.js",
       "symbols": [
         {
@@ -17513,7 +18089,7 @@
           "signature": "const TEMPLATES_DIR",
           "sourceFile": "lib/server/node-state.js",
           "line": 41,
-          "lineCount": 465,
+          "lineCount": 467,
           "summary": "Constant TEMPLATES_DIR.",
           "description": "Constant TEMPLATES_DIR.",
           "params": [],
@@ -17531,7 +18107,7 @@
           "signature": "function buildCapsuleSearchHaystack(cap)",
           "sourceFile": "lib/server/node-state.js",
           "line": 61,
-          "lineCount": 465,
+          "lineCount": 467,
           "summary": "Build a pre-lowercased lexical search haystack for a capsule.",
           "description": "Concatenates a capsule's searchable text fields (`title`, `summary`, `content`, and `tags`) into a single lowercased lexical haystack string.",
           "params": [
@@ -17560,7 +18136,7 @@
           "signature": "function normalizeTemplateCapsule(cap, stores)",
           "sourceFile": "lib/server/node-state.js",
           "line": 81,
-          "lineCount": 465,
+          "lineCount": 467,
           "summary": "Hydrate a raw capsule JSON object with full `DBRAIN-v1.3` cryptographic fields.",
           "description": "Normalizes a raw JSON template or disk capsule into a full `DBRAIN-v1.3` capsule record complete with SHA-256 content digest, hex key, deterministic semantic embedding vector, `CHIP-0028` Clear Signature, `BPC1` leaf metadata, and `ML-DSA-65 + Ed25519` hybrid Post-Quantum signature.",
           "params": [
@@ -17596,7 +18172,7 @@
           "signature": "function loadNodeProfile(options = {})",
           "sourceFile": "lib/server/node-state.js",
           "line": 156,
-          "lineCount": 465,
+          "lineCount": 467,
           "summary": "Load and cryptographically hydrate a Homelab, Community, or City node profile.",
           "description": "Loads a node's topology profile, DataLayer stores, and `DBRAIN-v1.3` capsules from `options.dataDir` (if initialized via `dbrain init`) or from the built-in `templates/` directory, then recomputes and attaches authentic SHA-256 Merkle roots across every store and capsule.",
           "params": [
@@ -17625,7 +18201,7 @@
           "signature": "function recallNodeCapsules(capsules, options = {})",
           "sourceFile": "lib/server/node-state.js",
           "line": 241,
-          "lineCount": 465,
+          "lineCount": 467,
           "summary": "Perform hybrid lexical + deterministic vector recall across node capsules.",
           "description": "Executes a sub-millisecond hybrid lexical + semantic cosine recall scan over a node's active (non-reverted) memory capsules, backed by an epoch-keyed bounded LRU cache.",
           "params": [
@@ -18321,7 +18897,7 @@
         "Portable `WITHOUT ROWID` B-Tree Indexing: Zero reliance on optional SQLite compile flags (`ENABLE_FTS5`), guaranteeing portability on stock Node 22+.",
         "True Per-Capsule DEK Key-Shredding: `persistTombstoneErasure` permanently deletes the capsule's wrapped `AES-256-GCM` DEK, removes all inverted/LSH index postings, nulls neural vector BLOBs, and checkpoints the WAL journal."
       ],
-      "lineCount": 2714,
+      "lineCount": 2818,
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js",
       "symbols": [
         {
@@ -18330,8 +18906,8 @@
           "isAsync": false,
           "signature": "function coalesceSingletonChangelistOps(queuedRows = [])",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 105,
-          "lineCount": 2714,
+          "line": 108,
+          "lineCount": 2818,
           "summary": "Coalesces queued DataLayer `insert`/`delete` operations per `keyHex` into a single atomic spend changelist.",
           "description": "Coalesces an ordered sequence of queued Chia DataLayer KV operations for a single Singleton `storeId` into a minimal conflict-free changelist (`<= 1` action per `keyHex`), preventing redundant L1 coin spends and mempool UTXO collisions when multiple agents update or delete keys within the same block.",
           "params": [
@@ -18351,7 +18927,7 @@
           "example": "const res = coalesceSingletonChangelistOps([\n  { action: 'insert', key_hex: '6b31', value_hex: '7631' },\n  { action: 'insert', key_hex: '6b31', value_hex: '7632' }\n]); // res.coalescedOpCount === 1 && res.changelist[0].value === '7632'",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L105"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L108"
         },
         {
           "name": "encodeNeuralFloat32Blob",
@@ -18359,8 +18935,8 @@
           "isAsync": false,
           "signature": "function encodeNeuralFloat32Blob(vector = null)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 140,
-          "lineCount": 2714,
+          "line": 143,
+          "lineCount": 2818,
           "summary": "Encodes a dense neural embedding vector into a packed little-endian `Float32` `Buffer`.",
           "description": "Packs a numeric dense vector (`number[]` or `Float32Array`) into a compact little-endian IEEE-754 `Float32` SQLite `BLOB` (`Buffer` of `4 * D` bytes).",
           "params": [
@@ -18380,7 +18956,7 @@
           "example": "const blob = encodeNeuralFloat32Blob([0.5, -0.25, 0.75]); // Buffer(12)",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L140"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L143"
         },
         {
           "name": "decodeNeuralFloat32Blob",
@@ -18388,8 +18964,8 @@
           "isAsync": false,
           "signature": "function decodeNeuralFloat32Blob(blob = null)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 163,
-          "lineCount": 2714,
+          "line": 166,
+          "lineCount": 2818,
           "summary": "Decodes a SQLite little-endian `Float32` `BLOB` into a `Float32Array`.",
           "description": "Unpacks a SQLite `BLOB` (`Buffer` or `Uint8Array`) produced by `encodeNeuralFloat32Blob` back into a native `Float32Array`.",
           "params": [
@@ -18409,7 +18985,7 @@
           "example": "const vec = decodeNeuralFloat32Blob(encodeNeuralFloat32Blob([1, 0])); // Float32Array [1, 0]",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L163"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L166"
         },
         {
           "name": "cosineSimilarityFloat32",
@@ -18417,8 +18993,8 @@
           "isAsync": false,
           "signature": "function cosineSimilarityFloat32(vecA, vecB)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 188,
-          "lineCount": 2714,
+          "line": 191,
+          "lineCount": 2818,
           "summary": "Computes cosine similarity between two equal-dimension dense `Float32` vectors.",
           "description": "Computes exact cosine similarity across full-dimension neural vectors (`384D`, `768D`, `1536D`, etc.) stored as `Float32Array` or numeric arrays.",
           "params": [
@@ -18445,7 +19021,7 @@
           "example": "const sim = cosineSimilarityFloat32(new Float32Array([1, 0]), new Float32Array([1, 0])); // 1",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L188"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L191"
         },
         {
           "name": "tokenizeSearchTerms",
@@ -18453,8 +19029,8 @@
           "isAsync": false,
           "signature": "function tokenizeSearchTerms(text = '', maxUniqueTerms = 96)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 219,
-          "lineCount": 2714,
+          "line": 222,
+          "lineCount": 2818,
           "summary": "Tokenizes text into normalized terms and BM25-ready relative term frequencies.",
           "description": "Extracts normalized alphanumeric search tokens (`length >= 2`) and relative term frequencies (`tf`) for disk-backed SQLite `WITHOUT ROWID` B-tree BM25 indexing without relying on `FTS5`.",
           "params": [
@@ -18481,7 +19057,7 @@
           "example": "const terms = tokenizeSearchTerms('PostgreSQL deadlockPostgreSQL lock');",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L219"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L222"
         },
         {
           "name": "extractTextLshBands16",
@@ -18489,8 +19065,8 @@
           "isAsync": false,
           "signature": "function extractTextLshBands16(text = '')",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 253,
-          "lineCount": 2714,
+          "line": 256,
+          "lineCount": 2818,
           "summary": "Extracts 16 deterministic 16-bit LSH band bucket hashes from text shingles.",
           "description": "Computes 16 deterministic 16-bit Locality-Sensitive Hashing (LSH) band buckets (`bandIdx: 0..15`, `bucketHash: 4-hex-char`) from overlapping token/character shingles so SQLite `WITHOUT ROWID` B-trees can narrow candidate capsules in `O(log N)` disk seeks.",
           "params": [
@@ -18510,7 +19086,7 @@
           "example": "const bands = extractTextLshBands16('mutex deadlock contention'); // length === 16",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L253"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L256"
         },
         {
           "name": "buildDidCustodyProofPreimage",
@@ -18518,8 +19094,8 @@
           "isAsync": false,
           "signature": "function buildDidCustodyProofPreimage(did, ed25519PublicKeyHex)",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 307,
-          "lineCount": 2714,
+          "line": 310,
+          "lineCount": 2818,
           "summary": "Builds the `DBRAIN-DID-CUSTODY-v1.3` ownership proof preimage for `DID -> PubKey` pinning.",
           "description": "Builds the canonical domain-separated UTF-8 signing preimage used by clients to prove ownership of an `RFC-8032 Ed25519` public key for a Chia DID when registering in `did_custody_registry`.",
           "params": [
@@ -18546,7 +19122,7 @@
           "example": "const msg = buildDidCustodyProofPreimage('did:chia:1abc', 'aa'.repeat(32));",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L307"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L310"
         },
         {
           "name": "createSqliteWalBrainStore",
@@ -18554,8 +19130,8 @@
           "isAsync": false,
           "signature": "function createSqliteWalBrainStore(options = {})",
           "sourceFile": "lib/server/sqlite-wal-store.js",
-          "line": 331,
-          "lineCount": 2714,
+          "line": 334,
+          "lineCount": 2818,
           "summary": "Creates a disk-indexed SQLite `WAL` brain store with B-tree BM25/LSH, per-capsule DEK shredding, and DID custody registry.",
           "description": "Opens and initializes a disk-indexed SQLite `WAL` persistent brain database (on disk or `:memory:`), creates store, capsule, `WITHOUT ROWID` B-tree BM25/LSH index, per-capsule `AES-256-GCM` DEK keyring, `DID -> PubKey` custody registry, GDPR tombstone, and Singleton UTXO sequencer tables.",
           "params": [
@@ -18610,7 +19186,7 @@
           "example": "const wal = createSqliteWalBrainStore({ dbPath: ':memory:', seedStores: [], seedCapsules: [] });",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L331"
+          "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/server/sqlite-wal-store.js#L334"
         }
       ]
     },
@@ -19545,6 +20121,18 @@
           "dentateFacets": {
             "type": "object",
             "description": "Optional Dentate scope facets including [iff] preconditions."
+          },
+          "visibility": {
+            "type": "string",
+            "description": "Optional capsule visibility tier (PUBLIC_SHARED_CORTEX, PRIVATE_ZK_ENCLAVE, DUNA_QUORUM_SHARED)."
+          },
+          "supersedesOssCapsuleId": {
+            "type": "string",
+            "description": "Optional imported CAP-OSS-* capsule ID being improved to trigger 4-gate DBRAIN-OSS-UPSTREAM-PR-v1.0 evaluation."
+          },
+          "danEvidence": {
+            "type": "object",
+            "description": "Optional DTHALAMUS-DAN-v1.1 benchmark telemetry ({ zScore, episodeCount, trustedHostOracle, bibaTainted }) for upstream PR gating."
           }
         },
         "required": [
@@ -19647,9 +20235,11 @@
               "compact",
               "index",
               "registry",
-              "full"
+              "full",
+              "grep",
+              "lines"
             ],
-            "description": "Wire projection mode (\"registry\" emits 3-tier QUICKSTART + ERR-* symptom pointer rows; default \"compact\" strips vectors/haystack/raw WOTS+ chains)."
+            "description": "Wire projection mode (\"grep\" runs line-addressed rg -n search; \"lines\" reads exact capsule line windows; \"registry\" emits symptom pointer rows; default \"compact\" strips vectors/haystack/raw WOTS+ chains)."
           },
           "capsuleIds": {
             "type": "array",
@@ -19691,6 +20281,10 @@
           "fallbackOnZeroHits": {
             "type": "boolean",
             "description": "Fallback to unscoped recall when specialized recall yields zero non-alignment capsules."
+          },
+          "excludeShareAlike": {
+            "type": "boolean",
+            "description": "Optional enterprise DBaaS filter excluding OPEN_SHAREALIKE_COMMONS (CC-BY-SA-4.0 / MPL-2.0) capsules."
           }
         }
       }
@@ -19807,6 +20401,10 @@
     "POST /api/dbrain/alerts/webhook",
     "GET  /api/dbrain/stores",
     "GET  /api/dbrain/recall?q=<query>&lobe=<lobe>&spec=<spec>&includeHistorical=<bool>",
+    "GET  /api/dbrain/grep?pattern=<regex>&lobe=<lobe>&spec=<spec>&tier=<auto|hot|upstream>",
+    "POST /api/dbrain/grep",
+    "GET  /api/dbrain/read?target=<capsuleId:start-end>&tier=<auto|hot|upstream>",
+    "POST /api/dbrain/read",
     "GET  /api/dbrain/specializations",
     "POST /api/dbrain/specializations/override",
     "GET  /api/dbrain/learning/es",
@@ -19839,6 +20437,11 @@
     "GET  /api/dbrain/oss/stores",
     "POST /api/dbrain/oss/import",
     "POST /api/dbrain/oss/claim",
+    "GET  /api/dbrain/oss/upstream-pr/policy",
+    "POST /api/dbrain/oss/upstream-pr/policy",
+    "GET  /api/dbrain/oss/upstream-pr/candidates",
+    "POST /api/dbrain/oss/upstream-pr/propose",
+    "POST /api/dbrain/oss/upstream-pr/reconcile",
     "POST /api/mcp (MCP 2024-11-05 .. 2026-07-28 + SEP-2640 Skills JSON-RPC 2.0)"
   ],
   "cliCommands": [
@@ -19904,7 +20507,7 @@
     },
     {
       "name": "recall",
-      "usage": "dbrain recall --query \"<text>\" [--lobe <lobe>] [--store <storeId>] [--profile <p>]",
+      "usage": "dbrain recall [<query>] [--query \"<text>\"] [--lobe <lobe>] [--store <storeId>] [--profile <p>]",
       "summary": "Execute sub-millisecond hybrid semantic + lexical recall across cortical lobes.",
       "flags": [
         {
@@ -19930,6 +20533,129 @@
       ],
       "sourceFile": "cli/commands/recall.mjs",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/cli/commands/recall.mjs"
+    },
+    {
+      "name": "grep",
+      "usage": "dbrain grep [-i] [-F] [-l] [-C <n>] [--lobe <lobe>] [--spec <spec:*>] [--store <id>] [--tier <auto|hot|upstream>] <pattern> [capsulePrefix]",
+      "summary": "Execute sub-millisecond line-addressed rg -n search across .dig capsules and Two-Tier upstream-SKILL.md bodies.",
+      "flags": [
+        {
+          "flag": "--pattern",
+          "defaultValue": "",
+          "description": "Regex or literal pattern (optional if passed positionally)."
+        },
+        {
+          "flag": "-i / --ignore-case",
+          "defaultValue": "false",
+          "description": "Case-insensitive matching."
+        },
+        {
+          "flag": "-F / --fixed-strings",
+          "defaultValue": "false",
+          "description": "Treat pattern as literal fixed string."
+        },
+        {
+          "flag": "-l / --files-with-matches",
+          "defaultValue": "false",
+          "description": "Print matching capsule IDs and titles only."
+        },
+        {
+          "flag": "-C / --context",
+          "defaultValue": "0",
+          "description": "Number of surrounding context lines (0..10)."
+        },
+        {
+          "flag": "--lobe",
+          "defaultValue": "all",
+          "description": "Cortical lobe filter (procedural, semantic, episodic, working, alignment, all)."
+        },
+        {
+          "flag": "--spec",
+          "defaultValue": "",
+          "description": "Comma-separated specialization filter(s), e.g. spec:chia/dao."
+        },
+        {
+          "flag": "--store",
+          "defaultValue": "all",
+          "description": "Chia DataLayer Store ID filter."
+        },
+        {
+          "flag": "--tier",
+          "defaultValue": "auto",
+          "description": "Searchable tier: auto (prefers upstream-SKILL.md), hot, or upstream."
+        },
+        {
+          "flag": "--limit",
+          "defaultValue": "50",
+          "description": "Maximum line matches returned (1..500)."
+        },
+        {
+          "flag": "--endpoint",
+          "defaultValue": "",
+          "description": "Optional remote dbrain HTTP(S) node URL (e.g. https://dbrain.to)."
+        },
+        {
+          "flag": "--json",
+          "defaultValue": "false",
+          "description": "Emit structured JSON with royaltyManifest and retrievedCapsuleIds."
+        },
+        {
+          "flag": "--profile",
+          "defaultValue": "homelab",
+          "description": "Active local topology profile when --endpoint is omitted."
+        }
+      ],
+      "sourceFile": "cli/commands/grep.mjs",
+      "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/cli/commands/grep.mjs"
+    },
+    {
+      "name": "read",
+      "usage": "dbrain read <capsuleId>[:<startLine>-<endLine>] [--start <line>] [--end <line>] [--tier <auto|hot|upstream>] [--json]",
+      "summary": "Read an exact 1-based line range from a .dig capsule or its Two-Tier upstream-SKILL.md source.",
+      "flags": [
+        {
+          "flag": "--id",
+          "defaultValue": "",
+          "description": "Target capsule ID or prefix (optional if passed positionally as <id>[:start-end])."
+        },
+        {
+          "flag": "--start",
+          "defaultValue": "",
+          "description": "1-based start line override."
+        },
+        {
+          "flag": "--end",
+          "defaultValue": "",
+          "description": "1-based inclusive end line override."
+        },
+        {
+          "flag": "--tier",
+          "defaultValue": "auto",
+          "description": "Source tier: auto (prefers upstream-SKILL.md), hot, or upstream."
+        },
+        {
+          "flag": "--max-lines",
+          "defaultValue": "120",
+          "description": "Maximum lines returned per window (1..400)."
+        },
+        {
+          "flag": "--endpoint",
+          "defaultValue": "",
+          "description": "Optional remote dbrain HTTP(S) node URL (e.g. https://dbrain.to)."
+        },
+        {
+          "flag": "--json",
+          "defaultValue": "false",
+          "description": "Emit structured JSON with royaltyTarget and provenanceStage=\"REFERENCED\"."
+        },
+        {
+          "flag": "--profile",
+          "defaultValue": "homelab",
+          "description": "Active local topology profile when --endpoint is omitted."
+        }
+      ],
+      "sourceFile": "cli/commands/read.mjs",
+      "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/cli/commands/read.mjs"
     },
     {
       "name": "neurocall",
@@ -20116,18 +20842,18 @@
     },
     {
       "name": "oss",
-      "usage": "dbrain oss [--action <stores|import>] [--repo <owner/repo>] [--commit <sha>] [--license <spdx>] [--dir <path>]",
-      "summary": "Import open-source SKILL.md repos into per-repo OPEN_BY_CITATION stores with Claimable Maintainer dao_escrow vaults.",
+      "usage": "dbrain oss [--action <stores|import|policy|propose>] [--repo <owner/repo>] [--commit <sha>] [--license <spdx>] [--dir <path>] [--mode <mode>] [--min-dan <z>] [--capsule <id>] [--file <path>] [--summary <text>]",
+      "summary": "Import open-source SKILL.md repos into OPEN_BY_CITATION stores and manage bi-directional DBRAIN-OSS-UPSTREAM-PR-v1.0 governance.",
       "flags": [
         {
           "flag": "--action",
           "defaultValue": "stores",
-          "description": "Operation to execute: stores | import."
+          "description": "Operation to execute: stores | import | policy | propose."
         },
         {
           "flag": "--repo",
           "defaultValue": "",
-          "description": "Upstream GitHub owner/repo slug (required for import)."
+          "description": "Upstream GitHub owner/repo slug (for import or per-repo policy override)."
         },
         {
           "flag": "--commit",
@@ -20143,6 +20869,31 @@
           "flag": "--dir",
           "defaultValue": "",
           "description": "Local directory containing SKILL.md files to scan and compile."
+        },
+        {
+          "flag": "--mode",
+          "defaultValue": "",
+          "description": "Governance mode: STAGED_CLEAR_SIGN | AUTONOMOUS_BOT_PR | AUTONOMOUS_THRESHOLD | LOCAL_ONLY_DISABLED."
+        },
+        {
+          "flag": "--min-dan",
+          "defaultValue": "1.5",
+          "description": "Minimum DAN-* zScore threshold for autonomous PR dispatch."
+        },
+        {
+          "flag": "--capsule",
+          "defaultValue": "",
+          "description": "Base CAP-OSS-* capsule ID when proposing an upstream PR."
+        },
+        {
+          "flag": "--file",
+          "defaultValue": "",
+          "description": "Updated SKILL.md file path when proposing an upstream PR."
+        },
+        {
+          "flag": "--summary",
+          "defaultValue": "Refine skill edge-case handling",
+          "description": "Concise summary of the skill improvement."
         }
       ],
       "sourceFile": "cli/commands/oss.mjs",

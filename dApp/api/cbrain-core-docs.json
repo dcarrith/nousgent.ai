@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.32.0",
-    "engineBanner": "@cbrain/core v3.32.0",
+    "version": "3.33.0",
+    "engineBanner": "@cbrain/core v3.33.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -14,7 +14,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 48,
     "totalJsModules": 16,
-    "totalUniqueJsSymbols": 87,
+    "totalUniqueJsSymbols": 88,
     "totalVisibilityModules": 5,
     "wasmByteLength": 589,
     "wasmKernels": [
@@ -850,8 +850,8 @@
           "filePath": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
           "title": "Module 03 Sub-Module — Pre-Thalamic `dolfactory` CN-I & 3-Organ Continual Learning Auditors",
           "purpose": "Extends **Cerebreal** Layer-4 and Layer-5 forensic dissection with deterministic auditors for: 1. `auditCbrainDolfactoryPreThalamicGate`: Dissects `@dolfactory/core` Cranial Nerve I (`CN-I`) pre-thalamic chemosensory IDS/IPS frames (`OR-001`..`OR-008` cartridges, Glomerular multi-turn leaky-integrator plume correlation `lambda = 0.72`, Tufted `IPS_INLINE` vs. Mitral `IDS_TAP_SHADOW` dispatch, Piriform `64D -> 2,048D` `w = 64` WTA `Fly-LSH` odor matching, one-trial `AB-2026-OLF-*` `$DIG` aversion imprinting, VNO MCP `tools/list` SHA-256 rug-pull pinning, and `0.92` anosmia ceiling enforcement). 2. `auditCbrainThreeOrganContinualLearning`: Dissects the 3-organ continual learning loop (`DBRAIN-CONTINUAL-LEARNING-v1.0`) spanning `@dolfactory/core` Piriform `KC->MBON` plasticity, `@dthalamus/core` `Ed25519`-signed `DAN-*` dopaminergic outcome envelopes + Biba `PAM` taint veto, `@dbrain/core` `2,048`-KC Mushroom Body `Int16` off-leaf Benna-Fusi (`fast -> med -> slow`) cascade + Causal STDP+Oja edges, and `CHIP-0035` DataLayer singleton launcher verification (`matchChiaDataLayerLauncherSpend`).",
-          "lineCount": 2514,
-          "ownSymbolCount": 17,
+          "lineCount": 2752,
+          "ownSymbolCount": 18,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js"
         },
         {
@@ -866,7 +866,7 @@
           "filePath": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
           "title": "Module 03 Sub-Module — dthalamus v0.4 6.02x HarnessTax Governor, Spill Store & Doctor Dissector",
           "purpose": "Exposes Tier-3 LRU-memoized **Cerebreal** Layer-4 and Layer-5 forensic dissectors and runtime governors aligned with `@dbrain/core v3.7.0` and `@dthalamus/core v1.1.0` (`DTHALAMUS-COSTS-v0.4`): 1. `canonicalizeCbrainJsonKeys` & `estimateCbrainTokenCount`: Recursively canonicalizes object key ordering so MCP `tools/list` prefixes stay byte-identical (`>= 95%` prompt-cache hit stability), and deterministically estimates subword token budgets (`~4 chars/token`). 2. `optimizeCbrainMcpToolsCatalog`: Compresses verbose MCP tool schemas in `'compact'` mode or switches above `jitThreshold` (`8` tools) into `'jit'` (*`Pi`-mode* lazy schema disclosure via `dthalamus_list_tools` + `dthalamus_describe_tool`), while preserving `'passthrough'` compatibility. 3. `auditCbrainHarnessTaxCosts`: Computes 25-turn coding-agent trajectory economics (`dthalamus costs`), proving a **`6.02x` cost reduction (`83.4%` savings: `$0.362` vs. `$2.18` on `claude-code-default`)** across 6 industry harness profiles. 4. `createCbrainObservationSpillGovernor`: Caps verbose tool outputs at `<= 1,500` tokens (`0ms` LLM overhead), stripping ANSI escapes, collapsing duplicate lines, preserving key diagnostic lines (`FAIL`/`Error`/`AssertionError`/`TypeError`), and indexing full raw payloads under content-addressed `SPL-<SHA256-12>` IDs. 5. `synthesizeCbrainDthalamusDoctorProposal`: Diagnoses failed or expensive agent traces (`HARNESS_TAX_SCHEMA_BLOAT`, `OBSERVATION_CONTEXT_FLOOD`, `POLICY_DENIED`, `TIER2_CLEAR_SIGN_REQUIRED`), emits Clear-Signed `dthalamus.toml` diffs for the **Cognitive Lifeguard at the Helm**, and runs counterfactual trace replay + regression locks.",
-          "lineCount": 892,
+          "lineCount": 910,
           "ownSymbolCount": 7,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js"
         },
@@ -1286,7 +1286,7 @@
           "kind": "constant",
           "signature": "const DTHALAMUS_COMPARISON_PROFILES",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 68,
+          "line": 70,
           "summary": "Canonical coding-agent harness comparison profiles (`DTHALAMUS-COSTS-v0.4`).",
           "description": "Canonical 25-turn coding-agent harness profiles compared by `auditCbrainHarnessTaxCosts`.",
           "params": [],
@@ -1295,14 +1295,14 @@
           "example": "const { DTHALAMUS_COMPARISON_PROFILES } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconsole.log(DTHALAMUS_COMPARISON_PROFILES[0].id); // \"claude-code-default\"",
           "valueType": "ReadonlyArray<Record<string, any>>",
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L68"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L70"
         },
         {
           "name": "canonicalizeCbrainJsonKeys",
           "kind": "function",
           "signature": "function canonicalizeCbrainJsonKeys(value)",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 127,
+          "line": 129,
           "summary": "Canonicalize JSON object keys recursively for prompt-cache stability.",
           "description": "Recursively sorts object keys lexicographically so JSON serialization yields a deterministic byte prefix for prompt-cache KV reuse.",
           "params": [
@@ -1322,14 +1322,14 @@
           "example": "const { canonicalizeCbrainJsonKeys } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconsole.log(JSON.stringify(canonicalizeCbrainJsonKeys({ b: 1, a: { d: 4, c: 3 } })));",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L127"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L129"
         },
         {
           "name": "estimateCbrainTokenCount",
           "kind": "function",
           "signature": "function estimateCbrainTokenCount(input)",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 154,
+          "line": 156,
           "summary": "Deterministically estimate subword LLM token count from strings or objects.",
           "description": "Estimates subword LLM token count deterministically (`ceil(bytes / 4)`).",
           "params": [
@@ -1349,14 +1349,14 @@
           "example": "const { estimateCbrainTokenCount } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconsole.log(estimateCbrainTokenCount('hello world')); // 3",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L154"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L156"
         },
         {
           "name": "optimizeCbrainMcpToolsCatalog",
           "kind": "function",
           "signature": "function optimizeCbrainMcpToolsCatalog(tools, options = {})",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 204,
+          "line": 206,
           "summary": "Compress or JIT-virtualize MCP `tools/list` schemas (`DTHALAMUS-COSTS-v0.4`).",
           "description": "Optimizes an MCP `tools/list` catalog via `'compact'`, `'jit'` (*`Pi`-mode* lazy schema disclosure above `jitThreshold`), or `'passthrough'` canonicalization.",
           "params": [
@@ -1383,14 +1383,14 @@
           "example": "const { optimizeCbrainMcpToolsCatalog } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconst res = optimizeCbrainMcpToolsCatalog([{ name: 't1', description: 'Verbose tool.', inputSchema: { type: 'object' } }], { mode: 'compact' });\nconsole.log(res.promptCacheDeterministic); // true",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L204"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L206"
         },
         {
           "name": "auditCbrainHarnessTaxCosts",
           "kind": "function",
           "signature": "function auditCbrainHarnessTaxCosts(options = {})",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 359,
+          "line": 361,
           "summary": "Audit 25-turn coding-agent HarnessTax & prompt-cache economics (`dthalamus costs`).",
           "description": "Evaluates 25-turn coding-agent HarnessTax economics (`DTHALAMUS-COSTS-v0.4`), contrasting `dbrain + @dthalamus/core v1.1.0` (`$0.362` in `jit` mode, `6.02x` cheaper / `83.4%` savings) against 5 industry coding-agent harness profiles.",
           "params": [
@@ -1410,14 +1410,14 @@
           "example": "const { auditCbrainHarnessTaxCosts } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconst report = auditCbrainHarnessTaxCosts({ turns: 25, mcpToolCount: 24, schemaMode: 'jit' });\nconsole.log(report.dthalamusOptimized.costReductionMultiplier); // 6.02",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L359"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L361"
         },
         {
           "name": "createCbrainObservationSpillGovernor",
           "kind": "function",
           "signature": "function createCbrainObservationSpillGovernor(options = {})",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 530,
+          "line": 532,
           "summary": "Create a zero-LLM Observation Spill Governor (`SPL-<SHA256-12>`).",
           "description": "Creates a bounded zero-LLM Observation Spill Governor (`SPL-<SHA256-12>`) that strips ANSI escapes, collapses consecutive duplicate log lines, preserves key error diagnostics, and masks oversized tool outputs while indexing raw lines for deterministic `[startLine, endLine]` retrieval.",
           "params": [
@@ -1437,14 +1437,14 @@
           "example": "const { createCbrainObservationSpillGovernor } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconst gov = createCbrainObservationSpillGovernor({ maxToolOutputTokens: 120 });\nconsole.log(gov.getStats().spillsCreated); // 0",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L530"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L532"
         },
         {
           "name": "synthesizeCbrainDthalamusDoctorProposal",
           "kind": "function",
           "signature": "function synthesizeCbrainDthalamusDoctorProposal(options = {})",
           "sourceFile": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
-          "line": 753,
+          "line": 766,
           "summary": "Diagnose HarnessTax or Ring-0 trace faults and synthesize Clear-Signed `dthalamus.toml` repairs.",
           "description": "Diagnoses failed or bloated coding-agent execution traces (`dthalamus doctor`), synthesizes Clear-Signed `dthalamus.toml` repair diffs for the **Cognitive Lifeguard at the Helm**, and optionally runs counterfactual trace replay.",
           "params": [
@@ -1464,7 +1464,7 @@
           "example": "const { synthesizeCbrainDthalamusDoctorProposal } = require('@cbrain/core/modules/mod03-forensics/dthalamus-cost-and-spill-audit');\nconst res = synthesizeCbrainDthalamusDoctorProposal({ trace: [{ type: 'HARNESS_TAX_SCHEMA_BLOAT', toolCount: 28, rawTokens: 14200 }] });\nconsole.log(res.proposal.rootCauseClass); // \"HARNESS_TAX_MCP_SCHEMA_BLOAT\"",
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L753"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js#L766"
         },
         {
           "name": "CBRAIN_PROMETHEUS_CONTENT_TYPE",
@@ -2015,6 +2015,33 @@
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2381"
+        },
+        {
+          "name": "auditCbrainOssCommonsAndLineAddressedGrep",
+          "kind": "function",
+          "signature": "function auditCbrainOssCommonsAndLineAddressedGrep(options = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 2514,
+          "summary": "Audits 4-organ OSS `SKILL.md` Commons, line-addressed cortical/thalamic grep, Guard presets, and `pass^k` replay.",
+          "description": "Dissects the 4-organ Open-Source `SKILL.md` Commons (`DBRAIN-OSS-SKILLS-COMMONS-v1.0` Batch-1 `procedural` + Batch-2 `semantic` lobes, Two-Tier `SEP-2640` `upstream-SKILL.md`, and curried `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vaults), pre-thalamic `dolfactory` `OR-012`/`VNO`/`WORKING_FOLD_SUMMARY` screening, line-addressed cortical `dbrain grep`/`read` (`DBRAIN-CORTICAL-GREP-v1.0`), capsule-backed `DTHALAMUS-GUARD` `PRESET_OSS_GUARD_CHECKLISTS`, multi-trial counterfactual `pass^k` replay (`evaluateCounterfactualPassHatK`), and ReDoS-safe `dthalamus grep` across `SPL-*`/`SPL-FOLD-*` envelopes (`@dolfactory/core v1.12.0`, `@dthalamus/core v1.20.0`, `@dbrain/core v3.35.0`, and `@cbrain/core v3.33.0`).",
+          "params": [
+            {
+              "name": "options",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional overrides (`repo`, `pattern`, `fixedStrings`, `presetCapsuleId`, `k`)."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Unified 4-organ OSS Commons & line-addressed grep forensic report."
+          },
+          "complexity": "O(F + M + K) over F candidate skill files, M matched lines, and K replay trials.",
+          "example": "const res = auditCbrainOssCommonsAndLineAddressedGrep();\n// res.cbrainProtocol === 'CBRAIN-OSS-GREP-v3.33'",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2514"
         }
       ]
     },

@@ -100,45 +100,45 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     slot: '01 // SENSORY',
     domain: 'Olfactory',
     url: 'https://dolfactory.to',
-    packageName: '@dolfactory/core@1.12.0',
+    packageName: '@dolfactory/core@1.13.0',
     status: 'NOMINAL',
     latencyMs: 0.14,
-    role: 'Pre-thalamic IPS (13 ORs incl. OR-013), keyed SHAKE256 Fly-LSH, and vno-route-auth-v2 epoch MAC'
+    role: 'Pre-thalamic IPS (13 ORs + 31 OR-SPEC rules), ReDoS-safe olfactory grep, Thymic pass^k gate, and SHAKE256 Fly-LSH'
   },
   {
     slot: '02 // RELAY',
     domain: 'Thalamus',
     url: 'https://dthalamus.to',
-    packageName: '@dthalamus/core@1.19.1',
+    packageName: '@dthalamus/core@1.21.0',
     status: 'FILTERED',
     latencyMs: 0.09,
-    role: 'Ring-0 6.48x Turn-1 JIT, 14.94x 50-turn Freehand scaffold ($0.4299/ep), 66-slot 128 GiB Halo ($0.00 API / 76.96 Wh), and DNS-pinned SSRF gate'
+    role: 'Ring-0 6.48x JIT, 14.94x Freehand ($0.4299/ep), ReDoS-safe spill grep, -32044 OSS Auto-PR gate, and DNS-pinned SSRF gate'
   },
   {
     slot: '03 // CORTEX',
     domain: 'Cortex',
     url: 'https://dbrain.to',
-    packageName: '@dbrain/core@3.34.0',
+    packageName: '@dbrain/core@3.37.0',
     status: 'BOUNDED',
     latencyMs: 0.045,
-    role: '5-lobe Chia Merkle WAL (dbrain.to v3.35.0), Pareto cortical archetypes, RFC 9380 BLS12-381, and 4 KiB SPQR ratchet'
+    role: '5-lobe Chia Merkle WAL (dbrain.to v3.39.0), line-addressed cortical grep/read, OSS Skills & ShareAlike Commons, and BLS12-381'
   },
   {
     slot: '04 // CONNECTOME',
     domain: 'Connectome',
     url: 'https://cbrain.to',
-    packageName: '@cbrain/core@3.32.0',
+    packageName: '@cbrain/core@3.33.0',
     status: 'VERIFIED',
     latencyMs: 0.18,
-    role: '3D WebGL connectome (cbrain.to v3.35.0), Kenyon synapse firing, and 4-organ Freehand working-buffer dissectors'
+    role: '3D WebGL connectome (cbrain.to v3.36.0), Kenyon synapse firing, and 4-organ OSS Commons/line-grep dissectors'
   },
   {
     slot: '05 // EXCHANGE',
     domain: 'Exchange',
     url: 'https://liquidi.sh',
-    packageName: 'liquidi.sh@3.35.0',
+    packageName: 'liquidi.sh@3.36.0',
     status: 'SYNCED',
     latencyMs: 0.42,
-    role: '$DIG CAT2 market, 100% sticky SPL-FOLD-* Citation-DAG royalties, and BLS12-381 + SLH-DSA settlement'
+    role: '$DIG CAT2 market, Claimable Maintainer dao_escrow vaults, REFERENCED grep/read royalties, and BLS12-381 + SLH-DSA settlement'
   }
 ];

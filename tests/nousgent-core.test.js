@@ -12,10 +12,10 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.12.0');
-  assert.equal(subs.dthalamus, '1.19.1');
-  assert.equal(subs.dbrain, '3.34.0');
-  assert.equal(subs.cbrain, '3.32.0');
+  assert.equal(subs.dolfactory, '1.13.0');
+  assert.equal(subs.dthalamus, '1.21.0');
+  assert.equal(subs.dbrain, '3.37.0');
+  assert.equal(subs.cbrain, '3.33.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3115,10 +3115,10 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
 
     // v1.25.0 5-Organ Sync: @cbrain/core v3.30.0, @dthalamus/core v1.16.0, @dolfactory/core v1.10.0 & @dbrain/core v3.30.0
     const subVers = nousgent.getSubmoduleVersions();
-    assert.equal(subVers.dolfactory, '1.12.0');
-    assert.equal(subVers.dthalamus, '1.19.1');
-    assert.equal(subVers.dbrain, '3.34.0');
-    assert.equal(subVers.cbrain, '3.32.0');
+    assert.equal(subVers.dolfactory, '1.13.0');
+    assert.equal(subVers.dthalamus, '1.21.0');
+    assert.equal(subVers.dbrain, '3.37.0');
+    assert.equal(subVers.cbrain, '3.33.0');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3698,4 +3698,135 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   assert.ok(promV28.includes('nousgent_freehand_working_buffer_audits_total 5'));
   assert.ok(promV28.includes('nousgent_working_buffer_quarantines_total 2'));
   v28Engine.close();
+
+  // 6. v1.29.0 4-Organ OSS Skills & ShareAlike Commons, Line-Addressed Grep/Read & Ring-0 -32044 OSS Upstream PR Gate
+  const v29Engine = nousgent.createNousgentEngine({
+    ossAndLineGrepOptions: {
+      trustedApproverPubkeys: []
+    }
+  });
+  const defaultOlfGrep = v29Engine.grepOlfactoryCorpus();
+  assert.equal(defaultOlfGrep.ok, true);
+  assert.equal(defaultOlfGrep.protocol, 'DOLFACTORY-GREP-v1.0');
+  assert.ok(defaultOlfGrep.totalMatches >= 1);
+  const redosOlfGrep = v29Engine.grepOlfactoryCorpus({ pattern: '(a+)+', fixedStrings: false });
+  assert.equal(redosOlfGrep.ok, false);
+  assert.equal(redosOlfGrep.code, 'UNSAFE_REDOS_PATTERN');
+
+  const defaultThalGrep = v29Engine.grepThalamicSpills();
+  assert.equal(defaultThalGrep.ok, true);
+  assert.equal(defaultThalGrep.protocol, 'DTHALAMUS-GREP-v1.0');
+  assert.ok(defaultThalGrep.totalMatches >= 1);
+  assert.equal(v29Engine.grepThalamicSpills([]).ok, true);
+  const customThalGrep = v29Engine.grepThalamicSpills(
+    [{ id: 'SPL-CUSTOM-29', kind: 'spill', text: 'custom spill probe line' }],
+    { pattern: 'custom spill', fixedStrings: true }
+  );
+  assert.equal(customThalGrep.totalMatches, 1);
+
+  const defaultCortGrep = v29Engine.grepCorticalCapsules();
+  assert.equal(defaultCortGrep.ok, true);
+  assert.equal(defaultCortGrep.protocol, 'DBRAIN-CORTICAL-GREP-v1.0');
+  assert.ok(defaultCortGrep.totalMatches >= 1);
+  assert.equal(v29Engine.grepCorticalCapsules([]).ok, true);
+  const customCortGrep = v29Engine.grepCorticalCapsules(
+    [{ id: 'CAP-CUSTOM-29', lobe: 'semantic', title: 'Custom Cap', content: 'exact line match' }],
+    { pattern: 'exact line', fixedStrings: true }
+  );
+  assert.equal(customCortGrep.totalMatches, 1);
+
+  const defaultCortRead = v29Engine.readCorticalCapsuleWindow();
+  assert.equal(defaultCortRead.found, true);
+  assert.equal(defaultCortRead.provenanceStage, 'REFERENCED');
+  const notFoundCortRead = v29Engine.readCorticalCapsuleWindow([], { capsuleId: 'CAP-MISSING-999' });
+  assert.equal(notFoundCortRead.found, false);
+  assert.equal(notFoundCortRead.code, 'CAPSULE_NOT_FOUND');
+  const missingIdCortRead = v29Engine.readCorticalCapsuleWindow(null, { requireExplicitTarget: true });
+  assert.equal(missingIdCortRead.found, false);
+  assert.equal(missingIdCortRead.code, 'MISSING_CAPSULE_ID');
+  const customCortRead = v29Engine.readCorticalCapsuleWindow(
+    [{ id: 'CAP-CUSTOM-29', lobe: 'semantic', title: 'Custom Cap', content: 'line alpha\nline beta' }],
+    { target: 'CAP-CUSTOM-29:1-2' }
+  );
+  assert.equal(customCortRead.found, true);
+  assert.equal(customCortRead.lines.length, 2);
+
+  const ossGrepDefault = v29Engine.auditOssCommonsAndLineGrep();
+  assert.equal(ossGrepDefault.status, 'ok');
+  assert.equal(ossGrepDefault.cbrainProtocol, 'CBRAIN-OSS-GREP-v3.33');
+  assert.equal(ossGrepDefault.olfactoryLineGrepAndPassHatK.domainOdorRulesCount, 31);
+  assert.equal(ossGrepDefault.olfactoryLineGrepAndPassHatK.safeToPromote, true);
+  assert.equal(ossGrepDefault.shareAlikeCommonsIsolation.capsuleIsShareAlike, true);
+  assert.equal(ossGrepDefault.shareAlikeCommonsIsolation.licenseTier, 'OPEN_SHAREALIKE_COMMONS');
+  assert.ok(ossGrepDefault.shareAlikeCommonsIsolation.includedMatches >= 1);
+  assert.equal(ossGrepDefault.shareAlikeCommonsIsolation.excludedMatches, 0);
+
+  const ossGrepCustom = v29Engine.auditSpecializationAndHarness({
+    action: 'oss_commons_grep',
+    olfactoryPattern: 'spec:postgres',
+    fixedStrings: false,
+    k: 3,
+    trials: [true, true, true]
+  });
+  assert.equal(ossGrepCustom.olfactoryLineGrepAndPassHatK.grepOk, true);
+
+  const prHold = v29Engine.evaluateOssUpstreamPrGovernance();
+  assert.equal(prHold.status, 'ok');
+  assert.equal(prHold.requiresClearSign, true);
+  assert.equal(prHold.ring0Gate.code, -32044);
+  assert.equal(prHold.shareAlikeReciprocityFloor.effectiveMode, 'STAGED_CLEAR_SIGN');
+  assert.equal(prHold.shareAlikeReciprocityFloor.source, 'SHAREALIKE_RECIPROCITY_FLOOR');
+
+  const prAuto = v29Engine.auditSpecializationAndHarness({
+    action: 'oss_upstream_pr',
+    preset: 'autonomous_threshold',
+    policy: { minDanZScore: 1.2 },
+    improvementSummary: 'Verified autonomous threshold PR synthesis.'
+  });
+  assert.equal(prAuto.ring0Gate.allowed, true);
+  assert.equal(prAuto.ring0Gate.code, 0);
+  assert.equal(prAuto.ring0Gate.mode, 'AUTONOMOUS_THRESHOLD');
+
+  const prDlpBlocked = v29Engine.evaluateOssUpstreamPrGovernance({
+    preset: 'outbound_dlp_block',
+    repo: 'mattpocock/skills',
+    spdxLicense: 'CC-BY-SA-4.0',
+    danEvidence: { zScore: 1.8, episodeCount: 5, trustedHostOracle: true, bibaTainted: false }
+  });
+  assert.equal(prDlpBlocked.synthesisStatus, 'BLOCKED_OUTBOUND_DLP');
+  assert.equal(prDlpBlocked.ring0Gate.allowed, false);
+  assert.equal(prDlpBlocked.ring0Gate.code, -32043);
+  assert.equal(prDlpBlocked.candidate, null);
+  assert.ok(prDlpBlocked.dlpFindings.length >= 1);
+
+  const prInvalidFrontmatter = v29Engine.evaluateOssUpstreamPrGovernance({
+    preset: 'clear_signed_approved',
+    improvedMarkdown: 'no frontmatter block at all'
+  });
+  assert.equal(prInvalidFrontmatter.synthesisStatus, 'BLOCKED_INVALID_SKILL_FRONTMATTER');
+  assert.equal(prInvalidFrontmatter.ring0Gate.code, -32043);
+
+  const prClearSigned = v29Engine.evaluateOssUpstreamPrGovernance({
+    preset: 'clear_signed_approved',
+    trustedApproverPubkeys: []
+  });
+  assert.equal(prClearSigned.ring0Gate.allowed, true);
+  assert.equal(prClearSigned.ring0Gate.code, 0);
+  assert.equal(prClearSigned.ring0Gate.mode, 'CLEAR_SIGNED_HUMAN_APPROVED');
+
+  const ossStats = v29Engine.getOssAndLineGrepStats();
+  assert.equal(ossStats.domainOdorRulesCount, 31);
+  assert.equal(ossStats.shareAlikeLicensesCount, 3);
+  assert.ok(ossStats.ossGrepAuditsTotal >= 2);
+  assert.ok(ossStats.ossUpstreamPrEvaluationsTotal >= 5);
+  assert.ok(ossStats.ossUpstreamPrHoldsTotal >= 1);
+  assert.ok(ossStats.ossUpstreamPrBlocksTotal >= 2);
+
+  const promV29 = v29Engine.renderPrometheusMetrics();
+  assert.ok(promV29.includes('nousgent_oss_grep_audits_total '));
+  assert.ok(promV29.includes('nousgent_oss_upstream_pr_evaluations_total '));
+  assert.ok(promV29.includes('nousgent_oss_upstream_pr_holds_total '));
+  assert.ok(promV29.includes('nousgent_oss_upstream_pr_blocks_total '));
+  assert.ok(promV29.includes('nousgent_line_addressed_greps_total{organ="dolfactory"} '));
+  v29Engine.close();
 });

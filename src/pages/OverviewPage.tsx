@@ -225,7 +225,9 @@ export function OverviewPage({
   const [hackError, setHackError] = useState<string>('');
   const [hackSubmitting, setHackSubmitting] = useState<boolean>(false);
   const [hackResult, setHackResult] = useState<HackChallengeResponse>(INITIAL_HACK_RESULT);
-  const [antiSurvBusy, setAntiSurvBusy] = useState<'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf' | ''>('');
+  const [antiSurvBusy, setAntiSurvBusy] = useState<
+    'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf' | 'oss_grep' | 'oss_pr_gate' | ''
+  >('');
   const [antiSurvAudit, setAntiSurvAudit] = useState<AntiSurveillanceAuditSummary | null>(null);
 
   // Tab 3: EVOLVE state
@@ -480,7 +482,7 @@ export function OverviewPage({
   }
 
   async function runAntiSurveillanceAudit(
-    kind: 'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf'
+    kind: 'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf' | 'oss_grep' | 'oss_pr_gate'
   ): Promise<void> {
     setAntiSurvBusy(kind);
     playQuindarBeep(2475);
@@ -492,11 +494,17 @@ export function OverviewPage({
           ? '/api/dolfactory/anti-surveillance/audit'
           : kind === 'cryptanalysis'
             ? '/api/dbrain/cryptanalysis/audit'
-            : '/api/dthalamus/kiosk/posture';
+            : kind === 'tpm2_ssrf'
+              ? '/api/dthalamus/kiosk/posture'
+              : kind === 'oss_grep'
+                ? '/api/nousgent/oss/grep-audit'
+                : '/api/dthalamus/oss/upstream-pr-gate';
     const reqBody =
       kind === 'chaff'
         ? { vnoMode: 'vno_route_auth_v2' }
-        : {};
+        : kind === 'oss_pr_gate'
+          ? { preset: 'staged_clear_sign' }
+          : {};
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -539,6 +547,25 @@ export function OverviewPage({
           summary: `RFC 9380 BLS12-381 Ate pairing: ${Boolean(db.bls12381Rfc9380AtePairingVerified)} · FIPS-204 ML-DSA-65: ${Boolean(db.fips204MlDsa65ControlHybridVerified)} · SLH-DSA h=64: ${Boolean(db.slhDsaH64StatelessVaultVerified)}`,
           detail: `Keyed SHAKE256 Fly-LSH overlap: ${Number(dolf.keyedVsPublicOverlap ?? 0).toFixed(3)} (<0.35) · vno-route-auth-v2 accepted: ${Boolean(dolf.vnoRouteAuthV2Accepted)} · DIG2 SIV guard: ${Boolean(db.dig2SivRawChunkNonceGuardVerified)}`,
           moxieSisterUrl: String(data.moxieSisterUrl || 'https://dbrain.to/moxie')
+        });
+      } else if (kind === 'oss_grep') {
+        const oss = data.ossCommonsAudit || {};
+        const olf = data.olfactoryLineGrepAndPassHatK || {};
+        const sa = data.shareAlikeCommonsIsolation || {};
+        setAntiSurvAudit({
+          label: `4-Organ OSS Commons & Line-Grep Verified (${data.cbrainProtocol || 'CBRAIN-OSS-GREP-v3.33'})`,
+          summary: `${oss.licenseTier || 'OPEN_BY_CITATION'} (${oss.mintedCount ?? 4} minted / ${oss.quarantinedCount ?? 1} OR-012 quarantined) · ${olf.domainOdorRulesCount ?? 31} OR-SPEC rules · Thymic pass^k: ${olf.passHatK ?? 1}`,
+          detail: `Cortical read provenance: ${data.corticalGrepAndRead?.provenanceStage || 'REFERENCED'} · ShareAlike (${sa.licenseTier || 'OPEN_SHAREALIKE_COMMONS'}) excludeShareAlike filtered: ${sa.excludedMatches === 0}`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
+        });
+      } else if (kind === 'oss_pr_gate') {
+        const gate = data.ring0Gate || {};
+        const floor = data.shareAlikeReciprocityFloor || {};
+        setAntiSurvAudit({
+          label: `Ring-0 OSS Upstream PR Gate Verified (${data.protocol || 'DBRAIN-OSS-UPSTREAM-PR-v1.0'})`,
+          summary: `Ring-0 code: ${gate.code ?? -32044} (${gate.reason || 'DTHALAMUS_TIER2_APPROVAL_PENDING'}) · Mode: ${gate.mode || 'STAGED_CLEAR_SIGN'}`,
+          detail: `Clear-Sign UR staged: ${Boolean(gate.clearSignUr)} · ShareAlike reciprocity floor: ${floor.effectiveMode || 'STAGED_CLEAR_SIGN'} (${floor.source || 'SHAREALIKE_RECIPROCITY_FLOOR'})`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
         });
       } else {
         const tpms = data.binaryTpmsAttest || {};
@@ -1796,6 +1823,24 @@ export function OverviewPage({
                           onClick={() => void runAntiSurveillanceAudit('tpm2_ssrf')}
                         >
                           Verify TPM 2.0 &amp; SSRF Gate
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('oss_grep')}
+                        >
+                          Audit OSS Grep &amp; Commons
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('oss_pr_gate')}
+                        >
+                          Verify OSS Upstream PR Gate
                         </button>
                       </div>
 

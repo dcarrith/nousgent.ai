@@ -995,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.12.0' &&
-        jHuman.submodules?.dthalamus === '1.19.1' &&
-        jHuman.submodules?.dbrain === '3.34.0' &&
-        jHuman.submodules?.cbrain === '3.32.0' &&
+      jHuman.submodules?.dolfactory === '1.13.0' &&
+        jHuman.submodules?.dthalamus === '1.21.0' &&
+        jHuman.submodules?.dbrain === '3.37.0' &&
+        jHuman.submodules?.cbrain === '3.33.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -2021,13 +2021,13 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
-        agentCardV28.version === '1.28.2' &&
-        agentCardV28.ecosystemSync?.cerebrealAi === '1.30.0' &&
-        agentCardV28.ecosystemSync?.dolfactoryTo === '1.13.2' &&
-        agentCardV28.ecosystemSync?.dthalamusTo === '1.24.0' &&
-        agentCardV28.ecosystemSync?.dbrainTo === '3.35.0' &&
-        agentCardV28.ecosystemSync?.cbrainTo === '3.35.0' &&
-        agentCardV28.ecosystemSync?.liquidiSh === '3.35.0' &&
+        agentCardV28.version === '1.29.0' &&
+        agentCardV28.ecosystemSync?.cerebrealAi === '1.31.1' &&
+        agentCardV28.ecosystemSync?.dolfactoryTo === '1.14.0' &&
+        agentCardV28.ecosystemSync?.dthalamusTo === '1.26.0' &&
+        agentCardV28.ecosystemSync?.dbrainTo === '3.39.0' &&
+        agentCardV28.ecosystemSync?.cbrainTo === '3.36.0' &&
+        agentCardV28.ecosystemSync?.liquidiSh === '3.36.0' &&
         llmsV28.includes('DTHALAMUS-FREEHAND-BENCHMARK-v1.0') &&
         llmsV28.includes('14.94x') &&
         k8sStsV28.includes('alertmanager-webhook-secret') &&
@@ -2040,6 +2040,124 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV28.includes('nousgent_working_buffer_quarantines_total 1') &&
         referencedNousgentMetrics.size >= 40 &&
         missingPromqlMetrics.length === 0
+    );
+
+    // Check [58]: v1.29.0 4-Organ OSS Skills & ShareAlike Commons, ReDoS-Safe 3-Organ Line Grep/Read & Ring-0 -32044 Upstream Auto-PR Gate
+    const v29Headers = { 'X-Forwarded-For': '198.51.100.209' };
+    const ossAuditRes = await request(port, '/api/nousgent/oss/grep-audit', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const prHoldRes = await request(port, '/api/dthalamus/oss/upstream-pr-gate?preset=staged_clear_sign', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const prDlpRes = await request(port, '/api/nousgent/oss/upstream-pr/evaluate', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v29Headers,
+      body: { preset: 'outbound_dlp_block' }
+    });
+    const dolfGrepOk = await request(port, '/api/dolfactory/grep?pattern=spec:mcp&fixedStrings=true', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const dolfGrepRedos = await request(port, '/api/dolfactory/grep?pattern=(a%2B)%2B', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const dthGrepOk = await request(port, '/api/dthalamus/grep?pattern=dao_escrow&fixedStrings=true', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const dbGrepAll = await request(port, '/api/dbrain/grep?pattern=OPEN_SHAREALIKE_COMMONS&fixedStrings=true', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const dbGrepExclSa = await request(
+      port,
+      '/api/dbrain/grep?pattern=OPEN_SHAREALIKE_COMMONS&fixedStrings=true&excludeShareAlike=true',
+      {
+        host: 'ia.nousgent.ai',
+        headers: v29Headers
+      }
+    );
+    const dbReadOk = await request(port, '/api/dbrain/read', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const dbRead404 = await request(port, '/api/dbrain/read?target=CAP-NONEXISTENT-999:1-5', {
+      host: 'ia.nousgent.ai',
+      headers: v29Headers
+    });
+    const mcpOssGrepRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v29Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 529,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'oss_commons_grep' }
+        }
+      }
+    });
+    const mcpOssPrRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v29Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 530,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'oss_upstream_pr', preset: 'autonomous_threshold' }
+        }
+      }
+    });
+    const metricsV29 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    const ossAuditJson = JSON.parse(ossAuditRes.text);
+    const prHoldJson = JSON.parse(prHoldRes.text);
+    const prDlpJson = JSON.parse(prDlpRes.text);
+    check(
+      'v1.29.0 4-Organ OSS Skills & ShareAlike Commons, ReDoS-Safe 3-Organ Line Grep/Read & Ring-0 -32044 Upstream Auto-PR Gate verified',
+      ossAuditRes.status === 200 &&
+        ossAuditJson.cbrainProtocol === 'CBRAIN-OSS-GREP-v3.33' &&
+        ossAuditJson.olfactoryLineGrepAndPassHatK?.domainOdorRulesCount === 31 &&
+        ossAuditJson.shareAlikeCommonsIsolation?.licenseTier === 'OPEN_SHAREALIKE_COMMONS' &&
+        ossAuditJson.shareAlikeCommonsIsolation?.excludedMatches === 0 &&
+        prHoldRes.status === 200 &&
+        prHoldJson.ring0Gate?.code === -32044 &&
+        String(prHoldJson.ring0Gate?.clearSignUr || '').startsWith('ur:chia-clear-sign/v1/') &&
+        prHoldJson.shareAlikeReciprocityFloor?.source === 'SHAREALIKE_RECIPROCITY_FLOOR' &&
+        prDlpRes.status === 200 &&
+        prDlpJson.ring0Gate?.code === -32043 &&
+        dolfGrepOk.status === 200 &&
+        JSON.parse(dolfGrepOk.text).protocol === 'DOLFACTORY-GREP-v1.0' &&
+        dolfGrepRedos.status === 400 &&
+        JSON.parse(dolfGrepRedos.text).code === 'UNSAFE_REDOS_PATTERN' &&
+        dthGrepOk.status === 200 &&
+        JSON.parse(dthGrepOk.text).protocol === 'DTHALAMUS-GREP-v1.0' &&
+        dbGrepAll.status === 200 &&
+        JSON.parse(dbGrepAll.text).totalMatches >= 1 &&
+        dbGrepExclSa.status === 200 &&
+        JSON.parse(dbGrepExclSa.text).totalMatches === 0 &&
+        dbReadOk.status === 200 &&
+        JSON.parse(dbReadOk.text).provenanceStage === 'REFERENCED' &&
+        dbRead404.status === 404 &&
+        mcpOssGrepRes.status === 200 &&
+        JSON.parse(mcpOssGrepRes.text).result?.structuredContent?.cbrainProtocol === 'CBRAIN-OSS-GREP-v3.33' &&
+        mcpOssPrRes.status === 200 &&
+        JSON.parse(mcpOssPrRes.text).result?.structuredContent?.ring0Gate?.code === 0 &&
+        agentCardV28.capabilities?.ossUpstreamPrLoop === 'DBRAIN-OSS-UPSTREAM-PR-v1.0' &&
+        agentCardV28.capabilities?.corticalLineGrep === 'DBRAIN-CORTICAL-GREP-v1.0' &&
+        llmsV28.includes('DBRAIN-OSS-UPSTREAM-PR-v1.0') &&
+        metricsV29.includes('nousgent_oss_grep_audits_total ') &&
+        metricsV29.includes('nousgent_oss_upstream_pr_holds_total ') &&
+        metricsV29.includes('nousgent_line_addressed_greps_total{organ="dolfactory"} ')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);
