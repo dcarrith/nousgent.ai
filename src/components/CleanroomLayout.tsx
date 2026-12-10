@@ -164,7 +164,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dolfactory',
     name: 'dolfactory',
     layer: 'CN-I IDS/IPS',
-    summary: 'dolfactory.to v1.14.0: 31 OR-SPEC rules, ReDoS-safe olfactory grep, Thymic pass^k promotion gate, and SHAKE256 Fly-LSH.',
+    summary: 'dolfactory.to v1.16.0: 14 ORs incl. OR-014 hobble tax, doom-loop churn plumes, 31 OR-SPEC rules, and hashline grep.',
     href: 'https://dolfactory.to',
     liveKey: 'dolfactory'
   },
@@ -172,7 +172,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dthalamus',
     name: 'dthalamus',
     layer: 'Ring-0 Gate',
-    summary: 'dthalamus.to v1.26.0: 6.48x JIT, 14.94x Freehand ($0.4299), ReDoS-safe spill grep, and -32044 OSS Auto-PR Clear-Sign gate.',
+    summary: 'dthalamus.to v1.28.0: 6.48x JIT, 14.94x Freehand ($0.4299), doctor --unhobble, TIER_0_VERIFIER, and A->B->A breaker.',
     href: 'https://dthalamus.to',
     liveKey: 'dthalamus'
   },
@@ -180,7 +180,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dbrain',
     name: 'dbrain',
     layer: '5-Lobe Cortex',
-    summary: 'dbrain.to v3.39.0: line-addressed cortical grep/read, OSS Skills & ShareAlike Commons, BLS12-381, and 4 KiB SPQR ratchet.',
+    summary: 'dbrain.to v3.42.0: Synergistic Ecphory recall, Can Boluk hashline surgical patching, Prose-to-Gate WAL, and OSS Commons.',
     href: 'https://dbrain.to',
     liveKey: 'dbrain'
   },
@@ -188,7 +188,7 @@ const POWERED_BY_STACK: readonly {
     id: 'cbrain',
     name: 'cbrain',
     layer: '4D Connectome',
-    summary: 'cbrain.to v3.36.0: real-time WebGL/WASM stereotactic 5-lobe connectome and 4-organ OSS Commons/line-grep dissectors.',
+    summary: 'cbrain.to v3.38.0: real-time WebGL/WASM stereotactic 5-lobe connectome and 3-organ unhobbling/hashline dissectors.',
     href: 'https://cbrain.to',
     liveKey: 'cbrain'
   },
@@ -196,7 +196,7 @@ const POWERED_BY_STACK: readonly {
     id: 'liquidish',
     name: 'liquidi.sh',
     layer: '$DIG Exchange',
-    summary: 'liquidi.sh v3.36.0: Claimable Maintainer dao_escrow vaults, REFERENCED grep/read royalties, and 60/25/10/5% CAT2 swaps.',
+    summary: 'liquidi.sh v3.39.0: OR-014 hobbleTaxScore BigInt CAT2 pricing, Claimable dao_escrow vaults, and Five-Nines AIOps.',
     href: 'https://liquidi.sh',
     liveKey: 'liquidish'
   },

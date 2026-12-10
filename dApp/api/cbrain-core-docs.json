@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.33.0",
-    "engineBanner": "@cbrain/core v3.33.0",
+    "version": "3.35.0",
+    "engineBanner": "@cbrain/core v3.35.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -14,7 +14,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 48,
     "totalJsModules": 16,
-    "totalUniqueJsSymbols": 88,
+    "totalUniqueJsSymbols": 89,
     "totalVisibilityModules": 5,
     "wasmByteLength": 589,
     "wasmKernels": [
@@ -831,7 +831,7 @@
       "modulePath": "lib/modules/mod03-cerebreal-forensic-auditors.js",
       "docMarkdownPath": "docs/api/modules/mod03-cerebreal-forensic-auditors.md",
       "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-cerebreal-forensic-auditors.js",
-      "purpose": "Named **Cerebreal** (*Cerebral + Ethereal*, an ode to the original *Ethereal* network packet analyzer) and paired with the **Cognitive Lifeguard at the Helm** human-in-the-loop operator model, this module provides Tier-3 LRU- memoized Layer-4 and Layer-5 cognitive packet dissectors over `@dbrain/core`: 1. `auditCbrainLiquidIntelligenceRoyalties`: Dissects 4-tier `Secure-The-Bag` Recursive Citation-DAG Merkle payouts (`60% Direct / 25% Cited Parent / 10% Root / 5% Ring-0 Verifier`), fencing Sybil self-citation loops (`SYBIL_WASH_TRADING_FENCED`) and auto-restoring stripped citations via LSH provenance matching (`UNCITED_PLAGIARISM_AUTO_CITED`). 2. `auditCbrainMultiProbeLshSuite`: Dissects the 5-Level Multi-Probe Locality-Sensitive Hashing (`LSH`) Optimization Suite (`DBRAIN-LSH-MULTI-PROBE-v1.3`) across Layers 4 & 5. 3. `auditCbrainCapsulePqcAndSemanticEnvelope`: Performs zero-secret public-key forensic verification of a capsule's asymmetric Post-Quantum `WOTS+-SHA256 + Ed25519` hybrid cryptographic envelope (`RFC-8391 / FIPS-205 + RFC-8032`) alongside `64D` semantic random-hyperplane and `BQ-1024` locality inspection across Layers 2 & 4. 4. `auditCbrainDreamAndBootstrapLifecycle`: Dissects `@dbrain/core v3.0.2`'s 4-layer hierarchical memory lifecycle: Trajectory-Verified Sleep-Time Consolidation (\"Dreaming\") with counterfactual `@dthalamus/core v1.1.0` execution-outcome falsification and Ring-0 antibody synthesis (`consolidateDreamCycle`), paired with the cryptographically pinned `<= 512`-token Layer-4 Always-Loaded Cortex Bootstrap Header (`compileBootstrapCortex`). 5. `auditCbrainBiTemporalSpoGraph`: Dissects 4-coordinate `[tValidFrom, tValidTo) x [tTxRecorded, tTxSuperseded)` Bi-Temporal `SPO` Knowledge Graph slicing and `0ms` legacy Obsidian/Dataview capsule hydration. 6. `auditCbrainNeuroOntologicalRecall`: Dissects `@dbrain/core v3.0.2`'s 6-Mechanism Human-Brain Neuro-Ontological Memory & Zero-Drift Adaptive Synaptic Plasticity architecture (`DBRAIN-NEURO-ONTOLOGY-v1.3`): Tulving Encoding Specificity + Entorhinal `placeGrid`, Dentate Gyrus (`DG`) version/environment pattern separation, transitive `IS_A` ontological guardrail inheritance, Zero-Drift Adaptive ACT-R + Hebbian `LTP`/`LTD` plasticity, `GABA` lateral inhibition + 3-tier progressive disclosure, `CA3` cross-lobe triad completion, and Nader prediction-error memory reconsolidation (`dbrain neurocall`).",
+      "purpose": "Named **Cerebreal** (*Cerebral + Ethereal*, an ode to the original *Ethereal* network packet analyzer) and paired with the **Cognitive Lifeguard at the Helm** human-in-the-loop operator model, this module provides Tier-3 LRU- memoized Layer-4 and Layer-5 cognitive packet dissectors over `@dbrain/core`: 1. `auditCbrainLiquidIntelligenceRoyalties`: Dissects 4-tier `Secure-The-Bag` Recursive Citation-DAG Merkle payouts (`60% Direct / 25% Cited Parent / 10% Root / 5% Ring-0 Verifier`), fencing Sybil self-citation loops (`SYBIL_WASH_TRADING_FENCED`) and auto-restoring stripped citations via LSH provenance matching (`UNCITED_PLAGIARISM_AUTO_CITED`). 2. `auditCbrainMultiProbeLshSuite`: Dissects the 5-Level Multi-Probe Locality-Sensitive Hashing (`LSH`) Optimization Suite (`DBRAIN-LSH-MULTI-PROBE-v1.3`) across Layers 4 & 5. 3. `auditCbrainCapsulePqcAndSemanticEnvelope`: Performs zero-secret public-key forensic verification of a capsule's asymmetric Post-Quantum `WOTS+-SHA256 + Ed25519` hybrid cryptographic envelope (`RFC-8391 / FIPS-205 + RFC-8032`) alongside `64D` semantic random-hyperplane and `BQ-1024` locality inspection across Layers 2 & 4. 4. `auditCbrainDreamAndBootstrapLifecycle`: Dissects `@dbrain/core v3.0.2`'s 4-layer hierarchical memory lifecycle: Trajectory-Verified Sleep-Time Consolidation (\"Dreaming\") with counterfactual `@dthalamus/core v1.1.0` execution-outcome falsification and Ring-0 antibody synthesis (`consolidateDreamCycle`), paired with the cryptographically pinned `<= 512`-token Layer-4 Always-Loaded Cortex Bootstrap Header (`compileBootstrapCortex`). 5. `auditCbrainBiTemporalSpoGraph`: Dissects 4-coordinate `[tValidFrom, tValidTo) x [tTxRecorded, tTxSuperseded)` Bi-Temporal `SPO` Knowledge Graph slicing and `0ms` legacy Obsidian/Dataview capsule hydration. 6. `auditCbrainCorticalRecall`: Dissects `@dbrain/core v3.39.0`'s Unified 6-Mechanism Cortical Recall & Zero-Drift Adaptive Synaptic Plasticity architecture (`DBRAIN-ECPHORY-v1.0`): Tulving Synergistic Ecphory + Entorhinal `placeGrid`, Dentate Gyrus (`DG`) version/environment pattern separation, transitive `IS_A` ontological guardrail inheritance, Zero-Drift Adaptive ACT-R + Hebbian `LTP`/`LTD` plasticity, `GABA` lateral inhibition + 3-tier progressive disclosure, `CA3` 4-lobe completion, and Nader prediction-error memory reconsolidation (`dbrain recall`).",
       "invariants": [
         "`CBRAIN_STACK_VERSION` is derived dynamically from `package.json` via `pkg-meta.js` so version telemetry never drifts across releases.",
         "Every Sybil wash-trading attempt (`sybilRiskScorePct = 86`) and uncited plagiarism attempt (`sybilRiskScorePct = 64`) is deterministically tagged for the Cognitive Lifeguard at the Helm."
@@ -850,8 +850,8 @@
           "filePath": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
           "title": "Module 03 Sub-Module — Pre-Thalamic `dolfactory` CN-I & 3-Organ Continual Learning Auditors",
           "purpose": "Extends **Cerebreal** Layer-4 and Layer-5 forensic dissection with deterministic auditors for: 1. `auditCbrainDolfactoryPreThalamicGate`: Dissects `@dolfactory/core` Cranial Nerve I (`CN-I`) pre-thalamic chemosensory IDS/IPS frames (`OR-001`..`OR-008` cartridges, Glomerular multi-turn leaky-integrator plume correlation `lambda = 0.72`, Tufted `IPS_INLINE` vs. Mitral `IDS_TAP_SHADOW` dispatch, Piriform `64D -> 2,048D` `w = 64` WTA `Fly-LSH` odor matching, one-trial `AB-2026-OLF-*` `$DIG` aversion imprinting, VNO MCP `tools/list` SHA-256 rug-pull pinning, and `0.92` anosmia ceiling enforcement). 2. `auditCbrainThreeOrganContinualLearning`: Dissects the 3-organ continual learning loop (`DBRAIN-CONTINUAL-LEARNING-v1.0`) spanning `@dolfactory/core` Piriform `KC->MBON` plasticity, `@dthalamus/core` `Ed25519`-signed `DAN-*` dopaminergic outcome envelopes + Biba `PAM` taint veto, `@dbrain/core` `2,048`-KC Mushroom Body `Int16` off-leaf Benna-Fusi (`fast -> med -> slow`) cascade + Causal STDP+Oja edges, and `CHIP-0035` DataLayer singleton launcher verification (`matchChiaDataLayerLauncherSpend`).",
-          "lineCount": 2752,
-          "ownSymbolCount": 18,
+          "lineCount": 2961,
+          "ownSymbolCount": 19,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js"
         },
         {
@@ -866,7 +866,7 @@
           "filePath": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
           "title": "Module 03 Sub-Module — dthalamus v0.4 6.02x HarnessTax Governor, Spill Store & Doctor Dissector",
           "purpose": "Exposes Tier-3 LRU-memoized **Cerebreal** Layer-4 and Layer-5 forensic dissectors and runtime governors aligned with `@dbrain/core v3.7.0` and `@dthalamus/core v1.1.0` (`DTHALAMUS-COSTS-v0.4`): 1. `canonicalizeCbrainJsonKeys` & `estimateCbrainTokenCount`: Recursively canonicalizes object key ordering so MCP `tools/list` prefixes stay byte-identical (`>= 95%` prompt-cache hit stability), and deterministically estimates subword token budgets (`~4 chars/token`). 2. `optimizeCbrainMcpToolsCatalog`: Compresses verbose MCP tool schemas in `'compact'` mode or switches above `jitThreshold` (`8` tools) into `'jit'` (*`Pi`-mode* lazy schema disclosure via `dthalamus_list_tools` + `dthalamus_describe_tool`), while preserving `'passthrough'` compatibility. 3. `auditCbrainHarnessTaxCosts`: Computes 25-turn coding-agent trajectory economics (`dthalamus costs`), proving a **`6.02x` cost reduction (`83.4%` savings: `$0.362` vs. `$2.18` on `claude-code-default`)** across 6 industry harness profiles. 4. `createCbrainObservationSpillGovernor`: Caps verbose tool outputs at `<= 1,500` tokens (`0ms` LLM overhead), stripping ANSI escapes, collapsing duplicate lines, preserving key diagnostic lines (`FAIL`/`Error`/`AssertionError`/`TypeError`), and indexing full raw payloads under content-addressed `SPL-<SHA256-12>` IDs. 5. `synthesizeCbrainDthalamusDoctorProposal`: Diagnoses failed or expensive agent traces (`HARNESS_TAX_SCHEMA_BLOAT`, `OBSERVATION_CONTEXT_FLOOD`, `POLICY_DENIED`, `TIER2_CLEAR_SIGN_REQUIRED`), emits Clear-Signed `dthalamus.toml` diffs for the **Cognitive Lifeguard at the Helm**, and runs counterfactual trace replay + regression locks.",
-          "lineCount": 910,
+          "lineCount": 915,
           "ownSymbolCount": 7,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js"
         },
@@ -1032,13 +1032,13 @@
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-cerebreal-forensic-auditors.js#L417"
         },
         {
-          "name": "auditCbrainNeuroOntologicalRecall",
+          "name": "auditCbrainCorticalRecall",
           "kind": "function",
-          "signature": "function auditCbrainNeuroOntologicalRecall(options = {})",
+          "signature": "function auditCbrainCorticalRecall(options = {})",
           "sourceFile": "lib/modules/mod03-cerebreal-forensic-auditors.js",
           "line": 573,
-          "summary": "Dissect and audit 6-Mechanism Human-Brain Neuro-Ontological Recall (`dbrain neurocall`) and Zero-Drift Adaptive Synaptic Plasticity (`@dbrain/core v3.0.2`).",
-          "description": "Audits `@dbrain/core v3.0.2`'s 6-Mechanism Human-Brain Neuro-Ontological Recall (`dbrain neurocall`) & Zero-Drift Adaptive Synaptic Plasticity architecture (`DBRAIN-NEURO-ONTOLOGY-v1.3`): 1. Tulving Encoding Specificity (`5-bit phaseMask`) & Entorhinal `placeGrid`. 2. Dentate Gyrus (`DG`) version (`v1` vs `v2`) & environment (`testnet` vs `production`) separation. 3. Transitive `IS_A` / `SUBCLASS_OF` / `IMPLEMENTS` ontological `alignment` guardrail inheritance. 4. Zero-Drift Adaptive ACT-R power-law spaced activation + Hebbian `LTP`/`LTD` plasticity (`[-0.08, 0.10]`). 5. `GABA` interneuron lateral inhibition (`>= 0.85` `BQ-1024` clone suppression) + 3-tier progressive disclosure. 6. Hippocampal `CA3` Cross-Lobe Triad Completion + Nader prediction-error memory reconsolidation (`REC-2026-*`).",
+          "summary": "Dissect and audit Unified 6-Mechanism Cortical Recall (`dbrain recall`) and Zero-Drift Adaptive Synaptic Plasticity (`@dbrain/core v3.39.0`).",
+          "description": "Audits `@dbrain/core v3.39.0`'s Unified 6-Mechanism Cortical Recall (`dbrain recall` / `dbrain_recall`) & Zero-Drift Adaptive Synaptic Plasticity architecture (`DBRAIN-ECPHORY-v1.0`): 1. Tulving Synergistic Ecphory (`5-bit phaseMask`, `cues[]`, `episodeId`) & Entorhinal `placeGrid`. 2. Dentate Gyrus (`DG`) version (`v1` vs `v2`) & environment (`testnet` vs `production`) separation. 3. Transitive `IS_A` / `SUBCLASS_OF` / `IMPLEMENTS` ontological `alignment` guardrail inheritance. 4. Zero-Drift Adaptive ACT-R power-law spaced activation + Hebbian `LTP`/`LTD` plasticity (`[-0.08, 0.10]`). 5. `GABA` interneuron lateral inhibition (`>= 0.85` `BQ-1024` clone suppression) + 3-tier progressive disclosure. 6. Hippocampal `CA3` 4-Lobe Completion + Nader prediction-error memory reconsolidation (`REC-2026-*`).",
           "params": [
             {
               "name": "options",
@@ -1050,10 +1050,10 @@
           ],
           "returns": {
             "type": "Record<string, any>",
-            "description": "Cerebreal Layer-4 & Layer-5 Neuro-Ontological Recall and Synaptic Plasticity forensic report."
+            "description": "Cerebreal Layer-4 & Layer-5 Cortical Recall and Synaptic Plasticity forensic report."
           },
           "complexity": "O(1) on Tier-3 cache hit; O(N log N) over candidate capsules `N` on cold miss.",
-          "example": "const { auditCbrainNeuroOntologicalRecall } = require('@cbrain/core/modules/mod03-cerebreal-forensic-auditors');\nconst audit = auditCbrainNeuroOntologicalRecall();\nconsole.log(audit.cbrainAuditStatus); // \"VERIFIED_6_MECHANISM_NEURO_ONTOLOGY\"",
+          "example": "const { auditCbrainCorticalRecall } = require('@cbrain/core/modules/mod03-cerebreal-forensic-auditors');\nconst audit = auditCbrainCorticalRecall();\nconsole.log(audit.cbrainAuditStatus); // \"VERIFIED_6_MECHANISM_CORTICAL_RECALL\"",
           "valueType": null,
           "reExported": false,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-cerebreal-forensic-auditors.js#L573"
@@ -2042,6 +2042,33 @@
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2514"
+        },
+        {
+          "name": "auditCbrainUnhobblingAndHashlinePosture",
+          "kind": "function",
+          "signature": "function auditCbrainUnhobblingAndHashlinePosture(options = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 2746,
+          "summary": "Dissect 3-organ harness unhobbling (`OR-014` + `doctor --unhobble`), `hashline` surgical patching, Prose-to-Gate graduation, and A→B→A oscillation guards.",
+          "description": "Dissects the 3-Organ Harness Unhobbling, Can Bölük `hashline` Surgical Patching, Off-Leaf Prose-to-Gate Bootstrap Graduation, Deterministic `TIER_0_VERIFIER` Sub-Harness Leases, and A→B→A File-Hash Oscillation Circuit Breaker posture across `@dolfactory/core v1.14.0`, `@dthalamus/core v1.23.0`, and `@dbrain/core v3.40.0`.",
+          "params": [
+            {
+              "name": "options",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": null,
+              "description": "Optional prompt text or episode ID overrides."
+            }
+          ],
+          "returns": {
+            "type": "Record<string, any>",
+            "description": "Deterministic 3-organ unhobbling, `hashline`, and Prose-to-Gate audit report."
+          },
+          "complexity": "O(L) linear over audited lines and line-hash replacements.",
+          "example": "const { auditCbrainUnhobblingAndHashlinePosture } = require('@cbrain/core/modules/mod03-forensics/dolfactory-and-continual-learning');\nconsole.log(auditCbrainUnhobblingAndHashlinePosture().status); // \"ok\"",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2746"
         }
       ]
     },
@@ -2057,7 +2084,7 @@
         "`getCbrainStackDescriptor` reflects live SemVer versions from both `@cbrain/core/package.json` and `@dbrain/core/package.json`.",
         "`clearCbrainCaches` atomically resets all Tier-1, Tier-2, and Tier-3 LRU maps and counters back to `0` (`hitRatePct = 100.0`)."
       ],
-      "lineCount": 518,
+      "lineCount": 523,
       "subModules": [],
       "symbols": [
         {
@@ -2092,7 +2119,7 @@
           "kind": "function",
           "signature": "function getCbrainCacheStats()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 330,
+          "line": 335,
           "summary": "Retrieve unified 3-Tier `@cbrain/core` cache and WebAssembly telemetry.",
           "description": "Aggregates live cache occupancy, hit/miss totals, and composite hit-rate percentage across all 3 tiers of `@cbrain/core` plus WASM bytecode size.",
           "params": [],
@@ -2104,14 +2131,14 @@
           "example": "const { getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(getCbrainCacheStats().engine); // \"cbrain-3tier-visibility-and-wasm-cache-v1.4\"",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L330"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L335"
         },
         {
           "name": "clearCbrainCaches",
           "kind": "function",
           "signature": "function clearCbrainCaches()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 376,
+          "line": 381,
           "summary": "Reset all 3 tiers of `@cbrain/core` LRU caches and telemetry counters.",
           "description": "Atomically clears all Tier-1, Tier-2, and Tier-3 `@cbrain/core` LRU caches and resets every hit/miss telemetry counter to zero.",
           "params": [],
@@ -2123,14 +2150,14 @@
           "example": "const { clearCbrainCaches, getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nclearCbrainCaches();\nconsole.log(getCbrainCacheStats().totalHits); // 0",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L376"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L381"
         },
         {
           "name": "benchmarkCbrainPerformance",
           "kind": "function",
           "signature": "function benchmarkCbrainPerformance(iterations = 200)",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 407,
+          "line": 412,
           "summary": "Run deterministic WebAssembly 3D projection and 3-Tier cache micro-benchmarks.",
           "description": "Executes a deterministic micro-benchmark measuring WebAssembly `1,200`-vertex 3D batch projection + quadratic Bézier curve evaluation alongside warm 3-Tier cache lookups (Tier-1 Host, Tier-2 Branded HTML, Tier-3 Connectome).",
           "params": [
@@ -2150,14 +2177,14 @@
           "example": "const { benchmarkCbrainPerformance } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconst res = benchmarkCbrainPerformance(20);\nconsole.log(res.vertexCountPerFrame); // 1200",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L407"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L412"
         },
         {
           "name": "buildCbrainChronologyTelemetry",
           "kind": "function",
           "signature": "function buildCbrainChronologyTelemetry(options = {})",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 472,
+          "line": 477,
           "summary": "Build the `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry snapshot.",
           "description": "Builds the canonical `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry payload shared across `cbrain.to` and `dbrain.to` (`GET /api/cbrain/chronology`).",
           "params": [
@@ -2177,7 +2204,7 @@
           "example": "const { buildCbrainChronologyTelemetry } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(buildCbrainChronologyTelemetry().wasmSpatialVerified); // true",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L472"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L477"
         }
       ]
     }

@@ -226,7 +226,15 @@ export function OverviewPage({
   const [hackSubmitting, setHackSubmitting] = useState<boolean>(false);
   const [hackResult, setHackResult] = useState<HackChallengeResponse>(INITIAL_HACK_RESULT);
   const [antiSurvBusy, setAntiSurvBusy] = useState<
-    'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf' | 'oss_grep' | 'oss_pr_gate' | ''
+    | 'ratchet'
+    | 'chaff'
+    | 'cryptanalysis'
+    | 'tpm2_ssrf'
+    | 'oss_grep'
+    | 'oss_pr_gate'
+    | 'unhobble_hashline'
+    | 'ecphory_recall'
+    | ''
   >('');
   const [antiSurvAudit, setAntiSurvAudit] = useState<AntiSurveillanceAuditSummary | null>(null);
 
@@ -482,7 +490,15 @@ export function OverviewPage({
   }
 
   async function runAntiSurveillanceAudit(
-    kind: 'ratchet' | 'chaff' | 'cryptanalysis' | 'tpm2_ssrf' | 'oss_grep' | 'oss_pr_gate'
+    kind:
+      | 'ratchet'
+      | 'chaff'
+      | 'cryptanalysis'
+      | 'tpm2_ssrf'
+      | 'oss_grep'
+      | 'oss_pr_gate'
+      | 'unhobble_hashline'
+      | 'ecphory_recall'
   ): Promise<void> {
     setAntiSurvBusy(kind);
     playQuindarBeep(2475);
@@ -498,7 +514,11 @@ export function OverviewPage({
               ? '/api/dthalamus/kiosk/posture'
               : kind === 'oss_grep'
                 ? '/api/nousgent/oss/grep-audit'
-                : '/api/dthalamus/oss/upstream-pr-gate';
+                : kind === 'oss_pr_gate'
+                  ? '/api/dthalamus/oss/upstream-pr-gate'
+                  : kind === 'unhobble_hashline'
+                    ? '/api/nousgent/unhobble/audit'
+                    : '/api/nousgent/recall/ecphory-audit';
     const reqBody =
       kind === 'chaff'
         ? { vnoMode: 'vno_route_auth_v2' }
@@ -565,6 +585,23 @@ export function OverviewPage({
           label: `Ring-0 OSS Upstream PR Gate Verified (${data.protocol || 'DBRAIN-OSS-UPSTREAM-PR-v1.0'})`,
           summary: `Ring-0 code: ${gate.code ?? -32044} (${gate.reason || 'DTHALAMUS_TIER2_APPROVAL_PENDING'}) · Mode: ${gate.mode || 'STAGED_CLEAR_SIGN'}`,
           detail: `Clear-Sign UR staged: ${Boolean(gate.clearSignUr)} · ShareAlike reciprocity floor: ${floor.effectiveMode || 'STAGED_CLEAR_SIGN'} (${floor.source || 'SHAREALIKE_RECIPROCITY_FLOOR'})`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
+        });
+      } else if (kind === 'unhobble_hashline') {
+        const olf = data.olfactoryHobbleAndChurn || {};
+        const thal = data.thalamicUnhobbleAndVerifier || {};
+        const cort = data.corticalHashlineAndGateGraduation || {};
+        setAntiSurvAudit({
+          label: `3-Organ Unhobbling & Hashline Verified (${data.cbrainProtocol || 'CBRAIN-UNHOBBLE-HASHLINE-v3.35'})`,
+          summary: `${olf.loadedReceptorCount ?? 14} ORs (OR-014 shadow hit: ${Boolean(olf.or014ShadowHitDetected)} · discount: -${((olf.qualityDiscountBps ?? 0) / 100).toFixed(1)}%) · Protected domain facts: ${thal.protectedDomainFactsCount ?? 2}`,
+          detail: `A->B->A breaker: ${thal.abaOscillationBlockedCode || 'FILE_HASH_OSCILLATION_HALTED'} · Hashline conflict: ${cort.staleAnchorConflictCode || 'HASHLINE_CONFLICT'} · Graduated gates evicted: ${cort.graduatedProceduralEvictedCount ?? 1}`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
+        });
+      } else if (kind === 'ecphory_recall') {
+        setAntiSurvAudit({
+          label: `Unified 7-Mechanism Ecphory Recall Verified (${data.ecphoryProtocol || 'DBRAIN-ECPHORY-v1.0'})`,
+          summary: `${data.cbrainAuditStatus || 'VERIFIED_6_MECHANISM_CORTICAL_RECALL'} · Legacy neurocall retired: ${Boolean(data.neurocallRetired)}`,
+          detail: `GABA clone suppression: ${data.gabaSuppressedCount ?? 1} · Inherited alignment IDs: ${Array.isArray(data.inheritedAlignmentIds) ? data.inheritedAlignmentIds.length : 1} · Stage-2 GAPS excerpt ready: ${Boolean(data.ecphoricTopMemory?.cueFocusedExcerpt)}`,
           moxieSisterUrl: 'https://dbrain.to/moxie'
         });
       } else {
@@ -689,6 +726,11 @@ export function OverviewPage({
           onRefresh();
         }
       } else if (mode === 'preview') {
+        const hobbleBps = Number(data.hobbleTax?.hobbleQualityDiscountBps || 0);
+        const hobbleSuffix =
+          hobbleBps > 0
+            ? ` OR-014 prompt-hobbling discount (-${(hobbleBps / 100).toFixed(1)}%) applied to procedural quote.`
+            : '';
         setTeachFeedback({
           ok: true,
           mode: 'preview',
@@ -702,9 +744,11 @@ export function OverviewPage({
           autoScopedIff: data.softHurt?.autoScopedIff,
           inferredModality: data.inferredModality,
           epistemicModalityClamped: data.epistemicModalityClamped,
-          message: data.tier2ClearSignRequired
-            ? 'Non-regression checks passed. Alignment capsules pause for two-key human approval on the Signing page before mounting.'
-            : 'Non-regression checks passed. Ready to mint into the Merkle WAL.'
+          message: `${
+            data.tier2ClearSignRequired
+              ? 'Non-regression checks passed. Alignment capsules pause for two-key human approval on the Signing page before mounting.'
+              : 'Non-regression checks passed. Ready to mint into the Merkle WAL.'
+          }${hobbleSuffix}`
         });
       } else if (data.status === 'PAUSED_AWAITING_CHIP0043_CLEAR_SIGN') {
         setTeachTitle('');
@@ -1841,6 +1885,24 @@ export function OverviewPage({
                           onClick={() => void runAntiSurveillanceAudit('oss_pr_gate')}
                         >
                           Verify OSS Upstream PR Gate
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('unhobble_hashline')}
+                        >
+                          Audit Unhobbling &amp; Hashline
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('ecphory_recall')}
+                        >
+                          Verify Ecphory Recall
                         </button>
                       </div>
 

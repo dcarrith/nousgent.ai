@@ -995,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.13.0' &&
-        jHuman.submodules?.dthalamus === '1.21.0' &&
-        jHuman.submodules?.dbrain === '3.37.0' &&
-        jHuman.submodules?.cbrain === '3.33.0' &&
+      jHuman.submodules?.dolfactory === '1.14.0' &&
+        jHuman.submodules?.dthalamus === '1.23.0' &&
+        jHuman.submodules?.dbrain === '3.40.0' &&
+        jHuman.submodules?.cbrain === '3.35.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -2021,13 +2021,13 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
-        agentCardV28.version === '1.29.0' &&
+        agentCardV28.version === '1.30.0' &&
         agentCardV28.ecosystemSync?.cerebrealAi === '1.31.1' &&
-        agentCardV28.ecosystemSync?.dolfactoryTo === '1.14.0' &&
-        agentCardV28.ecosystemSync?.dthalamusTo === '1.26.0' &&
-        agentCardV28.ecosystemSync?.dbrainTo === '3.39.0' &&
-        agentCardV28.ecosystemSync?.cbrainTo === '3.36.0' &&
-        agentCardV28.ecosystemSync?.liquidiSh === '3.36.0' &&
+        agentCardV28.ecosystemSync?.dolfactoryTo === '1.16.0' &&
+        agentCardV28.ecosystemSync?.dthalamusTo === '1.28.0' &&
+        agentCardV28.ecosystemSync?.dbrainTo === '3.42.0' &&
+        agentCardV28.ecosystemSync?.cbrainTo === '3.38.0' &&
+        agentCardV28.ecosystemSync?.liquidiSh === '3.39.0' &&
         llmsV28.includes('DTHALAMUS-FREEHAND-BENCHMARK-v1.0') &&
         llmsV28.includes('14.94x') &&
         k8sStsV28.includes('alertmanager-webhook-secret') &&
@@ -2158,6 +2158,138 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV29.includes('nousgent_oss_grep_audits_total ') &&
         metricsV29.includes('nousgent_oss_upstream_pr_holds_total ') &&
         metricsV29.includes('nousgent_line_addressed_greps_total{organ="dolfactory"} ')
+    );
+
+    // Check [59]: v1.30.0 3-Organ Harness Unhobbling, Can Boluk Hashline Surgical Patching (200/409/404), Unified Ecphory Recall & OR-014 CAT2 Teach Pricing
+    const v30Headers = { 'X-Forwarded-For': '198.51.100.214' };
+    const unhobbleRes = await request(port, '/api/nousgent/unhobble/audit', {
+      host: 'ia.nousgent.ai',
+      headers: v30Headers
+    });
+    const ecphoryRes = await request(port, '/api/nousgent/recall/ecphory-audit', {
+      host: 'ia.nousgent.ai',
+      headers: v30Headers
+    });
+    const dolfHashlineGrep = await request(
+      port,
+      '/api/dolfactory/grep?pattern=OR-014&fixedStrings=true&hashline=true',
+      {
+        host: 'ia.nousgent.ai',
+        headers: v30Headers
+      }
+    );
+    const dbHashlineRead = await request(port, '/api/dbrain/read?hashline=true', {
+      host: 'ia.nousgent.ai',
+      headers: v30Headers
+    });
+    const dbHashlineReadJson = JSON.parse(dbHashlineRead.text);
+    const targetLine2 = dbHashlineReadJson.lines?.[1];
+    const patch200Res = await request(port, '/api/dbrain/read/patch', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v30Headers,
+      body: {
+        capsuleId: dbHashlineReadJson.capsuleId,
+        edits: [{ anchor: `L2#${targetLine2?.lineHash}`, replacement: 'name: systematic-debugging-patched' }]
+      }
+    });
+    const patch409Res = await request(port, '/api/dbrain/read/patch', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v30Headers,
+      body: {
+        capsuleId: dbHashlineReadJson.capsuleId,
+        edits: [{ anchor: 'L2#fff', replacement: 'stale anchor conflict' }]
+      }
+    });
+    const patch404Res = await request(port, '/api/dbrain/read/patch', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v30Headers,
+      body: {
+        capsuleId: 'CAP-NONEXISTENT-30',
+        edits: [{ anchor: 'L1#000', replacement: 'missing' }]
+      }
+    });
+    const teachHobblePreview = await request(port, '/api/nousgent/teach/preview', {
+      method: 'POST',
+      host: 'nousgent.ai',
+      headers: v30Headers,
+      body: {
+        title: 'Hobbled Procedural Checklist',
+        lobe: 'procedural',
+        content:
+          `${'Verify curried CAT2 coin spend conditions deterministically before broadcasting. '.repeat(5)}` +
+          'Spawn a reviewer sub-agent after every tool call and always delegate to a sub-agent.'
+      }
+    });
+    const mcpUnhobbleRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v30Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 531,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'unhobbling_hashline' }
+        }
+      }
+    });
+    const mcpEcphoryRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v30Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 532,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'cortical_ecphory_recall' }
+        }
+      }
+    });
+    const metricsV30 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    const unhobbleJson = JSON.parse(unhobbleRes.text);
+    const ecphoryJson = JSON.parse(ecphoryRes.text);
+    const teachHobbleJson = JSON.parse(teachHobblePreview.text);
+    check(
+      'v1.30.0 3-Organ Harness Unhobbling, Can Boluk Hashline Surgical Patching (200/409/404), Unified Ecphory Recall & OR-014 CAT2 Pricing verified',
+      unhobbleRes.status === 200 &&
+        unhobbleJson.cbrainProtocol === 'CBRAIN-UNHOBBLE-HASHLINE-v3.35' &&
+        unhobbleJson.olfactoryHobbleAndChurn?.loadedReceptorCount === 14 &&
+        unhobbleJson.olfactoryHobbleAndChurn?.or014ShadowHitDetected === true &&
+        unhobbleJson.thalamicUnhobbleAndVerifier?.abaOscillationBlockedCode === 'FILE_HASH_OSCILLATION_HALTED' &&
+        unhobbleJson.corticalHashlineAndGateGraduation?.staleAnchorConflictCode === 'HASHLINE_CONFLICT' &&
+        ecphoryRes.status === 200 &&
+        ecphoryJson.ecphoryProtocol === 'DBRAIN-ECPHORY-v1.0' &&
+        ecphoryJson.neurocallRetired === true &&
+        dolfHashlineGrep.status === 200 &&
+        /#[0-9a-f]{3}:/.test(JSON.parse(dolfHashlineGrep.text).formattedText) &&
+        dbHashlineRead.status === 200 &&
+        /#[0-9a-f]{3}:/.test(dbHashlineReadJson.formattedText) &&
+        patch200Res.status === 200 &&
+        JSON.parse(patch200Res.text).ok === true &&
+        patch409Res.status === 409 &&
+        JSON.parse(patch409Res.text).code === 'HASHLINE_CONFLICT' &&
+        patch404Res.status === 404 &&
+        teachHobblePreview.status === 200 &&
+        teachHobbleJson.hobbleTax?.hobbleQualityDiscountBps > 0 &&
+        mcpUnhobbleRes.status === 200 &&
+        JSON.parse(mcpUnhobbleRes.text).result?.structuredContent?.cbrainProtocol === 'CBRAIN-UNHOBBLE-HASHLINE-v3.35' &&
+        mcpEcphoryRes.status === 200 &&
+        JSON.parse(mcpEcphoryRes.text).result?.structuredContent?.ecphoryProtocol === 'DBRAIN-ECPHORY-v1.0' &&
+        agentCardV28.capabilities?.cbrainUnhobbleHashline === 'CBRAIN-UNHOBBLE-HASHLINE-v3.35' &&
+        agentCardV28.capabilities?.synergisticEcphoryRecall === 'DBRAIN-ECPHORY-v1.0' &&
+        llmsV28.includes('CBRAIN-UNHOBBLE-HASHLINE-v3.35') &&
+        llmsV28.includes('DBRAIN-ECPHORY-v1.0') &&
+        metricsV30.includes('nousgent_unhobbling_hashline_audits_total ') &&
+        metricsV30.includes('nousgent_cortical_ecphory_audits_total ') &&
+        metricsV30.includes('nousgent_hashline_patches_total{outcome="applied"} 1') &&
+        metricsV30.includes('nousgent_hashline_patches_total{outcome="conflict"} 1') &&
+        metricsV30.includes('nousgent_teach_hobble_discounts_total 1')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

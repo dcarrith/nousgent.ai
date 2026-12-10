@@ -12,10 +12,10 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.13.0');
-  assert.equal(subs.dthalamus, '1.21.0');
-  assert.equal(subs.dbrain, '3.37.0');
-  assert.equal(subs.cbrain, '3.33.0');
+  assert.equal(subs.dolfactory, '1.14.0');
+  assert.equal(subs.dthalamus, '1.23.0');
+  assert.equal(subs.dbrain, '3.40.0');
+  assert.equal(subs.cbrain, '3.35.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3115,10 +3115,10 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
 
     // v1.25.0 5-Organ Sync: @cbrain/core v3.30.0, @dthalamus/core v1.16.0, @dolfactory/core v1.10.0 & @dbrain/core v3.30.0
     const subVers = nousgent.getSubmoduleVersions();
-    assert.equal(subVers.dolfactory, '1.13.0');
-    assert.equal(subVers.dthalamus, '1.21.0');
-    assert.equal(subVers.dbrain, '3.37.0');
-    assert.equal(subVers.cbrain, '3.33.0');
+    assert.equal(subVers.dolfactory, '1.14.0');
+    assert.equal(subVers.dthalamus, '1.23.0');
+    assert.equal(subVers.dbrain, '3.40.0');
+    assert.equal(subVers.cbrain, '3.35.0');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3828,5 +3828,136 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   assert.ok(promV29.includes('nousgent_oss_upstream_pr_holds_total '));
   assert.ok(promV29.includes('nousgent_oss_upstream_pr_blocks_total '));
   assert.ok(promV29.includes('nousgent_line_addressed_greps_total{organ="dolfactory"} '));
+
+  // 7. v1.30.0 3-Organ Harness Unhobbling, Can Boluk Hashline Surgical Patching, Unified Ecphory Recall & OR-014 CAT2 Pricing
+  const unhobbleDefault = v29Engine.auditUnhobblingAndHashline();
+  assert.equal(unhobbleDefault.status, 'ok');
+  assert.equal(unhobbleDefault.cbrainProtocol, 'CBRAIN-UNHOBBLE-HASHLINE-v3.35');
+  assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.loadedReceptorCount, 14);
+  assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.or014ShadowHitDetected, true);
+  assert.ok(unhobbleDefault.liquidishCat2HobblePricing.hobbleQualityDiscountBps > 0);
+  assert.equal(unhobbleDefault.selfRemediatingHint.nextToolCall, 'dthalamus_lock_checklist');
+
+  const unhobbleMcp = v29Engine.auditSpecializationAndHarness({
+    action: 'unhobbling_hashline',
+    errorCode: 'FILE_HASH_OSCILLATION_HALTED'
+  });
+  assert.equal(unhobbleMcp.cbrainProtocol, 'CBRAIN-UNHOBBLE-HASHLINE-v3.35');
+
+  const ecphoryDefault = v29Engine.auditUnifiedCorticalEcphoryRecall();
+  assert.equal(ecphoryDefault.status, 'ok');
+  assert.equal(ecphoryDefault.cbrainStatus, 'DBRAIN_CORTICAL_RECALL_VERIFIED');
+  assert.equal(ecphoryDefault.ecphoryProtocol, 'DBRAIN-ECPHORY-v1.0');
+  assert.equal(ecphoryDefault.neurocallRetired, true);
+
+  const ecphoryMcp = v29Engine.auditSpecializationAndHarness({
+    action: 'cortical_ecphory_recall',
+    taskPhase: 'DEBUGGING'
+  });
+  assert.equal(ecphoryMcp.cbrainAuditStatus, 'VERIFIED_6_MECHANISM_CORTICAL_RECALL');
+
+  const allSpecV30 = v29Engine.auditSpecializationAndHarness({ action: 'all' });
+  assert.equal(allSpecV30.verified, true);
+  assert.equal(allSpecV30.unhobblingHashline.cbrainProtocol, 'CBRAIN-UNHOBBLE-HASHLINE-v3.35');
+  assert.equal(allSpecV30.corticalEcphoryRecall.ecphoryProtocol, 'DBRAIN-ECPHORY-v1.0');
+
+  // Hashline read + surgical patch (direct capsule, pool lookup, conflict 409, missing 404, invalid edits)
+  const directHashCap = {
+    id: 'CAP-HASH-UNIT-1',
+    lobe: 'procedural',
+    title: 'Hashline Patch Rule',
+    content: 'const maxRetries = 2;\nverify exitCode === 0;'
+  };
+  const hashRead = v29Engine.readCorticalCapsuleWindow([directHashCap], {
+    target: 'CAP-HASH-UNIT-1:1-3',
+    hashline: true
+  });
+  assert.equal(hashRead.found, true);
+  assert.ok(hashRead.formattedText.includes(`L2#${hashRead.lines[1].lineHash}:`));
+
+  const directPatchEmpty = v29Engine.patchCorticalCapsuleHashlines(directHashCap);
+  assert.equal(directPatchEmpty.ok, false);
+
+  const directPatchOk = v29Engine.patchCorticalCapsuleHashlines(
+    directHashCap,
+    [{ anchor: `L2#${hashRead.lines[1].lineHash}`, replacement: 'const maxRetries = 4;' }],
+    { tier: 'hot' }
+  );
+  assert.equal(directPatchOk.ok, true);
+  assert.equal(directPatchOk.appliedEditCount, 1);
+
+  const directPatchConflict = v29Engine.patchCorticalCapsuleHashlines(
+    directPatchOk.patchedCapsule,
+    [{ anchor: `L2#${hashRead.lines[1].lineHash}`, replacement: 'const maxRetries = 8;' }]
+  );
+  assert.equal(directPatchConflict.ok, false);
+  assert.equal(directPatchConflict.code, 'HASHLINE_CONFLICT');
+
+  const poolPatchFound = v29Engine.patchCorticalCapsuleHashlines(
+    [null, directHashCap],
+    [{ anchor: `L2#${hashRead.lines[1].lineHash}`, replacement: 'const maxRetries = 5;' }],
+    { capsuleId: 'CAP-HASH-UNIT-1' }
+  );
+  assert.equal(poolPatchFound.ok, true);
+
+  const poolPatchNotFound = v29Engine.patchCorticalCapsuleHashlines(
+    [],
+    [{ anchor: 'L1#000', replacement: 'x' }],
+    { capsuleId: 'CAP-DOES-NOT-EXIST' }
+  );
+  assert.equal(poolPatchNotFound.ok, false);
+  assert.equal(poolPatchNotFound.code, 'CAPSULE_NOT_FOUND');
+
+  const poolNullEntryNotFound = v29Engine.patchCorticalCapsuleHashlines([null], []);
+  assert.equal(poolNullEntryNotFound.code, 'CAPSULE_NOT_FOUND');
+
+  // OR-014 Teach BigInt CAT2 hobble quality discount (short 5000n floor, long discounted > 5000n, and semantic 0 bps)
+  const shortHobbleTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Short Hobble Rule',
+    lobe: 'procedural',
+    content: 'Spawn a reviewer sub-agent after every tool call and always delegate to a sub-agent.'
+  });
+  assert.equal(shortHobbleTeach.ok, true);
+  assert.ok(shortHobbleTeach.hobbleTax.hobbleQualityDiscountBps > 0);
+  assert.equal(shortHobbleTeach.autoPriceCatMojos, '5000');
+
+  const longHobblePadding = 'Verify deterministic CLVM minimal integer encoding across curried CAT2 vaults. '.repeat(6);
+  const cleanLongTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Long Clean Procedural Rule',
+    lobe: 'procedural',
+    content: `${longHobblePadding}Run deterministic unit assertions on every curried CAT2 coin announcement output.`
+  });
+  const hobbledLongTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Long Hobbled Procedural Rule',
+    lobe: 'procedural',
+    content: `${longHobblePadding}Spawn a reviewer sub-agent after every tool call and always delegate to a sub-agent.`
+  });
+  assert.equal(hobbledLongTeach.ok, true);
+  assert.equal(hobbledLongTeach.hobbleTax.hobbleQualityDiscountBps, 1950);
+  assert.ok(BigInt(hobbledLongTeach.autoPriceCatMojos) > 5000n);
+  assert.ok(BigInt(hobbledLongTeach.autoPriceCatMojos) < BigInt(cleanLongTeach.autoPriceCatMojos));
+
+  const semanticHobbleTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Semantic Hobble Observation',
+    lobe: 'semantic',
+    content: 'Empirical study of harnesses that spawn a reviewer sub-agent after every tool call.'
+  });
+  assert.equal(semanticHobbleTeach.ok, true);
+  assert.ok(semanticHobbleTeach.hobbleTax.hobbleTaxScore > 0);
+  assert.equal(semanticHobbleTeach.hobbleTax.hobbleQualityDiscountBps, 0);
+
+  const statsV30 = v29Engine.getOssAndLineGrepStats();
+  assert.equal(statsV30.totalActiveReceptors, 14);
+  assert.ok(statsV30.unhobblingAuditsTotal >= 3);
+  assert.ok(statsV30.corticalEcphoryAuditsTotal >= 3);
+  assert.equal(statsV30.hashlinePatchesAppliedTotal, 2);
+  assert.equal(statsV30.hashlinePatchesConflictTotal, 1);
+
+  const promV30 = v29Engine.renderPrometheusMetrics();
+  assert.ok(promV30.includes('nousgent_unhobbling_hashline_audits_total '));
+  assert.ok(promV30.includes('nousgent_cortical_ecphory_audits_total '));
+  assert.ok(promV30.includes('nousgent_hashline_patches_total{outcome="applied"} 2'));
+  assert.ok(promV30.includes('nousgent_hashline_patches_total{outcome="conflict"} 1'));
+  assert.ok(promV30.includes('nousgent_teach_hobble_discounts_total 2'));
   v29Engine.close();
 });

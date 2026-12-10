@@ -756,6 +756,7 @@ function createLiveEcosystemClient(env = process.env) {
       rawDolfactoryHarness,
       rawDolfactoryVnoSkills,
       rawDolfactoryAntiSurv,
+      rawDolfactoryUnhobble,
       rawCbrainChron,
       rawLiquidishState,
       rawLiquidishOrderbook,
@@ -769,6 +770,7 @@ function createLiveEcosystemClient(env = process.env) {
       fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/harness/guard', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/vno/skills', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/anti-surveillance/audit', { timeoutMs: 2000 }),
+      fetchJsonWithFallback(targets.dolfactory, '/api/dolfactory/unhobble/audit', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.cbrain, '/api/cbrain/chronology', { timeoutMs: 2000 }),
       fetchJsonWithFallback(targets.liquidish, '/api/liquidish/state', { timeoutMs: 4500 }),
       fetchJsonWithFallback(targets.liquidish, '/api/liquidish/orderbook?projection=compact', {
@@ -786,6 +788,7 @@ function createLiveEcosystemClient(env = process.env) {
     const dolfactoryHarnessRes = resolveProbe('dolfactoryHarness', rawDolfactoryHarness, nowMs);
     const dolfactoryVnoSkillsRes = resolveProbe('dolfactoryVnoSkills', rawDolfactoryVnoSkills, nowMs);
     const dolfactoryAntiSurvRes = resolveProbe('dolfactoryAntiSurv', rawDolfactoryAntiSurv, nowMs);
+    const dolfactoryUnhobbleRes = resolveProbe('dolfactoryUnhobble', rawDolfactoryUnhobble, nowMs);
     const cbrainChronRes = resolveProbe('cbrainChron', rawCbrainChron, nowMs);
     const liquidishStateRes = resolveProbe('liquidishState', rawLiquidishState, nowMs);
     const liquidishOrderbookRes = resolveProbe('liquidishOrderbook', rawLiquidishOrderbook, nowMs);
@@ -828,6 +831,7 @@ function createLiveEcosystemClient(env = process.env) {
     const dolfHarness = dolfactoryHarnessRes.data || {};
     const dolfVnoSkills = dolfactoryVnoSkillsRes.data || {};
     const dolfAntiSurv = dolfactoryAntiSurvRes.data || {};
+    const dolfUnhobble = dolfactoryUnhobbleRes.data || {};
     const cbStat = cbrainChronRes.data || {};
     const liqStat = liquidishStateRes.data || {};
     const shiStat = shiTelemetryRes.data || {};
@@ -943,6 +947,7 @@ function createLiveEcosystemClient(env = process.env) {
       version: String(dolfStat.version || ''),
       protocol: String(dolfStat.protocol || ''),
       totalReceptors: Math.max(
+        Number(dolfUnhobble.totalReceptorsWhenEnabled || 0),
         Number(dolfAntiSurv.totalReceptorsWhenEnabled || 0),
         Number(dolfVnoSkills.totalReceptorsWhenEnabled || 0),
         Number(dolfHarness.totalReceptorsWhenEnabled || 0),
