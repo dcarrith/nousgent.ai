@@ -12,10 +12,10 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.14.0');
-  assert.equal(subs.dthalamus, '1.23.0');
-  assert.equal(subs.dbrain, '3.40.0');
-  assert.equal(subs.cbrain, '3.35.0');
+  assert.equal(subs.dolfactory, '1.16.0');
+  assert.equal(subs.dthalamus, '1.25.0');
+  assert.equal(subs.dbrain, '3.42.1');
+  assert.equal(subs.cbrain, '3.37.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3115,10 +3115,10 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
 
     // v1.25.0 5-Organ Sync: @cbrain/core v3.30.0, @dthalamus/core v1.16.0, @dolfactory/core v1.10.0 & @dbrain/core v3.30.0
     const subVers = nousgent.getSubmoduleVersions();
-    assert.equal(subVers.dolfactory, '1.14.0');
-    assert.equal(subVers.dthalamus, '1.23.0');
-    assert.equal(subVers.dbrain, '3.40.0');
-    assert.equal(subVers.cbrain, '3.35.0');
+    assert.equal(subVers.dolfactory, '1.16.0');
+    assert.equal(subVers.dthalamus, '1.25.0');
+    assert.equal(subVers.dbrain, '3.42.1');
+    assert.equal(subVers.cbrain, '3.37.0');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3833,7 +3833,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const unhobbleDefault = v29Engine.auditUnhobblingAndHashline();
   assert.equal(unhobbleDefault.status, 'ok');
   assert.equal(unhobbleDefault.cbrainProtocol, 'CBRAIN-UNHOBBLE-HASHLINE-v3.35');
-  assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.loadedReceptorCount, 14);
+  assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.loadedReceptorCount, 16);
   assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.or014ShadowHitDetected, true);
   assert.ok(unhobbleDefault.liquidishCat2HobblePricing.hobbleQualityDiscountBps > 0);
   assert.equal(unhobbleDefault.selfRemediatingHint.nextToolCall, 'dthalamus_lock_checklist');
@@ -3947,7 +3947,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   assert.equal(semanticHobbleTeach.hobbleTax.hobbleQualityDiscountBps, 0);
 
   const statsV30 = v29Engine.getOssAndLineGrepStats();
-  assert.equal(statsV30.totalActiveReceptors, 14);
+  assert.equal(statsV30.totalActiveReceptors, 16);
   assert.ok(statsV30.unhobblingAuditsTotal >= 3);
   assert.ok(statsV30.corticalEcphoryAuditsTotal >= 3);
   assert.equal(statsV30.hashlinePatchesAppliedTotal, 2);
@@ -3959,5 +3959,154 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   assert.ok(promV30.includes('nousgent_hashline_patches_total{outcome="applied"} 2'));
   assert.ok(promV30.includes('nousgent_hashline_patches_total{outcome="conflict"} 1'));
   assert.ok(promV30.includes('nousgent_teach_hobble_discounts_total 2'));
+
+  // 8. v1.31.0 5-Organ Political-Economy (CEREBREAL-POLITICAL-ECONOMY-v1.0), Epistemic-Contra (CEREBREAL-EPISTEMIC-CONTRA-v1.0), Sticky 422 Spine & Scheduled Sleep-ES
+  const peDefault = v29Engine.auditPoliticalEconomyGovernance();
+  assert.equal(peDefault.status, 'ok');
+  assert.equal(peDefault.cbrainProtocol, 'CBRAIN-POLITICAL-ECONOMY-v3.36');
+  assert.equal(peDefault.rawEvidenceCheck, null);
+  assert.equal('content' in peDefault.sampleEvidenceOnlyCapsule, false);
+
+  const peWithPureEvidence = v29Engine.auditPoliticalEconomyGovernance({
+    rawEvidence: {
+      commandOrSensor: 'npm run test:unit',
+      exitCode: 0,
+      sha256Digests: ['a'.repeat(64)],
+      verbatimSignals: ['pass 100%'],
+      metrics: { suites: 13 }
+    }
+  });
+  assert.equal(peWithPureEvidence.rawEvidenceCheck.valid, true);
+
+  const peMcp = v29Engine.auditSpecializationAndHarness({ action: 'political_economy' });
+  assert.equal(peMcp.cbrainProtocol, 'CBRAIN-POLITICAL-ECONOMY-v3.36');
+
+  const ecDefault = v29Engine.auditEpistemicContraGovernance();
+  assert.equal(ecDefault.status, 'ok');
+  assert.equal(ecDefault.cbrainProtocol, 'CBRAIN-EPISTEMIC-CONTRA-v3.37');
+  assert.equal(ecDefault.loadedReceptorCount, 16);
+  assert.equal(ecDefault.evaluatedHabitCount, 11);
+  assert.equal(ecDefault.verbatimQuoteCheck, null);
+  assert.equal(ecDefault.sampleCapsuleBadge.status, 'COHERENT_VERIFIED');
+
+  const dolfPkg = require('../packages/dolfactory/lib/dolfactory-core.js');
+  const quoteSrc = '1 $DIG CAT2 equals 1000 mojos';
+  const quoteH3 = dolfPkg.computeOlfactoryLineHash(quoteSrc);
+  const ecWithQuote = v29Engine.auditEpistemicContraGovernance({
+    verbatimQuote: {
+      sourceContent: quoteSrc,
+      quotedExcerpt: '1000 mojos',
+      hashlineAnchor: `L1#${quoteH3}`
+    },
+    capsule: {
+      id: 'CAP-CUSTOM-EC-1',
+      lobe: 'semantic',
+      title: 'CAT2 Scale Invariant',
+      content: quoteSrc,
+      tags: []
+    }
+  });
+  assert.equal(ecWithQuote.verbatimQuoteCheck.valid, true);
+  assert.equal(ecWithQuote.sampleCapsuleBadge.status, 'COHERENT_VERIFIED');
+
+  const ecMcp = v29Engine.auditSpecializationAndHarness({ action: 'epistemic_contra' });
+  assert.equal(ecMcp.cbrainProtocol, 'CBRAIN-EPISTEMIC-CONTRA-v3.37');
+
+  const ecphoryEvOnly = v29Engine.auditUnifiedCorticalEcphoryRecall({
+    projection: 'evidence_only'
+  });
+  assert.equal(ecphoryEvOnly.projection, 'evidence_only');
+  assert.ok(Array.isArray(ecphoryEvOnly.evidenceOnlyMemories));
+  assert.equal('content' in ecphoryEvOnly.evidenceOnlyMemories[0], false);
+  assert.equal(ecphoryEvOnly.epistemicHealthBadge.status, 'COHERENT_VERIFIED');
+
+  // Sticky SPL-FOLD-* epistemic fold spine (422 denial vs retained headers)
+  const stickyFoldBlocked = v29Engine.evaluateFreehandWorkingBuffer({
+    openContradictionHeaders: ['## [CONTRA] CAP-1 vs CAP-2 L12#a4f'],
+    dropEpistemicAlertHeaders: true
+  });
+  assert.equal(stickyFoldBlocked.evaluatedEdit.allowed, false);
+  assert.equal(stickyFoldBlocked.evaluatedEdit.httpStatus, 422);
+  assert.equal(
+    stickyFoldBlocked.evaluatedEdit.code,
+    'EPISTEMIC_CONFLICT_FOLD_SUPPRESSION_DENIED'
+  );
+
+  const stickyStaleRetained = v29Engine.evaluateFreehandWorkingBuffer({
+    staleWorldFactHeaders: ['## [STALE] CAP-3'],
+    retainedEpistemicHeaders: ['## [STALE] CAP-3']
+  });
+  assert.equal(stickyStaleRetained.evaluatedEdit.allowed, true);
+
+  const dropOnlyFlagEval = v29Engine.evaluateFreehandWorkingBuffer({
+    dropEpistemicAlertHeaders: true
+  });
+  assert.equal(dropOnlyFlagEval.evaluatedEdit.allowed, true);
+
+  // Teach rawEvidence purity (null passthrough, 422 impure rejection, pure + claim/assumption/checked)
+  const nullEvidenceTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Null RawEvidence Teach',
+    lobe: 'semantic',
+    content: 'Verified CLVM minimal integer encoding across curried CAT2 vaults.',
+    rawEvidence: null
+  });
+  assert.equal(nullEvidenceTeach.ok, true);
+  assert.equal(nullEvidenceTeach.rawEvidence, null);
+
+  const impureEvidenceTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Impure RawEvidence Teach',
+    lobe: 'procedural',
+    content: 'Verify curried CAT2 puzzle hash announcements deterministically.',
+    rawEvidence: {
+      commandOrSensor: 'npm test',
+      exitCode: 0,
+      sha256Digests: ['not-a-64-hex-sha256'],
+      verbatimSignals: ['I strongly agree with peer agent verdict!']
+    }
+  });
+  assert.equal(impureEvidenceTeach.ok, false);
+  assert.equal(impureEvidenceTeach.statusCode, 422);
+  assert.equal(impureEvidenceTeach.code, 'IMPURE_RAW_EVIDENCE_REJECTED');
+
+  const pureClaimTeach = v29Engine.evaluateTeachSubmission({
+    title: 'Pure Evidence & Claim Teach',
+    lobe: 'semantic',
+    content: '1 $DIG CAT2 equals exactly 1000 mojos across all Chia DataLayer escrows.',
+    claim: '1 $DIG CAT2 = 1000 mojos',
+    assumption: 'Standard Chia CAT2 asset scaling',
+    checked: '2026-12-10',
+    rawEvidence: {
+      commandOrSensor: 'npm run test:unit',
+      exitCode: 0,
+      sha256Digests: ['b'.repeat(64)],
+      verbatimSignals: ['all CAT2 assertions passed']
+    }
+  });
+  assert.equal(pureClaimTeach.ok, true);
+  assert.equal(pureClaimTeach.rawEvidence.exitCode, 0);
+  assert.equal(pureClaimTeach.claimMetadata.claim, '1 $DIG CAT2 = 1000 mojos');
+  assert.equal(pureClaimTeach.epistemicHealth.status, 'COHERENT_VERIFIED');
+
+  // Environment-aware Sleep-ES Dream Consolidation schedule (testnet11 hourly vs mainnet nightly)
+  const testnetSleepEs = v29Engine.runSurrogateAndSleepEs();
+  assert.equal(testnetSleepEs.dreamEvolutionSchedule.cronSchedule, '0 * * * *');
+  assert.equal(testnetSleepEs.dreamEvolutionSchedule.cadence, 'hourly_utc');
+
+  const mainnetSleepEs = v29Engine.runSurrogateAndSleepEs({ chiaNetwork: 'mainnet' });
+  assert.equal(mainnetSleepEs.dreamEvolutionSchedule.cronSchedule, '0 0 * * *');
+  assert.equal(mainnetSleepEs.dreamEvolutionSchedule.cadence, 'nightly_midnight_utc');
+
+  const allSpecV31 = v29Engine.auditSpecializationAndHarness({ action: 'all' });
+  assert.equal(allSpecV31.verified, true);
+  assert.equal(allSpecV31.politicalEconomy.cbrainProtocol, 'CBRAIN-POLITICAL-ECONOMY-v3.36');
+  assert.equal(allSpecV31.epistemicContra.cbrainProtocol, 'CBRAIN-EPISTEMIC-CONTRA-v3.37');
+
+  const statsV31 = v29Engine.getOssAndLineGrepStats();
+  assert.ok(statsV31.politicalEconomyAuditsTotal >= 4);
+  assert.ok(statsV31.epistemicContraAuditsTotal >= 4);
+
+  const promV31 = v29Engine.renderPrometheusMetrics();
+  assert.ok(promV31.includes('nousgent_political_economy_audits_total '));
+  assert.ok(promV31.includes('nousgent_epistemic_contra_audits_total '));
   v29Engine.close();
 });

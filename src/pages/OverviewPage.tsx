@@ -234,6 +234,8 @@ export function OverviewPage({
     | 'oss_pr_gate'
     | 'unhobble_hashline'
     | 'ecphory_recall'
+    | 'political_economy'
+    | 'epistemic_contra'
     | ''
   >('');
   const [antiSurvAudit, setAntiSurvAudit] = useState<AntiSurveillanceAuditSummary | null>(null);
@@ -499,6 +501,8 @@ export function OverviewPage({
       | 'oss_pr_gate'
       | 'unhobble_hashline'
       | 'ecphory_recall'
+      | 'political_economy'
+      | 'epistemic_contra'
   ): Promise<void> {
     setAntiSurvBusy(kind);
     playQuindarBeep(2475);
@@ -518,7 +522,11 @@ export function OverviewPage({
                   ? '/api/dthalamus/oss/upstream-pr-gate'
                   : kind === 'unhobble_hashline'
                     ? '/api/nousgent/unhobble/audit'
-                    : '/api/nousgent/recall/ecphory-audit';
+                    : kind === 'ecphory_recall'
+                      ? '/api/nousgent/recall/ecphory-audit'
+                      : kind === 'political_economy'
+                        ? '/api/nousgent/governance/political-economy'
+                        : '/api/nousgent/governance/epistemic-contra';
     const reqBody =
       kind === 'chaff'
         ? { vnoMode: 'vno_route_auth_v2' }
@@ -593,15 +601,31 @@ export function OverviewPage({
         const cort = data.corticalHashlineAndGateGraduation || {};
         setAntiSurvAudit({
           label: `3-Organ Unhobbling & Hashline Verified (${data.cbrainProtocol || 'CBRAIN-UNHOBBLE-HASHLINE-v3.35'})`,
-          summary: `${olf.loadedReceptorCount ?? 14} ORs (OR-014 shadow hit: ${Boolean(olf.or014ShadowHitDetected)} · discount: -${((olf.qualityDiscountBps ?? 0) / 100).toFixed(1)}%) · Protected domain facts: ${thal.protectedDomainFactsCount ?? 2}`,
+          summary: `${olf.loadedReceptorCount ?? 16} ORs (OR-014 shadow hit: ${Boolean(olf.or014ShadowHitDetected)} · discount: -${((olf.qualityDiscountBps ?? 0) / 100).toFixed(1)}%) · Protected domain facts: ${thal.protectedDomainFactsCount ?? 2}`,
           detail: `A->B->A breaker: ${thal.abaOscillationBlockedCode || 'FILE_HASH_OSCILLATION_HALTED'} · Hashline conflict: ${cort.staleAnchorConflictCode || 'HASHLINE_CONFLICT'} · Graduated gates evicted: ${cort.graduatedProceduralEvictedCount ?? 1}`,
           moxieSisterUrl: 'https://dbrain.to/moxie'
         });
       } else if (kind === 'ecphory_recall') {
         setAntiSurvAudit({
           label: `Unified 7-Mechanism Ecphory Recall Verified (${data.ecphoryProtocol || 'DBRAIN-ECPHORY-v1.0'})`,
-          summary: `${data.cbrainAuditStatus || 'VERIFIED_6_MECHANISM_CORTICAL_RECALL'} · Legacy neurocall retired: ${Boolean(data.neurocallRetired)}`,
+          summary: `${data.cbrainAuditStatus || 'VERIFIED_6_MECHANISM_CORTICAL_RECALL'} · Legacy neurocall retired: ${Boolean(data.neurocallRetired)} · Badge: ${data.epistemicHealthBadge?.status || 'COHERENT_VERIFIED'}`,
           detail: `GABA clone suppression: ${data.gabaSuppressedCount ?? 1} · Inherited alignment IDs: ${Array.isArray(data.inheritedAlignmentIds) ? data.inheritedAlignmentIds.length : 1} · Stage-2 GAPS excerpt ready: ${Boolean(data.ecphoricTopMemory?.cueFocusedExcerpt)}`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
+        });
+      } else if (kind === 'political_economy') {
+        const lease = data.claimLeaseFencingAudit || {};
+        const cascade = data.informationCascadeGuard || {};
+        setAntiSurvAudit({
+          label: `5-Organ Political-Economy Governance Verified (${data.cbrainProtocol || 'CBRAIN-POLITICAL-ECONOMY-v3.36'})`,
+          summary: `Mechanisms verified: ${data.mechanismsVerifiedCount ?? 5}/5 · OR-015 rawEvidence pure · Evidence-only prose stripped: ${Boolean(data.sampleEvidenceOnlyCapsule && !('content' in data.sampleEvidenceOnlyCapsule))}`,
+          detail: `Blind commit-reveal verified: ${Boolean(cascade.verified ?? true)} · Zombie fencing blocked (${lease.zombieBlockedCode || 'STALE_CLAIM_FENCING_EPOCH'}) · 30% URGENT_COMMIT reserve enforced`,
+          moxieSisterUrl: 'https://dbrain.to/moxie'
+        });
+      } else if (kind === 'epistemic_contra') {
+        setAntiSurvAudit({
+          label: `5-Organ Epistemic-Contra & Sticky Spine Verified (${data.cbrainProtocol || 'CBRAIN-EPISTEMIC-CONTRA-v3.37'})`,
+          summary: `Badge: ${data.epistemicHealthBadge || 'COHERENT_VERIFIED'} · ${data.loadedReceptorCount ?? 16} ORs (OR-016 hashline quote purity) · ${data.evaluatedHabitCount ?? 11} unhobble habits`,
+          detail: `Sticky SPL-FOLD-* suppression denied: ${data.foldAttemptVerdict?.code || 'EPISTEMIC_CONFLICT_FOLD_SUPPRESSION_DENIED'} (HTTP ${data.foldAttemptVerdict?.httpStatus ?? 422})`,
           moxieSisterUrl: 'https://dbrain.to/moxie'
         });
       } else {
@@ -731,6 +755,9 @@ export function OverviewPage({
           hobbleBps > 0
             ? ` OR-014 prompt-hobbling discount (-${(hobbleBps / 100).toFixed(1)}%) applied to procedural quote.`
             : '';
+        const epistemicSuffix = data.epistemicHealth?.status
+          ? ` Epistemic badge: ${data.epistemicHealth.status}.`
+          : '';
         setTeachFeedback({
           ok: true,
           mode: 'preview',
@@ -748,7 +775,7 @@ export function OverviewPage({
             data.tier2ClearSignRequired
               ? 'Non-regression checks passed. Alignment capsules pause for two-key human approval on the Signing page before mounting.'
               : 'Non-regression checks passed. Ready to mint into the Merkle WAL.'
-          }${hobbleSuffix}`
+          }${hobbleSuffix}${epistemicSuffix}`
         });
       } else if (data.status === 'PAUSED_AWAITING_CHIP0043_CLEAR_SIGN') {
         setTeachTitle('');
@@ -1661,6 +1688,7 @@ export function OverviewPage({
                             <div className="mono-xs text-muted" style={{ fontSize: '10px' }}>
                               Checks Helped: {c.helpedChecksCount ?? 2} · Regressions: {c.hurtChecksCount ?? 0}
                               {c.autoScopedIff ? ' · Auto-Scoped' : ''}
+                              {c.epistemicHealth?.status ? ` · ${c.epistemicHealth.status}` : ''}
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                               <span className="mono-xs text-muted" style={{ fontSize: '10px' }}>
@@ -1831,7 +1859,11 @@ export function OverviewPage({
                         minInlineSize: 0
                       }}
                     >
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', minInlineSize: 0 }}>
+                      <div
+                        role="group"
+                        aria-label="Five-organ protocol diagnostics"
+                        style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', minInlineSize: 0 }}
+                      >
                         <button
                           type="button"
                           className="btn-spatial btn-glass"
@@ -1903,6 +1935,24 @@ export function OverviewPage({
                           onClick={() => void runAntiSurveillanceAudit('ecphory_recall')}
                         >
                           Verify Ecphory Recall
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('political_economy')}
+                        >
+                          Audit Political Economy
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-spatial btn-glass"
+                          style={{ minBlockSize: '32px', padding: '0.28rem 0.65rem', fontSize: '11.5px', whiteSpace: 'nowrap' }}
+                          disabled={antiSurvBusy !== ''}
+                          onClick={() => void runAntiSurveillanceAudit('epistemic_contra')}
+                        >
+                          Verify Epistemic Contra
                         </button>
                       </div>
 

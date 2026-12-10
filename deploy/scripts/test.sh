@@ -995,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.14.0' &&
-        jHuman.submodules?.dthalamus === '1.23.0' &&
-        jHuman.submodules?.dbrain === '3.40.0' &&
-        jHuman.submodules?.cbrain === '3.35.0' &&
+      jHuman.submodules?.dolfactory === '1.16.0' &&
+        jHuman.submodules?.dthalamus === '1.25.0' &&
+        jHuman.submodules?.dbrain === '3.42.1' &&
+        jHuman.submodules?.cbrain === '3.37.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -2021,13 +2021,13 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
-        agentCardV28.version === '1.30.0' &&
-        agentCardV28.ecosystemSync?.cerebrealAi === '1.31.1' &&
-        agentCardV28.ecosystemSync?.dolfactoryTo === '1.16.0' &&
-        agentCardV28.ecosystemSync?.dthalamusTo === '1.28.0' &&
-        agentCardV28.ecosystemSync?.dbrainTo === '3.42.0' &&
-        agentCardV28.ecosystemSync?.cbrainTo === '3.38.0' &&
-        agentCardV28.ecosystemSync?.liquidiSh === '3.39.0' &&
+        agentCardV28.version === '1.31.0' &&
+        agentCardV28.ecosystemSync?.cerebrealAi === '1.34.1' &&
+        agentCardV28.ecosystemSync?.dolfactoryTo === '1.18.0' &&
+        agentCardV28.ecosystemSync?.dthalamusTo === '1.30.0' &&
+        agentCardV28.ecosystemSync?.dbrainTo === '3.45.0' &&
+        agentCardV28.ecosystemSync?.cbrainTo === '3.40.1' &&
+        agentCardV28.ecosystemSync?.liquidiSh === '3.41.1' &&
         llmsV28.includes('DTHALAMUS-FREEHAND-BENCHMARK-v1.0') &&
         llmsV28.includes('14.94x') &&
         k8sStsV28.includes('alertmanager-webhook-secret') &&
@@ -2259,7 +2259,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       'v1.30.0 3-Organ Harness Unhobbling, Can Boluk Hashline Surgical Patching (200/409/404), Unified Ecphory Recall & OR-014 CAT2 Pricing verified',
       unhobbleRes.status === 200 &&
         unhobbleJson.cbrainProtocol === 'CBRAIN-UNHOBBLE-HASHLINE-v3.35' &&
-        unhobbleJson.olfactoryHobbleAndChurn?.loadedReceptorCount === 14 &&
+        unhobbleJson.olfactoryHobbleAndChurn?.loadedReceptorCount === 16 &&
         unhobbleJson.olfactoryHobbleAndChurn?.or014ShadowHitDetected === true &&
         unhobbleJson.thalamicUnhobbleAndVerifier?.abaOscillationBlockedCode === 'FILE_HASH_OSCILLATION_HALTED' &&
         unhobbleJson.corticalHashlineAndGateGraduation?.staleAnchorConflictCode === 'HASHLINE_CONFLICT' &&
@@ -2290,6 +2290,139 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV30.includes('nousgent_hashline_patches_total{outcome="applied"} 1') &&
         metricsV30.includes('nousgent_hashline_patches_total{outcome="conflict"} 1') &&
         metricsV30.includes('nousgent_teach_hobble_discounts_total 1')
+    );
+
+    // Check [60]: v1.31.0 5-Organ Political-Economy (CEREBREAL-POLITICAL-ECONOMY-v1.0), Epistemic-Contra (CEREBREAL-EPISTEMIC-CONTRA-v1.0), Evidence-Only Recall & Sticky 422 Fold Spine
+    const v31Headers = { 'X-Forwarded-For': '198.51.100.219' };
+    const peRes = await request(port, '/api/nousgent/governance/political-economy', {
+      host: 'ia.nousgent.ai',
+      headers: v31Headers
+    });
+    const peImpureRes = await request(port, '/api/dolfactory/political-economy', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v31Headers,
+      body: {
+        rawEvidence: {
+          commandOrSensor: 'npm test',
+          exitCode: 0,
+          sha256Digests: ['invalid-digest'],
+          verbatimSignals: ['editorial opinion']
+        }
+      }
+    });
+    const ecRes = await request(port, '/api/nousgent/governance/epistemic-contra', {
+      host: 'ia.nousgent.ai',
+      headers: v31Headers
+    });
+    const ecBadQuoteRes = await request(port, '/api/dolfactory/epistemic-contra', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v31Headers,
+      body: {
+        verbatimQuote: {
+          sourceContent: '1 $DIG CAT2 = 1000 mojos',
+          quotedExcerpt: 'fabricated 10^12 mojos',
+          hashlineAnchor: 'L1#000'
+        }
+      }
+    });
+    const ecphoryEvRes = await request(
+      port,
+      '/api/nousgent/recall/ecphory-audit?projection=evidence_only',
+      {
+        host: 'ia.nousgent.ai',
+        headers: v31Headers
+      }
+    );
+    const sticky422Res = await request(port, '/api/dthalamus/working-buffer/audit', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v31Headers,
+      body: {
+        openContradictionHeaders: ['## [CONTRA] CAP-1 vs CAP-2 L12#a4f'],
+        dropEpistemicAlertHeaders: true
+      }
+    });
+    const teachImpureRes = await request(port, '/api/nousgent/teach/preview', {
+      method: 'POST',
+      host: 'nousgent.ai',
+      headers: v31Headers,
+      body: {
+        title: 'Impure Evidence Teach',
+        lobe: 'procedural',
+        content: 'Verify curried CAT2 coin spend announcements deterministically.',
+        rawEvidence: {
+          commandOrSensor: 'npm test',
+          exitCode: 0,
+          sha256Digests: ['bad-digest'],
+          verbatimSignals: ['peer herding']
+        }
+      }
+    });
+    const mcpPeRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v31Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 533,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'political_economy' }
+        }
+      }
+    });
+    const mcpEcRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: v31Headers,
+      body: {
+        jsonrpc: '2.0',
+        id: 534,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'epistemic_contra' }
+        }
+      }
+    });
+    const metricsV31 = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    const peJson = JSON.parse(peRes.text);
+    const ecJson = JSON.parse(ecRes.text);
+    const ecphoryEvJson = JSON.parse(ecphoryEvRes.text);
+    const sticky422Json = JSON.parse(sticky422Res.text);
+    check(
+      'v1.31.0 5-Organ Political-Economy (CEREBREAL-POLITICAL-ECONOMY-v1.0), Epistemic-Contra (CEREBREAL-EPISTEMIC-CONTRA-v1.0), Evidence-Only Recall & Sticky 422 Fold Spine verified',
+      peRes.status === 200 &&
+        peJson.cbrainProtocol === 'CBRAIN-POLITICAL-ECONOMY-v3.36' &&
+        peJson.mechanismsVerifiedCount === 5 &&
+        peImpureRes.status === 422 &&
+        ecRes.status === 200 &&
+        ecJson.cbrainProtocol === 'CBRAIN-EPISTEMIC-CONTRA-v3.37' &&
+        ecJson.loadedReceptorCount === 16 &&
+        ecJson.evaluatedHabitCount === 11 &&
+        ecBadQuoteRes.status === 422 &&
+        ecphoryEvRes.status === 200 &&
+        ecphoryEvJson.projection === 'evidence_only' &&
+        Array.isArray(ecphoryEvJson.evidenceOnlyMemories) &&
+        !('content' in ecphoryEvJson.evidenceOnlyMemories[0]) &&
+        sticky422Res.status === 422 &&
+        sticky422Json.evaluatedEdit?.code === 'EPISTEMIC_CONFLICT_FOLD_SUPPRESSION_DENIED' &&
+        teachImpureRes.status === 422 &&
+        JSON.parse(teachImpureRes.text).code === 'IMPURE_RAW_EVIDENCE_REJECTED' &&
+        mcpPeRes.status === 200 &&
+        JSON.parse(mcpPeRes.text).result?.structuredContent?.cbrainProtocol === 'CBRAIN-POLITICAL-ECONOMY-v3.36' &&
+        mcpEcRes.status === 200 &&
+        JSON.parse(mcpEcRes.text).result?.structuredContent?.cbrainProtocol === 'CBRAIN-EPISTEMIC-CONTRA-v3.37' &&
+        agentCardV28.capabilities?.politicalEconomyGovernance === 'CEREBREAL-POLITICAL-ECONOMY-v1.0' &&
+        agentCardV28.capabilities?.epistemicContraGovernance === 'CEREBREAL-EPISTEMIC-CONTRA-v1.0' &&
+        llmsV28.includes('CEREBREAL-POLITICAL-ECONOMY-v1.0') &&
+        llmsV28.includes('CEREBREAL-EPISTEMIC-CONTRA-v1.0') &&
+        metricsV31.includes('nousgent_political_economy_audits_total ') &&
+        metricsV31.includes('nousgent_epistemic_contra_audits_total ') &&
+        metricsV31.includes('nousgent_working_buffer_quarantines_total 2')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

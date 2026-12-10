@@ -814,7 +814,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_specialization_and_harness_audit',
-    description: 'Audit 4-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & 31 OR-SPEC-01..08 rules), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson/stealth chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases), CBRAIN-CRYPTANALYSIS-v3.28 (RFC 9380 BLS12-381, ML-DSA-65, SLH-DSA-v1.6, keyed SHAKE256 Fly-LSH, vno-route-auth-v2 epoch MACs, DNS-pinned SSRF & TPM 2.0 0xff544347 kiosk quotes), CBRAIN-OSS-GREP-v3.33 (OSS Skills & ShareAlike Commons, Claimable Maintainer dao_escrow vaults, ReDoS-safe dolfactory/dthalamus/dbrain grep & Thymic pass^k), DBRAIN-OSS-UPSTREAM-PR-v1.0 (Ring-0 -32044 Clear-Signing, DAN-* autonomous threshold & retronasal DLP), CBRAIN-UNHOBBLE-HASHLINE-v3.35 (OR-014 hobble tax, doctor --unhobble, TIER_0_VERIFIER, A->B->A oscillation breaker, Can Boluk hashline surgical patching & Prose-to-Gate WAL graduation), and DBRAIN-ECPHORY-v1.0 (Unified 7-mechanism cortical & Tulvingian synergistic ecphory recall).',
+    description: 'Audit 4-organ cortical specialization (DBRAIN-SPECIALIZATION-v1.0: 32+32 dual-BigInt masks & 31 OR-SPEC-01..08 rules), GUARD + SIM, DBRAIN-ES-AT-SCALE-v1.0 (89B ESS1 & DAN-v1.1 cohort Z-scores), DBRAIN-HARNESS-CG-v1.0 (OR-011 sponge, prefix-safe LID tail folding & child leases), DBRAIN-MCP-SKILLS-v1.0 (SEP-2640 skills, OR-012 & Ring-0 skill firewall), DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 (4-way SPO modalities, OR-002 spoof IPS & 3-stage provenance), DBRAIN-SEALED-RATCHET-v1.0 (OR-013, 4 KiB VNO Poisson/stealth chaff, Ring-0 sealed egress, >= 3 Singleton split-view quorum & Sesame device leases), CBRAIN-CRYPTANALYSIS-v3.28 (RFC 9380 BLS12-381, ML-DSA-65, SLH-DSA-v1.6, keyed SHAKE256 Fly-LSH, vno-route-auth-v2 epoch MACs, DNS-pinned SSRF & TPM 2.0 0xff544347 kiosk quotes), CBRAIN-OSS-GREP-v3.33 (OSS Skills & ShareAlike Commons, Claimable Maintainer dao_escrow vaults, ReDoS-safe dolfactory/dthalamus/dbrain grep & Thymic pass^k), DBRAIN-OSS-UPSTREAM-PR-v1.0 (Ring-0 -32044 Clear-Signing, DAN-* autonomous threshold & retronasal DLP), CBRAIN-UNHOBBLE-HASHLINE-v3.35 (OR-014..016 16 ORs, 11-habit doctor --unhobble, TIER_0_VERIFIER, A->B->A oscillation breaker, Can Boluk hashline surgical patching & Prose-to-Gate WAL graduation), DBRAIN-ECPHORY-v1.0 (Unified 7-mechanism cortical & evidence_only recall), CEREBREAL-POLITICAL-ECONOMY-v1.0 (OR-015 rawEvidence purity, 2-phase blind commit-reveal, 30% URGENT_COMMIT commons quota, monotonic fencingEpoch claim leases & utcHourBucket custodian rotation), and CEREBREAL-EPISTEMIC-CONTRA-v1.0 (<15ms stratified inverted-index contradiction/quantitative drift/90d STALE/GHOST cortex, OR-016 verbatim hashline quote purity, sticky 422 SPL-FOLD-* epistemic spine & epistemicHealthBadge).',
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     inputSchema: {
       type: 'object',
@@ -837,7 +837,9 @@ const MCP_TOOLS = Object.freeze([
             'oss_commons_grep',
             'oss_upstream_pr',
             'unhobbling_hashline',
-            'cortical_ecphory_recall'
+            'cortical_ecphory_recall',
+            'political_economy',
+            'epistemic_contra'
           ]
         },
         preset: {
@@ -878,7 +880,10 @@ const MCP_TOOLS = Object.freeze([
         fixedStrings: { type: 'boolean' },
         hashline: { type: 'boolean' },
         promptText: { type: 'string' },
-        excludeShareAlike: { type: 'boolean' }
+        excludeShareAlike: { type: 'boolean' },
+        projection: { type: 'string', enum: ['compact', 'full', 'evidence_only'] },
+        rawEvidence: { type: 'object' },
+        verbatimQuote: { type: 'object' }
       }
     }
   },
@@ -1281,6 +1286,16 @@ const server = http.createServer(async (req, res) => {
         pathname === '/api/cbrain/unhobble' ||
         pathname === '/api/nousgent/recall/ecphory-audit' ||
         pathname === '/api/dbrain/ecphory/audit' ||
+        pathname === '/api/nousgent/governance/political-economy' ||
+        pathname === '/api/dbrain/political-economy' ||
+        pathname === '/api/dthalamus/political-economy' ||
+        pathname === '/api/dolfactory/political-economy' ||
+        pathname === '/api/cbrain/political-economy' ||
+        pathname === '/api/nousgent/governance/epistemic-contra' ||
+        pathname === '/api/dbrain/epistemic-contra' ||
+        pathname === '/api/dthalamus/epistemic-contra' ||
+        pathname === '/api/dolfactory/epistemic-contra' ||
+        pathname === '/api/cbrain/epistemic-contra' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1435,17 +1450,22 @@ const server = http.createServer(async (req, res) => {
             synergisticEcphoryRecall: 'DBRAIN-ECPHORY-v1.0',
             proseToGateGraduation: 'DBRAIN-PROSE-TO-GATE-v1.0',
             episodeDeadEndsLedger: 'DBRAIN-DEAD-ENDS-v1.0',
+            politicalEconomyGovernance: 'CEREBREAL-POLITICAL-ECONOMY-v1.0',
+            cbrainPoliticalEconomy: 'CBRAIN-POLITICAL-ECONOMY-v3.36',
+            epistemicContraGovernance: 'CEREBREAL-EPISTEMIC-CONTRA-v1.0',
+            cbrainEpistemicContra: 'CBRAIN-EPISTEMIC-CONTRA-v3.37',
+            scheduledDreamEvolution: 'DBRAIN-DREAM-EVOLUTION-v3.45',
             centralSocRelay: 'NOUSGENT-SOC-EXTERNAL-RELAY-v1.28.0',
             wirePolicy: 'SEALED_BY_DEFAULT',
             provenanceRoyaltyFloor: 'REFERENCED'
           },
           ecosystemSync: {
-            cerebrealAi: '1.31.1',
-            dolfactoryTo: '1.16.0',
-            dthalamusTo: '1.28.0',
-            dbrainTo: '3.42.0',
-            cbrainTo: '3.38.0',
-            liquidiSh: '3.39.0',
+            cerebrealAi: '1.34.1',
+            dolfactoryTo: '1.18.0',
+            dthalamusTo: '1.30.0',
+            dbrainTo: '3.45.0',
+            cbrainTo: '3.40.1',
+            liquidiSh: '3.41.1',
             nousgentAi: APP_VERSION
           },
           freehandAndHaloBenchmarks: {
@@ -1481,6 +1501,8 @@ const server = http.createServer(async (req, res) => {
             dbrainHashlinePatchEndpoint: `${M2M_ORIGIN}/api/dbrain/read/patch`,
             nousgentUnhobbleAuditEndpoint: `${M2M_ORIGIN}/api/nousgent/unhobble/audit`,
             nousgentEcphoryRecallAuditEndpoint: `${M2M_ORIGIN}/api/nousgent/recall/ecphory-audit`,
+            nousgentPoliticalEconomyEndpoint: `${M2M_ORIGIN}/api/nousgent/governance/political-economy`,
+            nousgentEpistemicContraEndpoint: `${M2M_ORIGIN}/api/nousgent/governance/epistemic-contra`,
             centralSocAlertWebhookEndpoint: `${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
             digCapsuleGatewayEndpoint: `${CANONICAL_ORIGIN}/dig/`
           },
@@ -1544,15 +1566,17 @@ const server = http.createServer(async (req, res) => {
     if ((pathname === '/llms.txt' || pathname === '/llms-full.txt') && req.method === 'GET') {
       const text = [
         `# NOUSGENT v${APP_VERSION} — Open-Source Bounded ASI Mission Control (nousgent.ai & ia.nousgent.ai)`,
-        `> Ecosystem Lockstep: cerebreal.ai v1.31.1 · dolfactory.to v1.16.0 (@dolfactory/core v1.14.0, 14 modules / 70 symbols, 14 ORs incl. OR-014) · dthalamus.to v1.28.0 (@dthalamus/core v1.23.0, 19 modules / 157 symbols, 6 JIT / 13 meta-tools) · dbrain.to v3.42.0 (@dbrain/core v3.40.0, 57 modules / 504 symbols, 8 MCP tools / 15 CLI commands) · cbrain.to v3.38.0 (@cbrain/core v3.35.0, 16 modules / 89 symbols) · liquidi.sh v3.39.0 · nousgent.ai v${APP_VERSION}`,
+        `> Ecosystem Lockstep: cerebreal.ai v1.34.1 · dolfactory.to v1.18.0 (@dolfactory/core v1.16.0, 14 modules / 76 symbols, 16 ORs OR-001..016) · dthalamus.to v1.30.0 (@dthalamus/core v1.25.0, 19 modules / 163 symbols, 6 JIT / 13 meta-tools, 11-habit doctor --unhobble) · dbrain.to v3.45.0 (@dbrain/core v3.42.1, 58 modules / 524 symbols, 8 MCP tools / 15 CLI commands, <15ms stratified epistemic-contra cortex & hourly/nightly Sleep-ES Dream CronJob) · cbrain.to v3.40.1 (@cbrain/core v3.37.0, 16 modules / 97 symbols) · liquidi.sh v3.41.1 · nousgent.ai v${APP_VERSION}`,
         '> Attested Benchmarks (DTHALAMUS-FREEHAND-BENCHMARK-v1.0): 6.48x Turn-1 JIT ThalamicTax ($0.3077 vs $1.9949) · 14.94x 50-Turn Long-Horizon SWE ($0.4299/episode vs $6.4238 heavy harness, 3.38x cheaper than $1.4532 Unguarded Freehand arXiv:2612.02442, 3.74x cheaper than $1.6061 Meta CLM) · Sovereign Local 128 GiB Halo (frontier_local_halo) at $0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), scaling concurrent local 70B-Q4 agent slots from 5 -> 66 (13.20x), and 100% sticky >= REFERENCED $DIG Citation-DAG royalty retention across SPL-FOLD-* working-buffer folds',
         '',
         `- Primary Human Mission Control: ${CANONICAL_ORIGIN} (plane="human_ui")`,
         `- Dedicated Autonomous A2A / M2M Swarm Plane: ${M2M_ORIGIN} (plane="m2m_ia")`,
         `- Central SOC Alertmanager Sink & SSRF-Guarded External Relay (Slack / Discord / PagerDuty / Generic): ${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
-        `- Freehand Cortical Scaffold & SPL-FOLD-* Working-Buffer Audit: ${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
-        `- 3-Organ Harness Unhobbling, Can Boluk Hashline Surgical Patching & Prose-to-Gate WAL Graduation (CBRAIN-UNHOBBLE-HASHLINE-v3.35 / DTHALAMUS-UNHOBBLE-v1.0): ${M2M_ORIGIN}/api/nousgent/unhobble/audit & ${M2M_ORIGIN}/api/dbrain/read/patch`,
-        `- Unified 7-Mechanism Cortical & Tulvingian Synergistic Ecphory Recall (DBRAIN-ECPHORY-v1.0, retiring neurocall): ${M2M_ORIGIN}/api/nousgent/recall/ecphory-audit`,
+        `- 5-Organ Political-Economy Collective-Action Governance (CEREBREAL-POLITICAL-ECONOMY-v1.0 / CBRAIN-POLITICAL-ECONOMY-v3.36: OR-015 rawEvidence purity, evidence_only recall, 2-phase blind commit-reveal, 30% URGENT_COMMIT commons quota, fencingEpoch claim leases & utcHourBucket custodian rotation): ${M2M_ORIGIN}/api/nousgent/governance/political-economy`,
+        `- 5-Organ Epistemic Contradiction, Quantitative Drift, 90d STALE, OR-016 Hashline Quote Purity & Sticky 422 Fold Spine (CEREBREAL-EPISTEMIC-CONTRA-v1.0 / CBRAIN-EPISTEMIC-CONTRA-v3.37): ${M2M_ORIGIN}/api/nousgent/governance/epistemic-contra`,
+        `- Freehand Cortical Scaffold & Sticky SPL-FOLD-* Working-Buffer Audit: ${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
+        `- 3-Organ Harness Unhobbling (11 Habits), Can Boluk Hashline Surgical Patching & Prose-to-Gate WAL Graduation (CBRAIN-UNHOBBLE-HASHLINE-v3.35 / DTHALAMUS-UNHOBBLE-v1.0): ${M2M_ORIGIN}/api/nousgent/unhobble/audit & ${M2M_ORIGIN}/api/dbrain/read/patch`,
+        `- Unified 7-Mechanism Cortical, Tulvingian Synergistic Ecphory & Evidence-Only Recall (DBRAIN-ECPHORY-v1.0, retiring neurocall): ${M2M_ORIGIN}/api/nousgent/recall/ecphory-audit`,
         `- ReDoS-Safe Hashline-Addressed 3-Organ Grep & Read (DOLFACTORY-GREP-v1.0 / DTHALAMUS-GREP-v1.0 / DBRAIN-CORTICAL-GREP-v1.0): ${M2M_ORIGIN}/api/dolfactory/grep, ${M2M_ORIGIN}/api/dthalamus/grep, ${M2M_ORIGIN}/api/dbrain/grep & ${M2M_ORIGIN}/api/dbrain/read`,
         `- 4-Organ OSS Skills Commons, ShareAlike (OPEN_SHAREALIKE_COMMONS) & Ring-0 -32044 Upstream Auto-PR Gate (DBRAIN-OSS-UPSTREAM-PR-v1.0): ${M2M_ORIGIN}/api/nousgent/oss/grep-audit & ${M2M_ORIGIN}/api/dthalamus/oss/upstream-pr-gate`,
         `- MCP 2024-11-05 / 2025-03-26 / 2026-07-28 + SEP-2640 Skills Endpoint: ${M2M_ORIGIN}/api/mcp`,
@@ -1564,11 +1588,11 @@ const server = http.createServer(async (req, res) => {
         `- 1-Command Citizen Installer: curl -fsSL ${CANONICAL_ORIGIN}/enlist.sh | sh -s -- --chip=0043`,
         '',
         '## 5-Organ Orthogonal Bus',
-        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (14 ORs incl. OR-014 Hobble Tax + 31 OR-SPEC), Doom-Loop Plumes & Hashline Grep',
-        '2. https://dthalamus.to — Ring-0 6.48x JIT / 14.94x Freehand Relay, doctor --unhobble, TIER_0_VERIFIER, A->B->A Breaker & -32044 Auto-PR Gate',
-        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, Synergistic Ecphory Recall, Hashline Surgical Patching, Prose-to-Gate WAL & OSS Commons',
-        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory, 3-Organ Unhobbling, Hashline, Ecphory & OSS Commons Dissectors',
-        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, OR-014 hobbleTaxScore BigInt Pricing, Claimable dao_escrow Vaults & Five-Nines AIOps',
+        '1. https://dolfactory.to — Cranial Nerve I Pre-Thalamic IPS (16 ORs OR-001..016 incl. OR-015 Political-Economy & OR-016 Epistemic-Contra + 31 OR-SPEC) & Hashline Quote Purity',
+        '2. https://dthalamus.to — Ring-0 6.48x JIT / 14.94x Freehand Relay, Sticky 422 Epistemic Fold Spine, 11-Habit doctor --unhobble, Fencing Leases & Commons Quota',
+        '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, <15ms Stratified Epistemic-Contra, Evidence-Only Ecphory Recall, Hashline Patching & Scheduled Sleep-ES Dreaming',
+        '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory, Epistemic Health Badges, Political-Economy, Canary Commit-Reveal & Hashline Dissectors',
+        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, Marketplace epistemicHealth Badges, Fenced A2A dao_escrow Claim Leases & OR-014 BigInt Pricing',
         ''
       ].join('\n');
       setSecurityHeaders(res, pathname, activePlane);
@@ -2265,17 +2289,49 @@ const server = http.createServer(async (req, res) => {
       const body = req.method === 'POST' ? await readJsonBody(req) : {};
       const queryParam = parsedUrl.searchParams.get('q') || parsedUrl.searchParams.get('query') || body.query || undefined;
       const taskPhaseParam = parsedUrl.searchParams.get('taskPhase') || body.taskPhase || undefined;
+      const projectionParam = parsedUrl.searchParams.get('projection') || body.projection || undefined;
       sendJson(
         res,
         200,
         engine.auditUnifiedCorticalEcphoryRecall({
           ...body,
           ...(queryParam ? { query: queryParam } : {}),
-          ...(taskPhaseParam ? { taskPhase: taskPhaseParam } : {})
+          ...(taskPhaseParam ? { taskPhase: taskPhaseParam } : {}),
+          ...(projectionParam ? { projection: projectionParam } : {})
         }),
         pathname,
         activePlane
       );
+      return;
+    }
+
+    if (
+      (pathname === '/api/nousgent/governance/political-economy' ||
+        pathname === '/api/dbrain/political-economy' ||
+        pathname === '/api/dthalamus/political-economy' ||
+        pathname === '/api/dolfactory/political-economy' ||
+        pathname === '/api/cbrain/political-economy') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const out = engine.auditPoliticalEconomyGovernance(body);
+      const status = out.rawEvidenceCheck && !out.rawEvidenceCheck.valid ? 422 : 200;
+      sendJson(res, status, out, pathname, activePlane);
+      return;
+    }
+
+    if (
+      (pathname === '/api/nousgent/governance/epistemic-contra' ||
+        pathname === '/api/dbrain/epistemic-contra' ||
+        pathname === '/api/dthalamus/epistemic-contra' ||
+        pathname === '/api/dolfactory/epistemic-contra' ||
+        pathname === '/api/cbrain/epistemic-contra') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const out = engine.auditEpistemicContraGovernance(body);
+      const status = out.verbatimQuoteCheck && !out.verbatimQuoteCheck.valid ? 422 : 200;
+      sendJson(res, status, out, pathname, activePlane);
       return;
     }
 

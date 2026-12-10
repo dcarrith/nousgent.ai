@@ -77,6 +77,13 @@ interface AutonomousCandidateCapsuleItem {
   readonly helpedChecksCount?: number;
   readonly hurtChecksCount?: number;
   readonly autoScopedIff?: boolean;
+  readonly epistemicHealth?: {
+    readonly status: string;
+    readonly openContradictionsCount?: number;
+    readonly staleWorldFact?: boolean;
+    readonly numericDriftStatus?: string;
+    readonly factVolatility?: string;
+  };
   readonly capsuleUrl: string;
 }
 

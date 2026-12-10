@@ -18,6 +18,7 @@ const http = require('node:http');
 const https = require('node:https');
 const zlib = require('node:zlib');
 const dbrainCore = require('../packages/dbrain/lib/dbrain-core.js');
+const cbrainCore = require('../packages/cbrain/lib/cbrain-core.js');
 const { estimateCapsuleIntelligenceGain } = require('../lib/modules/morphic-mesh-and-missions.js');
 const { detectSpecializations } = require('../lib/modules/pod-bay-redteam.js');
 const { isSealedOrChaffItem } = require('../lib/modules/anti-surveillance-and-ratchet.js');
@@ -1061,6 +1062,16 @@ function createLiveEcosystemClient(env = process.env) {
             helpedChecksCount: Math.max(1, Math.round(sweBenchLiftPct > 0 ? sweBenchLiftPct / 3 : 2)),
             hurtChecksCount: 0,
             autoScopedIff: highDriftRisk,
+            epistemicHealth:
+              item.epistemicHealth && typeof item.epistemicHealth === 'object'
+                ? item.epistemicHealth
+                : cbrainCore.computeCapsuleEpistemicHealthBadge({
+                    id: capId,
+                    lobe,
+                    title: String(item.title || capId),
+                    content: String(item.summary || item.title || capId),
+                    tags: Array.isArray(item.tags) ? item.tags : []
+                  }),
             capsuleUrl: item.dbrainCapsuleId
               ? `/dig/${encodeURIComponent(String(item.dbrainCapsuleId))}.json`
               : ''

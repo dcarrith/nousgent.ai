@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.35.0",
-    "engineBanner": "@cbrain/core v3.35.0",
+    "version": "3.37.0",
+    "engineBanner": "@cbrain/core v3.37.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -14,7 +14,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 48,
     "totalJsModules": 16,
-    "totalUniqueJsSymbols": 89,
+    "totalUniqueJsSymbols": 97,
     "totalVisibilityModules": 5,
     "wasmByteLength": 589,
     "wasmKernels": [
@@ -850,8 +850,8 @@
           "filePath": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
           "title": "Module 03 Sub-Module — Pre-Thalamic `dolfactory` CN-I & 3-Organ Continual Learning Auditors",
           "purpose": "Extends **Cerebreal** Layer-4 and Layer-5 forensic dissection with deterministic auditors for: 1. `auditCbrainDolfactoryPreThalamicGate`: Dissects `@dolfactory/core` Cranial Nerve I (`CN-I`) pre-thalamic chemosensory IDS/IPS frames (`OR-001`..`OR-008` cartridges, Glomerular multi-turn leaky-integrator plume correlation `lambda = 0.72`, Tufted `IPS_INLINE` vs. Mitral `IDS_TAP_SHADOW` dispatch, Piriform `64D -> 2,048D` `w = 64` WTA `Fly-LSH` odor matching, one-trial `AB-2026-OLF-*` `$DIG` aversion imprinting, VNO MCP `tools/list` SHA-256 rug-pull pinning, and `0.92` anosmia ceiling enforcement). 2. `auditCbrainThreeOrganContinualLearning`: Dissects the 3-organ continual learning loop (`DBRAIN-CONTINUAL-LEARNING-v1.0`) spanning `@dolfactory/core` Piriform `KC->MBON` plasticity, `@dthalamus/core` `Ed25519`-signed `DAN-*` dopaminergic outcome envelopes + Biba `PAM` taint veto, `@dbrain/core` `2,048`-KC Mushroom Body `Int16` off-leaf Benna-Fusi (`fast -> med -> slow`) cascade + Causal STDP+Oja edges, and `CHIP-0035` DataLayer singleton launcher verification (`matchChiaDataLayerLauncherSpend`).",
-          "lineCount": 2961,
-          "ownSymbolCount": 19,
+          "lineCount": 4295,
+          "ownSymbolCount": 27,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js"
         },
         {
@@ -866,7 +866,7 @@
           "filePath": "lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js",
           "title": "Module 03 Sub-Module — dthalamus v0.4 6.02x HarnessTax Governor, Spill Store & Doctor Dissector",
           "purpose": "Exposes Tier-3 LRU-memoized **Cerebreal** Layer-4 and Layer-5 forensic dissectors and runtime governors aligned with `@dbrain/core v3.7.0` and `@dthalamus/core v1.1.0` (`DTHALAMUS-COSTS-v0.4`): 1. `canonicalizeCbrainJsonKeys` & `estimateCbrainTokenCount`: Recursively canonicalizes object key ordering so MCP `tools/list` prefixes stay byte-identical (`>= 95%` prompt-cache hit stability), and deterministically estimates subword token budgets (`~4 chars/token`). 2. `optimizeCbrainMcpToolsCatalog`: Compresses verbose MCP tool schemas in `'compact'` mode or switches above `jitThreshold` (`8` tools) into `'jit'` (*`Pi`-mode* lazy schema disclosure via `dthalamus_list_tools` + `dthalamus_describe_tool`), while preserving `'passthrough'` compatibility. 3. `auditCbrainHarnessTaxCosts`: Computes 25-turn coding-agent trajectory economics (`dthalamus costs`), proving a **`6.02x` cost reduction (`83.4%` savings: `$0.362` vs. `$2.18` on `claude-code-default`)** across 6 industry harness profiles. 4. `createCbrainObservationSpillGovernor`: Caps verbose tool outputs at `<= 1,500` tokens (`0ms` LLM overhead), stripping ANSI escapes, collapsing duplicate lines, preserving key diagnostic lines (`FAIL`/`Error`/`AssertionError`/`TypeError`), and indexing full raw payloads under content-addressed `SPL-<SHA256-12>` IDs. 5. `synthesizeCbrainDthalamusDoctorProposal`: Diagnoses failed or expensive agent traces (`HARNESS_TAX_SCHEMA_BLOAT`, `OBSERVATION_CONTEXT_FLOOD`, `POLICY_DENIED`, `TIER2_CLEAR_SIGN_REQUIRED`), emits Clear-Signed `dthalamus.toml` diffs for the **Cognitive Lifeguard at the Helm**, and runs counterfactual trace replay + regression locks.",
-          "lineCount": 915,
+          "lineCount": 925,
           "ownSymbolCount": 7,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dthalamus-cost-and-spill-audit.js"
         },
@@ -1639,6 +1639,38 @@
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L86"
         },
         {
+          "name": "CBRAIN_POLITICAL_ECONOMY_PROTOCOL",
+          "kind": "constant",
+          "signature": "const CBRAIN_POLITICAL_ECONOMY_PROTOCOL",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 2950,
+          "summary": "Canonical `CEREBREAL-POLITICAL-ECONOMY-v1.0` protocol constant.",
+          "description": "Canonical protocol identifier for Multi-Agent Political Economy Observatory Forensics & `0x17` Canary Blind Commit-Reveal (`CEREBREAL-POLITICAL-ECONOMY-v1.0`).",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const { CBRAIN_POLITICAL_ECONOMY_PROTOCOL } = require('@cbrain/core');\nconsole.log(CBRAIN_POLITICAL_ECONOMY_PROTOCOL); // \"CEREBREAL-POLITICAL-ECONOMY-v1.0\"",
+          "valueType": "string",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2950"
+        },
+        {
+          "name": "CBRAIN_EPISTEMIC_CONTRA_PROTOCOL",
+          "kind": "constant",
+          "signature": "const CBRAIN_EPISTEMIC_CONTRA_PROTOCOL",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 3553,
+          "summary": "Canonical `CEREBREAL-EPISTEMIC-CONTRA-v1.0` protocol constant.",
+          "description": "Canonical protocol identifier for Zero-LLM Epistemic Contradiction, Quantitative Drift, World-Fact `STALE` Freshness, Sticky Thalamic Fold Spine, `OR-016` Verbatim `hashline` Quote Purity & Longitudinal `GHOST` Governance (`CEREBREAL-EPISTEMIC-CONTRA-v1.0`).",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const { CBRAIN_EPISTEMIC_CONTRA_PROTOCOL } = require('@cbrain/core');\nconsole.log(CBRAIN_EPISTEMIC_CONTRA_PROTOCOL); // \"CEREBREAL-EPISTEMIC-CONTRA-v1.0\"",
+          "valueType": "string",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L3553"
+        },
+        {
           "name": "auditCbrainDolfactoryPreThalamicGate",
           "kind": "function",
           "signature": "function auditCbrainDolfactoryPreThalamicGate(options = {})",
@@ -2069,6 +2101,168 @@
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2746"
+        },
+        {
+          "name": "projectObservatoryEvidenceOnly",
+          "kind": "function",
+          "signature": "function projectObservatoryEvidenceOnly(record = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 2985,
+          "summary": "Strip editorial prose from an observatory record, leaving raw telemetry metrics and hashes.",
+          "description": "Projects an observatory capsule or arbiter telemetry record into a strict `EVIDENCE_ONLY` envelope (`CEREBREAL-POLITICAL-ECONOMY-v1.0`), stripping persuasive/editorial prose fields (`title`, `summary`, `content`, `rationale`, `commentary`, `editorialProse`, `peerNarrative`, `arbiterNotes`, `persuasionText`, `recommendation`) down to raw hashes, exit codes, and numeric/boolean telemetry metrics to prevent multi-agent information cascades.",
+          "params": [
+            {
+              "name": "record",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Candidate capsule, trace, or arbiter telemetry record."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<Record<string, any>>",
+            "description": "Frozen `EVIDENCE_ONLY` projection with `evidenceDigest`."
+          },
+          "complexity": "O(K log K) over telemetry metric keys `K`.",
+          "example": "const { projectObservatoryEvidenceOnly } = require('@cbrain/core');\nconst clean = projectObservatoryEvidenceOnly({ id: 'CAP-1', title: 'Persuasive prose', contentHash: '0xabc', metrics: { driftPct: 1.2 } });\nconsole.log(clean.editorialProseStripped, 'title' in clean); // true false",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L2985"
+        },
+        {
+          "name": "computeCanaryBlindCommitment",
+          "kind": "function",
+          "signature": "function computeCanaryBlindCommitment(params = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 3058,
+          "summary": "Compute `sha256(\"cbrain-canary-blind-v1:...\")` commitment for `0x17` Canary Blind Commit-Reveal.",
+          "description": "Computes the canonical `0x17` Canary Arbiter blind commitment digest: `0x` + `sha256(\"cbrain-canary-blind-v1:\" + escrowId + \":\" + arbiterDid + \":\" + nonce + \":\" + driftVerdict)`.",
+          "params": [
+            {
+              "name": "params",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Commitment inputs (`escrowId`, `arbiterDid`, `nonce`, `driftVerdict`)."
+            }
+          ],
+          "returns": {
+            "type": "string",
+            "description": "`0x`-prefixed lowercase 64-hex SHA-256 commitment hash."
+          },
+          "complexity": "O(L) SHA-256 hash over preimage length `L`.",
+          "example": "const { computeCanaryBlindCommitment } = require('@cbrain/core');\nconst hash = computeCanaryBlindCommitment({ escrowId: 'ESC-1', arbiterDid: 'did:chia:1arb', nonce: 'n1', driftVerdict: 'RELEASE' });\nconsole.log(hash.startsWith('0x')); // true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L3058"
+        },
+        {
+          "name": "evaluateCanaryBlindCommitReveal",
+          "kind": "function",
+          "signature": "function evaluateCanaryBlindCommitReveal(params = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 3083,
+          "summary": "Verify `0x17` Canary Blind Commit-Reveal before unlocking peer arbiter prose (`403`/`409`/`200`).",
+          "description": "Verifies a `0x17` Canary Arbiter blind commit-reveal exchange before unlocking peer arbiter prose: - Returns `403 BLIND_COMMIT_REQUIRED_BEFORE_PEER_PROSE` when `commitHash` is absent. - Returns `409 BLIND_REVEAL_HASH_MISMATCH` when the revealed `{ escrowId, arbiterDid, nonce, driftVerdict }` does not match `sha256(\"cbrain-canary-blind-v1:\" + escrowId + \":\" + arbiterDid + \":\" + nonce + \":\" + driftVerdict)`. - Unlocks `peerProse` (`200 BLIND_COMMIT_REVEAL_VERIFIED`) only upon valid commitment reveal.",
+          "params": [
+            {
+              "name": "params",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Commit-reveal parameters (`escrowId`, `arbiterDid`, `commitHash`, `nonce`, `driftVerdict`, `peerProse`)."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<Record<string, any>>",
+            "description": "Frozen commit-reveal gate verdict."
+          },
+          "complexity": "O(L) SHA-256 verification over preimage length `L`.",
+          "example": "const { evaluateCanaryBlindCommitReveal } = require('@cbrain/core');\nconsole.log(evaluateCanaryBlindCommitReveal({}).code); // \"BLIND_COMMIT_REQUIRED_BEFORE_PEER_PROSE\"",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L3083"
+        },
+        {
+          "name": "auditObservatoryPoliticalEconomy",
+          "kind": "function",
+          "signature": "function auditObservatoryPoliticalEconomy(options = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 3153,
+          "summary": "Dissect and verify all 5 multi-agent political economy governance mechanisms (`CEREBREAL-POLITICAL-ECONOMY-v1.0`).",
+          "description": "Audits all 5 multi-agent collective-action governance mechanisms in the 4D Neural Observatory & `0x17` Canary Arbiter (`CEREBREAL-POLITICAL-ECONOMY-v1.0`): 1. **Information Cascade Guard (`evidenceOnlyProjection` + `0x17` Canary Blind Commit-Reveal)**: Verifies `sha256(\"cbrain-canary-blind-v1:\" + escrowId + \":\" + arbiterDid + \":\" + nonce + \":\" + driftVerdict)` commitment gating (`403 BLIND_COMMIT_REQUIRED_BEFORE_PEER_PROSE`, `409 BLIND_REVEAL_HASH_MISMATCH`, `200 BLIND_COMMIT_REVEAL_VERIFIED`) and `projectObservatoryEvidenceOnly(record)` prose stripping. 2. **Tragedy of the Commons (`commonsQuotaAudit`)**: Audits `30%` `URGENT_COMMIT` reserve floor + `70%` elastic burst ceiling + `MERKLE_WAL_REPLICA_REDIRECT` (`0` live quota burned on `TIER_0_VERIFIER` reads). 3. **Rule Proliferation (`ruleHygieneAudit`)**: Audits transitive `QUARANTINED_UPSTREAM_SUPERSEDED` lineage closure, off-leaf procedural inactivity sunset (`alignment` exempt, `0` Merkle drift), and `outputProceduralTokens <= inputProceduralTokens` dream consolidation non-expansion. 4. **Coordination Failures (`claimLeaseFencingAudit`)**: Audits `spec:*` primary owner claim lease + TTL failover incrementing monotonic `fencingEpoch` (`409 STALE_CLAIM_FENCING_EPOCH` on late zombie writes). 5. **Free Riding & Deference (`custodianRotationAudit`)**: Audits deterministic `utcHourBucket` SHA-256 hash-ring custodian election (`rank 0` primary, `rank 1` standby failover) and `OR-015` prompt-price-nagging suppression.",
+          "params": [
+            {
+              "name": "options",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Optional overrides (`sampleRecord`, `canaryBlind`, `commonsQuota`, `ruleHygiene`, `claimLeaseFencing`, `custodianRotation`)."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<Record<string, any>>",
+            "description": "Frozen 5-mechanism `CEREBREAL-POLITICAL-ECONOMY-v1.0` forensic report."
+          },
+          "complexity": "O(R^2 + C log C) over rule lineage count `R` and custodian ring candidates `C`.",
+          "example": "const { auditObservatoryPoliticalEconomy } = require('@cbrain/core');\nconst report = auditObservatoryPoliticalEconomy();\nconsole.log(report.verified, report.mechanismsVerifiedCount); // true 5",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L3153"
+        },
+        {
+          "name": "computeCapsuleEpistemicHealthBadge",
+          "kind": "function",
+          "signature": "function computeCapsuleEpistemicHealthBadge(capsuleOrAudit = null)",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 3577,
+          "summary": "Compute a compact frozen epistemic health badge (`COHERENT_VERIFIED` | `EPISTEMIC_DRIFT_WARN` | `CONTRA_ESCALATION_ACTIVE` | `FOLD_SUPPRESSION_QUARANTINED`).",
+          "description": "Computes a compact, deeply frozen epistemic health badge (`{ status, openContradictionsCount, staleWorldFact, numericDriftStatus, factVolatility }`) from either an Observatory/cortex epistemic audit envelope or an individual `.dig` cognitive capsule, suitable for `cbrain.to` 4D Neural Observatory nodes and `liquidi.sh` marketplace capsule cards.",
+          "params": [
+            {
+              "name": "capsuleOrAudit",
+              "type": "Record<string, any> | null",
+              "optional": true,
+              "defaultValue": "null",
+              "description": "Capsule object or `auditObservatoryEpistemicContra` / `auditEpistemicContraCortex` envelope."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<{ status: 'COHERENT_VERIFIED' | 'EPISTEMIC_DRIFT_WARN' | 'CONTRA_ESCALATION_ACTIVE' | 'FOLD_SUPPRESSION_QUARANTINED', openContradictionsCount: number, staleWorldFact: boolean, numericDriftStatus: 'NONE' | 'QUANTITATIVE_METRIC_DRIFT' | 'NUMERIC_SPEC_CONTRADICTION', factVolatility: 'immutable_invariant' | 'mutable_world_fact' }>",
+            "description": "Compact frozen epistemic health badge."
+          },
+          "complexity": "O(L) over single-capsule prose length `L`, or O(1) over pre-aggregated audit counts.",
+          "example": "const { computeCapsuleEpistemicHealthBadge } = require('@cbrain/core');\nconst badge = computeCapsuleEpistemicHealthBadge({ lobe: 'alignment', title: '$DIG Precision', content: '1 $DIG = 1000n mojos' });\nconsole.log(badge.status, badge.factVolatility); // \"COHERENT_VERIFIED\" \"immutable_invariant\"",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L3577"
+        },
+        {
+          "name": "auditObservatoryEpistemicContra",
+          "kind": "function",
+          "signature": "function auditObservatoryEpistemicContra({ capsules = [], agentsCount = 100000, nowMs = Date.now(), recheckWindowDays = 90, foldAttempt = null } = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 3710,
+          "summary": "Audit 3-organ `CEREBREAL-EPISTEMIC-CONTRA-v1.0` Observatory epistemic health and compute `epistemicHealthBadge`.",
+          "description": "Aggregates `100,000+`-agent Observatory swarm-wide epistemic health across all 6 `CEREBREAL-EPISTEMIC-CONTRA-v1.0` mechanisms spanning `@dbrain/core v3.42.0`, `@dolfactory/core v1.16.0`, and `@dthalamus/core v1.25.0`: 1. **`CONTRA` & Explicit Supersession**: Unacknowledged cross-generation `SPO` clashes (`[CONTRADICTS]`) vs. explicit `supersedesCapsuleId` / narrower `[iff]` scope (`[SUPERSEDES]`) plus `hashline`-anchored implied assumption gaps. 2. **Quantitative & SemVer Drift**: `BigInt`-exact `$DIG` (`10^3` mojos) / `XCH` (`10^12` mojos), `K/M/B` multipliers (`32K -> 112.5K`), and `vX.Y.Z` SemVer classification into `NUMERIC_SPEC_CONTRADICTION` vs. `QUANTITATIVE_METRIC_DRIFT`. 3. **`STALE` World-Fact Freshness**: `> 90d` mutable world-facts (`STALE_WORLD_FACT_RECHECK_REQUIRED`) vs. permanently exempt `immutable_invariant` `alignment` rules and `0x` 64-hex Chia consensus constants. 4. **Pre-Thalamic `OR-016` & Verbatim `hashline` Quote Purity**: `@dolfactory/core v1.16.0` 16-receptor bulb (`loadedReceptorCount: 16`), `OR-016-CONTRADICTION-LAUNDERING-AND-FABRICATED-QUOTES` inline IPS quarantine (`0` prohibitive-rule false positives), and `validateVerbatimContraQuotePurity`. 5. **Thalamic Turn-1 Header Index, Sticky Fold Spine & Habit `#11`**: `@dthalamus/core v1.25.0` tail-truncation-proof `compileTurn1EpistemicHeaderIndex` (`CONTRA -> STALE -> GHOST`), fail-closed `422 EPISTEMIC_CONFLICT_FOLD_SUPPRESSION_DENIED` on dropped headers during working-context folding (`foldAttempt`), and `dthalamus doctor --unhobble` Habit `#11` (`11` habits). 6. **Longitudinal `GHOST` Drift**: Zero-LLM, zero-mutation `< 14d` recent vs. `> 180d` anchor cohort verbatim `hashline` quote pairing (`detectGhostLongitudinalDrift`).",
+          "params": [
+            {
+              "name": "options",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "Swarm capsules, agent scale, evaluation clock, freshness window, and optional working-context `foldAttempt`."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<Record<string, any>>",
+            "description": "Frozen Observatory epistemic contra forensic audit report and `epistemicHealthBadge`."
+          },
+          "complexity": "O(N^2 * F + T log T) over active capsules `N`, semantic features `F`, and `SPO` triples `T`.",
+          "example": "const { auditObservatoryEpistemicContra } = require('@cbrain/core');\nconst audit = auditObservatoryEpistemicContra();\nconsole.log(audit.epistemicHealthBadge, audit.loadedReceptorCount); // \"COHERENT_VERIFIED\" 16",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L3710"
         }
       ]
     },
@@ -2084,7 +2278,7 @@
         "`getCbrainStackDescriptor` reflects live SemVer versions from both `@cbrain/core/package.json` and `@dbrain/core/package.json`.",
         "`clearCbrainCaches` atomically resets all Tier-1, Tier-2, and Tier-3 LRU maps and counters back to `0` (`hitRatePct = 100.0`)."
       ],
-      "lineCount": 523,
+      "lineCount": 533,
       "subModules": [],
       "symbols": [
         {
@@ -2092,7 +2286,7 @@
           "kind": "function",
           "signature": "function getCbrainStackDescriptor(brandOrHost)",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 70,
+          "line": 72,
           "summary": "Retrieve the Tier-3 memoized `@cbrain/core` stack and submodule descriptor.",
           "description": "Builds and memoizes a complete architectural descriptor of the `@cbrain/core` visibility stack, WebAssembly spatial engine, Cerebreal 5-Layer dissector, underlying `@dbrain/core` 15-Pillar integration, and active brand template.",
           "params": [
@@ -2112,14 +2306,14 @@
           "example": "const { getCbrainStackDescriptor } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconst desc = getCbrainStackDescriptor('cbrain.to');\nconsole.log(desc.stackName, desc.activeBrand.domain); // \"@cbrain/core\" \"cbrain.to\"",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L70"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L72"
         },
         {
           "name": "getCbrainCacheStats",
           "kind": "function",
           "signature": "function getCbrainCacheStats()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 335,
+          "line": 345,
           "summary": "Retrieve unified 3-Tier `@cbrain/core` cache and WebAssembly telemetry.",
           "description": "Aggregates live cache occupancy, hit/miss totals, and composite hit-rate percentage across all 3 tiers of `@cbrain/core` plus WASM bytecode size.",
           "params": [],
@@ -2131,14 +2325,14 @@
           "example": "const { getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(getCbrainCacheStats().engine); // \"cbrain-3tier-visibility-and-wasm-cache-v1.4\"",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L335"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L345"
         },
         {
           "name": "clearCbrainCaches",
           "kind": "function",
           "signature": "function clearCbrainCaches()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 381,
+          "line": 391,
           "summary": "Reset all 3 tiers of `@cbrain/core` LRU caches and telemetry counters.",
           "description": "Atomically clears all Tier-1, Tier-2, and Tier-3 `@cbrain/core` LRU caches and resets every hit/miss telemetry counter to zero.",
           "params": [],
@@ -2150,14 +2344,14 @@
           "example": "const { clearCbrainCaches, getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nclearCbrainCaches();\nconsole.log(getCbrainCacheStats().totalHits); // 0",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L381"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L391"
         },
         {
           "name": "benchmarkCbrainPerformance",
           "kind": "function",
           "signature": "function benchmarkCbrainPerformance(iterations = 200)",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 412,
+          "line": 422,
           "summary": "Run deterministic WebAssembly 3D projection and 3-Tier cache micro-benchmarks.",
           "description": "Executes a deterministic micro-benchmark measuring WebAssembly `1,200`-vertex 3D batch projection + quadratic Bézier curve evaluation alongside warm 3-Tier cache lookups (Tier-1 Host, Tier-2 Branded HTML, Tier-3 Connectome).",
           "params": [
@@ -2177,14 +2371,14 @@
           "example": "const { benchmarkCbrainPerformance } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconst res = benchmarkCbrainPerformance(20);\nconsole.log(res.vertexCountPerFrame); // 1200",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L412"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L422"
         },
         {
           "name": "buildCbrainChronologyTelemetry",
           "kind": "function",
           "signature": "function buildCbrainChronologyTelemetry(options = {})",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 477,
+          "line": 487,
           "summary": "Build the `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry snapshot.",
           "description": "Builds the canonical `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry payload shared across `cbrain.to` and `dbrain.to` (`GET /api/cbrain/chronology`).",
           "params": [
@@ -2204,7 +2398,7 @@
           "example": "const { buildCbrainChronologyTelemetry } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(buildCbrainChronologyTelemetry().wasmSpatialVerified); // true",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L477"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L487"
         }
       ]
     }
