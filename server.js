@@ -31,9 +31,18 @@ const {
   buildOembedPayload,
   createHtmlMetadataRenderer
 } = require('./server/seo-metadata.js');
+const { createOrganKubernetesAiopsEngine } = require('./server/kubernetes-aiops-pipeline.js');
 const pkg = require('./package.json');
 
 const APP_VERSION = process.env.APP_VERSION || pkg.version || '1.0.0';
+const nousgentAiopsEngine = createOrganKubernetesAiopsEngine({
+  organId: 'nousgent',
+  serviceName: 'nousgent.ai',
+  appVersion: APP_VERSION,
+  agentId: 'nousgent-aiops-sentinel',
+  defaultNamespace: 'dbrain',
+  defaultWatchNamespaces: ['dbrain']
+});
 const PORT = Number(process.env.PORT || 3000);
 const CANONICAL_ORIGIN = process.env.CANONICAL_ORIGIN || 'https://nousgent.ai';
 const M2M_ORIGIN = process.env.M2M_ORIGIN || 'https://ia.nousgent.ai';
@@ -839,7 +848,8 @@ const MCP_TOOLS = Object.freeze([
             'unhobbling_hashline',
             'cortical_ecphory_recall',
             'political_economy',
-            'epistemic_contra'
+            'epistemic_contra',
+            'drsi_fitness_gates'
           ]
         },
         preset: {
@@ -1296,6 +1306,8 @@ const server = http.createServer(async (req, res) => {
         pathname === '/api/dthalamus/epistemic-contra' ||
         pathname === '/api/dolfactory/epistemic-contra' ||
         pathname === '/api/cbrain/epistemic-contra' ||
+        pathname === '/api/nousgent/drsi/fitness-gates' ||
+        pathname === '/api/nousgent/governance/dynamic-fitness' ||
         pathname === '/api/nousgent/evolve/surrogate' ||
         pathname === '/api/nousgent/evolutions/stream' ||
         pathname === '/api/nousgent/stream');
@@ -1454,6 +1466,7 @@ const server = http.createServer(async (req, res) => {
             cbrainPoliticalEconomy: 'CBRAIN-POLITICAL-ECONOMY-v3.36',
             epistemicContraGovernance: 'CEREBREAL-EPISTEMIC-CONTRA-v1.0',
             cbrainEpistemicContra: 'CBRAIN-EPISTEMIC-CONTRA-v3.37',
+            drsiDynamicFitnessGates: 'NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0',
             scheduledDreamEvolution: 'DBRAIN-DREAM-EVOLUTION-v3.45',
             centralSocRelay: 'NOUSGENT-SOC-EXTERNAL-RELAY-v1.28.0',
             wirePolicy: 'SEALED_BY_DEFAULT',
@@ -1503,6 +1516,7 @@ const server = http.createServer(async (req, res) => {
             nousgentEcphoryRecallAuditEndpoint: `${M2M_ORIGIN}/api/nousgent/recall/ecphory-audit`,
             nousgentPoliticalEconomyEndpoint: `${M2M_ORIGIN}/api/nousgent/governance/political-economy`,
             nousgentEpistemicContraEndpoint: `${M2M_ORIGIN}/api/nousgent/governance/epistemic-contra`,
+            nousgentDrsiFitnessGatesEndpoint: `${M2M_ORIGIN}/api/nousgent/drsi/fitness-gates`,
             centralSocAlertWebhookEndpoint: `${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
             digCapsuleGatewayEndpoint: `${CANONICAL_ORIGIN}/dig/`
           },
@@ -1574,6 +1588,7 @@ const server = http.createServer(async (req, res) => {
         `- Central SOC Alertmanager Sink & SSRF-Guarded External Relay (Slack / Discord / PagerDuty / Generic): ${M2M_ORIGIN}/api/nousgent/alerts/webhook`,
         `- 5-Organ Political-Economy Collective-Action Governance (CEREBREAL-POLITICAL-ECONOMY-v1.0 / CBRAIN-POLITICAL-ECONOMY-v3.36: OR-015 rawEvidence purity, evidence_only recall, 2-phase blind commit-reveal, 30% URGENT_COMMIT commons quota, fencingEpoch claim leases & utcHourBucket custodian rotation): ${M2M_ORIGIN}/api/nousgent/governance/political-economy`,
         `- 5-Organ Epistemic Contradiction, Quantitative Drift, 90d STALE, OR-016 Hashline Quote Purity & Sticky 422 Fold Spine (CEREBREAL-EPISTEMIC-CONTRA-v1.0 / CBRAIN-EPISTEMIC-CONTRA-v3.37): ${M2M_ORIGIN}/api/nousgent/governance/epistemic-contra`,
+        `- Bounded DRSI Dynamic Fitness Gates, Fixed Anchor Cohorts, Composite B^2 Discriminability, Cell Balance CV, InvRate & Same-Source Shortcut Rewriting (NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0): ${M2M_ORIGIN}/api/nousgent/drsi/fitness-gates`,
         `- Freehand Cortical Scaffold & Sticky SPL-FOLD-* Working-Buffer Audit: ${M2M_ORIGIN}/api/dthalamus/working-buffer/audit`,
         `- 3-Organ Harness Unhobbling (11 Habits), Can Boluk Hashline Surgical Patching & Prose-to-Gate WAL Graduation (CBRAIN-UNHOBBLE-HASHLINE-v3.35 / DTHALAMUS-UNHOBBLE-v1.0): ${M2M_ORIGIN}/api/nousgent/unhobble/audit & ${M2M_ORIGIN}/api/dbrain/read/patch`,
         `- Unified 7-Mechanism Cortical, Tulvingian Synergistic Ecphory & Evidence-Only Recall (DBRAIN-ECPHORY-v1.0, retiring neurocall): ${M2M_ORIGIN}/api/nousgent/recall/ecphory-audit`,
@@ -2335,6 +2350,21 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (
+      (pathname === '/api/nousgent/drsi/fitness-gates' ||
+        pathname === '/api/nousgent/governance/dynamic-fitness') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const body = req.method === 'POST' ? await readJsonBody(req) : {};
+      const presetParam = parsedUrl.searchParams.get('preset') || body.preset || undefined;
+      const out = engine.evaluateDrsiDynamicFitnessGates({
+        ...body,
+        ...(presetParam ? { preset: presetParam } : {})
+      });
+      sendJson(res, out.httpStatus || 200, out, pathname, activePlane);
+      return;
+    }
+
     if (pathname === '/api/nousgent/specialization/audit' && (req.method === 'GET' || req.method === 'POST')) {
       const body = req.method === 'POST' ? await readJsonBody(req) : {};
       const actionParam = parsedUrl.searchParams.get('action') || body.action || 'all';
@@ -2716,6 +2746,22 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       sendJson(res, 200, { uid: 'nousgent-cleanroom-soc-v1', title: 'NOUSGENT Dual-Host SOC' }, pathname, activePlane);
+      return;
+    }
+
+    if (
+      (pathname === '/api/nousgent/aiops/pipeline' || pathname === '/api/nousgent/aiops/status') &&
+      (req.method === 'GET' || req.method === 'POST')
+    ) {
+      const bodyObj = req.method === 'POST' ? (await readJsonBody(req)) || {} : {};
+      const report = nousgentAiopsEngine.evaluateKubernetesAiopsPipeline(bodyObj);
+      sendJson(
+        res,
+        report.remediationPipeline.blockedByTier2ClearSign ? 403 : 200,
+        report,
+        pathname,
+        activePlane
+      );
       return;
     }
 

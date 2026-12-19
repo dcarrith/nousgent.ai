@@ -1,0 +1,1081 @@
+{
+  "uid": "nousgent-k8s-aiops-soc-v1",
+  "title": "08B // nousgent.ai Kubernetes AIOps & 99.999% Five-Nines Sentinel — spec:aiops/kubernetes & Autonomous Self-Healing",
+  "description": "Autonomous DBRAIN-K8S-AIOPS-v1.0 Kubernetes watchdog telemetry for nousgent.ai (StatefulSet/nousgent-web): 99.999% (25.92s/30d) Five-Nines SLO burn, CrashLoopBackOff & probe starvation detection, spec:aiops/kubernetes collective recall, Biba log hygiene, and 4-tier Thalamic model escalation.",
+  "tags": [
+    "dbrain-five-organ-soc",
+    "aiops",
+    "kubernetes-aiops",
+    "five-nines-slo",
+    "nousgent",
+    "cerebreal-ecosystem"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "editable": false,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "title": "5-Organ Stack Dashboards",
+      "type": "dashboards",
+      "tags": [
+        "dbrain-five-organ-soc"
+      ],
+      "asDropdown": false,
+      "icon": "apps",
+      "includeVars": true,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Row 1 — 99.999% Five-Nines SLO Posture, AIOps Sentinel Health & Monitored Pod Quorum",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "AIOps Sentinel & Zero-Downtime Failover",
+      "description": "Verifies k8s-aiops-sentinel liveness, Kubernetes RBAC API reachability, and PodDisruptionBudget multi-replica zero-downtime failover posture.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_sentinel_up{organ=\"nousgent\"})",
+          "legendFormat": "Sentinel Up",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "min(aiops_zero_downtime_failover_active{organ=\"nousgent\"})",
+          "legendFormat": "PDB Failover",
+          "refId": "B",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 3,
+      "type": "gauge",
+      "title": "30-Day Rolling Availability (99.999% Target)",
+      "description": "Achieved rolling 30-day cluster availability toward the Five-Nines (99.999%) SLO.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "min(aiops_cluster_availability_pct{organ=\"nousgent\"})",
+          "legendFormat": "Availability",
+          "refId": "A",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 4,
+          "min": 99.9,
+          "max": 100,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 99.99
+              },
+              {
+                "color": "green",
+                "value": 99.999
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "5-Nines Error Budget Remaining (25.92s / 30d)",
+      "description": "Remaining 30-day zero-endpoint downtime budget in seconds out of 25.92s (5.26 min/year).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "min(aiops_five_nines_budget_remaining_seconds{organ=\"nousgent\"})",
+          "legendFormat": "Budget Left",
+          "refId": "A",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "min": 0,
+          "max": 25.92,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 12.96
+              },
+              {
+                "color": "green",
+                "value": 20
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Active & Critical K8s Anomalies",
+      "description": "Live count of total active anomalies and critical code/quorum defects across watched namespaces.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_critical_anomalies{organ=\"nousgent\"})",
+          "legendFormat": "Critical",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_active_anomalies{organ=\"nousgent\"})",
+          "legendFormat": "Total Active",
+          "refId": "B",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Monitored Pods (dbrain + monitoring)",
+      "description": "Ready vs unready pods continuously inspected by k8s-aiops-sentinel every 10s.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_monitored_pods_total{organ=\"nousgent\",state=\"ready\"})",
+          "legendFormat": "Ready Pods",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_monitored_pods_total{organ=\"nousgent\",state=\"unready\"})",
+          "legendFormat": "Unready",
+          "refId": "B",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "dbrain spec:aiops/kubernetes Recalls",
+      "description": "Recalled .dig postmortems/runbooks on the latest scan and cumulative live dbrain.to Collective Brain queries.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_dbrain_recalled_capsules_last{organ=\"nousgent\"})",
+          "legendFormat": "Matched .dig",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_dbrain_collective_recalls_total{organ=\"nousgent\"})",
+          "legendFormat": "Live Queries",
+          "refId": "B",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto"
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Row 2 — Kubernetes Failure Classification, Pod Restart Surges & StatefulSet Quorum",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Active Cluster Anomalies by Failure Class (DBRAIN-K8S-AIOPS-v1.0)",
+      "description": "Partitions detected anomalies across event-loop probe starvation, runtime crashloops, OOMKills, image/config pull blocks, replica readiness, zeroed endpoints, HPA warnings, and firing alerts.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (kind) (aiops_anomalies_by_kind{organ=\"nousgent\"})",
+          "legendFormat": "{{kind}}",
+          "refId": "A",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "spanNulls": 90000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Container Restart Delta (5m), Waiting States & Unready StatefulSet Replicas",
+      "description": "Correlates kube-state-metrics 5-minute container restart surges, CrashLoopBackOff/ImagePullBackOff waiting reasons, and StatefulSet unready replica gaps across dbrain and monitoring.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (pod) (increase(kube_pod_container_status_restarts_total{namespace=~\"dbrain\",pod=~\"nousgent-web.*\"}[5m])) > 0 or vector(0)",
+          "legendFormat": "5m Restarts · {{pod}}",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (reason) (kube_pod_container_status_waiting_reason{namespace=~\"dbrain\",pod=~\"nousgent-web.*\",reason=~\"CrashLoopBackOff|ImagePullBackOff|ErrImagePull|CreateContainerConfigError\"})",
+          "legendFormat": "Waiting · {{reason}}",
+          "refId": "B",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (statefulset) (kube_statefulset_status_replicas{namespace=\"dbrain\",statefulset=\"nousgent-web\"} - kube_statefulset_status_replicas_ready{namespace=\"dbrain\",statefulset=\"nousgent-web\"})",
+          "legendFormat": "Unready STS · {{statefulset}}",
+          "refId": "C",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "spanNulls": 90000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Row 3 — 4-Tier Thalamic Model Escalation (DTHALAMUS-EPISTEMIC-ROUTING-v1.0) & Collective Brain Activity",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 14
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Active AIOps Model Tier & Cumulative Escalations (Zero-LLM -> QAT -> Specialist -> Frontier)",
+      "description": "Shows which tier is currently active (sentinel_zero_llm_reflex at 0 tokens vs local QAT/Q8 specialist vs frontier_remediator SWE escalation) and cumulative escalations by tier.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 15
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max by (tier) (aiops_model_tier_active{organ=\"nousgent\"})",
+          "legendFormat": "Active · {{tier}}",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (tier) (aiops_escalations_by_tier_total{organ=\"nousgent\"})",
+          "legendFormat": "Escalations · {{tier}}",
+          "refId": "B",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "spanNulls": 90000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Sentinel Evaluations, dbrain Collective Recalls & Out-of-Band Alertmanager Webhooks",
+      "description": "Tracks continuous 10s sentinel evaluations, escalated incidents, live dbrain.to spec:aiops/kubernetes recall queries, and out-of-band Alertmanager firing/resolved deliveries.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 15
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_evaluations_total{organ=\"nousgent\"})",
+          "legendFormat": "Sentinel Evaluations",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_escalations_total{organ=\"nousgent\"})",
+          "legendFormat": "Model Escalations",
+          "refId": "B",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_dbrain_collective_recalls_total{organ=\"nousgent\"})",
+          "legendFormat": "dbrain Recalls (spec:aiops/kubernetes)",
+          "refId": "C",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum by (status) (aiops_webhook_alerts_received_total{organ=\"nousgent\"})",
+          "legendFormat": "Out-of-Band Webhook · {{status}}",
+          "refId": "D",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "spanNulls": 90000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 14,
+      "type": "row",
+      "title": "Row 4 — Pre-Thalamic Log Hygiene (@dolfactory/core Biba & LGN SPL-*) & Watchdog Efficiency",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      }
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Pre-Thalamic Poisoned-Log Biba Taints, LGN SPL-* Compressions & Thalamic Routes",
+      "description": "Monitors @dolfactory/core CN-I prompt-injection Biba taints on pod logs, @dthalamus/core LGN SPL-* observation spill compressions, and liquidi.sh Thalamic model route evaluations.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_pre_thalamic_biba_taints_total{organ=\"nousgent\"})",
+          "legendFormat": "Poisoned-Log Biba Taints",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_lgn_spill_compressions_total{organ=\"nousgent\"})",
+          "legendFormat": "LGN SPL-* Log Compressions",
+          "refId": "B",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "sum(aiops_escalations_by_tier_total{organ=\"nousgent\",tier=\"frontier_remediator\"})",
+          "legendFormat": "liquidi.sh Thalamic Routes",
+          "refId": "C",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_five_nines_budget_consumed_pct{organ=\"nousgent\"})",
+          "legendFormat": "5-Nines Budget Burn (%)",
+          "refId": "D",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "spanNulls": 90000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "15s"
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Sentinel Resource Footprint (RSS MiB & Scan Duration ms) vs liquidi.sh V8 Heap",
+      "description": "Proves ultra-lightweight watchdog overhead (scan latency in milliseconds and RSS memory in MiB) alongside liquidi.sh Node.js worker V8 heap utilization.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "DS_PROMETHEUS"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_sentinel_rss_bytes{organ=\"nousgent\"}) / 1048576",
+          "legendFormat": "Sentinel RSS (MiB)",
+          "refId": "A",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_scan_duration_milliseconds{organ=\"nousgent\"})",
+          "legendFormat": "AIOps Scan Latency (ms)",
+          "refId": "B",
+          "interval": "15s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "DS_PROMETHEUS"
+          },
+          "expr": "max(aiops_sentinel_rss_bytes{organ=\"nousgent\"}) / 1048576",
+          "legendFormat": "liquidi.sh Max V8 Heap (MiB)",
+          "refId": "C",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "spanNulls": 90000
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "interval": "15s"
+    }
+  ]
+}

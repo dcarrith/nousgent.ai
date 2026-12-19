@@ -4108,5 +4108,135 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const promV31 = v29Engine.renderPrometheusMetrics();
   assert.ok(promV31.includes('nousgent_political_economy_audits_total '));
   assert.ok(promV31.includes('nousgent_epistemic_contra_audits_total '));
+
+  // Bounded DRSI Dynamic Fitness Gates (NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0: Sage Atlas Eqs. 1-10 + same-source rewrite)
+  assert.equal(nousgent.pairwiseGiniMeanDiff([0.8]), 0);
+  const emptyMeta = nousgent.computeDrsiFitnessMetaMetrics({ matrixCellsTotal: 4, trials: [] });
+  assert.equal(emptyMeta.trialCount, 0);
+  assert.equal(emptyMeta.coverage, 0);
+  assert.equal(emptyMeta.cellBalanceCv, 0);
+  assert.equal(emptyMeta.compositeB2, 20);
+
+  const defaultMeta = nousgent.computeDrsiFitnessMetaMetrics();
+  assert.equal(defaultMeta.coverage, 1);
+  assert.equal(defaultMeta.satRate, 0);
+  assert.equal(defaultMeta.invRate, 0);
+  assert.ok(defaultMeta.compositeB2 >= 75);
+
+  const customMeta = nousgent.computeDrsiFitnessMetaMetrics({
+    matrixCellsTotal: 3,
+    models: ['m-strong', 'm-weak'],
+    topModels: ['m-strong', 'm-weak'],
+    familyPairs: [['m-strong', 'm-weak']],
+    trials: [
+      { trialId: 'T-SAT', passHatKScores: { 'm-strong': 1.0, 'm-weak': 1.0 } },
+      { trialId: 'T-INV', cellIndex: 1, passHatKScores: { 'm-strong': 0.2, 'm-weak': 0.5 } },
+      { trialId: 'T-ZERO', cellIndex: 1, passHatKScores: {} },
+      { trialId: 'T-FLAT', cellIndex: 1, passHatKScores: { 'm-strong': 0.5, 'm-weak': 0.48 } }
+    ]
+  });
+  assert.equal(customMeta.coveredCells, 2);
+  assert.equal(customMeta.satRate, 0.25);
+  assert.equal(customMeta.invRate, 0.25);
+  assert.equal(customMeta.itemDiscrimRate, roundExpected(1 / 3));
+
+  const allZeroMeta = nousgent.computeDrsiFitnessMetaMetrics({
+    matrixCellsTotal: 2,
+    models: ['m-strong', 'm-weak'],
+    topModels: ['m-strong', 'm-weak'],
+    familyPairs: [['m-strong', 'm-weak']],
+    trials: [{ trialId: 'T-ALL-ZERO', cellIndex: 0, passHatKScores: { 'm-strong': 0, 'm-weak': 0 } }]
+  });
+  assert.equal(allZeroMeta.itemDiscrimRate, 0);
+
+  const defaultRewrite = nousgent.rewriteDrsiSaturatedCellSameSource();
+  assert.equal(defaultRewrite.ok, true);
+
+  const singleLineSrc = 'Single line 1000 mojos invariant.';
+  const singleLineH3 = dolfPkg.computeOlfactoryLineHash(singleLineSrc);
+  const customSingleLineEval = v29Engine.evaluateDrsiDynamicFitnessGates({
+    rewrite: {
+      cellId: 'drsi:custom:single_line',
+      basePassage: singleLineSrc,
+      verbatimQuote: '1000 mojos',
+      hashlineAnchor: `L1#${singleLineH3}`
+    }
+  });
+  assert.equal(customSingleLineEval.ok, true);
+
+  const badQuoteRewrite = nousgent.rewriteDrsiSaturatedCellSameSource({
+    verbatimQuote: 'Fabricated quote text absent from base passage.'
+  });
+  assert.equal(badQuoteRewrite.ok, false);
+  assert.equal(badQuoteRewrite.code, 'DRSI_REWRITE_OR016_QUOTE_IMPURE');
+
+  const reverseAmbiguityRewrite = nousgent.rewriteDrsiSaturatedCellSameSource({
+    reverseCausalAmbiguityDetected: true
+  });
+  assert.equal(reverseAmbiguityRewrite.ok, false);
+  assert.equal(reverseAmbiguityRewrite.code, 'DRSI_PSEUDO_DIFFICULTY_OR_RANK_INVERSION');
+
+  const drsiClean = v29Engine.evaluateDrsiDynamicFitnessGates();
+  assert.equal(drsiClean.status, 'ok');
+  assert.equal(drsiClean.ok, true);
+  assert.equal(drsiClean.code, 'VERIFIED_DRSI_FITNESS_PROMOTED');
+
+  const drsiUpgraded = v29Engine.evaluateDrsiDynamicFitnessGates({
+    preset: 'saturated_cell_upgrade',
+    saturatedCellsDetected: 0
+  });
+  assert.equal(drsiUpgraded.code, 'SATURATED_PASS_HAT_K_CELL_REWRITTEN_AND_PROMOTED');
+
+  const drsiNoSat = v29Engine.evaluateDrsiDynamicFitnessGates({
+    saturatedCellsDetected: 0
+  });
+  assert.equal(drsiNoSat.ok, true);
+
+  const drsiLowCoverage = v29Engine.evaluateDrsiDynamicFitnessGates({
+    matrix: { matrixCellsTotal: 8, trials: [nousgent.DEFAULT_DRSI_MATRIX_TRIALS[0]] }
+  });
+  assert.equal(drsiLowCoverage.status, 'ok');
+  assert.equal(drsiLowCoverage.ok, false);
+
+  const drsiAnchorHold = v29Engine.evaluateDrsiDynamicFitnessGates({
+    preset: 'anchor_regression_clear_sign'
+  });
+  assert.equal(drsiAnchorHold.httpStatus, 202);
+  assert.equal(drsiAnchorHold.jsonRpcErrorCode, -32044);
+  assert.ok(drsiAnchorHold.clearSignUr.startsWith('ur:chia-clear-sign/v1/drsi-anchor/'));
+
+  const drsiCapStallHold = v29Engine.evaluateDrsiDynamicFitnessGates({
+    capabilityPrev: 0.85,
+    capabilityNext: 0.84
+  });
+  assert.equal(drsiCapStallHold.httpStatus, 202);
+
+  const drsiSourceShift = v29Engine.evaluateDrsiDynamicFitnessGates({
+    preset: 'source_shift_rejected'
+  });
+  assert.equal(drsiSourceShift.httpStatus, 422);
+  assert.equal(drsiSourceShift.code, 'DRSI_SAME_SOURCE_SHA256_MISMATCH');
+
+  const drsiRankInv = v29Engine.evaluateDrsiDynamicFitnessGates({
+    preset: 'rank_inversion_rejected'
+  });
+  assert.equal(drsiRankInv.httpStatus, 422);
+  assert.equal(drsiRankInv.code, 'DRSI_PSEUDO_DIFFICULTY_OR_RANK_INVERSION');
+
+  const drsiMcp = v29Engine.auditSpecializationAndHarness({ action: 'drsi_fitness_gates' });
+  assert.equal(drsiMcp.protocol, 'NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0');
+
+  const drsiStats = v29Engine.getDrsiDynamicFitnessStats();
+  assert.ok(drsiStats.fitnessEvaluationsTotal >= 8);
+  assert.ok(drsiStats.saturatedCellsRewrittenTotal >= 2);
+  assert.ok(drsiStats.clearSignHoldsTotal >= 2);
+
+  const promDrsi = v29Engine.renderPrometheusMetrics();
+  assert.ok(promDrsi.includes('nousgent_drsi_fitness_evaluations_total '));
+  assert.ok(promDrsi.includes('nousgent_drsi_b2_discriminability_score '));
   v29Engine.close();
 });
+
+function roundExpected(n) {
+  return Math.round(n * 10000) / 10000;
+}

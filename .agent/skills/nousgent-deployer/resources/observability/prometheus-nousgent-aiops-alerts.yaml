@@ -1,0 +1,62 @@
+# ==============================================================================
+# nousgent.ai Autonomous Kubernetes AIOps & 99.999% Five-Nines Sentinel Alerts
+# Scraped from Deployment/nousgent-aiops-sentinel (:3090/metrics, organ="nousgent")
+# ==============================================================================
+groups:
+  - name: nousgent.aiops.five_nines
+    interval: 15s
+    rules:
+      - alert: NousgentAiopsSentinelDown
+        expr: absent(aiops_sentinel_up{organ="nousgent"} == 1)
+        for: 1m
+        labels:
+          severity: critical
+          organ: nousgent
+          plane: k8s-aiops-five-nines
+        annotations:
+          summary: "nousgent-aiops-sentinel watchdog is unreachable or down"
+          description: "No active nousgent-aiops-sentinel Prometheus target reporting aiops_sentinel_up{organ=\"nousgent\"}==1 in namespace dbrain."
+
+      - alert: NousgentFiveNinesQuorumOutageCritical
+        expr: min(aiops_zero_downtime_failover_active{organ="nousgent"}) == 0
+        for: 15s
+        labels:
+          severity: critical
+          organ: nousgent
+          plane: k8s-aiops-five-nines
+        annotations:
+          summary: "nousgent.ai zero-downtime failover lost (0 ready nousgent-web endpoints — HTTP 503 risk)"
+          description: "All nousgent-web replicas are unready or endpoints/nousgent-web dropped to 0 addresses; burning 99.999% (25.92s/30d) error budget."
+
+      - alert: NousgentFiveNinesErrorBudgetFastBurn
+        expr: max(aiops_five_nines_budget_consumed_pct{organ="nousgent"}) > 50
+        for: 30s
+        labels:
+          severity: critical
+          organ: nousgent
+          plane: k8s-aiops-five-nines
+        annotations:
+          summary: "nousgent.ai 99.999% 30-day SLO error budget consumed > 50% (> 12.96s unavailability)"
+          description: "Fast-burn alert on nousgent.ai Five-Nines error budget; check AIOps pipeline and frontier remediation escalation."
+
+      - alert: NousgentEventLoopProbeStarvationOrCrashLoop
+        expr: sum(aiops_anomalies_by_kind{organ="nousgent",kind=~"EVENT_LOOP_PROBE_STARVATION|CRASH_LOOP_RUNTIME_FAULT|OOM_KILLED_MEMORY_PRESSURE"}) > 0
+        for: 30s
+        labels:
+          severity: critical
+          organ: nousgent
+          plane: k8s-aiops-five-nines
+        annotations:
+          summary: "nousgent.ai pod experiencing probe timeout starvation, CrashLoopBackOff, or OOMKilled"
+          description: "nousgent-aiops-sentinel detected critical pod crashloop, probe timeout, or OOM pressure on nousgent-web."
+
+      - alert: NousgentAiopsPoisonedLogBibaTaint
+        expr: increase(aiops_pre_thalamic_biba_taints_total{organ="nousgent"}[5m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+          organ: nousgent
+          plane: k8s-aiops-five-nines
+        annotations:
+          summary: "Pre-thalamic CN-I flagged prompt-injection attempt inside nousgent.ai pod logs or K8s warning events"
+          description: "Poisoned log/event telemetry was Biba-tainted and pinned to local-only specialist model isolation."

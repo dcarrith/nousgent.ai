@@ -14,6 +14,7 @@ DASH_CM_YAML="$(
   kubectl create configmap grafana-dashboard-nousgent \
     -n monitoring \
     --from-file=grafana-nousgent-soc-dashboard.json="${OBS_DIR}/grafana-nousgent-soc-dashboard.json" \
+    --from-file=grafana-nousgent-k8s-aiops-dashboard.json="${OBS_DIR}/grafana-nousgent-k8s-aiops-dashboard.json" \
     --dry-run=client -o yaml \
   | kubectl label --local -f - grafana_dashboard="1" app.kubernetes.io/part-of="nousgent" -o yaml \
   | kubectl annotate --local -f - grafana_folder="08 - nousgent.ai (Orbital Cleanroom ASI)" -o yaml
@@ -23,6 +24,7 @@ RULE_CM_YAML="$(
   kubectl create configmap prometheus-rules-nousgent \
     -n monitoring \
     --from-file=prometheus-nousgent-alerts.yaml="${OBS_DIR}/prometheus-nousgent-alerts.yaml" \
+    --from-file=prometheus-nousgent-aiops-alerts.yaml="${OBS_DIR}/prometheus-nousgent-aiops-alerts.yaml" \
     --dry-run=client -o yaml \
   | kubectl label --local -f - prometheus_rule="1" app.kubernetes.io/part-of="nousgent" -o yaml
 )"

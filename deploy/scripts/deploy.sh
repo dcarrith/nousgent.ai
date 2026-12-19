@@ -109,6 +109,7 @@ if [ "$DRY_RUN" = true ]; then
   kubectl apply -f "$K8S_DIR/10-deployment-web.yaml" --dry-run=client -o yaml
   kubectl apply -f "$K8S_DIR/30-ingress.yaml" --dry-run=client -o yaml
   kubectl apply -f "$K8S_DIR/40-hpa.yaml" --dry-run=client -o yaml
+  kubectl apply -f "$K8S_DIR/55-aiops-sentinel.yaml" --dry-run=client -o yaml
   if [ "$WITH_OBSERVABILITY" = true ] && [ -f "$K8S_DIR/60-observability-stack.yaml" ]; then
     kubectl apply -f "$K8S_DIR/60-observability-stack.yaml" --dry-run=client -o yaml
   fi
@@ -158,6 +159,7 @@ kubectl apply -f "$K8S_DIR/10-deployment-web.yaml"
 kubectl apply -f "$K8S_DIR/30-ingress.yaml"
 kubectl delete hpa nousgent-web-hpa -n dbrain --ignore-not-found=true >/dev/null 2>&1 || true
 kubectl apply -f "$K8S_DIR/40-hpa.yaml"
+kubectl apply -f "$K8S_DIR/55-aiops-sentinel.yaml"
 
 if kubectl get ns monitoring &>/dev/null && [ -f "$OBS_DIR/provision-dashboards.sh" ]; then
   echo -e "\n${CYAN}>>> Provisioning nousgent.ai Grafana Dashboard & Alert Rules into Consolidated 'monitoring' Stack...${NC}"
@@ -165,8 +167,11 @@ if kubectl get ns monitoring &>/dev/null && [ -f "$OBS_DIR/provision-dashboards.
 fi
 
 kubectl set image statefulset/nousgent-web web="$SEMVER_IMAGE" -n dbrain
+kubectl set image deployment/nousgent-aiops-sentinel sentinel="$SEMVER_IMAGE" -n dbrain
 kubectl rollout restart statefulset/nousgent-web -n dbrain
-kubectl rollout status statefulset/nousgent-web -n dbrain --timeout=120s
+kubectl rollout restart deployment/nousgent-aiops-sentinel -n dbrain
+kubectl rollout status statefulset/nousgent-web -n dbrain --timeout=240s
+kubectl rollout status deployment/nousgent-aiops-sentinel -n dbrain --timeout=120s
 
 echo -e "\n${GREEN}==============================================================${NC}"
 echo -e "${GREEN}  ✓ nousgent.ai & ia.nousgent.ai deployment succeeded (${SEMVER_IMAGE})!${NC}"

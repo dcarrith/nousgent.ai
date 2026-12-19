@@ -2021,7 +2021,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
-        agentCardV28.version === '1.31.0' &&
+        agentCardV28.version === '1.32.0' &&
         agentCardV28.ecosystemSync?.cerebrealAi === '1.34.1' &&
         agentCardV28.ecosystemSync?.dolfactoryTo === '1.18.0' &&
         agentCardV28.ecosystemSync?.dthalamusTo === '1.30.0' &&
@@ -2423,6 +2423,85 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         metricsV31.includes('nousgent_political_economy_audits_total ') &&
         metricsV31.includes('nousgent_epistemic_contra_audits_total ') &&
         metricsV31.includes('nousgent_working_buffer_quarantines_total 2')
+    );
+
+    // Check [61]: Bounded DRSI Dynamic Fitness Gates (NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0: Sage Atlas Eqs. 1-10 + Same-Source Rewrite)
+    const drsiHeaders = { 'X-Forwarded-For': '198.51.100.219' };
+    const drsiBalRes = await request(port, '/api/nousgent/drsi/fitness-gates', {
+      host: 'ia.nousgent.ai',
+      headers: drsiHeaders
+    });
+    const drsiSatRes = await request(
+      port,
+      '/api/nousgent/governance/dynamic-fitness?preset=saturated_cell_upgrade',
+      {
+        host: 'ia.nousgent.ai',
+        headers: drsiHeaders
+      }
+    );
+    const drsiHoldRes = await request(port, '/api/nousgent/drsi/fitness-gates', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: drsiHeaders,
+      body: { preset: 'anchor_regression_clear_sign' }
+    });
+    const drsiShift422Res = await request(port, '/api/nousgent/drsi/fitness-gates', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: drsiHeaders,
+      body: { preset: 'source_shift_rejected' }
+    });
+    const drsiInv422Res = await request(port, '/api/nousgent/drsi/fitness-gates', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: drsiHeaders,
+      body: { preset: 'rank_inversion_rejected' }
+    });
+    const mcpDrsiRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: drsiHeaders,
+      body: {
+        jsonrpc: '2.0',
+        id: 535,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'drsi_fitness_gates' }
+        }
+      }
+    });
+    const agentCardDrsi = JSON.parse(
+      (await request(port, '/.well-known/agent.json', { host: 'ia.nousgent.ai' })).text
+    );
+    const llmsDrsi = (await request(port, '/llms.txt', { host: 'ia.nousgent.ai' })).text;
+    const metricsDrsi = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    const drsiBalJson = JSON.parse(drsiBalRes.text);
+    const drsiSatJson = JSON.parse(drsiSatRes.text);
+    const drsiHoldJson = JSON.parse(drsiHoldRes.text);
+    check(
+      'Bounded DRSI Dynamic Fitness Gates (NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0: Fixed Anchors, Composite B^2, CV, InvRate, -32044 Clear-Sign Hold & Same-Source Shortcut Rewriting) verified',
+      drsiBalRes.status === 200 &&
+        drsiBalJson.protocol === 'NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0' &&
+        drsiBalJson.ok === true &&
+        drsiBalJson.metaMetrics?.coverage === 1 &&
+        drsiBalJson.metaMetrics?.invRate === 0 &&
+        drsiBalJson.metaMetrics?.compositeB2 >= 75 &&
+        drsiSatRes.status === 200 &&
+        drsiSatJson.code === 'SATURATED_PASS_HAT_K_CELL_REWRITTEN_AND_PROMOTED' &&
+        drsiHoldRes.status === 202 &&
+        drsiHoldJson.jsonRpcErrorCode === -32044 &&
+        String(drsiHoldJson.clearSignUr || '').startsWith('ur:chia-clear-sign/v1/drsi-anchor/') &&
+        drsiShift422Res.status === 422 &&
+        drsiInv422Res.status === 422 &&
+        mcpDrsiRes.status === 200 &&
+        JSON.parse(mcpDrsiRes.text).result?.structuredContent?.protocol ===
+          'NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0' &&
+        agentCardDrsi.capabilities?.drsiDynamicFitnessGates ===
+          'NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0' &&
+        llmsDrsi.includes('NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0') &&
+        metricsDrsi.includes('nousgent_drsi_fitness_evaluations_total ') &&
+        metricsDrsi.includes('nousgent_drsi_b2_discriminability_score ')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);
