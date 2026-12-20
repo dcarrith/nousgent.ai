@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.32.0",
+  "version": "1.32.1",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,7 +11,7 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-18T17:55:27.735Z",
+  "builtAt": "2026-12-20T05:11:45.681Z",
   "contentAddressing": {
     "manifestTreeSha256": "0x2cbe2ca7e8330f0d7789a5d855c18b971901eeafa74f7dc2ffb0e211c35de099",
     "totalFiles": 24,
