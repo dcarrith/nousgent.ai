@@ -585,7 +585,7 @@ function buildDbrainDashboard() {
     {
       w: 4,
       type: 'stat',
-      title: 'Live .dig Capsules & Generation',
+      title: 'Live .aeth Capsules & Generation',
       targets: [
         { expr: 'max(dbrain_store_capsules{job=~"dbrain.*"})', legend: 'Capsules' },
         { expr: 'max(nousgent_dbrain_primary_generation)', legend: 'Primary Gen #' }
@@ -793,12 +793,12 @@ function buildDbrainDashboard() {
 }
 
 // ============================================================================
-// 04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX & $DIG Royalties
+// 04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX & $AETH Royalties
 // ============================================================================
 function buildLiquidishDashboard() {
   const b = createPanelBuilder();
 
-  b.addRow('Row 1 — Liquid Intelligence DEX Health, $DIG CAT2 Royalties & Orderbook Inventory');
+  b.addRow('Row 1 — Liquid Intelligence DEX Health, $AETH CAT2 Royalties & Orderbook Inventory');
   b.addRowPanels(4, [
     {
       w: 4,
@@ -834,9 +834,9 @@ function buildLiquidishDashboard() {
     {
       w: 4,
       type: 'stat',
-      title: 'Citation-DAG Royalties Streamed ($DIG)',
+      title: 'Citation-DAG Royalties Streamed ($AETH)',
       decimals: 3,
-      targets: [{ expr: 'max(nousgent_liquidish_royalties_dig)', legend: '$DIG Streamed' }],
+      targets: [{ expr: 'max(nousgent_liquidish_royalties_dig)', legend: '$AETH Streamed' }],
       thresholds: [{ color: 'green', value: null }]
     },
     {
@@ -846,7 +846,7 @@ function buildLiquidishDashboard() {
       targets: [
         { expr: 'max(liquidish_settled_swaps_total{job=~"liquidish.*"})', legend: 'CHIP-0035 Swaps' },
         { expr: 'max(liquidish_antibody_bonds_total{job=~"liquidish.*"})', legend: 'Antibody Bonds' },
-        { expr: 'max(nousgent_liquidish_antibody_tvl_dig)', legend: 'Staked TVL ($DIG)' }
+        { expr: 'max(nousgent_liquidish_antibody_tvl_dig)', legend: 'Staked TVL ($AETH)' }
       ],
       colorMode: 'palette-classic'
     },
@@ -944,12 +944,12 @@ function buildLiquidishDashboard() {
     }
   ]);
 
-  b.addRow('Row 4 — SPL-FOLD-* Sticky $DIG Royalty Retention, A2A Escrow Clawbacks & Alertmanager SOC Sink');
+  b.addRow('Row 4 — SPL-FOLD-* Sticky $AETH Royalty Retention, A2A Escrow Clawbacks & Alertmanager SOC Sink');
   b.addRowPanels(7, [
     {
       w: 24,
       type: 'timeseries',
-      title: 'Sticky SPL-FOLD-* $DIG Royalty Citations, Alertmanager Webhooks & A2A Escrow Clawbacks',
+      title: 'Sticky SPL-FOLD-* $AETH Royalty Citations, Alertmanager Webhooks & A2A Escrow Clawbacks',
       targets: [
         { expr: 'sum(liquidish_sticky_fold_royalty_citations_total{job=~"liquidish.*"})', legend: 'Sticky SPL-FOLD-* Citations' },
         { expr: 'sum by (status) (liquidish_alerts_webhook_received_total{job=~"liquidish.*"})', legend: 'Alert Webhook · {{status}}' },
@@ -961,8 +961,8 @@ function buildLiquidishDashboard() {
 
   return wrapDashboard({
     uid: 'liquidish-dex-soc-v2',
-    title: '04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX, $DIG Royalties, Antibody Staking & Dual-Plane Traffic',
-    description: 'Dedicated marketplace & tokenomics telemetry across $DIG CAT2 (10^3 mojos) Citation-DAG royalties, CHIP-0035 swaps, antibody staking, shi.liquidi.sh M2M plane, and dream consolidation.',
+    title: '04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX, $AETH Royalties, Antibody Staking & Dual-Plane Traffic',
+    description: 'Dedicated marketplace & tokenomics telemetry across $AETH CAT2 (10^3 mojos) Citation-DAG royalties, CHIP-0035 swaps, antibody staking, shi.liquidi.sh M2M plane, and dream consolidation.',
     tags: ['liquidish', 'shi.liquidi.sh', 'dig-cat2', 'royalties', 'chip-0035'],
     panels: b.panels
   });
@@ -1073,7 +1073,7 @@ function buildNousgentDashboard() {
     {
       w: 4,
       type: 'stat',
-      title: 'Morphic Brains & Live .dig Capsules',
+      title: 'Morphic Brains & Live .aeth Capsules',
       targets: [
         { expr: 'max(nousgent_morphic_field_brains_active)', legend: 'Morphic Brains' },
         { expr: 'max(nousgent_dbrain_live_capsules_total)', legend: 'Live Capsules' }
@@ -1180,7 +1180,7 @@ function buildNousgentDashboard() {
         { expr: 'sum(nousgent_freehand_working_buffer_audits_total)', legend: 'Freehand / Working-Buffer Audits' },
         { expr: 'sum(nousgent_working_buffer_quarantines_total)', legend: 'SPL-FOLD-* Quarantines' },
         { expr: 'max(nousgent_dthalamus_governed_calls_total)', legend: 'dthalamus Governed Calls' },
-        { expr: 'sum(liquidish_sticky_fold_royalty_citations_total{job=~"liquidish.*"})', legend: 'Sticky SPL-FOLD-* $DIG Citations' }
+        { expr: 'sum(liquidish_sticky_fold_royalty_citations_total{job=~"liquidish.*"})', legend: 'Sticky SPL-FOLD-* $AETH Citations' }
       ],
       thresholds: [{ color: 'blue', value: null }, { color: 'green', value: 1 }]
     }

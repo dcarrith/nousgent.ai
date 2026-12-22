@@ -18,7 +18,7 @@ Luxury roasted cacao couverture and vibrant pistachio-cream spatial studio (stri
 - **Pistachio, Cardamom Jade & Kataifi Bronze Accents**:
   - `--color-pistachio`: `#7ed957` (`--color-on-pistachio`: `#14260a`) — Primary CTAs, active Kenyon spikes & Bounded RSI ignition
   - `--color-jade`: `#2dd4bf` — `@cbrain/core` cortical tracts & `ia.nousgent.ai` M2M stream
-  - `--color-bronze`: `#c88a58` — Toasted Kataifi Praline Bronze bevels & `.dig` provenance badges
+  - `--color-bronze`: `#c88a58` — Toasted Kataifi Praline Bronze bevels & `.aeth` provenance badges
   - `--color-ink`: `#f5ebe4`, `--color-ink-muted`: `#c7b2a3`
 - **Typography**:
   - Display & Section Titles: `Syne` / `Space Grotesk` (`600`–`800`, `text-wrap: balance`)

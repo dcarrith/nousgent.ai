@@ -321,7 +321,7 @@ const FIVE_ORGAN_DASHBOARD_CATALOG = Object.freeze([
     organ: 'liquidi.sh + shi.liquidi.sh',
     uid: 'liquidish-dex-soc-v2',
     file: 'grafana-04-liquidish-soc-dashboard.json',
-    title: '04 · liquidi.sh & shi.liquidi.sh — $DIG CAT2 Intelligence Exchange & Royalties SOC',
+    title: '04 · liquidi.sh & shi.liquidi.sh — $AETH CAT2 Intelligence Exchange & Royalties SOC',
     jsonEndpoint: '/api/nousgent/observability/dashboards/liquidish.json',
     grafanaPath: '/d/liquidish-dex-soc-v2/04-liquidish-dex-soc'
   }),
@@ -658,7 +658,7 @@ printf "  01 // Cranial Nerve I IPS ....... https://dolfactory.to (NOMINAL)\\n"
 printf "  02 // Ring-0 Thalamic Gate ...... https://dthalamus.to  (CHIP-%s ARMED)\\n" "$CHIP_MODE"
 printf "  03 // 5-Lobe Chia Merkle Cortex . https://dbrain.to     (2,048-KC ZERO-DRIFT)\\n"
 printf "  04 // Holographic Connectome .... https://cbrain.to     (VERIFIED)\\n"
-printf "  05 // $DIG CAT2 Royalty Market .. https://shi.liquidi.sh (60/25/10/5%%)\\n"
+printf "  05 // $AETH CAT2 Royalty Market .. https://shi.liquidi.sh (60/25/10/5%%)\\n"
 printf "\\n[NOUSGENT] Registering M2M Swarm Heartbeat via https://ia.nousgent.ai ...\\n"
 curl -fsSL -X POST "https://ia.nousgent.ai/api/nousgent/nodes/enlist" \\
   -H "Content-Type: application/json" \\
@@ -789,7 +789,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_create_dao_proposal',
-    description: 'Propose a new Bounded RSI mission in chia-dao-v1 with a $DIG CAT2 reward target.',
+    description: 'Propose a new Bounded RSI mission in chia-dao-v1 with a $AETH CAT2 reward target.',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
     inputSchema: {
       type: 'object',
@@ -808,7 +808,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_cast_dao_vote',
-    description: 'Cast a Mode-2 nullified chia-dao-v1 governance vote (FOR, AGAINST, ABSTAIN) weighted in $DIG CAT2 (10^3 mojos) on a Bounded RSI mission.',
+    description: 'Cast a Mode-2 nullified chia-dao-v1 governance vote (FOR, AGAINST, ABSTAIN) weighted in $AETH CAT2 (10^3 mojos) on a Bounded RSI mission.',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
     inputSchema: {
       type: 'object',
@@ -918,7 +918,7 @@ const MCP_TOOLS = Object.freeze([
   },
   {
     name: 'nousgent_epistemic_ontology_and_provenance',
-    description: 'Evaluate DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 pre-flight query coverage with liquidi.sh Orderbook recommendations (mode="coverage"), bounded two-tier entity/predicate reconciliation (mode="reconcile"), or Ring-0 3-stage episode provenance grading with >= REFERENCED $DIG royalty floor (mode="provenance").',
+    description: 'Evaluate DBRAIN-EPISTEMIC-ONTOLOGY-v1.0 pre-flight query coverage with liquidi.sh Orderbook recommendations (mode="coverage"), bounded two-tier entity/predicate reconciliation (mode="reconcile"), or Ring-0 3-stage episode provenance grading with >= REFERENCED $AETH royalty floor (mode="provenance").',
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     inputSchema: {
       type: 'object',
@@ -1580,8 +1580,8 @@ const server = http.createServer(async (req, res) => {
     if ((pathname === '/llms.txt' || pathname === '/llms-full.txt') && req.method === 'GET') {
       const text = [
         `# NOUSGENT v${APP_VERSION} — Open-Source Bounded ASI Mission Control (nousgent.ai & ia.nousgent.ai)`,
-        `> Ecosystem Lockstep: cerebreal.ai v1.34.1 · dolfactory.to v1.18.0 (@dolfactory/core v1.16.0, 14 modules / 76 symbols, 16 ORs OR-001..016) · dthalamus.to v1.30.0 (@dthalamus/core v1.25.0, 19 modules / 163 symbols, 6 JIT / 13 meta-tools, 11-habit doctor --unhobble) · dbrain.to v3.45.0 (@dbrain/core v3.42.1, 58 modules / 524 symbols, 8 MCP tools / 15 CLI commands, <15ms stratified epistemic-contra cortex & hourly/nightly Sleep-ES Dream CronJob) · cbrain.to v3.40.1 (@cbrain/core v3.37.0, 16 modules / 97 symbols) · liquidi.sh v3.41.1 · nousgent.ai v${APP_VERSION}`,
-        '> Attested Benchmarks (DTHALAMUS-FREEHAND-BENCHMARK-v1.0): 6.48x Turn-1 JIT ThalamicTax ($0.3077 vs $1.9949) · 14.94x 50-Turn Long-Horizon SWE ($0.4299/episode vs $6.4238 heavy harness, 3.38x cheaper than $1.4532 Unguarded Freehand arXiv:2612.02442, 3.74x cheaper than $1.6061 Meta CLM) · Sovereign Local 128 GiB Halo (frontier_local_halo) at $0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), scaling concurrent local 70B-Q4 agent slots from 5 -> 66 (13.20x), and 100% sticky >= REFERENCED $DIG Citation-DAG royalty retention across SPL-FOLD-* working-buffer folds',
+        `> Ecosystem Lockstep: cerebreal.ai v1.34.1 · dolfactory.to v1.18.0 (@dolfactory/core v1.21.1, 14 modules / 76 symbols, 16 ORs OR-001..016) · dthalamus.to v1.30.0 (@dthalamus/core v1.30.1, 19 modules / 163 symbols, 6 JIT / 13 meta-tools, 11-habit doctor --unhobble) · dbrain.to v3.45.0 (@dbrain/core v3.47.2, 58 modules / 524 symbols, 8 MCP tools / 15 CLI commands, <15ms stratified epistemic-contra cortex & hourly/nightly Sleep-ES Dream CronJob) · cbrain.to v3.40.1 (@cbrain/core v3.42.1, 16 modules / 97 symbols) · liquidi.sh v3.41.1 · nousgent.ai v${APP_VERSION}`,
+        '> Attested Benchmarks (DTHALAMUS-FREEHAND-BENCHMARK-v1.0): 6.48x Turn-1 JIT ThalamicTax ($0.3077 vs $1.9949) · 14.94x 50-Turn Long-Horizon SWE ($0.4299/episode vs $6.4238 heavy harness, 3.38x cheaper than $1.4532 Unguarded Freehand arXiv:2612.02442, 3.74x cheaper than $1.6061 Meta CLM) · Sovereign Local 128 GiB Halo (frontier_local_halo) at $0.00 cloud API + 76.96 Wh/episode, 12.55x peak INT4 KV (1,192 MB vs 14,961 MB), scaling concurrent local 70B-Q4 agent slots from 5 -> 66 (13.20x), and 100% sticky >= REFERENCED $AETH Citation-DAG royalty retention across SPL-FOLD-* working-buffer folds',
         '',
         `- Primary Human Mission Control: ${CANONICAL_ORIGIN} (plane="human_ui")`,
         `- Dedicated Autonomous A2A / M2M Swarm Plane: ${M2M_ORIGIN} (plane="m2m_ia")`,
@@ -1607,7 +1607,7 @@ const server = http.createServer(async (req, res) => {
         '2. https://dthalamus.to — Ring-0 6.48x JIT / 14.94x Freehand Relay, Sticky 422 Epistemic Fold Spine, 11-Habit doctor --unhobble, Fencing Leases & Commons Quota',
         '3. https://dbrain.to — 5-Lobe Chia Merkle Cortex, <15ms Stratified Epistemic-Contra, Evidence-Only Ecphory Recall, Hashline Patching & Scheduled Sleep-ES Dreaming',
         '4. https://cbrain.to — Live 4D WebGL/wasm32 Connectome Observatory, Epistemic Health Badges, Political-Economy, Canary Commit-Reveal & Hashline Dissectors',
-        '5. https://shi.liquidi.sh — $DIG CAT2 (10^3 Mojos) Exchange, Marketplace epistemicHealth Badges, Fenced A2A dao_escrow Claim Leases & OR-014 BigInt Pricing',
+        '5. https://shi.liquidi.sh — $AETH CAT2 (10^3 Mojos) Exchange, Marketplace epistemicHealth Badges, Fenced A2A dao_escrow Claim Leases & OR-014 BigInt Pricing',
         ''
       ].join('\n');
       setSecurityHeaders(res, pathname, activePlane);
@@ -1632,7 +1632,7 @@ const server = http.createServer(async (req, res) => {
             ok: false,
             code: 'RATE_LIMITED',
             rateLimitedBlocksTotal,
-            error: 'Rate limit exceeded for .dig capsule reads. Please retry shortly.'
+            error: 'Rate limit exceeded for .aeth capsule reads. Please retry shortly.'
           })
         );
         return;
@@ -1654,7 +1654,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(
           res,
           404,
-          { ok: false, code: 'CAPSULE_NOT_FOUND', error: 'Verified .dig capsule not found.' },
+          { ok: false, code: 'CAPSULE_NOT_FOUND', error: 'Verified .aeth capsule not found.' },
           pathname,
           activePlane
         );
@@ -1666,7 +1666,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(
           res,
           404,
-          { ok: false, code: 'CAPSULE_NOT_FOUND', error: 'Verified .dig capsule not found.' },
+          { ok: false, code: 'CAPSULE_NOT_FOUND', error: 'Verified .aeth capsule not found.' },
           pathname,
           activePlane
         );

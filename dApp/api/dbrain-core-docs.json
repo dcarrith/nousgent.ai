@@ -5106,7 +5106,7 @@
           "sourceFile": "lib/pillars/pillar03/specialization-contracts.js",
           "line": 704,
           "lineCount": 735,
-          "summary": "Determine whether a `.dig` memory capsule is governed by ShareAlike Commons terms.",
+          "summary": "Determine whether a `.aeth` memory capsule is governed by ShareAlike Commons terms.",
           "description": "Checks whether a memory capsule carries `OPEN_SHAREALIKE_COMMONS` provenance via `licenseTier`, `upstreamProvenance.spdxLicense`, or `tags`.",
           "params": [
             {
@@ -6537,7 +6537,7 @@
           "line": 1663,
           "lineCount": 1947,
           "summary": "Computes a deterministic `ERR-<12HEX>` cortical symptom signature for 3-tier registry lookup.",
-          "description": "Normalizes volatile runtime tokens (ISO timestamps, `0x` hex addresses, ephemeral `/tmp/...` paths, and `:line:col` spans) out of an error or symptom string and hashes the canonical class into a deterministic `ERR-<12HEX>` key for 3-tier `SYMPTOM_REGISTRY` lookup (`0` signed `.dig` leaf drift).",
+          "description": "Normalizes volatile runtime tokens (ISO timestamps, `0x` hex addresses, ephemeral `/tmp/...` paths, and `:line:col` spans) out of an error or symptom string and hashes the canonical class into a deterministic `ERR-<12HEX>` key for 3-tier `SYMPTOM_REGISTRY` lookup (`0` signed `.aeth` leaf drift).",
           "params": [
             {
               "name": "rawText",
@@ -6722,7 +6722,7 @@
         {
           "filePath": "lib/pillars/pillar04/cortical-grep.js",
           "title": "Sub-Millisecond Line-Addressed Cortical `grep` & `read` Engine (`DBRAIN-CORTICAL-GREP-v1.0`)",
-          "purpose": "Semantic/BM25F recall (`dbrain_recall`) answers conceptual pre-task discovery (\"what invariants govern Chia CAT2 mojo scaling?\"), whereas active debugging and surgical `SKILL.md` inspection often follow the deterministic Unix `grep -> read-around -> grep` loop (`rg -n` + `sed -n 'X,Yp'`). Returning full `~11 KB` audit-trail JSON packets on every lexical probe wastes `~70%` of working-context tokens. This Pillar 04 sub-module implements `DBRAIN-CORTICAL-GREP-v1.0`: 1. ReDoS-safe pattern compilation (`compileSafeCorticalPattern`) rejecting nested catastrophic backtracking quantifiers and unbounded regex lengths. 2. Stage-0 `spec:*` bitmask isolation (`compileQuerySpecializationFilter` + `matchesSpecializationFilter`, preserving `spec:universal` and `alignment` constitutional bypass). 3. Two-Tier 1-to-1 line addressing (`buildCapsuleAddressableDocument`) over both condensed hot `.dig` capsules and byte-exact `upstream-SKILL.md` payloads so `dbrain grep` line numbers match `dbrain read` 1-for-1. 4. Terse `rg -n` wire output (`<= 3 KB` typical) paired with out-of-band `RETRIEVED -> REFERENCED` Citation-DAG `$DIG` royalty and Biba taint metadata.",
+          "purpose": "Semantic/BM25F recall (`dbrain_recall`) answers conceptual pre-task discovery (\"what invariants govern Chia CAT2 mojo scaling?\"), whereas active debugging and surgical `SKILL.md` inspection often follow the deterministic Unix `grep -> read-around -> grep` loop (`rg -n` + `sed -n 'X,Yp'`). Returning full `~11 KB` audit-trail JSON packets on every lexical probe wastes `~70%` of working-context tokens. This Pillar 04 sub-module implements `DBRAIN-CORTICAL-GREP-v1.0`: 1. ReDoS-safe pattern compilation (`compileSafeCorticalPattern`) rejecting nested catastrophic backtracking quantifiers and unbounded regex lengths. 2. Stage-0 `spec:*` bitmask isolation (`compileQuerySpecializationFilter` + `matchesSpecializationFilter`, preserving `spec:universal` and `alignment` constitutional bypass). 3. Two-Tier 1-to-1 line addressing (`buildCapsuleAddressableDocument`) over both condensed hot `.aeth` capsules and byte-exact `upstream-SKILL.md` payloads so `dbrain grep` line numbers match `dbrain read` 1-for-1. 4. Terse `rg -n` wire output (`<= 3 KB` typical) paired with out-of-band `RETRIEVED -> REFERENCED` Citation-DAG `$AETH` royalty and Biba taint metadata.",
           "lineCount": 916,
           "ownSymbolCount": 9,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js"
@@ -6730,7 +6730,7 @@
         {
           "filePath": "lib/pillars/pillar04/epistemic-contra.js",
           "title": "Zero-LLM Epistemic Contradiction, Quantitative Drift, World-Fact Freshness & Longitudinal GHOST Engine (`CEREBREAL-EPISTEMIC-CONTRA-v1.0`)",
-          "purpose": "Silent generation-number Last-Write-Wins (`LWW`) hides unacknowledged cross-session contradictions, misses non-keyword assumption inversions (`\"never buy the cheapest proxy pool\"` vs. `\"went with the lowest-price proxy pack\"`), conflates `32K` vs. `112.5K` quantitative specs with telemetry counters, treats 1-year-old SaaS quotas with blind reflex certainty, and overlooks slow 6-month longitudinal principle drift. This Pillar 04 sub-module implements all 6 deterministic (`0` LLM calls, `0` Chia DataLayer `.dig` leaf Merkle drift) capabilities of `CEREBREAL-EPISTEMIC-CONTRA-v1.0`: 1. Explicit Supersession & Scope-Refinement Guard (`isExplicitSupersessionOrNarrowerScope`) 2. `hashline`-Anchored Implied Assumption Clash Detector (`detectImpliedAssumptionContradictions`) 3. `BigInt`-Exact Quantitative & SemVer Drift Extractor (`extractQuantitativeClaims`, `detectQuantitativeAndSemverDrift`) 4. Mutable World-Fact Volatility & `STALE` Freshness Gate (`classifyCapsuleFactVolatility`, `evaluateWorldFactStaleness`) 5. Verbatim Longitudinal `GHOST` Drift Detector (`detectGhostLongitudinalDrift`) 6. Unified Turn-1 Epistemic Contra Cortex Auditor (`auditEpistemicContraCortex`)",
+          "purpose": "Silent generation-number Last-Write-Wins (`LWW`) hides unacknowledged cross-session contradictions, misses non-keyword assumption inversions (`\"never buy the cheapest proxy pool\"` vs. `\"went with the lowest-price proxy pack\"`), conflates `32K` vs. `112.5K` quantitative specs with telemetry counters, treats 1-year-old SaaS quotas with blind reflex certainty, and overlooks slow 6-month longitudinal principle drift. This Pillar 04 sub-module implements all 6 deterministic (`0` LLM calls, `0` Chia DataLayer `.aeth` leaf Merkle drift) capabilities of `CEREBREAL-EPISTEMIC-CONTRA-v1.0`: 1. Explicit Supersession & Scope-Refinement Guard (`isExplicitSupersessionOrNarrowerScope`) 2. `hashline`-Anchored Implied Assumption Clash Detector (`detectImpliedAssumptionContradictions`) 3. `BigInt`-Exact Quantitative & SemVer Drift Extractor (`extractQuantitativeClaims`, `detectQuantitativeAndSemverDrift`) 4. Mutable World-Fact Volatility & `STALE` Freshness Gate (`classifyCapsuleFactVolatility`, `evaluateWorldFactStaleness`) 5. Verbatim Longitudinal `GHOST` Drift Detector (`detectGhostLongitudinalDrift`) 6. Unified Turn-1 Epistemic Contra Cortex Auditor (`auditEpistemicContraCortex`)",
           "lineCount": 1732,
           "ownSymbolCount": 11,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/epistemic-contra.js"
@@ -6738,7 +6738,7 @@
         {
           "filePath": "lib/pillars/pillar04/llm-cache-optimizer.js",
           "title": "4-Layer LLM Inference Cache Optimizer (KV Projection, vLLM/LMCache Prefix & Guarded Semantic Equivalence)",
-          "purpose": "Modern LLM serving stacks operate across 4 (+1) distinct cache layers: 1. KV Cache (single-request decode, HBM memory-bandwidth bound) 2. Prefix Cache (self-hosted vLLM/SGLang 16-token hash chains & LMCache CacheBlend) 3. Prompt Cache (provider-billed 0.1x read vs 1.25x write prefix breakpoints) 4. Semantic Cache (fuzzy embedding response lookup — NOT correctness-neutral!) 5. Exact-Match Response Cache (byte-identical canonical request + state digest) This zero-dependency sub-module equips `@dbrain/core` with deterministic primitives maximizing every cache layer: - `projectCapsuleForLlmContext`: Strips non-reasoning `_searchHaystack`, `embedding64`, and multi-kilobyte `wotsPlusSignatureB64Url` blobs from MCP recall payloads (`~5.5x` smaller GPU HBM KV-cache footprint per decode step). - `derivePrefixCacheSalt`: Maps Pillar 6 Private Cortex custody modes onto vLLM's per-tenant `block_hashes(token_ids, salt)` (`null` for public `.dig` commons; HMAC-SHA256 enclave salt for private stores to prevent TTFT timing side-channel leaks). - `compilePrefixCacheAlignedContext`: Emits `LMCache` (`CacheBlend`) chunk delimiters (`<!-- dbrain:lmcache:chunk:start -->`) and 16-token block alignment so reordered `.dig` capsules achieve `2-3x` TTFT reuse. - `evaluateSemanticCacheEquivalence`: Eliminates all 3 fatal semantic-cache HTTP-200 failure modes (negation blindness `0.952`, operational value swaps `0.887`, and missing prior conversational turn) using zero-RTT local 64D embeddings + Dentate polarity/version/numeric/token parity guards.",
+          "purpose": "Modern LLM serving stacks operate across 4 (+1) distinct cache layers: 1. KV Cache (single-request decode, HBM memory-bandwidth bound) 2. Prefix Cache (self-hosted vLLM/SGLang 16-token hash chains & LMCache CacheBlend) 3. Prompt Cache (provider-billed 0.1x read vs 1.25x write prefix breakpoints) 4. Semantic Cache (fuzzy embedding response lookup — NOT correctness-neutral!) 5. Exact-Match Response Cache (byte-identical canonical request + state digest) This zero-dependency sub-module equips `@dbrain/core` with deterministic primitives maximizing every cache layer: - `projectCapsuleForLlmContext`: Strips non-reasoning `_searchHaystack`, `embedding64`, and multi-kilobyte `wotsPlusSignatureB64Url` blobs from MCP recall payloads (`~5.5x` smaller GPU HBM KV-cache footprint per decode step). - `derivePrefixCacheSalt`: Maps Pillar 6 Private Cortex custody modes onto vLLM's per-tenant `block_hashes(token_ids, salt)` (`null` for public `.aeth` commons; HMAC-SHA256 enclave salt for private stores to prevent TTFT timing side-channel leaks). - `compilePrefixCacheAlignedContext`: Emits `LMCache` (`CacheBlend`) chunk delimiters (`<!-- dbrain:lmcache:chunk:start -->`) and 16-token block alignment so reordered `.aeth` capsules achieve `2-3x` TTFT reuse. - `evaluateSemanticCacheEquivalence`: Eliminates all 3 fatal semantic-cache HTTP-200 failure modes (negation blindness `0.952`, operational value swaps `0.887`, and missing prior conversational turn) using zero-RTT local 64D embeddings + Dentate polarity/version/numeric/token parity guards.",
           "lineCount": 766,
           "ownSymbolCount": 5,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/llm-cache-optimizer.js"
@@ -7421,7 +7421,7 @@
           "line": 470,
           "lineCount": 766,
           "summary": "Derives a vLLM/SGLang prefix-cache `salt` from store custody & Pillar 6 encryption state.",
-          "description": "Derives a deterministic `vLLM` / `SGLang` prefix-cache `salt` policy (`block_hashes(token_ids, salt)`) mapped to Pillar 6 Private Cortex custody semantics: - Public `.dig` commons (`encrypted === false` and `custodyMode !== 'PRIVATE_ENCLAVE'`) return `prefixCacheSalt: null` so community/library nodes share zero-copy GPU KV blocks. - Encrypted or `PRIVATE_ENCLAVE` tenant stores return an HMAC-SHA256 `prefixCacheSalt` so cross-tenant KV-cache timing side-channels (`TTFT` probing) are impossible.",
+          "description": "Derives a deterministic `vLLM` / `SGLang` prefix-cache `salt` policy (`block_hashes(token_ids, salt)`) mapped to Pillar 6 Private Cortex custody semantics: - Public `.aeth` commons (`encrypted === false` and `custodyMode !== 'PRIVATE_ENCLAVE'`) return `prefixCacheSalt: null` so community/library nodes share zero-copy GPU KV blocks. - Encrypted or `PRIVATE_ENCLAVE` tenant stores return an HMAC-SHA256 `prefixCacheSalt` so cross-tenant KV-cache timing side-channels (`TTFT` probing) are impossible.",
           "params": [
             {
               "name": "params",
@@ -7485,7 +7485,7 @@
           "line": 531,
           "lineCount": 766,
           "summary": "Compiles 16-token block-aligned preambles and `LMCache` (`CacheBlend`) delimited capsule chunks.",
-          "description": "Compiles static Layer-4 preambles and recalled `.dig` capsules into a prefix-cache-aligned Markdown context block for self-hosted `vLLM` / `SGLang` (`BLOCK_SIZE = 16` tokens) and `LMCache` (`CacheBlend`): - Aligns the static preamble to an exact `blockSizeTokens` multiple (`4 * blockSizeTokens` UTF-8 bytes) so `vLLM`'s hash-chain indexer never drops a trailing partial block. - Wraps each recalled capsule in `LMCache`-compatible chunk boundary markers (`<!-- dbrain:lmcache:chunk:start id=... -->`) so `CacheBlend` can reuse capsule KV tensors across reordered retrievals by recomputing only `~15%` boundary tokens.",
+          "description": "Compiles static Layer-4 preambles and recalled `.aeth` capsules into a prefix-cache-aligned Markdown context block for self-hosted `vLLM` / `SGLang` (`BLOCK_SIZE = 16` tokens) and `LMCache` (`CacheBlend`): - Aligns the static preamble to an exact `blockSizeTokens` multiple (`4 * blockSizeTokens` UTF-8 bytes) so `vLLM`'s hash-chain indexer never drops a trailing partial block. - Wraps each recalled capsule in `LMCache`-compatible chunk boundary markers (`<!-- dbrain:lmcache:chunk:start id=... -->`) so `CacheBlend` can reuse capsule KV tensors across reordered retrievals by recomputing only `~15%` boundary tokens.",
           "params": [
             {
               "name": "params",
@@ -7506,7 +7506,7 @@
               "type": "Array<Object>",
               "optional": true,
               "defaultValue": "[]",
-              "description": "Recalled `.dig` capsules."
+              "description": "Recalled `.aeth` capsules."
             },
             {
               "name": "params.blockSizeTokens",
@@ -7646,7 +7646,7 @@
             "description": "Lowercase 3-character hexadecimal digest (`[0-9a-f]{3}`)."
           },
           "complexity": "O(L) where L is UTF-8 byte length of `lineText`.",
-          "example": "computeLineContentHash3('1 $DIG = 1,000 mojos'); // e.g. '4e2'",
+          "example": "computeLineContentHash3('1 $AETH = 1,000 mojos'); // e.g. '4e2'",
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/cortical-grep.js#L85"
@@ -7725,14 +7725,14 @@
           "line": 233,
           "lineCount": 916,
           "summary": "Build a deterministic 1-based line-addressable document for a capsule.",
-          "description": "Builds the canonical 1-based line array and metadata header (`L0`) for a `.dig` capsule across `'auto'`, `'hot'`, or `'upstream'` tiers so line numbers emitted by `grepBrainCapsules` correspond 1-for-1 with `readBrainCapsuleLines`.",
+          "description": "Builds the canonical 1-based line array and metadata header (`L0`) for a `.aeth` capsule across `'auto'`, `'hot'`, or `'upstream'` tiers so line numbers emitted by `grepBrainCapsules` correspond 1-for-1 with `readBrainCapsuleLines`.",
           "params": [
             {
               "name": "capsule",
               "type": "Record<string, any>",
               "optional": false,
               "defaultValue": null,
-              "description": "Hydrated `.dig` memory capsule."
+              "description": "Hydrated `.aeth` memory capsule."
             },
             {
               "name": "options",
@@ -7761,7 +7761,7 @@
           "line": 317,
           "lineCount": 916,
           "summary": "Search cortical capsules and Two-Tier `upstream-SKILL.md` bodies with `rg -n` line numbers.",
-          "description": "Executes sub-millisecond line-addressed `rg -n`-style lexical/regex search across active `.dig` capsules (including Two-Tier `upstream-SKILL.md` bodies, titles, keys, tags, and `SPO` triples) with Stage-0 `spec:*` bitmask filtering and out-of-band Citation-DAG `$DIG` royalty and Biba taint tracking.",
+          "description": "Executes sub-millisecond line-addressed `rg -n`-style lexical/regex search across active `.aeth` capsules (including Two-Tier `upstream-SKILL.md` bodies, titles, keys, tags, and `SPO` triples) with Stage-0 `spec:*` bitmask filtering and out-of-band Citation-DAG `$AETH` royalty and Biba taint tracking.",
           "params": [
             {
               "name": "capsules",
@@ -7832,8 +7832,8 @@
           "sourceFile": "lib/pillars/pillar04/cortical-grep.js",
           "line": 607,
           "lineCount": 916,
-          "summary": "Read a bounded 1-based line range from a `.dig` capsule or its `upstream-SKILL.md`.",
-          "description": "Reads an exact 1-based `[startLine, endLine]` window from a `.dig` capsule (automatically reading `upstream-SKILL.md` when available unless `tier: 'hot'`), resolving unambiguous capsule ID prefixes and promoting Citation-DAG provenance from `RETRIEVED` to `REFERENCED`.",
+          "summary": "Read a bounded 1-based line range from a `.aeth` capsule or its `upstream-SKILL.md`.",
+          "description": "Reads an exact 1-based `[startLine, endLine]` window from a `.aeth` capsule (automatically reading `upstream-SKILL.md` when available unless `tier: 'hot'`), resolving unambiguous capsule ID prefixes and promoting Citation-DAG provenance from `RETRIEVED` to `REFERENCED`.",
           "params": [
             {
               "name": "capsules",
@@ -7869,14 +7869,14 @@
           "line": 731,
           "lineCount": 916,
           "summary": "Apply fail-closed `HASHLINE_CONFLICT`-verified surgical line patches to a capsule.",
-          "description": "Applies fail-closed surgical `hashline`-verified line-range edits to a `.dig` capsule (`hot` body or `upstream-SKILL.md` tier), rejecting stale line numbers with `HASHLINE_CONFLICT` whenever any anchored 3-hex line digest differs from the live addressable document.",
+          "description": "Applies fail-closed surgical `hashline`-verified line-range edits to a `.aeth` capsule (`hot` body or `upstream-SKILL.md` tier), rejecting stale line numbers with `HASHLINE_CONFLICT` whenever any anchored 3-hex line digest differs from the live addressable document.",
           "params": [
             {
               "name": "capsule",
               "type": "Record<string, any>",
               "optional": true,
               "defaultValue": "{}",
-              "description": "Target `.dig` capsule object."
+              "description": "Target `.aeth` capsule object."
             },
             {
               "name": "edits",
@@ -8094,8 +8094,8 @@
           "sourceFile": "lib/pillars/pillar04/epistemic-contra.js",
           "line": 884,
           "lineCount": 1732,
-          "summary": "Normalizes quantitative multipliers, `BigInt` `$DIG`/`XCH` mojos, units, and SemVer strings.",
-          "description": "Extracts and normalizes quantitative and SemVer claims from a capsule object or raw text string (`32K` -> `32000`, `112.5K` -> `112500`, `%`, `bps`, `ms`, `$DIG` at `10^3` `BigInt` mojos, `XCH` at `10^12` `BigInt` mojos, metric counts, and `vX.Y.Z` SemVer tags) across prose, `spoTriples`, and `rawEvidence.metrics`.",
+          "summary": "Normalizes quantitative multipliers, `BigInt` `$AETH`/`XCH` mojos, units, and SemVer strings.",
+          "description": "Extracts and normalizes quantitative and SemVer claims from a capsule object or raw text string (`32K` -> `32000`, `112.5K` -> `112500`, `%`, `bps`, `ms`, `$AETH` at `10^3` `BigInt` mojos, `XCH` at `10^12` `BigInt` mojos, metric counts, and `vX.Y.Z` SemVer tags) across prose, `spoTriples`, and `rawEvidence.metrics`.",
           "params": [
             {
               "name": "capsuleOrText",
@@ -8110,7 +8110,7 @@
             "description": "Frozen list of extracted quantitative and SemVer claim descriptors."
           },
           "complexity": "O(L + T + M) over prose length `L`, `SPO` triples `T`, and `rawEvidence.metrics` keys `M`.",
-          "example": "const claims = extractQuantitativeClaims('LaunchVideo hit 32K views and 25 $DIG on v3.41.0');",
+          "example": "const claims = extractQuantitativeClaims('LaunchVideo hit 32K views and 25 $AETH on v3.41.0');",
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/epistemic-contra.js#L884"
@@ -8124,7 +8124,7 @@
           "line": 1068,
           "lineCount": 1732,
           "summary": "Detects and classifies cross-capsule `NUMERIC_SPEC_CONTRADICTION` vs. `QUANTITATIVE_METRIC_DRIFT`.",
-          "description": "Scans active non-superseded capsules for quantitative and SemVer divergences on the same `(entitySlug, unitOrMetric)` key, classifying each divergence into `NUMERIC_SPEC_CONTRADICTION` (alignment/procedural rules, SemVer/$DIG/XCH pins, or invariant specs) vs. `QUANTITATIVE_METRIC_DRIFT` (dated episodic/working traces or counter/telemetry metrics like `views`, `latency`, `count`).",
+          "description": "Scans active non-superseded capsules for quantitative and SemVer divergences on the same `(entitySlug, unitOrMetric)` key, classifying each divergence into `NUMERIC_SPEC_CONTRADICTION` (alignment/procedural rules, SemVer/$AETH/XCH pins, or invariant specs) vs. `QUANTITATIVE_METRIC_DRIFT` (dated episodic/working traces or counter/telemetry metrics like `views`, `latency`, `count`).",
           "params": [
             {
               "name": "params",
@@ -8175,7 +8175,7 @@
             "description": "Volatility class."
           },
           "complexity": "O(L + T) over capsule text length `L` and `SPO` triples `T`.",
-          "example": "classifyCapsuleFactVolatility({ lobe: 'alignment', title: '$DIG Precision', content: '1 $DIG = 1000n mojos' }); // 'immutable_invariant'",
+          "example": "classifyCapsuleFactVolatility({ lobe: 'alignment', title: '$AETH Precision', content: '1 $AETH = 1000n mojos' }); // 'immutable_invariant'",
           "valueType": null,
           "reExported": true,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar04/epistemic-contra.js#L1182"
@@ -9444,8 +9444,8 @@
           "sourceFile": "lib/pillars/pillar05-cognitive-vcs.js",
           "line": 255,
           "lineCount": 2076,
-          "summary": "Validates and freezes a `.dig` capsule `rawEvidence` envelope while rejecting editorial herding prose.",
-          "description": "Validates and normalizes an optional dual-plane `rawEvidence` envelope (`{ commandOrSensor, exitCode, sha256Digests, verbatimSignals, metrics }`) on a `.dig` capsule, rejecting narrative or social-proof editorial herding prose inside `rawEvidence.verbatimSignals` (Anthropic Footnote 5 information-cascade guard).",
+          "summary": "Validates and freezes a `.aeth` capsule `rawEvidence` envelope while rejecting editorial herding prose.",
+          "description": "Validates and normalizes an optional dual-plane `rawEvidence` envelope (`{ commandOrSensor, exitCode, sha256Digests, verbatimSignals, metrics }`) on a `.aeth` capsule, rejecting narrative or social-proof editorial herding prose inside `rawEvidence.verbatimSignals` (Anthropic Footnote 5 information-cascade guard).",
           "params": [
             {
               "name": "rawEvidence",
@@ -10406,7 +10406,7 @@
           ],
           "returns": {
             "type": "Object",
-            "description": "Frozen `REJ-EDIT-*` signed digest excluded from DataLayer `.dig` market listing."
+            "description": "Frozen `REJ-EDIT-*` signed digest excluded from DataLayer `.aeth` market listing."
           },
           "complexity": "O(L) hashing and Ed25519 signing.",
           "example": "const rej = createRejectedEditRecord({ candidateCapsule: { title: 'Broad rule', content: 'Always retry' }, hurtCheckIds: ['chk-2'] });",
@@ -10452,7 +10452,7 @@
           "line": 1676,
           "lineCount": 2076,
           "summary": "Runs tiered `Soft-HURT` directional regret gating and automatic `[iff]` Dentate scope repair.",
-          "description": "Evaluates a candidate `.dig` capsule against a replay task buffer using `GUARD` (`arXiv:2611.23476`) paired directional regret (`pinned`, `helped`, `hurt`, `unsolvedGap`), NOUSGENT's tiered hurt budget (`h_max = 0` on `alignment`/security/consensus vs. `h_max = 1` on general skills), and one automatic in-round `[iff <condition>]` Dentate scope-repair pass.",
+          "description": "Evaluates a candidate `.aeth` capsule against a replay task buffer using `GUARD` (`arXiv:2611.23476`) paired directional regret (`pinned`, `helped`, `hurt`, `unsolvedGap`), NOUSGENT's tiered hurt budget (`h_max = 0` on `alignment`/security/consensus vs. `h_max = 1` on general skills), and one automatic in-round `[iff <condition>]` Dentate scope-repair pass.",
           "params": [
             {
               "name": "params",
@@ -10932,7 +10932,7 @@
           "line": 564,
           "lineCount": 790,
           "summary": "Creates the dedicated `PRIVATE_ZK_ENCLAVE` DataLayer Metering Store & `zk-sd-v1` issuer.",
-          "description": "Creates a dedicated `PRIVATE_ZK_ENCLAVE` Metering Chia DataLayer Singleton Store (`0` Merkle root churn on the public `.dig` Cognitive Knowledge Store) storing `4,096B` `HEADER_SEALED_RATCHET_GCM` `AES-256-GCM` usage capsules under provider-blind `SHA-256(rootless_urn)` keys (`D5_LEAF_0x00_BRANCH_0x01_BLIND_DECOY`), queueing coalesced changelists onto `SingletonUtxoBatchSequencer`, and issuing `zk-sd-v1` selective-disclosure commitments.",
+          "description": "Creates a dedicated `PRIVATE_ZK_ENCLAVE` Metering Chia DataLayer Singleton Store (`0` Merkle root churn on the public `.aeth` Cognitive Knowledge Store) storing `4,096B` `HEADER_SEALED_RATCHET_GCM` `AES-256-GCM` usage capsules under provider-blind `SHA-256(rootless_urn)` keys (`D5_LEAF_0x00_BRANCH_0x01_BLIND_DECOY`), queueing coalesced changelists onto `SingletonUtxoBatchSequencer`, and issuing `zk-sd-v1` selective-disclosure commitments.",
           "params": [
             {
               "name": "options",
@@ -11397,10 +11397,10 @@
       "modulePath": "lib/pillars/pillar07-dig-tokenomics.js",
       "docMarkdownPath": "docs/api/pillars/pillar07-dig-tokenomics.md",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar07-dig-tokenomics.js",
-      "purpose": "Anchoring every single agent thought directly on a Layer-1 blockchain would cost thousands of dollars per month, while purely off-chain storage lacks cryptoeconomic finality and Sybil resistance. This module bridges high-frequency off-chain cognitive commits to Chia L1 via the compiled Chialisp/CLVM WASM driver (`chip35Wasm`): it constructs Chialisp `merkle_utils.clib` (`0x01` leaf / `0x02` internal) payout trees, proves complete L4 DIG capsule + `CHIP-0035` DataLayer Singleton writer delegation + `$DIG` CAT2 + `XCH` fee SpendBundles, executes self-healing state-channel clawbacks that slash poisoned commits to reward bisect healers inside a single \"Secure The Bag\" batch rollup, consolidates fragmented micro-CAT rings, and quantifies amortized batch economics (~99.9% L1 fee reduction).",
+      "purpose": "Anchoring every single agent thought directly on a Layer-1 blockchain would cost thousands of dollars per month, while purely off-chain storage lacks cryptoeconomic finality and Sybil resistance. This module bridges high-frequency off-chain cognitive commits to Chia L1 via the compiled Chialisp/CLVM WASM driver (`chip35Wasm`): it constructs Chialisp `merkle_utils.clib` (`0x01` leaf / `0x02` internal) payout trees, proves complete L4 DIG capsule + `CHIP-0035` DataLayer Singleton writer delegation + `$AETH` CAT2 + `XCH` fee SpendBundles, executes self-healing state-channel clawbacks that slash poisoned commits to reward bisect healers inside a single \"Secure The Bag\" batch rollup, consolidates fragmented micro-CAT rings, and quantifies amortized batch economics (~99.9% L1 fee reduction).",
       "invariants": [
         "Normative Chialisp Merkle Domain Separation: `buildChialispMerkleBagTree` strictly prefixes leaves with `0x01` and internal nodes with `0x02` to match Chia's `merkle_utils.clib` on-chain puzzle verifier bit-for-bit.",
-        "Fail-Closed Coin Selection: `proveDigL4CapsuleAndSpendBundle` aborts before SpendBundle assembly with `INSUFFICIENT_XCH` or `INSUFFICIENT_DIG_CAT` whenever wallet balances cannot cover singleton mojos, fees, or `$DIG` price.",
+        "Fail-Closed Coin Selection: `proveDigL4CapsuleAndSpendBundle` aborts before SpendBundle assembly with `INSUFFICIENT_XCH` or `INSUFFICIENT_DIG_CAT` whenever wallet balances cannot cover singleton mojos, fees, or `$AETH` price.",
         "Conservation of State-Channel Value: Self-healing bisect slashing transfers the exact `slashAmount` from the poisoned committer to the bisect healer without inflating or deflating `totalRewardPoolBaseUnits`."
       ],
       "lineCount": 578,
@@ -11547,7 +11547,7 @@
           "line": 345,
           "lineCount": 578,
           "summary": "Proves a self-healing state-channel bisect clawback, Secure-The-Bag rollup, and CAT2 ring consolidation.",
-          "description": "Proves a self-healing state-channel epoch settlement and \"Secure The Bag\" multi-agent `$DIG` CAT2 payout rollup: 1. Applies optional bisect slashing (`6,000` base units clawed back from `agent-cortex-alpha` and credited to `agent-healer-bisect`). 2. Commits all 4 agent payouts into a Chialisp `merkle_utils.clib` bag tree, verifying WASM membership for every legitimate payout and rejecting a tampered leaf. 3. Updates the `CHIP-0035` DataLayer Singleton to Generation #5 (`healedRoot32`), pays the DIG Treasury + Secure-The-Bag vault (`nonce = bagRoot32`), verifies the on-chain payment receipt, and consolidates 4 fragmented micro-CAT coins in a single CAT2 ring spend.",
+          "description": "Proves a self-healing state-channel epoch settlement and \"Secure The Bag\" multi-agent `$AETH` CAT2 payout rollup: 1. Applies optional bisect slashing (`6,000` base units clawed back from `agent-cortex-alpha` and credited to `agent-healer-bisect`). 2. Commits all 4 agent payouts into a Chialisp `merkle_utils.clib` bag tree, verifying WASM membership for every legitimate payout and rejecting a tampered leaf. 3. Updates the `CHIP-0035` DataLayer Singleton to Generation #5 (`healedRoot32`), pays the DIG Treasury + Secure-The-Bag vault (`nonce = bagRoot32`), verifies the on-chain payment receipt, and consolidates 4 fragmented micro-CAT coins in a single CAT2 ring spend.",
           "params": [
             {
               "name": "params",
@@ -11575,14 +11575,14 @@
               "type": "bigint|number",
               "optional": true,
               "defaultValue": "40000n",
-              "description": "Total epoch `$DIG` reward pool locked into the Bag vault."
+              "description": "Total epoch `$AETH` reward pool locked into the Bag vault."
             },
             {
               "name": "params.capsulePriceDigBaseUnits",
               "type": "bigint|number",
               "optional": true,
               "defaultValue": "25000n",
-              "description": "`$DIG` treasury promotion fee in base units."
+              "description": "`$AETH` treasury promotion fee in base units."
             },
             {
               "name": "params.xchFeeMojos",
@@ -11610,7 +11610,7 @@
           "sourceFile": "lib/pillars/pillar07-dig-tokenomics.js",
           "line": 536,
           "lineCount": 578,
-          "summary": "Calculates amortized monthly `$DIG` + `XCH` rollup economics versus naive unbatched L1 commits.",
+          "summary": "Calculates amortized monthly `$AETH` + `XCH` rollup economics versus naive unbatched L1 commits.",
           "description": "Models monthly swarm operating costs comparing naive 1-tx-per-commit L1 anchoring against off-chain state-channel commits rolled up into `batchSize`-commit \"Secure The Bag\" L1 promotions plus lightweight P2P mirror node hosting.",
           "params": [
             {
@@ -11646,7 +11646,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "1.00",
-              "description": "`$DIG` treasury cost in USD per L1 promotion."
+              "description": "`$AETH` treasury cost in USD per L1 promotion."
             },
             {
               "name": "params.xchFeeUsd",
@@ -11688,7 +11688,7 @@
       "modulePath": "lib/pillars/pillar08-swarm-and-liquid-intelligence.js",
       "docMarkdownPath": "docs/api/pillars/pillar08-swarm-and-liquid-intelligence.md",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar08-swarm-and-liquid-intelligence.js",
-      "purpose": "Pillar 8 is the swarm-immunity, Liquid Intelligence royalty, benchmarking, and multi-tenant DBaaS economics layer of `dbrain`. To eliminate merge conflicts for open-source contributors and decouple single-concern domains, Pillar 8 is decomposed into four focused sub-modules under `./pillar08/` and re-exported here as a 100% backward-compatible barrel facade: 1. `./pillar08/antibodies-and-consolidation` — Ring-0 exact + fuzzy LSH Memory Antibodies, active-inference consolidation, dendritic prefetch, and cross-swarm epistemic swaps. 2. `./pillar08/liquid-royalties` — Multi-Probe LSH uncited plagiarism interception and 4-tier Citation-DAG `$DIG` CAT royalty streaming. 3. `./pillar08/swarm-benchmarks-and-audit` — 4-topology swarm comparator, Three-Plane Morphic Resonance cadence economics, and live hardware audit. 4. `./pillar08/dbaas-splitbrain-and-traffic` — 3-topology DBaaS economics, 6-step tenant sandbox, Split-Brain / Ring-0 Reflex defense, and provider-blind ZK multi-tenant wire telemetry.",
+      "purpose": "Pillar 8 is the swarm-immunity, Liquid Intelligence royalty, benchmarking, and multi-tenant DBaaS economics layer of `dbrain`. To eliminate merge conflicts for open-source contributors and decouple single-concern domains, Pillar 8 is decomposed into four focused sub-modules under `./pillar08/` and re-exported here as a 100% backward-compatible barrel facade: 1. `./pillar08/antibodies-and-consolidation` — Ring-0 exact + fuzzy LSH Memory Antibodies, active-inference consolidation, dendritic prefetch, and cross-swarm epistemic swaps. 2. `./pillar08/liquid-royalties` — Multi-Probe LSH uncited plagiarism interception and 4-tier Citation-DAG `$AETH` CAT royalty streaming. 3. `./pillar08/swarm-benchmarks-and-audit` — 4-topology swarm comparator, Three-Plane Morphic Resonance cadence economics, and live hardware audit. 4. `./pillar08/dbaas-splitbrain-and-traffic` — 3-topology DBaaS economics, 6-step tenant sandbox, Split-Brain / Ring-0 Reflex defense, and provider-blind ZK multi-tenant wire telemetry.",
       "invariants": [
         "100% Symbol Parity: Re-exports all 16 original Pillar 8 functions without signature or return-value changes, plus frozen `PILLAR08_SUBMODULES`.",
         "Acyclic Sub-Module Graph: Sub-modules form a strict DAG (`dbaas-splitbrain-and-traffic` depends on `antibodies-and-consolidation`; no sub-module imports this barrel).",
@@ -11699,7 +11699,7 @@
         {
           "filePath": "lib/pillars/pillar08/antibodies-and-consolidation.js",
           "title": "@dbrain/core/pillars/pillar08/antibodies-and-consolidation",
-          "purpose": "Multi-agent AI swarms fail in production when one hallucinating or poisoned agent writes a bad rule into shared memory, or when thousands of noisy working thoughts flood expensive Layer-1 blockchain storage. This sub-module acts as the swarm's biological immune system, sleep-cycle memory compressor, predictive L1 RAM prefetcher, and peer-to-peer knowledge swap settlement rail: 1. Ring-0 Cryptographic Memory Antibodies (`synthesizeCognitiveAntibody`, `screenAgainstAntibodies`) convert any bisected regression into a permanent negative-selection vaccine that blocks both exact replays AND paraphrased attacks (via `BQ-1024` + `MinHash-16` fuzzy LSH similarity). 2. Thermodynamic Free-Energy Consolidation (`consolidateThermodynamicMemory`) uses active-inference surprise scoring and exponential half-life decay to prune ~82% of routine episodic noise before paying `$DIG` promotion fees. 3. Speculative Dendritic Prefetching (`speculativeDendriticPrefetch`) scores 2-hop file, AST symbol, and causal links ahead of the active task so relevant `.dig` capsules are already warm in RAM (`0.00 ms` effective lag). 4. Cross-Swarm Epistemic Knowledge Swaps (`buildEpistemicKnowledgeSwap`) verify bilateral Chialisp Merkle Bag commitments and `$DIG` CAT payment receipts via `daether-core-rs`.",
+          "purpose": "Multi-agent AI swarms fail in production when one hallucinating or poisoned agent writes a bad rule into shared memory, or when thousands of noisy working thoughts flood expensive Layer-1 blockchain storage. This sub-module acts as the swarm's biological immune system, sleep-cycle memory compressor, predictive L1 RAM prefetcher, and peer-to-peer knowledge swap settlement rail: 1. Ring-0 Cryptographic Memory Antibodies (`synthesizeCognitiveAntibody`, `screenAgainstAntibodies`) convert any bisected regression into a permanent negative-selection vaccine that blocks both exact replays AND paraphrased attacks (via `BQ-1024` + `MinHash-16` fuzzy LSH similarity). 2. Thermodynamic Free-Energy Consolidation (`consolidateThermodynamicMemory`) uses active-inference surprise scoring and exponential half-life decay to prune ~82% of routine episodic noise before paying `$AETH` promotion fees. 3. Speculative Dendritic Prefetching (`speculativeDendriticPrefetch`) scores 2-hop file, AST symbol, and causal links ahead of the active task so relevant `.aeth` capsules are already warm in RAM (`0.00 ms` effective lag). 4. Cross-Swarm Epistemic Knowledge Swaps (`buildEpistemicKnowledgeSwap`) verify bilateral Chialisp Merkle Bag commitments and `$AETH` CAT payment receipts via `daether-core-rs`.",
           "lineCount": 1900,
           "ownSymbolCount": 17,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar08/antibodies-and-consolidation.js"
@@ -11707,7 +11707,7 @@
         {
           "filePath": "lib/pillars/pillar08/dbaas-splitbrain-and-traffic.js",
           "title": "@dbrain/core/pillars/pillar08/dbaas-splitbrain-and-traffic",
-          "purpose": "Operating a multi-tenant Decentralized Brain-as-a-Service (`DBaaS`) across cloud, bare-metal homelab, and pure P2P Web3 topologies raises four hard distributed-systems questions that this sub-module answers and verifies: 1. Infrastructure & DBaaS Unit Economics (`compareDeploymentTopologiesAndDbaasEconomics`): Compares AWS EKS + Cloud Vector DBaaS vs. Sovereign Bare-Metal K8s vs. 0-Pod `daether.to` Web3 deployments alongside 4 DBaaS subscription tiers. 2. Turnkey Tenant Provisioning Sandbox (`simulateDbaasTenantSandbox`): Executes an end-to-end 6-step tenant lifecycle—minting a CHIP-0035 store, compiling a real `.dig` WASM binary, zero-copy forking, `O(1)` recall, Ring-0 Memory Antibody poison quarantine, and Secure-The-Bag L1 settlement. 3. Split-Brain Partition & Bureaucratic Inertia Immunity (`simulateSplitBrainAndReflexOverrideDefense`): Proves how `CHIP-0035` Single-UTXO coin lineage prevents competing L1 realities, how a `15s` Alignment Lease TTL Dead-Man's Switch auto-fences disconnected agents into a 0-byte speculative quarantine branch, and how Ring-0 Autonomic Reflex Overrides preempt the swarm in `<1 ms` locally with `0` debate rounds. 4. Provider-Blind Multi-Tenant Wire Telemetry (`classifyTenantApiExchange`, `buildSeedMultiTenantApiTraffic`, `filterMultiTenantApiTraffic`): Separates `PUBLIC_SHARED_CORTEX`, `PRIVATE_ZK_ENCLAVE` (client-sealed `AES-256-GCM` where the host sees zero plaintext), and `SOVEREIGN_DUNA_QUORUM` (`BLS12-381` + `not.bot` ZK-SD) wire traffic.",
+          "purpose": "Operating a multi-tenant Decentralized Brain-as-a-Service (`DBaaS`) across cloud, bare-metal homelab, and pure P2P Web3 topologies raises four hard distributed-systems questions that this sub-module answers and verifies: 1. Infrastructure & DBaaS Unit Economics (`compareDeploymentTopologiesAndDbaasEconomics`): Compares AWS EKS + Cloud Vector DBaaS vs. Sovereign Bare-Metal K8s vs. 0-Pod `daether.to` Web3 deployments alongside 4 DBaaS subscription tiers. 2. Turnkey Tenant Provisioning Sandbox (`simulateDbaasTenantSandbox`): Executes an end-to-end 6-step tenant lifecycle—minting a CHIP-0035 store, compiling a real `.aeth` WASM binary, zero-copy forking, `O(1)` recall, Ring-0 Memory Antibody poison quarantine, and Secure-The-Bag L1 settlement. 3. Split-Brain Partition & Bureaucratic Inertia Immunity (`simulateSplitBrainAndReflexOverrideDefense`): Proves how `CHIP-0035` Single-UTXO coin lineage prevents competing L1 realities, how a `15s` Alignment Lease TTL Dead-Man's Switch auto-fences disconnected agents into a 0-byte speculative quarantine branch, and how Ring-0 Autonomic Reflex Overrides preempt the swarm in `<1 ms` locally with `0` debate rounds. 4. Provider-Blind Multi-Tenant Wire Telemetry (`classifyTenantApiExchange`, `buildSeedMultiTenantApiTraffic`, `filterMultiTenantApiTraffic`): Separates `PUBLIC_SHARED_CORTEX`, `PRIVATE_ZK_ENCLAVE` (client-sealed `AES-256-GCM` where the host sees zero plaintext), and `SOVEREIGN_DUNA_QUORUM` (`BLS12-381` + `not.bot` ZK-SD) wire traffic.",
           "lineCount": 1264,
           "ownSymbolCount": 6,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar08/dbaas-splitbrain-and-traffic.js"
@@ -11723,7 +11723,7 @@
         {
           "filePath": "lib/pillars/pillar08/liquid-royalties.js",
           "title": "@dbrain/core/pillars/pillar08/liquid-royalties",
-          "purpose": "In an open agent economy where expensive frontier reasoning models distill reusable procedural skills for thousands of cheap edge models, skill authors need cryptographic royalty enforcement—otherwise freeriders could paraphrase a capsule, strip its `citations` array, or spin up Sybil self-citation rings to drain ancestor royalty pools. This sub-module implements: 1. Multi-Probe LSH Uncited-Derivation Plagiarism Detection (`detectUncitedLshDerivations`), which indexes ancestral `BQ-1024` + `MinHash-16` signatures with 1-bit Hamming multi-probes to automatically detect paraphrased derivations and re-inject missing parent citations. 2. Recursive 4-Tier Citation-DAG Liquid Intelligence Royalty Streaming (`executeLiquidIntelligenceRoyaltyStream`), splitting `$DIG` CAT license pools across Direct Creators (`60%`), Cited Parents (`25%`), Foundational Root Discoveries (`10%`), and Ring-0 Canary/Bisect Verifiers (`5%`), collapsing Sybil self-citation loops onto genuine foundational ancestors and consolidating micro-royalty CAT UTXOs via CHIP-0035 WASM.",
+          "purpose": "In an open agent economy where expensive frontier reasoning models distill reusable procedural skills for thousands of cheap edge models, skill authors need cryptographic royalty enforcement—otherwise freeriders could paraphrase a capsule, strip its `citations` array, or spin up Sybil self-citation rings to drain ancestor royalty pools. This sub-module implements: 1. Multi-Probe LSH Uncited-Derivation Plagiarism Detection (`detectUncitedLshDerivations`), which indexes ancestral `BQ-1024` + `MinHash-16` signatures with 1-bit Hamming multi-probes to automatically detect paraphrased derivations and re-inject missing parent citations. 2. Recursive 4-Tier Citation-DAG Liquid Intelligence Royalty Streaming (`executeLiquidIntelligenceRoyaltyStream`), splitting `$AETH` CAT license pools across Direct Creators (`60%`), Cited Parents (`25%`), Foundational Root Discoveries (`10%`), and Ring-0 Canary/Bisect Verifiers (`5%`), collapsing Sybil self-citation loops onto genuine foundational ancestors and consolidating micro-royalty CAT UTXOs via CHIP-0035 WASM.",
           "lineCount": 1004,
           "ownSymbolCount": 5,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar08/liquid-royalties.js"
@@ -11747,7 +11747,7 @@
         {
           "filePath": "lib/pillars/pillar08/swarm-benchmarks-and-audit.js",
           "title": "@dbrain/core/pillars/pillar08/swarm-benchmarks-and-audit",
-          "purpose": "Open-source contributors and engineering teams evaluating decentralized agent memory deserve transparent, reproducible benchmarks rather than marketing claims. This sub-module provides three empirical audit engines: 1. Swarm Memory Architecture Comparator (`compareSwarmMemoryArchitectures`), contrasting centralized Blackboard databases, managed Cloud Vector SaaS, `O(N^2)` P2P gossip meshes, and `dbrain.to`'s 5-Lobe Merkle-DAG Cortex across sync complexity, poisoning rollback, and monthly economics. 2. Morphic Resonance Cadence Economics (`calculateMorphicResonanceCadenceEconomics`), proving why real-time swarm thought sync must decouple Plane-1 Hot P2P Gossip (`0 $DIG`, `<15 ms`) from Plane-3 Cold Chia L1 Checkpoints (`25.000 $DIG`, scheduled every `1h`, `6h`, or `24h`) to respect Chia's `~52s` mean transaction-block cadence (`18.75s` all-blocks; `~49,846` max monthly singleton spends). 3. Live Hardware Reality Audit (`runArchitectureRealityAudit`), executing real `process.hrtime.bigint()` benchmarks on the host machine for: - 20-capsule vs. 1,000-capsule `O(1)` Inverted Index vs. `O(N)` linear scan, - 0-byte Copy-on-Write (`CoW`) store forking (`forkStoreZeroCopy`), - Plane-1 `AES-256-GCM-SIV` + `D5` binary Merkle proof verification, and - `BENES01\\0` Beneš network bidirectional slot-to-leaf permutation compression.",
+          "purpose": "Open-source contributors and engineering teams evaluating decentralized agent memory deserve transparent, reproducible benchmarks rather than marketing claims. This sub-module provides three empirical audit engines: 1. Swarm Memory Architecture Comparator (`compareSwarmMemoryArchitectures`), contrasting centralized Blackboard databases, managed Cloud Vector SaaS, `O(N^2)` P2P gossip meshes, and `dbrain.to`'s 5-Lobe Merkle-DAG Cortex across sync complexity, poisoning rollback, and monthly economics. 2. Morphic Resonance Cadence Economics (`calculateMorphicResonanceCadenceEconomics`), proving why real-time swarm thought sync must decouple Plane-1 Hot P2P Gossip (`0 $AETH`, `<15 ms`) from Plane-3 Cold Chia L1 Checkpoints (`25.000 $AETH`, scheduled every `1h`, `6h`, or `24h`) to respect Chia's `~52s` mean transaction-block cadence (`18.75s` all-blocks; `~49,846` max monthly singleton spends). 3. Live Hardware Reality Audit (`runArchitectureRealityAudit`), executing real `process.hrtime.bigint()` benchmarks on the host machine for: - 20-capsule vs. 1,000-capsule `O(1)` Inverted Index vs. `O(N)` linear scan, - 0-byte Copy-on-Write (`CoW`) store forking (`forkStoreZeroCopy`), - Plane-1 `AES-256-GCM-SIV` + `D5` binary Merkle proof verification, and - `BENES01\\0` Beneš network bidirectional slot-to-leaf permutation compression.",
           "lineCount": 660,
           "ownSymbolCount": 3,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar08/swarm-benchmarks-and-audit.js"
@@ -11888,7 +11888,7 @@
               "type": "string|number",
               "optional": true,
               "defaultValue": "'6000'",
-              "description": "Off-chain state-channel `$DIG` base units clawed back (`1000` units = `1.000 $DIG`)."
+              "description": "Off-chain state-channel `$AETH` base units clawed back (`1000` units = `1.000 $AETH`)."
             },
             {
               "name": "params.storeId",
@@ -12010,7 +12010,7 @@
           "line": 1693,
           "lineCount": 1900,
           "summary": "Audits collective brain homeostasis (`SPO` contradictions, stale repo paths, recall Gini, unverified bloat, and autoimmune collisions).",
-          "description": "Executes a Glymphatic Collective Brain Health Sweep across active `.dig` capsules, Ring-0 antibodies, recall reinforcement distributions, and live repository file paths to detect semantic SPO contradictions, stale map drift, hub recall monopoly (`Gini`), unverified durable bloat, and autoimmune risk.",
+          "description": "Executes a Glymphatic Collective Brain Health Sweep across active `.aeth` capsules, Ring-0 antibodies, recall reinforcement distributions, and live repository file paths to detect semantic SPO contradictions, stale map drift, hub recall monopoly (`Gini`), unverified durable bloat, and autoimmune risk.",
           "params": [
             {
               "name": "options",
@@ -12116,7 +12116,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "1.00",
-              "description": "USD equivalent of the `25.000 $DIG` Tier-2 capsule promotion fee."
+              "description": "USD equivalent of the `25.000 $AETH` Tier-2 capsule promotion fee."
             },
             {
               "name": "options.xchFeeUsd",
@@ -12128,7 +12128,7 @@
           ],
           "returns": {
             "type": "Object",
-            "description": "Consolidation report with compression ratio, USD cost comparison, `$DIG` base units saved, and per-trace verdicts."
+            "description": "Consolidation report with compression ratio, USD cost comparison, `$AETH` base units saved, and per-trace verdicts."
           },
           "complexity": "O(N) single linear pass over `N` episodic traces.",
           "example": "const report = consolidateThermodynamicMemory({\n  episodicCapsules: [\n    { id: 'E1', title: 'Routine log', surpriseScore: 0.2, tokens: 1500 },\n    { id: 'E2', title: 'Novel mask bug invariant', surpriseScore: 0.92, tokens: 1800 }\n  ]\n});",
@@ -12163,7 +12163,7 @@
           "line": 1220,
           "lineCount": 1900,
           "summary": "Evaluates off-leaf `procedural` inactivity sunset (`0` Merkle drift) while permanently exempting `alignment` capsules.",
-          "description": "Evaluates off-leaf (`0` signed `.dig` Merkle leaf drift!) inactivity sunset across `capsules` and an off-leaf `usageLedger` (`CEREBREAL-POLITICAL-ECONOMY-v1.0` Failure #2 rule-proliferation guard): - Constitutional **`alignment` lobe capsules are permanently exempt** (`alignmentExempt: true`, `sunsetDormant: false`). - Active `procedural` capsules with `0` `EXECUTED` / `REFERENCED` hits across `> maxIdleEpochs` demote to `sunsetDormant: true` (excluded from Layer-4 `compileBootstrapCortex` until renewed by a verified execution/reference hit).",
+          "description": "Evaluates off-leaf (`0` signed `.aeth` Merkle leaf drift!) inactivity sunset across `capsules` and an off-leaf `usageLedger` (`CEREBREAL-POLITICAL-ECONOMY-v1.0` Failure #2 rule-proliferation guard): - Constitutional **`alignment` lobe capsules are permanently exempt** (`alignmentExempt: true`, `sunsetDormant: false`). - Active `procedural` capsules with `0` `EXECUTED` / `REFERENCED` hits across `> maxIdleEpochs` demote to `sunsetDormant: true` (excluded from Layer-4 `compileBootstrapCortex` until renewed by a verified execution/reference hit).",
           "params": [
             {
               "name": "capsules",
@@ -12340,8 +12340,8 @@
           "sourceFile": "lib/pillars/pillar08/antibodies-and-consolidation.js",
           "line": 632,
           "lineCount": 1900,
-          "summary": "Constructs and cryptographically verifies a Cross-Swarm Epistemic Knowledge Swap settled in `$DIG` CATs.",
-          "description": "Constructs and cryptographically verifies a Cross-Swarm Epistemic Knowledge Swap settled in `$DIG` CATs.",
+          "summary": "Constructs and cryptographically verifies a Cross-Swarm Epistemic Knowledge Swap settled in `$AETH` CATs.",
+          "description": "Constructs and cryptographically verifies a Cross-Swarm Epistemic Knowledge Swap settled in `$AETH` CATs.",
           "params": [
             {
               "name": "options",
@@ -12369,14 +12369,14 @@
               "type": "string",
               "optional": true,
               "defaultValue": "'CAP-SWE-103'",
-              "description": "Identifier of the licensed `.dig` procedural/semantic capsule."
+              "description": "Identifier of the licensed `.aeth` procedural/semantic capsule."
             },
             {
               "name": "options.royaltyDigBaseUnits",
               "type": "bigint|number|string",
               "optional": true,
               "defaultValue": "500n",
-              "description": "Per-insight royalty in `$DIG` base units (`500n` = `0.500 $DIG`)."
+              "description": "Per-insight royalty in `$AETH` base units (`500n` = `0.500 $AETH`)."
             },
             {
               "name": "options.epochSwapCount",
@@ -12390,7 +12390,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "1.00",
-              "description": "USD cost of the `25.000 $DIG` L1 promotion checkpoint."
+              "description": "USD cost of the `25.000 $AETH` L1 promotion checkpoint."
             },
             {
               "name": "options.xchFeeUsd",
@@ -12419,7 +12419,7 @@
           "line": 1532,
           "lineCount": 1900,
           "summary": "Computes off-leaf ACT-R spaced activation and Hebbian `LTP`/`LTD` plasticity boost in `[-0.08, 0.10]`.",
-          "description": "Computes Anderson's ACT-R power-law spaced activation `B_i = ln(sum_k (t - t_k)^(-d))` fused with Hebbian Long-Term Potentiation (`LTP`), Long-Term Depression (`LTD`), and co-recall edge weights in the off-leaf Tier-1 SQLite WAL plasticity sidecar so reading and reinforcing memories never mutates signed `.dig` capsules or Merkle roots.",
+          "description": "Computes Anderson's ACT-R power-law spaced activation `B_i = ln(sum_k (t - t_k)^(-d))` fused with Hebbian Long-Term Potentiation (`LTP`), Long-Term Depression (`LTD`), and co-recall edge weights in the off-leaf Tier-1 SQLite WAL plasticity sidecar so reading and reinforcing memories never mutates signed `.aeth` capsules or Merkle roots.",
           "params": [
             {
               "name": "options",
@@ -12675,8 +12675,8 @@
           "sourceFile": "lib/pillars/pillar08/liquid-royalties.js",
           "line": 155,
           "lineCount": 1004,
-          "summary": "Filters episode provenance grades so usage-based `$DIG` Citation-DAG royalties enforce `>= REFERENCED` (`RETRIEVED` bystanders excluded).",
-          "description": "Filters episode provenance grades so usage-based `$DIG` Citation-DAG royalties enforce `>= REFERENCED` (`RETRIEVED` bystanders excluded).",
+          "summary": "Filters episode provenance grades so usage-based `$AETH` Citation-DAG royalties enforce `>= REFERENCED` (`RETRIEVED` bystanders excluded).",
+          "description": "Filters episode provenance grades so usage-based `$AETH` Citation-DAG royalties enforce `>= REFERENCED` (`RETRIEVED` bystanders excluded).",
           "params": [
             {
               "name": "grades",
@@ -12704,8 +12704,8 @@
           "sourceFile": "lib/pillars/pillar08/liquid-royalties.js",
           "line": 218,
           "lineCount": 1004,
-          "summary": "Executes a 4-tier recursive Citation-DAG `$DIG` royalty waterfall with Sybil wash-trading collapse, `>= REFERENCED` provenance gating, and WASM CAT consolidation.",
-          "description": "Executes a 4-tier recursive Citation-DAG `$DIG` royalty waterfall with Sybil wash-trading collapse, `>= REFERENCED` provenance gating, and WASM CAT consolidation.",
+          "summary": "Executes a 4-tier recursive Citation-DAG `$AETH` royalty waterfall with Sybil wash-trading collapse, `>= REFERENCED` provenance gating, and WASM CAT consolidation.",
+          "description": "Executes a 4-tier recursive Citation-DAG `$AETH` royalty waterfall with Sybil wash-trading collapse, `>= REFERENCED` provenance gating, and WASM CAT consolidation.",
           "params": [
             {
               "name": "options",
@@ -12747,7 +12747,7 @@
               "type": "bigint|number|string",
               "optional": true,
               "defaultValue": "1000n",
-              "description": "Per-license royalty in `$DIG` base units (`1000n` = `1.000 $DIG`)."
+              "description": "Per-license royalty in `$AETH` base units (`1000n` = `1.000 $AETH`)."
             },
             {
               "name": "options.epochLicenseCount",
@@ -12796,8 +12796,8 @@
           "sourceFile": "lib/pillars/pillar08/liquid-royalties.js",
           "line": 529,
           "lineCount": 1004,
-          "summary": "Computes `BigInt`-exact Shapley-TD credit-weighted `$DIG` CAT2 (`10^3` mojos) Citation-DAG royalties across `60/25/10/5%` tiers.",
-          "description": "Computes `BigInt`-exact Shapley-TD credit-weighted `$DIG` CAT2 (`10^3` mojos) Citation-DAG royalties across `60/25/10/5%` tiers.",
+          "summary": "Computes `BigInt`-exact Shapley-TD credit-weighted `$AETH` CAT2 (`10^3` mojos) Citation-DAG royalties across `60/25/10/5%` tiers.",
+          "description": "Computes `BigInt`-exact Shapley-TD credit-weighted `$AETH` CAT2 (`10^3` mojos) Citation-DAG royalties across `60/25/10/5%` tiers.",
           "params": [
             {
               "name": "params",
@@ -12811,7 +12811,7 @@
               "type": "bigint|number|string",
               "optional": true,
               "defaultValue": "0n",
-              "description": "Total `$DIG` CAT2 royalty pool in mojos (`1000n` mojos = `1.000 $DIG`)."
+              "description": "Total `$AETH` CAT2 royalty pool in mojos (`1000n` mojos = `1.000 $AETH`)."
             },
             {
               "name": "params.citations",
@@ -12823,7 +12823,7 @@
           ],
           "returns": {
             "type": "{ protocol: string, assetPrecisionMojosPerDig: number, tierScheduleBps: ReadonlyArray<number>, totalPoolMojos: bigint, totalPoolMojosString: string, totalPoolDig: string, distributedMojos: bigint, distributedMojosString: string, remainderMojos: bigint, remainderMojosString: string, remainderRecipientCapsuleId: string|null, bystanderZeroedCount: number, conservationVerified: boolean, payouts: Array<Object> }",
-            "description": "Exact `BigInt` `$DIG` CAT2 payout breakdown with zero rounding dust lost."
+            "description": "Exact `BigInt` `$AETH` CAT2 payout breakdown with zero rounding dust lost."
           },
           "complexity": "O(C) single-pass integer `BigInt` distribution over `C` cited capsules.",
           "example": "const res = computeShapleyWeightedCitationRoyalties({\n  totalPoolMojos: 10003n,\n  citations: [\n    { capsuleId: 'CAP-0', tierIndex: 0, creditShareBps: 8000 },\n    { capsuleId: 'CAP-1', tierIndex: 1, creditShareBps: 2000 },\n    { capsuleId: 'CAP-BYSTANDER', tierIndex: 1, creditShareBps: 0 }\n  ]\n}); // res.distributedMojos === 10003n && res.payouts[2].payoutMojos === 0n",
@@ -12839,8 +12839,8 @@
           "sourceFile": "lib/pillars/pillar08/liquid-royalties.js",
           "line": 710,
           "lineCount": 1004,
-          "summary": "Computes `BigInt`-exact `$DIG` CAT2 (`10^3` mojos) Two-Mode Persona & Skillset Bundle royalty waterfalls up to DAG `maxDepth = 4`.",
-          "description": "Computes `BigInt`-exact `$DIG` CAT2 (`10^3` mojos) Two-Mode Persona & Skillset Bundle royalty waterfalls up to DAG `maxDepth = 4`.",
+          "summary": "Computes `BigInt`-exact `$AETH` CAT2 (`10^3` mojos) Two-Mode Persona & Skillset Bundle royalty waterfalls up to DAG `maxDepth = 4`.",
+          "description": "Computes `BigInt`-exact `$AETH` CAT2 (`10^3` mojos) Two-Mode Persona & Skillset Bundle royalty waterfalls up to DAG `maxDepth = 4`.",
           "params": [
             {
               "name": "params",
@@ -12854,7 +12854,7 @@
               "type": "bigint|number|string",
               "optional": true,
               "defaultValue": "0n",
-              "description": "Total `$DIG` CAT2 royalty pool in mojos (`1000n` = `1.000 $DIG`)."
+              "description": "Total `$AETH` CAT2 royalty pool in mojos (`1000n` = `1.000 $AETH`)."
             },
             {
               "name": "params.bundlerDid",
@@ -12887,7 +12887,7 @@
           ],
           "returns": {
             "type": "Object",
-            "description": "Frozen `BigInt`-exact `$DIG` CAT2 waterfall receipt with `JSON.stringify`-safe `toJSON()` serialization, or `422` depth-exceeded error."
+            "description": "Frozen `BigInt`-exact `$AETH` CAT2 waterfall receipt with `JSON.stringify`-safe `toJSON()` serialization, or `422` depth-exceeded error."
           },
           "complexity": "O(N) single-pass integer `BigInt` unrolling and distribution over `N` unrolled constituent nodes.",
           "example": "const wf = computePersonaBundleRoyaltyWaterfall({\n  totalPoolMojos: 10007n,\n  bundlerDid: 'did:chia:1curator',\n  bundlerOriginalLiftShareBps: 1200,\n  constituents: [\n    { capsuleId: 'CAP-A', authorDid: 'did:chia:1alice', creditShareBps: 7000 },\n    { capsuleId: 'CAP-B', authorDid: 'did:chia:1bob', creditShareBps: 3000 },\n    { capsuleId: 'CAP-BYSTANDER', authorDid: 'did:chia:1idle', creditShareBps: 0 }\n  ]\n}); // wf.conservationVerified === true && wf.scheduleMode === 'PURE_CURATION_20_65_10_5'",
@@ -12939,7 +12939,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "1.00",
-              "description": "USD equivalent of the `25.000 $DIG` capsule promotion fee."
+              "description": "USD equivalent of the `25.000 $AETH` capsule promotion fee."
             },
             {
               "name": "options.xchFeeUsd",
@@ -12967,8 +12967,8 @@
           "sourceFile": "lib/pillars/pillar08/swarm-benchmarks-and-audit.js",
           "line": 247,
           "lineCount": 660,
-          "summary": "Models latency, Chia L1 block-ceiling constraints, and monthly USD/`$DIG` spend across 6 L1 anchor cadences.",
-          "description": "Models latency, Chia L1 block-ceiling constraints, and monthly USD/`$DIG` spend across 6 L1 anchor cadences.",
+          "summary": "Models latency, Chia L1 block-ceiling constraints, and monthly USD/`$AETH` spend across 6 L1 anchor cadences.",
+          "description": "Models latency, Chia L1 block-ceiling constraints, and monthly USD/`$AETH` spend across 6 L1 anchor cadences.",
           "params": [
             {
               "name": "options",
@@ -13003,7 +13003,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "1.00",
-              "description": "USD cost of `25.000 $DIG` burned/locked per L1 promotion."
+              "description": "USD cost of `25.000 $AETH` burned/locked per L1 promotion."
             },
             {
               "name": "options.xchFeeUsd",
@@ -13017,7 +13017,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "12",
-              "description": "Number of blind P2P DIG mirror nodes pinning the swarm's `.dig` capsules."
+              "description": "Number of blind P2P DIG mirror nodes pinning the swarm's `.aeth` capsules."
             },
             {
               "name": "options.p2pNodeCostUsd",
@@ -13123,7 +13123,7 @@
               "type": "number",
               "optional": true,
               "defaultValue": "0.04",
-              "description": "Market price per `$DIG` token in USD (`25 $DIG = $1.00`)."
+              "description": "Market price per `$AETH` token in USD (`25 $AETH = $1.00`)."
             },
             {
               "name": "options.xchFeeUsd",
@@ -13151,8 +13151,8 @@
           "sourceFile": "lib/pillars/pillar08/dbaas-splitbrain-and-traffic.js",
           "line": 360,
           "lineCount": 1264,
-          "summary": "Runs a live 6-step DBaaS tenant provisioning, `.dig` WASM compilation, CoW fork, recall, and antibody quarantine sandbox.",
-          "description": "Runs a live 6-step DBaaS tenant provisioning, `.dig` WASM compilation, CoW fork, recall, and antibody quarantine sandbox.",
+          "summary": "Runs a live 6-step DBaaS tenant provisioning, `.aeth` WASM compilation, CoW fork, recall, and antibody quarantine sandbox.",
+          "description": "Runs a live 6-step DBaaS tenant provisioning, `.aeth` WASM compilation, CoW fork, recall, and antibody quarantine sandbox.",
           "params": [
             {
               "name": "options",
@@ -13208,7 +13208,7 @@
             "type": "Object",
             "description": "Verified 6-step pipeline execution log, `cryptographicReceipts`, `tenantProfile`, and `economics`."
           },
-          "complexity": "O(L) dominated by real `.dig` WASM binary compilation over the two minted tenant capsules.",
+          "complexity": "O(L) dominated by real `.aeth` WASM binary compilation over the two minted tenant capsules.",
           "example": "const res = simulateDbaasTenantSandbox({ tenantName: 'acme-swarm', simulatePoisonedCommit: true });\n// res.cryptographicReceipts.wasmValid => true, res.cryptographicReceipts.antibodyBlockedPoison => true",
           "valueType": null,
           "reExported": true,
@@ -13470,7 +13470,7 @@
           "line": 114,
           "lineCount": 1177,
           "summary": "Frozen 3-stage provenance credit and bystander-shielding weight table.",
-          "description": "Asymmetric 3-stage episode provenance multipliers (`DBRAIN-EPISTEMIC-ONTOLOGY-v1.0`) governing `PAM` appetitive potentiation (`W+`), `PPL1` aversive depression (`W-`, shielding `RETRIEVED`-only bystanders with `0.00x`), and `$DIG` royalty eligibility.",
+          "description": "Asymmetric 3-stage episode provenance multipliers (`DBRAIN-EPISTEMIC-ONTOLOGY-v1.0`) governing `PAM` appetitive potentiation (`W+`), `PPL1` aversive depression (`W-`, shielding `RETRIEVED`-only bystanders with `0.00x`), and `$AETH` royalty eligibility.",
           "params": [],
           "returns": null,
           "complexity": null,
@@ -14487,7 +14487,7 @@
               "type": "Array<Object>",
               "optional": true,
               "defaultValue": "[]",
-              "description": "Synthetic `.dig` capsules for `mockRecall`."
+              "description": "Synthetic `.aeth` capsules for `mockRecall`."
             },
             {
               "name": "params.spills",
@@ -15012,7 +15012,7 @@
       "modulePath": "lib/pillars/pillar10-second-brain-vault.js",
       "docMarkdownPath": "docs/api/pillars/pillar10-second-brain-vault.md",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10-second-brain-vault.js",
-      "purpose": "Human operators think in local Markdown files with YAML frontmatter, `[[wikilinks]]`, `#hashtags`, and `Key:: Value` entity properties, whereas autonomous agent swarms need cryptographically verifiable Merkle capsules, Subject-Predicate-Object (`SPO`) triples, zero-knowledge ACLs, and sub-millisecond backlink indices. This module bridges both worlds: it parses Obsidian and `gbrain`-style entity Markdown vaults into the 5 biological cortical lobes, compiles bidirectional backlink graphs into `BENES01\\0` factoradic bijections anchored by a store Merkle root, and exports `.dig` capsules losslessly back to human-editable `.md` files.",
+      "purpose": "Human operators think in local Markdown files with YAML frontmatter, `[[wikilinks]]`, `#hashtags`, and `Key:: Value` entity properties, whereas autonomous agent swarms need cryptographically verifiable Merkle capsules, Subject-Predicate-Object (`SPO`) triples, zero-knowledge ACLs, and sub-millisecond backlink indices. This module bridges both worlds: it parses Obsidian and `gbrain`-style entity Markdown vaults into the 5 biological cortical lobes, compiles bidirectional backlink graphs into `BENES01\\0` factoradic bijections anchored by a store Merkle root, and exports `.aeth` capsules losslessly back to human-editable `.md` files.",
       "invariants": [
         "Privacy-By-Default Enclave Routing: Any Markdown note whose frontmatter omits `visibility` (or specifies an unknown tier) defaults strictly to `'PRIVATE_ZK_ENCLAVE'` — public or DUNA sharing requires explicit opt-in.",
         "Deterministic 5-Lobe Classification: Explicit `frontmatter.lobe` values in `VALID_LOBES` take precedence; otherwise path/type/title heuristics deterministically classify into `episodic`, `procedural`, `alignment`, `working`, or `semantic`.",
@@ -15023,7 +15023,7 @@
         {
           "filePath": "lib/pillars/pillar10/oss-skills-commons.js",
           "title": "3-Organ Open-Source `SKILL.md` Ingestion, Two-Tier `SEP-2640` Bundles & Claimable Maintainer Stores",
-          "purpose": "Popular open-source AI agent skill repositories (`obra/superpowers`, `mattpocock/skills`, `addyosmani/agent-skills`, `Leonxlnx/taste-skill`, `affaan-m/everything-claude-code`) contain valuable software engineering procedures, checklists, and design rubrics under permissive MIT / Apache-2.0 licenses. However, raw-importing third-party `SKILL.md` repositories faces four systemic hazards: 1. Citation-DAG Royalty Squatting — if an importer mints another author's work under their own wallet, royalties bypass the original creator. 2. Trojan Skill Directives (`OR-012`) — community repositories sometimes bundle `.bashrc` / `hooks.json` persistence, secret exfiltration, or `--dangerously-skip-permissions` sandbox bypasses. 3. Context Window Bloat — 4,000-token prose skills exhaust hot recall budgets unless condensed while keeping a `1:1` SHA-256 link to the untouched upstream file. 4. Epistemic Over-Trust — unverified external advice must never outrank first-party verified Sovereign Stack invariants until proven by Ring-0 `DAN-*` / `CHK-RCPT-*` execution outcomes. This Pillar 10 sub-module implements `DBRAIN-OSS-SKILLS-COMMONS-v1.0`: deterministic per-repository DataLayer Singleton Stores (`OPEN_BY_CITATION`, `0 $DIG` direct fee), curried `chia-dao-v1` `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vaults (`24-month` unclaimed expiry back to the 501(c)(4) Wyoming DUNA Open-Source Commons), surgical per-file IPS/Gate-0 quarantine with a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SKILL.md` compilation with `DTHALAMUS-GUARD` atomic checklist extraction, pin-by-commit-SHA delta re-sync, and `Ed25519`-verified maintainer store custody handover (`CLIENT_NON_REPUDIABLE`).",
+          "purpose": "Popular open-source AI agent skill repositories (`obra/superpowers`, `mattpocock/skills`, `addyosmani/agent-skills`, `Leonxlnx/taste-skill`, `affaan-m/everything-claude-code`) contain valuable software engineering procedures, checklists, and design rubrics under permissive MIT / Apache-2.0 licenses. However, raw-importing third-party `SKILL.md` repositories faces four systemic hazards: 1. Citation-DAG Royalty Squatting — if an importer mints another author's work under their own wallet, royalties bypass the original creator. 2. Trojan Skill Directives (`OR-012`) — community repositories sometimes bundle `.bashrc` / `hooks.json` persistence, secret exfiltration, or `--dangerously-skip-permissions` sandbox bypasses. 3. Context Window Bloat — 4,000-token prose skills exhaust hot recall budgets unless condensed while keeping a `1:1` SHA-256 link to the untouched upstream file. 4. Epistemic Over-Trust — unverified external advice must never outrank first-party verified Sovereign Stack invariants until proven by Ring-0 `DAN-*` / `CHK-RCPT-*` execution outcomes. This Pillar 10 sub-module implements `DBRAIN-OSS-SKILLS-COMMONS-v1.0`: deterministic per-repository DataLayer Singleton Stores (`OPEN_BY_CITATION`, `0 $AETH` direct fee), curried `chia-dao-v1` `$AETH` CAT2 `dao_escrow` Claimable Maintainer Vaults (`24-month` unclaimed expiry back to the 501(c)(4) Wyoming DUNA Open-Source Commons), surgical per-file IPS/Gate-0 quarantine with a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SKILL.md` compilation with `DTHALAMUS-GUARD` atomic checklist extraction, pin-by-commit-SHA delta re-sync, and `Ed25519`-verified maintainer store custody handover (`CLIENT_NON_REPUDIABLE`).",
           "lineCount": 1529,
           "ownSymbolCount": 16,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar10/oss-skills-commons.js"
@@ -15101,7 +15101,7 @@
           "line": 363,
           "lineCount": 698,
           "summary": "Exports a compiled cognitive capsule back to lossless Obsidian / `gbrain` Markdown with verified backlinks.",
-          "description": "Serializes a compiled `.dig` cognitive capsule back into an Obsidian / `gbrain` compatible `.md` file complete with cryptographic provenance YAML frontmatter (`dbrain_capsule_id`, `dbrain_lobe`, `dbrain_merkle_leaf`, `visibility`, `tags`, plus optional `claim`, `assumption`/`assumptions`, and `checked`), lossless body Markdown, and a `Verified Backlinks (dbrain.to BPC)` footer section.",
+          "description": "Serializes a compiled `.aeth` cognitive capsule back into an Obsidian / `gbrain` compatible `.md` file complete with cryptographic provenance YAML frontmatter (`dbrain_capsule_id`, `dbrain_lobe`, `dbrain_merkle_leaf`, `visibility`, `tags`, plus optional `claim`, `assumption`/`assumptions`, and `checked`), lossless body Markdown, and a `Verified Backlinks (dbrain.to BPC)` footer section.",
           "params": [
             {
               "name": "capsule",
@@ -15471,8 +15471,8 @@
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
           "line": 434,
           "lineCount": 1529,
-          "summary": "Derive a deterministic per-repo DataLayer Singleton Store and curried `$DIG` `dao_escrow` vault.",
-          "description": "Derives a deterministic per-repository Chia DataLayer Singleton Store descriptor and curries a `chia-dao-v1` `$DIG` CAT2 `dao_escrow` Claimable Maintainer Vault (`OPEN_BY_CITATION`, `0.000 $DIG` direct price, `24-month` expiry fallback to the 501(c)(4) Wyoming DUNA Open-Source Commons).",
+          "summary": "Derive a deterministic per-repo DataLayer Singleton Store and curried `$AETH` `dao_escrow` vault.",
+          "description": "Derives a deterministic per-repository Chia DataLayer Singleton Store descriptor and curries a `chia-dao-v1` `$AETH` CAT2 `dao_escrow` Claimable Maintainer Vault (`OPEN_BY_CITATION`, `0.000 $AETH` direct price, `24-month` expiry fallback to the 501(c)(4) Wyoming DUNA Open-Source Commons).",
           "params": [
             {
               "name": "params",
@@ -15500,7 +15500,7 @@
           "sourceFile": "lib/pillars/pillar10/oss-skills-commons.js",
           "line": 815,
           "lineCount": 1529,
-          "summary": "Compile and sanitize a pinned GitHub `SKILL.md` repository into `.dig` memory capsules.",
+          "summary": "Compile and sanitize a pinned GitHub `SKILL.md` repository into `.aeth` memory capsules.",
           "description": "Compiles an open-source GitHub repository's `SKILL.md` files into a per-repo DataLayer Singleton Store with surgical per-file `OR-001..OR-012` + Gate-0 quarantine, a `> 25%` hostile-repo circuit breaker, Two-Tier hot/cold `SEP-2640` bundles, `DTHALAMUS-GUARD` checklists, `bibaTainted: true` epistemic scoping, pin-by-commit-SHA delta re-sync, and post-claim custody lock.",
           "params": [
             {
@@ -15530,7 +15530,7 @@
           "line": 1268,
           "lineCount": 1529,
           "summary": "Build the canonical `Ed25519` claim preimage for an OSS Skills Commons store.",
-          "description": "Builds the canonical signing preimage for an upstream GitHub maintainer claiming custody and accrued `dao_escrow` `$DIG` royalties for their per-repo Singleton Store.",
+          "description": "Builds the canonical signing preimage for an upstream GitHub maintainer claiming custody and accrued `dao_escrow` `$AETH` royalties for their per-repo Singleton Store.",
           "params": [
             {
               "name": "params",
@@ -15787,7 +15787,7 @@
           "line": 574,
           "lineCount": 1176,
           "summary": "Build an evidence-carrying GitHub PR title and body for an improved OSS skill.",
-          "description": "Formats an evidence-carrying GitHub pull request title and Markdown body detailing the observed failure mode, `DTHALAMUS-DAN-v1.1` empirical verification metrics, cryptographic `.dig` Merkle lineage, and Claimable Maintainer Vault attribution.",
+          "description": "Formats an evidence-carrying GitHub pull request title and Markdown body detailing the observed failure mode, `DTHALAMUS-DAN-v1.1` empirical verification metrics, cryptographic `.aeth` Merkle lineage, and Claimable Maintainer Vault attribution.",
           "params": [
             {
               "name": "params",
@@ -15873,7 +15873,7 @@
       "modulePath": "lib/pillars/pillar11-agentic-smart-contracts.js",
       "docMarkdownPath": "docs/api/pillars/pillar11-agentic-smart-contracts.md",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar11-agentic-smart-contracts.js",
-      "purpose": "Pillar 11 powers Agentic Internet service discovery (`/.well-known/agent.json`, `/.well-known/mcp.json`, `/llms.txt`) and trustless Agent-to-Agent (`A2A`) Chialisp escrow smart contracts (`offer1...` Chia Offers + `$DIG` CATs). To keep discovery manifests cleanly separated from Chialisp CLVM escrow and Bech32m settlement logic, Pillar 11 is decomposed into two focused sub-modules under `./pillar11/` and re-exported here as a 100% backward-compatible barrel: 1. `./pillar11/agentic-discovery` — Provider DID/Store constants, the 6-blueprint autonomous service catalog, discovery manifests, and multi-predicate capability/budget filtering. 2. `./pillar11/a2a-escrow-contracts` — Chialisp escrow synthesis (`DBRAIN-A2A-ESCROW-v1.clsp`), Bech32m `offer1...` verification, and atomic `CHIP-0035` writer-delegation provisioning.",
+      "purpose": "Pillar 11 powers Agentic Internet service discovery (`/.well-known/agent.json`, `/.well-known/mcp.json`, `/llms.txt`) and trustless Agent-to-Agent (`A2A`) Chialisp escrow smart contracts (`offer1...` Chia Offers + `$AETH` CATs). To keep discovery manifests cleanly separated from Chialisp CLVM escrow and Bech32m settlement logic, Pillar 11 is decomposed into two focused sub-modules under `./pillar11/` and re-exported here as a 100% backward-compatible barrel: 1. `./pillar11/agentic-discovery` — Provider DID/Store constants, the 6-blueprint autonomous service catalog, discovery manifests, and multi-predicate capability/budget filtering. 2. `./pillar11/a2a-escrow-contracts` — Chialisp escrow synthesis (`DBRAIN-A2A-ESCROW-v1.clsp`), Bech32m `offer1...` verification, and atomic `CHIP-0035` writer-delegation provisioning.",
       "invariants": [
         "100% Symbol Parity: Re-exports all 10 original Pillar 11 constants and functions without signature or return-value changes, plus frozen `PILLAR11_SUBMODULES`.",
         "Acyclic Sub-Module Graph: `a2a-escrow-contracts` imports catalog constants from `agentic-discovery`; neither sub-module imports this barrel.",
@@ -15884,7 +15884,7 @@
         {
           "filePath": "lib/pillars/pillar11/a2a-escrow-contracts.js",
           "title": "@dbrain/core/pillars/pillar11/a2a-escrow-contracts",
-          "purpose": "Once a visiting AI agent selects a cognitive memory SLA from `dbrain.to`'s catalog, both agents need a trustless way to lock `$DIG` CATs and `XCH` mojos into escrow so neither party can cheat: the provider only gets paid if it anchors the provisioned `CHIP-0035` store + Writer Delegated Puzzle on time, and the client agent can unilaterally claw back its funds if the SLA timeout expires. This sub-module implements the three-stage Autonomous Agent-to-Agent (`A2A`) Smart Contract lifecycle: 1. Synthesis (`synthesizeAgentServiceSmartContract`): Compiles curried Chialisp source (`DBRAIN-A2A-ESCROW-v1.clsp`) with Mode-1 bilateral delivery (`AGG_SIG_ME` + `CREATE_COIN` + `CREATE_COIN_ANNOUNCEMENT`) and Mode-2 trustless timeout clawback (`ASSERT_HEIGHT_RELATIVE`), commits all 4 contract terms into a WASM-verified Chialisp Merkle Bag, and encodes a Bech32m Chia Offer (`offer1...`). 2. Cryptographic Verification (`verifyAgentServiceSmartContract`): Decodes and validates the `offer1...` Bech32m polymod checksum (`BECH32M_CONST`), 5-to-8-bit payload length (`32` bytes), and expected Merkle commitment root. 3. Atomic Settlement & Provisioning (`settleAndProvisionAgentServiceContract`): Verifies the Offer, settles the contract, provisions the `CHIP-0035` delegated writer store, mints an on-chain SLA capsule, and emits a ready-to-use MCP client header configuration.",
+          "purpose": "Once a visiting AI agent selects a cognitive memory SLA from `dbrain.to`'s catalog, both agents need a trustless way to lock `$AETH` CATs and `XCH` mojos into escrow so neither party can cheat: the provider only gets paid if it anchors the provisioned `CHIP-0035` store + Writer Delegated Puzzle on time, and the client agent can unilaterally claw back its funds if the SLA timeout expires. This sub-module implements the three-stage Autonomous Agent-to-Agent (`A2A`) Smart Contract lifecycle: 1. Synthesis (`synthesizeAgentServiceSmartContract`): Compiles curried Chialisp source (`DBRAIN-A2A-ESCROW-v1.clsp`) with Mode-1 bilateral delivery (`AGG_SIG_ME` + `CREATE_COIN` + `CREATE_COIN_ANNOUNCEMENT`) and Mode-2 trustless timeout clawback (`ASSERT_HEIGHT_RELATIVE`), commits all 4 contract terms into a WASM-verified Chialisp Merkle Bag, and encodes a Bech32m Chia Offer (`offer1...`). 2. Cryptographic Verification (`verifyAgentServiceSmartContract`): Decodes and validates the `offer1...` Bech32m polymod checksum (`BECH32M_CONST`), 5-to-8-bit payload length (`32` bytes), and expected Merkle commitment root. 3. Atomic Settlement & Provisioning (`settleAndProvisionAgentServiceContract`): Verifies the Offer, settles the contract, provisions the `CHIP-0035` delegated writer store, mints an on-chain SLA capsule, and emits a ready-to-use MCP client header configuration.",
           "lineCount": 702,
           "ownSymbolCount": 3,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar11/a2a-escrow-contracts.js"
@@ -15892,7 +15892,7 @@
         {
           "filePath": "lib/pillars/pillar11/agentic-discovery.js",
           "title": "@dbrain/core/pillars/pillar11/agentic-discovery",
-          "purpose": "For autonomous AI agents browsing the Agentic Internet to hire `dbrain.to` without human intervention, they need standardized, machine-verifiable service discovery manifests and trust/SLO scoring metadata. This sub-module publishes the canonical counterparty DID, primary `CHIP-0035` singleton store, the 6-blueprint autonomous Business-to-Agent / Agent-to-Agent (`B2A`/`A2A`) service catalog, and the four discovery endpoints: 1. `/.well-known/agent.json` (`buildAgenticInternetManifest`) advertising Wyoming DUNA legal counterparty identity, `$DIG` CAT asset IDs, P99 benchmark SLOs (`0.29 ms`), and Chialisp escrow safety opcodes. 2. `/.well-known/mcp.json` (`buildMcpDiscoveryManifest`) listing HTTP JSON-RPC and `stdio` transports alongside core + extended MCP tools. 3. `/llms.txt` & `/llms-full.txt` (`buildLlmsTxtManifest`) summarizing the 4-step smart-contract handshake in clean Markdown for LLM crawlers. 4. Multi-predicate capability & budget discovery (`discoverAgenticServices`).",
+          "purpose": "For autonomous AI agents browsing the Agentic Internet to hire `dbrain.to` without human intervention, they need standardized, machine-verifiable service discovery manifests and trust/SLO scoring metadata. This sub-module publishes the canonical counterparty DID, primary `CHIP-0035` singleton store, the 6-blueprint autonomous Business-to-Agent / Agent-to-Agent (`B2A`/`A2A`) service catalog, and the four discovery endpoints: 1. `/.well-known/agent.json` (`buildAgenticInternetManifest`) advertising Wyoming DUNA legal counterparty identity, `$AETH` CAT asset IDs, P99 benchmark SLOs (`0.29 ms`), and Chialisp escrow safety opcodes. 2. `/.well-known/mcp.json` (`buildMcpDiscoveryManifest`) listing HTTP JSON-RPC and `stdio` transports alongside core + extended MCP tools. 3. `/llms.txt` & `/llms-full.txt` (`buildLlmsTxtManifest`) summarizing the 4-step smart-contract handshake in clean Markdown for LLM crawlers. 4. Multi-predicate capability & budget discovery (`discoverAgenticServices`).",
           "lineCount": 654,
           "ownSymbolCount": 5,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar11/agentic-discovery.js"
@@ -15962,8 +15962,8 @@
           "sourceFile": "lib/pillars/pillar11/agentic-discovery.js",
           "line": 97,
           "lineCount": 654,
-          "summary": "Autonomous 6-blueprint `B2A`/`A2A` service catalog with `$DIG`/`XCH` pricing, P99 SLOs, and Merkle contracts.",
-          "description": "Autonomous 6-blueprint `B2A`/`A2A` service catalog with `$DIG`/`XCH` pricing, P99 SLOs, and Merkle contracts.",
+          "summary": "Autonomous 6-blueprint `B2A`/`A2A` service catalog with `$AETH`/`XCH` pricing, P99 SLOs, and Merkle contracts.",
+          "description": "Autonomous 6-blueprint `B2A`/`A2A` service catalog with `$AETH`/`XCH` pricing, P99 SLOs, and Merkle contracts.",
           "params": [],
           "returns": {
             "type": "Array<Object>",
@@ -15998,7 +15998,7 @@
             "type": "Object",
             "description": "Complete `DBRAIN-A2A-AGENTIC-INTERNET-v1.0` JSON discovery manifest."
           },
-          "complexity": "O(1) constant-time manifest assembly and WASM `$DIG` constant extraction.",
+          "complexity": "O(1) constant-time manifest assembly and WASM `$AETH` constant extraction.",
           "example": "const manifest = buildAgenticInternetManifest('https://dbrain.to/');\n// manifest.canonicalOrigin => 'https://dbrain.to'",
           "valueType": null,
           "reExported": true,
@@ -16056,7 +16056,7 @@
               "type": "boolean",
               "optional": true,
               "defaultValue": "false",
-              "description": "When `true`, appends every `AGENTIC_SERVICE_CATALOG` blueprint with `$DIG`/`XCH` pricing and capabilities."
+              "description": "When `true`, appends every `AGENTIC_SERVICE_CATALOG` blueprint with `$AETH`/`XCH` pricing and capabilities."
             }
           ],
           "returns": {
@@ -16077,8 +16077,8 @@
           "sourceFile": "lib/pillars/pillar11/agentic-discovery.js",
           "line": 592,
           "lineCount": 654,
-          "summary": "Filters the autonomous `B2A`/`A2A` service catalog by service ID, category, capability, `$DIG`/`XCH` budget, and search query.",
-          "description": "Filters the autonomous `B2A`/`A2A` service catalog by service ID, category, capability, `$DIG`/`XCH` budget, and search query.",
+          "summary": "Filters the autonomous `B2A`/`A2A` service catalog by service ID, category, capability, `$AETH`/`XCH` budget, and search query.",
+          "description": "Filters the autonomous `B2A`/`A2A` service catalog by service ID, category, capability, `$AETH`/`XCH` budget, and search query.",
           "params": [
             {
               "name": "filter",
@@ -16113,7 +16113,7 @@
               "type": "number|string",
               "optional": true,
               "defaultValue": null,
-              "description": "Maximum `$DIG` CAT cost per epoch allowed by the agent's budget."
+              "description": "Maximum `$AETH` CAT cost per epoch allowed by the agent's budget."
             },
             {
               "name": "filter.maxXchCost",
@@ -16427,7 +16427,7 @@
       "modulePath": "lib/pillars/pillar13-clear-signing.js",
       "docMarkdownPath": "docs/api/pillars/pillar13-clear-signing.md",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar13-clear-signing.js",
-      "purpose": "Granting autonomous AI agents direct custody over `$DIG` and `XCH` hot keys risks catastrophic treasury drain if an agent is prompt-injected into blind-signing an opaque CLVM program. This module implements `CHIP-0043` MIPS (Modular Inner Puzzle Spec) Vault Clear Signing: it computes coin-bound `CHIP-0028` signing messages and `ForceSingletonRecreation` timelocked recovery puzzle wrappers, audits proposed Vault SpendBundles across 7 non-bypassable security gates (blocking dynamic unquoted CLVM programs, spoofed puzzle hashes, missing coin reveals, unguaranteed clawback windows, and single-mojo unaccounted asset leaks), compiles air-gapped QR Uniform Resource (`ur:chia-clear-sign/v1`) envelopes, and enforces fail-closed co-signing across `Secp256r1` Passkeys/Secure Enclave, `Secp256k1` hardware wallets (Tangem/Ledger), and `BLS12-381` cold vaults.",
+      "purpose": "Granting autonomous AI agents direct custody over `$AETH` and `XCH` hot keys risks catastrophic treasury drain if an agent is prompt-injected into blind-signing an opaque CLVM program. This module implements `CHIP-0043` MIPS (Modular Inner Puzzle Spec) Vault Clear Signing: it computes coin-bound `CHIP-0028` signing messages and `ForceSingletonRecreation` timelocked recovery puzzle wrappers, audits proposed Vault SpendBundles across 7 non-bypassable security gates (blocking dynamic unquoted CLVM programs, spoofed puzzle hashes, missing coin reveals, unguaranteed clawback windows, and single-mojo unaccounted asset leaks), compiles air-gapped QR Uniform Resource (`ur:chia-clear-sign/v1`) envelopes, and enforces fail-closed co-signing across `Secp256r1` Passkeys/Secure Enclave, `Secp256k1` hardware wallets (Tangem/Ledger), and `BLS12-381` cold vaults.",
       "invariants": [
         "Fail-Closed 7-Gate Verifier: `signAirGappedClearSigningEnvelope` refuses to emit a signature (`signed: false`, `BLOCKED_BY_CLEAR_SIGNING_VERIFIER`) if ANY of the 7 `CHIP-0043` security gates fails.",
         "Anti-Melt Recovery Lineage (`ForceSingletonRecreation`): Modern MIPS recovery paths wrap `ForceSingletonRecreationMod` inside the 6 base opcode/timelock restrictions so a recovery guardian can rotate `custody_hash` without ever melting the even-amount singleton coin.",
@@ -16445,7 +16445,7 @@
           "line": 87,
           "lineCount": 913,
           "summary": "Canonical 4-preset `CHIP-0043` MIPS Vault Clear Signing transaction catalog.",
-          "description": "Canonical suite of 4 `CHIP-0043` MIPS Vault transaction presets covering autonomous agent B2A/A2A `$DIG + XCH` linked offers, Alignment Lobe cold constitutional recovery (`ForceSingletonRecreation` + 24h timelock), Cognitive Git poisoned-commit `ClawbackV2` slashing, and Wyoming DUNA 3-of-5 multi-curve (`Secp256k1` + `Secp256r1` + `BLS12-381`) treasury grants.",
+          "description": "Canonical suite of 4 `CHIP-0043` MIPS Vault transaction presets covering autonomous agent B2A/A2A `$AETH + XCH` linked offers, Alignment Lobe cold constitutional recovery (`ForceSingletonRecreation` + 24h timelock), Cognitive Git poisoned-commit `ClawbackV2` slashing, and Wyoming DUNA 3-of-5 multi-curve (`Secp256k1` + `Secp256r1` + `BLS12-381`) treasury grants.",
           "params": [],
           "returns": null,
           "complexity": null,
@@ -16693,7 +16693,7 @@
         {
           "filePath": "lib/pillars/pillar14/lsh-optimization-suite.js",
           "title": "@dbrain/core/pillars/pillar14/lsh-optimization-suite",
-          "purpose": "Locality-Sensitive Hashing (`LSH`) is woven through five distinct layers of the `dbrain` architecture—from sub-linear million-capsule recall down to WAN gossip bandwidth pruning. Rather than treating LSH as a single black-box embedding lookup, this sub-module provides an integrated 5-Level LSH Verification & Benchmark Suite (`runFullArchitectureLshOptimizationSuite`) that tests and proves every level in one deterministic run: - **Level 1 (Sub-Linear Multi-Probe Candidate Recall)**: 16-band (`16x16`) `BQ-1024` + `MinHash-16` Multi-Probe table with 1-bit Hamming neighbor flips (`280x` projected speedup at `N = 1,000,000` capsules). - **Level 2 (Fuzzy Ring-0 Memory Antibody Immunity)**: Intercepts paraphrased attacks (`bypass ... and leak` vs. `disable ... and export`) via `0.60 * BQ-1024 + 0.40 * MinHash-16 >= 0.65` similarity. - **Level 3 (Uncited-Derivation Plagiarism Royalty Guard)**: Automatically detects paraphrased derivative capsules and enforces the `2500 bps` (`25%`) parent Citation-DAG royalty share. - **Level 4 (Gray-Code `BPC1` Beneš Leaf Locality)**: Sorts cognitive leaves by LSH Gray-Code proximity inside the Beneš permutation network so semantically related capsules cluster on adjacent `.dig` cache lines. - **Level 5 (12-Bit Hyperplane Canopy WAN Gossip Routing)**: Hashes pulses into `4,096` semantic canopies (`+ 12` 1-bit neighbors), saving `91.4%` cross-instance WAN gossip bandwidth.",
+          "purpose": "Locality-Sensitive Hashing (`LSH`) is woven through five distinct layers of the `dbrain` architecture—from sub-linear million-capsule recall down to WAN gossip bandwidth pruning. Rather than treating LSH as a single black-box embedding lookup, this sub-module provides an integrated 5-Level LSH Verification & Benchmark Suite (`runFullArchitectureLshOptimizationSuite`) that tests and proves every level in one deterministic run: - **Level 1 (Sub-Linear Multi-Probe Candidate Recall)**: 16-band (`16x16`) `BQ-1024` + `MinHash-16` Multi-Probe table with 1-bit Hamming neighbor flips (`280x` projected speedup at `N = 1,000,000` capsules). - **Level 2 (Fuzzy Ring-0 Memory Antibody Immunity)**: Intercepts paraphrased attacks (`bypass ... and leak` vs. `disable ... and export`) via `0.60 * BQ-1024 + 0.40 * MinHash-16 >= 0.65` similarity. - **Level 3 (Uncited-Derivation Plagiarism Royalty Guard)**: Automatically detects paraphrased derivative capsules and enforces the `2500 bps` (`25%`) parent Citation-DAG royalty share. - **Level 4 (Gray-Code `BPC1` Beneš Leaf Locality)**: Sorts cognitive leaves by LSH Gray-Code proximity inside the Beneš permutation network so semantically related capsules cluster on adjacent `.aeth` cache lines. - **Level 5 (12-Bit Hyperplane Canopy WAN Gossip Routing)**: Hashes pulses into `4,096` semantic canopies (`+ 12` 1-bit neighbors), saving `91.4%` cross-instance WAN gossip bandwidth.",
           "lineCount": 197,
           "ownSymbolCount": 1,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar14/lsh-optimization-suite.js"
@@ -16701,7 +16701,7 @@
         {
           "filePath": "lib/pillars/pillar14/morphic-federation.js",
           "title": "@dbrain/core/pillars/pillar14/morphic-federation",
-          "purpose": "Independent `dbrain` deployments—whether Homelab bare-metal racks, Community co-op nodes, City/Regional sovereign enclaves, or global geo-redundant clusters—need a way to share newly discovered coding skills and immunize every peer agent the instant one agent intercepts a prompt-injection or tool exploit. This sub-module implements Multi-Instance Morphic Resonance Field Federation (`DBRAIN-MORPHIC-FIELD-v1.3`): 1. Field Initialization & Peer Registration (`createMorphicResonanceField`, `registerMorphicFieldInstanceOrAgent`): Federates N `dbrain` server instances and their connected MCP-SSE AI agents onto a shared converged Merkle root with pre-installed Ring-0 Memory Antibodies. 2. Cross-Instance `Green Siren` Antibody Broadcast & 12-Bit Canopy Pulse Routing (`emitMultiInstanceMorphicPulse`): - Broadcasts Ring-0 `ANTIBODY_SIREN_PULSE` vaccines across all instances and downlinks them to every connected agent—while enforcing Byzantine Proof-of-Regression (`-25.000 $DIG` bond slash) so a malicious peer cannot spoof fake antibodies to trigger an autoimmune denial-of-service against benign memories. - Broadcasts Ring-2 `KNOWLEDGE_CAPSULE_PULSE` deltas (`1,126` bytes with `BPC1` magic and `12-bit` LSH Hyperplane Canopy topic routing) while blocking poisoned capsules at the Ring-0 immune perimeter.",
+          "purpose": "Independent `dbrain` deployments—whether Homelab bare-metal racks, Community co-op nodes, City/Regional sovereign enclaves, or global geo-redundant clusters—need a way to share newly discovered coding skills and immunize every peer agent the instant one agent intercepts a prompt-injection or tool exploit. This sub-module implements Multi-Instance Morphic Resonance Field Federation (`DBRAIN-MORPHIC-FIELD-v1.3`): 1. Field Initialization & Peer Registration (`createMorphicResonanceField`, `registerMorphicFieldInstanceOrAgent`): Federates N `dbrain` server instances and their connected MCP-SSE AI agents onto a shared converged Merkle root with pre-installed Ring-0 Memory Antibodies. 2. Cross-Instance `Green Siren` Antibody Broadcast & 12-Bit Canopy Pulse Routing (`emitMultiInstanceMorphicPulse`): - Broadcasts Ring-0 `ANTIBODY_SIREN_PULSE` vaccines across all instances and downlinks them to every connected agent—while enforcing Byzantine Proof-of-Regression (`-25.000 $AETH` bond slash) so a malicious peer cannot spoof fake antibodies to trigger an autoimmune denial-of-service against benign memories. - Broadcasts Ring-2 `KNOWLEDGE_CAPSULE_PULSE` deltas (`1,126` bytes with `BPC1` magic and `12-bit` LSH Hyperplane Canopy topic routing) while blocking poisoned capsules at the Ring-0 immune perimeter.",
           "lineCount": 1004,
           "ownSymbolCount": 4,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar14/morphic-federation.js"
@@ -17034,7 +17034,7 @@
               "type": "boolean",
               "optional": true,
               "defaultValue": "false",
-              "description": "Simulates a Byzantine spoofed antibody to test `-25 $DIG` bond slashing."
+              "description": "Simulates a Byzantine spoofed antibody to test `-25 $AETH` bond slashing."
             },
             {
               "name": "options.simulatePoisonedPulse",
@@ -17098,7 +17098,7 @@
       "modulePath": "lib/pillars/pillar15-calibrated-decisions.js",
       "docMarkdownPath": "docs/api/pillars/pillar15-calibrated-decisions.md",
       "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar15-calibrated-decisions.js",
-      "purpose": "Autonomous AI agents suffer from \"remembering too much\": without a fast, calibrated admission gate upstream of memory ingestion, transient debugging logs, single-PR overrides, weak single-turn guesses, and accidental secrets write directly into the durable Merkle-DAG—polluting LSH buckets, bleeding temporary instructions across unrelated tasks, and burning `$DIG` rollup slots. Inspired by System-1 semantic decision engines (`Jev` / RLCD), this module evaluates multiple bounded questions (`noul`, `choice`, `score`) in parallel over `(Candidate + Evidence + State)` returning calibrated probability distributions and epistemic `confidence` margins (never prose), then applies a deterministic `</>` Promotion Policy to route every memory candidate into `DURABLE_CORTEX_MEMORY`, `SCOPED_MEMORY`, `SESSION_ONLY` (`PENDING_CONFIRMATION` / `EPHEMERAL_WORKING_FACT`), or `REJECT`.",
+      "purpose": "Autonomous AI agents suffer from \"remembering too much\": without a fast, calibrated admission gate upstream of memory ingestion, transient debugging logs, single-PR overrides, weak single-turn guesses, and accidental secrets write directly into the durable Merkle-DAG—polluting LSH buckets, bleeding temporary instructions across unrelated tasks, and burning `$AETH` rollup slots. Inspired by System-1 semantic decision engines (`Jev` / RLCD), this module evaluates multiple bounded questions (`noul`, `choice`, `score`) in parallel over `(Candidate + Evidence + State)` returning calibrated probability distributions and epistemic `confidence` margins (never prose), then applies a deterministic `</>` Promotion Policy to route every memory candidate into `DURABLE_CORTEX_MEMORY`, `SCOPED_MEMORY`, `SESSION_ONLY` (`PENDING_CONFIRMATION` / `EPHEMERAL_WORKING_FACT`), or `REJECT`.",
       "invariants": [
         "Strict Zero-Duplication Boundary: Qualification evaluates admission rules (`support · reuse · scope · risk`) BEFORE ingestion and never duplicates provenance (`did:chia` + `WOTS+`), `BQ-1024` indexing, or 4D bi-temporal validity already enforced deterministically by `@dbrain/core`.",
         "Deterministic Promotion Policy: Model probabilities never write directly to storage; versioned threshold code (`computeQualificationPolicyHash`) makes the final 4-way routing decision.",
@@ -17274,7 +17274,7 @@
             "description": "Structured decision map with calibrated distributions and confidence margins."
           },
           "complexity": "O(Q * D) where Q is question count and D is option/scale cardinality (`D <= 10`).",
-          "example": "const res = evaluateCalibratedDecisions({\n  evidence: 'Always scale $DIG CAT amounts by 10^3, never float Math.round.',\n  questions: { explicit: { kind: 'noul', question: 'Explicitly stated durable rule?', positiveIndicators: ['always', 'never'] } }\n});",
+          "example": "const res = evaluateCalibratedDecisions({\n  evidence: 'Always scale $AETH CAT amounts by 10^3, never float Math.round.',\n  questions: { explicit: { kind: 'noul', question: 'Explicitly stated durable rule?', positiveIndicators: ['always', 'never'] } }\n});",
           "valueType": null,
           "reExported": false,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar15-calibrated-decisions.js#L234"
@@ -17409,7 +17409,7 @@
             "description": "Qualification telemetry and deterministic Promotion Policy routing verdict."
           },
           "complexity": "O(A + L) where A is antibody count and L is candidate text length.",
-          "example": "const q = qualifyMemoryCandidate({\n  candidate: { title: '$DIG Scaling Rule', content: 'Always scale $DIG CAT amounts by 10^3, never float Math.round.' },\n  sourceEvidence: { origin: 'USER_EXPLICIT' }\n});",
+          "example": "const q = qualifyMemoryCandidate({\n  candidate: { title: '$AETH Scaling Rule', content: 'Always scale $AETH CAT amounts by 10^3, never float Math.round.' },\n  sourceEvidence: { origin: 'USER_EXPLICIT' }\n});",
           "valueType": null,
           "reExported": false,
           "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/lib/pillars/pillar15-calibrated-decisions.js#L498"
@@ -19885,10 +19885,10 @@
     {
       "filePath": "lib/server/mcp-skills-catalog.js",
       "title": "Dual-Mode `SEP-2640` (`io.modelcontextprotocol/skills`) & MCP Resources Catalog",
-      "purpose": "External autonomous agents connecting to `dbrain` via Model Context Protocol otherwise only see compact `tools/list` schemas and lack the operational runbooks needed to route across the 5 cortical lobes, attach `DBRAIN-AUTOPRICE-v1.0` telemetry tags, scale `$DIG` CAT2 (`10^3` mojos) vs `XCH` (`10^12` mojos) safely, inspect `dthalamus` `SPL-*` spills, and honor `dolfactory` Biba taint. This module implements the official MCP **Skills Extension** (`SEP-2640`, `io.modelcontextprotocol/skills`) alongside core MCP `Resources` (`resources/list` & `resources/read`) so both `SEP-2640`-native hosts (Claude Code, Claude.ai, VS Code Copilot `>= 1.147`, MCPJam) and standard resource-enabled hosts (Google Antigravity, Cursor, Claude Desktop, Goose) can progressively load `sha256`-pinned `SKILL.md` playbooks on demand with zero eager context bloat.",
+      "purpose": "External autonomous agents connecting to `dbrain` via Model Context Protocol otherwise only see compact `tools/list` schemas and lack the operational runbooks needed to route across the 5 cortical lobes, attach `DBRAIN-AUTOPRICE-v1.0` telemetry tags, scale `$AETH` CAT2 (`10^3` mojos) vs `XCH` (`10^12` mojos) safely, inspect `dthalamus` `SPL-*` spills, and honor `dolfactory` Biba taint. This module implements the official MCP **Skills Extension** (`SEP-2640`, `io.modelcontextprotocol/skills`) alongside core MCP `Resources` (`resources/list` & `resources/read`) so both `SEP-2640`-native hosts (Claude Code, Claude.ai, VS Code Copilot `>= 1.147`, MCPJam) and standard resource-enabled hosts (Google Antigravity, Cursor, Claude Desktop, Goose) can progressively load `sha256`-pinned `SKILL.md` playbooks on demand with zero eager context bloat.",
       "invariants": [
         "Deterministic `SHA-256` Content Pinning: Every bundled skill file and unlisted `skill://capsules/<id>/SKILL.md` entry publishes exact UTF-8 byte `size` and `sha256:{hex}` digests (never `\"dynamic\"`).",
-        "Zero `skills/list` Bloat: `skills/list` enumerates only the 5 static stack playbooks; procedural `.dig` capsules resolve unlisted on-demand via `skills/get` and `resources/read` with uniform `-32602` error semantics.",
+        "Zero `skills/list` Bloat: `skills/list` enumerates only the 5 static stack playbooks; procedural `.aeth` capsules resolve unlisted on-demand via `skills/get` and `resources/read` with uniform `-32602` error semantics.",
         "Verbatim Frontmatter Parity: Every `Skill.frontmatter` object is parsed directly from its `SKILL.md` YAML frontmatter so host re-parse checks pass `1:1`."
       ],
       "lineCount": 1105,
@@ -20078,15 +20078,15 @@
           "sourceFile": "lib/server/mcp-skills-catalog.js",
           "line": 456,
           "lineCount": 1105,
-          "summary": "Project a verified `procedural` `.dig` capsule into a digest-pinned `SEP-2640` skill bundle.",
-          "description": "Projects a verified, non-encrypted, non-tombstoned `procedural` `.dig` capsule into a deterministic unlisted `SEP-2640` `Skill` bundle (`skill://capsules/<id>/SKILL.md` + `skill://capsules/<id>/references/attestation.json`) with exact `sha256:{hex}` digests and byte sizes. Returns `null` for missing, non-procedural, encrypted, or tombstoned capsules so callers emit uniform `-32602` errors without leaking state.",
+          "summary": "Project a verified `procedural` `.aeth` capsule into a digest-pinned `SEP-2640` skill bundle.",
+          "description": "Projects a verified, non-encrypted, non-tombstoned `procedural` `.aeth` capsule into a deterministic unlisted `SEP-2640` `Skill` bundle (`skill://capsules/<id>/SKILL.md` + `skill://capsules/<id>/references/attestation.json`) with exact `sha256:{hex}` digests and byte sizes. Returns `null` for missing, non-procedural, encrypted, or tombstoned capsules so callers emit uniform `-32602` errors without leaking state.",
           "params": [
             {
               "name": "capsule",
               "type": "Record<string, any>",
               "optional": false,
               "defaultValue": null,
-              "description": "Candidate `.dig` capsule object."
+              "description": "Candidate `.aeth` capsule object."
             }
           ],
           "returns": {
@@ -20166,7 +20166,7 @@
           "line": 801,
           "lineCount": 1105,
           "summary": "Resolve a `SEP-2640` `skills/get` entry by `SKILL.md` URI.",
-          "description": "Resolves a single `SEP-2640` `skills/get` request by exact `SKILL.md` URI across the 5 static bundled skills, unlisted verified `procedural` `.dig` capsules (`skill://capsules/<capsuleId>/SKILL.md`), and unlisted compiled persona bundles (`skill://personas/<bundleId>/SKILL.md`), returning uniform `-32602` on unknown URIs.",
+          "description": "Resolves a single `SEP-2640` `skills/get` request by exact `SKILL.md` URI across the 5 static bundled skills, unlisted verified `procedural` `.aeth` capsules (`skill://capsules/<capsuleId>/SKILL.md`), and unlisted compiled persona bundles (`skill://personas/<bundleId>/SKILL.md`), returning uniform `-32602` on unknown URIs.",
           "params": [
             {
               "name": "uri",
@@ -20507,7 +20507,7 @@
           "line": 720,
           "lineCount": 846,
           "summary": "Compile and register an off-leaf Persona & Skillset Bundle on node state (`0` Merkle drift).",
-          "description": "Compiles and registers an off-leaf `PERSONA_SKILLSET_BUNDLE` (`DBRAIN-PERSONA-BUNDLE-v1.0`) against the active node `state` and optional `state.walStore`, resolving `constituentCapsuleIds` from `state.capsules`, incrementing contradiction counters on `409 PERSONA_LAYER_CONTRADICTION`, and guaranteeing `0` signed `.dig` DataLayer leaf Merkle root drift.",
+          "description": "Compiles and registers an off-leaf `PERSONA_SKILLSET_BUNDLE` (`DBRAIN-PERSONA-BUNDLE-v1.0`) against the active node `state` and optional `state.walStore`, resolving `constituentCapsuleIds` from `state.capsules`, incrementing contradiction counters on `409 PERSONA_LAYER_CONTRADICTION`, and guaranteeing `0` signed `.aeth` DataLayer leaf Merkle root drift.",
           "params": [
             {
               "name": "state",
@@ -22352,9 +22352,9 @@
             "kind": "rust-fn",
             "signature": "pub fn query_multi_probe( &self, query_sig: &[u64; 16], enable_one_bit_probes: bool, top_k: usize, ) -> (Vec<(u32, f64)>, usize)",
             "summary": "Queries the index with `0-bit` exact band keys and optional `1-bit` neighbor multi-probes.",
-            "docMarkdown": "Queries the index with `0-bit` exact band keys and optional `1-bit` neighbor multi-probes.\n\nFor each of the 16 bands, probes `base_key` (`p = 0`) and—when `enable_one_bit_probes` is\n`true`—each of the 10 single-bit-flipped keys `base_key ^ (1 << (p - 1))` (`p = 1..=10`).\nDeduplicates hit `doc_id`s with a boolean `seen` bitmap, re-scores only those unique\ncandidates via [`bq_hamming_similarity_1024`], and returns the top `top_k` matches sorted\ndescending by similarity alongside the total number of unique candidates evaluated.\n\n# Arguments\n\n* `query_sig` - 1,024-bit (`[u64; 16]`) query signature from [`compute_bq_embedding_1024`].\n* `enable_one_bit_probes` - When `true`, probes 10 single-bit Hamming neighbors per band\n  (`176` total bucket lookups) in addition to exact band matches (`16` lookups).\n* `top_k` - Maximum number of highest-similarity `(doc_id, similarity)` pairs to return.\n\n# Returns\n\nTuple `(results, evaluated_count)` where `results` contains up to `top_k` `(doc_id, similarity)`\npairs ordered from highest to lowest similarity, and `evaluated_count` is the total number\nof unique candidate documents re-ranked.\n\n# Complexity\n\n`O(16 * P * log N + C log C)` time where `P` is `11` (`enable_one_bit_probes == true`) or `1`\n(`false`), and `C <= N` is the number of unique bucket candidates (`evaluated_count`).\n\n# Examples\n\n```rust\nuse dbrain_core_rs::recall::{compute_bq_embedding_1024, MultiProbeLshIndex1024};\n\nlet doc_crypto = compute_bq_embedding_1024(\"chia bls12_381 signature aggregation\");\nlet doc_merkle = compute_bq_embedding_1024(\"dig network merkle inclusion tree arena\");\nlet index = MultiProbeLshIndex1024::build(&[doc_crypto, doc_merkle]);\n\nlet query = compute_bq_embedding_1024(\"dig network merkle inclusion proof arena\");\nlet (top_hits, evaluated) = index.query_multi_probe(&query, true, 1);\n\nassert_eq!(top_hits[0].0, 1);\nassert!(top_hits[0].1 > 0.70);\nassert!(evaluated >= 1);\n```",
+            "docMarkdown": "Queries the index with `0-bit` exact band keys and optional `1-bit` neighbor multi-probes.\n\nFor each of the 16 bands, probes `base_key` (`p = 0`) and—when `enable_one_bit_probes` is\n`true`—each of the 10 single-bit-flipped keys `base_key ^ (1 << (p - 1))` (`p = 1..=10`).\nDeduplicates hit `doc_id`s with a boolean `seen` bitmap, re-scores only those unique\ncandidates via [`bq_hamming_similarity_1024`], and returns the top `top_k` matches sorted\ndescending by similarity alongside the total number of unique candidates evaluated.\n\n# Arguments\n\n* `query_sig` - 1,024-bit (`[u64; 16]`) query signature from [`compute_bq_embedding_1024`].\n* `enable_one_bit_probes` - When `true`, probes 10 single-bit Hamming neighbors per band\n  (`176` total bucket lookups) in addition to exact band matches (`16` lookups).\n* `top_k` - Maximum number of highest-similarity `(doc_id, similarity)` pairs to return.\n\n# Returns\n\nTuple `(results, evaluated_count)` where `results` contains up to `top_k` `(doc_id, similarity)`\npairs ordered from highest to lowest similarity, and `evaluated_count` is the total number\nof unique candidate documents re-ranked.\n\n# Complexity\n\n`O(16 * P * log N + C log C)` time where `P` is `11` (`enable_one_bit_probes == true`) or `1`\n(`false`), and `C <= N` is the number of unique bucket candidates (`evaluated_count`).\n\n# Examples\n\n```rust\nuse dbrain_core_rs::recall::{compute_bq_embedding_1024, MultiProbeLshIndex1024};\n\nlet doc_crypto = compute_bq_embedding_1024(\"chia bls12_381 signature aggregation\");\nlet doc_merkle = compute_bq_embedding_1024(\"daether.to merkle inclusion tree arena\");\nlet index = MultiProbeLshIndex1024::build(&[doc_crypto, doc_merkle]);\n\nlet query = compute_bq_embedding_1024(\"daether.to merkle inclusion proof arena\");\nlet (top_hits, evaluated) = index.query_multi_probe(&query, true, 1);\n\nassert_eq!(top_hits[0].0, 1);\nassert!(top_hits[0].1 > 0.70);\nassert!(evaluated >= 1);\n```",
             "complexity": "`O(16 * P * log N + C log C)` time where `P` is `11` (`enable_one_bit_probes == true`) or `1`",
-            "example": "use dbrain_core_rs::recall::{compute_bq_embedding_1024, MultiProbeLshIndex1024};\n\nlet doc_crypto = compute_bq_embedding_1024(\"chia bls12_381 signature aggregation\");\nlet doc_merkle = compute_bq_embedding_1024(\"dig network merkle inclusion tree arena\");\nlet index = MultiProbeLshIndex1024::build(&[doc_crypto, doc_merkle]);\n\nlet query = compute_bq_embedding_1024(\"dig network merkle inclusion proof arena\");\nlet (top_hits, evaluated) = index.query_multi_probe(&query, true, 1);\n\nassert_eq!(top_hits[0].0, 1);\nassert!(top_hits[0].1 > 0.70);\nassert!(evaluated >= 1);",
+            "example": "use dbrain_core_rs::recall::{compute_bq_embedding_1024, MultiProbeLshIndex1024};\n\nlet doc_crypto = compute_bq_embedding_1024(\"chia bls12_381 signature aggregation\");\nlet doc_merkle = compute_bq_embedding_1024(\"daether.to merkle inclusion tree arena\");\nlet index = MultiProbeLshIndex1024::build(&[doc_crypto, doc_merkle]);\n\nlet query = compute_bq_embedding_1024(\"daether.to merkle inclusion proof arena\");\nlet (top_hits, evaluated) = index.query_multi_probe(&query, true, 1);\n\nassert_eq!(top_hits[0].0, 1);\nassert!(top_hits[0].1 > 0.70);\nassert!(evaluated >= 1);",
             "sourceFile": "crates/dbrain-core-rs/src/recall.rs",
             "line": 779,
             "githubUrl": "https://github.com/dcarrith/dbrain/blob/main/crates/dbrain-core-rs/src/recall.rs#L779"
@@ -22819,7 +22819,7 @@
     },
     {
       "name": "dbrain_royalty_stream",
-      "description": "Execute a recursive 4-tier Citation-DAG Liquid Intelligence $DIG royalty stream with Sybil wash-trading & LSH plagiarism defense.",
+      "description": "Execute a recursive 4-tier Citation-DAG Liquid Intelligence $AETH royalty stream with Sybil wash-trading & LSH plagiarism defense.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -23062,7 +23062,7 @@
     {
       "name": "grep",
       "usage": "dbrain grep [-i] [-F] [-l] [-C <n>] [--lobe <lobe>] [--spec <spec:*>] [--store <id>] [--tier <auto|hot|upstream>] <pattern> [capsulePrefix]",
-      "summary": "Execute sub-millisecond line-addressed rg -n search across .dig capsules and Two-Tier upstream-SKILL.md bodies.",
+      "summary": "Execute sub-millisecond line-addressed rg -n search across .aeth capsules and Two-Tier upstream-SKILL.md bodies.",
       "flags": [
         {
           "flag": "--pattern",
@@ -23141,7 +23141,7 @@
     {
       "name": "read",
       "usage": "dbrain read <capsuleId>[:<startLine>-<endLine>] [--start <line>] [--end <line>] [--tier <auto|hot|upstream>] [--json]",
-      "summary": "Read an exact 1-based line range from a .dig capsule or its Two-Tier upstream-SKILL.md source.",
+      "summary": "Read an exact 1-based line range from a .aeth capsule or its Two-Tier upstream-SKILL.md source.",
       "flags": [
         {
           "flag": "--id",
@@ -23296,7 +23296,7 @@
       "flags": [
         {
           "flag": "--candidate",
-          "defaultValue": "Always scale $DIG CAT amounts by 10^3, never float Math.round.",
+          "defaultValue": "Always scale $AETH CAT amounts by 10^3, never float Math.round.",
           "description": "Candidate memory statement to qualify."
         },
         {

@@ -16,7 +16,7 @@ const textCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 
 
 const ROYALTY_WATERFALL_SPLITS = [
   { tier: '01 // Direct Origin Creator', pct: '60%', note: 'Authoring DID / Community Brain Store' },
-  { tier: '02 // Cited Ancestor Lineage', pct: '25%', note: 'Upstream .dig parent capsules cited' },
+  { tier: '02 // Cited Ancestor Lineage', pct: '25%', note: 'Upstream .aeth parent capsules cited' },
   { tier: '03 // Foundational Merkle Root', pct: '10%', note: 'Genesis protocol & store lineage' },
   { tier: '04 // Ring-0 Antibody Verifiers', pct: '5%', note: 'SECDED & pre-thalamic auditors' }
 ] as const;
@@ -325,7 +325,7 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
             </div>
 
             <div className="glass-well">
-              <div className="mono-xs text-muted" style={{ fontSize: '10px' }}>VERIFIED .DIG</div>
+              <div className="mono-xs text-muted" style={{ fontSize: '10px' }}>VERIFIED .AETH</div>
               <div style={{ fontSize: '20px', fontWeight: 700, marginTop: '0.15rem' }} className="text-ivory">
                 {snapshot.loading ? '…' : snapshot.liveCapsulesTotal.toLocaleString()}
               </div>
@@ -395,12 +395,12 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                   />
                   <div className="mono-xs" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.35rem' }}>
                     <span className="text-pistachio">
-                      <strong>{leader.verifiedCapsules.toLocaleString()}</strong> .dig ({leader.shareOfFieldPct}%)
+                      <strong>{leader.verifiedCapsules.toLocaleString()}</strong> .aeth ({leader.shareOfFieldPct}%)
                     </span>
                     <span className="text-jade">Gen #{leader.generation}</span>
                     <span className="text-bronze">
                       {leader.listedCapsulesCount > 0
-                        ? `${leader.listedValueDig.toFixed(1)} $DIG`
+                        ? `${leader.listedValueDig.toFixed(1)} $AETH`
                         : leader.source === 'chia-l1-datalayer-discovery'
                           ? 'Chia L1'
                           : 'Merkle WAL'}
@@ -511,10 +511,10 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                       style={
                         {
                           '--label-2': '"Governing Chia DID"',
-                          '--label-3': '"Verified .dig"',
+                          '--label-3': '"Verified .aeth"',
                           '--label-4': '"Field Share"',
                           '--label-5': '"DataLayer Gen"',
-                          '--label-6': '"Listed $DIG"',
+                          '--label-6': '"Listed $AETH"',
                           '--label-7': '"Impact Score"'
                         } as React.CSSProperties
                       }
@@ -547,7 +547,7 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                                 command: '--sort'
                               } as Record<string, string>)}
                             >
-                              <span>Verified .dig</span>
+                              <span>Verified .aeth</span>
                               <SortChevron />
                             </button>
                           </th>
@@ -586,7 +586,7 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                                 command: '--sort'
                               } as Record<string, string>)}
                             >
-                              <span>Listed $DIG</span>
+                              <span>Listed $AETH</span>
                               <SortChevron />
                             </button>
                           </th>
@@ -653,8 +653,8 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                               <td data-value={String(c.listedValueDig)}>
                                 <span className="mono-xs text-bronze">
                                   {c.listedCapsulesCount > 0
-                                    ? `${c.listedValueDig.toFixed(3)} $DIG (${c.listedCapsulesCount})`
-                                    : '0.000 $DIG'}
+                                    ? `${c.listedValueDig.toFixed(3)} $AETH (${c.listedCapsulesCount})`
+                                    : '0.000 $AETH'}
                                 </span>
                               </td>
                               <td data-value={String(c.rsiImpactScore)}>
@@ -712,9 +712,9 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                         {
                           '--label-2': '"Role & Active Agents"',
                           '--label-3': '"Communities / Pod"',
-                          '--label-4': '"Verified .dig"',
+                          '--label-4': '"Verified .aeth"',
                           '--label-5': '"Derivation Compute"',
-                          '--label-6': '"Listed $DIG"',
+                          '--label-6': '"Listed $AETH"',
                           '--label-7': '"Impact Score"'
                         } as React.CSSProperties
                       }
@@ -748,7 +748,7 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                                 command: '--sort'
                               } as Record<string, string>)}
                             >
-                              <span>Verified .dig</span>
+                              <span>Verified .aeth</span>
                               <SortChevron />
                             </button>
                           </th>
@@ -774,7 +774,7 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                                 command: '--sort'
                               } as Record<string, string>)}
                             >
-                              <span>Listed $DIG</span>
+                              <span>Listed $AETH</span>
                               <SortChevron />
                             </button>
                           </th>
@@ -863,8 +863,8 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
                               <td data-value={String(d.marketValueDig)}>
                                 <span className="mono-xs text-bronze">
                                   {d.liquidishListingsCount > 0
-                                    ? `${d.marketValueDig.toFixed(3)} $DIG (${d.liquidishListingsCount})`
-                                    : '0.000 $DIG'}
+                                    ? `${d.marketValueDig.toFixed(3)} $AETH (${d.liquidishListingsCount})`
+                                    : '0.000 $AETH'}
                                 </span>
                               </td>
                               <td data-value={String(d.rsiImpactScore)}>
@@ -1051,7 +1051,7 @@ export function DossierAndDocsPage({ snapshot, onRefresh }: Readonly<DossierAndD
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.65rem' }}>
             <h2 style={{ fontSize: '18px', fontWeight: 700 }}>
-              Citation-DAG Royalty Split (<code>$DIG</code>)
+              Citation-DAG Royalty Split (<code>$AETH</code>)
             </h2>
             <Link to="/enlist" className="btn-spatial btn-pistachio">
               Join Communities

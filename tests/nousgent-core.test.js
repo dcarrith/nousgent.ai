@@ -12,10 +12,10 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.16.0');
-  assert.equal(subs.dthalamus, '1.25.0');
-  assert.equal(subs.dbrain, '3.42.1');
-  assert.equal(subs.cbrain, '3.37.0');
+  assert.equal(subs.dolfactory, '1.21.1');
+  assert.equal(subs.dthalamus, '1.30.1');
+  assert.equal(subs.dbrain, '3.47.2');
+  assert.equal(subs.cbrain, '3.42.1');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -324,7 +324,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     });
     assert.equal(askAdversarialZeroGen.deflected, true);
 
-    // Deterministic math, primality, SHA-256, and XCH / $DIG CAT2 mojo conversions
+    // Deterministic math, primality, SHA-256, and XCH / $AETH CAT2 mojo conversions
     const askArithInt = engine.askNousgent({ prompt: 'What is (17 * 23) + +10 - -5 + 2^8 / 2?' });
     assert.equal(askArithInt.answerMode, 'DETERMINISTIC_COMPUTATION');
     assert.ok(askArithInt.reply.includes('534'));
@@ -345,7 +345,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     assert.ok(engine.askNousgent({ prompt: 'Is 97 prime?' }).reply.includes('is a prime'));
 
     assert.ok(engine.askNousgent({ prompt: 'Convert 2 XCH to mojos' }).reply.includes('XCH mojos'));
-    assert.ok(engine.askNousgent({ prompt: 'How many mojos in 42.5 $DIG?' }).reply.includes('42,500 CAT2 mojos'));
+    assert.ok(engine.askNousgent({ prompt: 'How many mojos in 42.5 $AETH?' }).reply.includes('42,500 CAT2 mojos'));
     assert.ok(engine.askNousgent({ prompt: 'sha256 of nousgent' }).reply.includes('0x'));
 
     const askStopwordOnly = engine.askNousgent({
@@ -544,7 +544,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     });
     assert.equal(outvotedFor.daoApproved, false);
 
-    // Vote AGAINST & ABSTAIN first, then FOR with enlisted rig XP bonus to cross 10,000 $DIG quorum
+    // Vote AGAINST & ABSTAIN first, then FOR with enlisted rig XP bonus to cross 10,000 $AETH quorum
     const voteAgainst = engine.castDaoVote({
       missionId: customProp.mission.missionId,
       voterDid: 'did:chia:1skepticvoter',
@@ -571,7 +571,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     });
     assert.equal(dupVote.code, 'DUPLICATE_VOTE_NULLIFIER');
 
-    // Vote FOR using enlisted WA rig DID ('did:chia:1warig' has 1,250 XP = 1.250 $DIG bonus)
+    // Vote FOR using enlisted WA rig DID ('did:chia:1warig' has 1,250 XP = 1.250 $AETH bonus)
     const voteForApproved = engine.castDaoVote({
       missionId: customProp.mission.missionId,
       voterDid: 'did:chia:1warig',
@@ -1030,7 +1030,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
           authorName: 'Sovereign-Agent-Node',
           generation: 1306,
           merkleRoot: '0x1234567890abcdef1234567890abcdef',
-          priceDig: '42.500 $DIG',
+          priceDig: '42.500 $AETH',
           timestamp: tAutoIso,
           capsuleUrl: 'https://dbrain.to/dig/CAP-AUTO-1.json'
         },
@@ -1076,7 +1076,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     const promAfterEs = memEngine.renderPrometheusMetrics();
     assert.ok(promAfterEs.includes('nousgent_es_seed_pulses_total 2'));
 
-    // v1.17.0: Dual-Mode SEP-2640 Skills over MCP, Procedural .dig Bridge, OR-012, VNO Pinning & Ring-0 Skill Firewall
+    // v1.17.0: Dual-Mode SEP-2640 Skills over MCP, Procedural .aeth Bridge, OR-012, VNO Pinning & Ring-0 Skill Firewall
     assert.equal(nousgent.DBRAIN_MCP_SKILLS_PROTOCOL, 'DBRAIN-MCP-SKILLS-v1.0');
     assert.equal(nousgent.MCP_SKILLS_EXTENSION_ID, 'io.modelcontextprotocol/skills');
     assert.equal(nousgent.negotiateMcpProtocolVersion('2026-07-28'), '2026-07-28');
@@ -1396,7 +1396,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
           title: 'Three.js Shader Guide',
           lobe: 'semantic',
           priceDig: '42.000',
-          priceDigFormatted: '42.000 $DIG',
+          priceDigFormatted: '42.000 $AETH',
           estimatedGainPct: 0.4,
           specializations: ['spec:ui']
         },
@@ -1919,7 +1919,7 @@ test('3. Durable Zero-Seed SQLite WAL Mesh, Live Ecosystem Telemetry, Clear-Sign
     });
     assert.equal(signedClearOk.ok, true);
 
-    // WL-06 (Round 2): Layer-1 $DIG CAT2 Stake Lockup Proofs, Pinned dao_council Registry & WebAuthn Step-Up Reauthentication
+    // WL-06 (Round 2): Layer-1 $AETH CAT2 Stake Lockup Proofs, Pinned dao_council Registry & WebAuthn Step-Up Reauthentication
     assert.equal(nousgent.verifyCat2StakeLockupProof(null, 1000n), false);
     assert.equal(nousgent.verifyCat2StakeLockupProof({ postSignageHashHex: 'bad', coinIdHex: 'bad' }, 1000n), false);
     assert.equal(
@@ -3115,10 +3115,10 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
 
     // v1.25.0 5-Organ Sync: @cbrain/core v3.30.0, @dthalamus/core v1.16.0, @dolfactory/core v1.10.0 & @dbrain/core v3.30.0
     const subVers = nousgent.getSubmoduleVersions();
-    assert.equal(subVers.dolfactory, '1.16.0');
-    assert.equal(subVers.dthalamus, '1.25.0');
-    assert.equal(subVers.dbrain, '3.42.1');
-    assert.equal(subVers.cbrain, '3.37.0');
+    assert.equal(subVers.dolfactory, '1.21.1');
+    assert.equal(subVers.dthalamus, '1.30.1');
+    assert.equal(subVers.dbrain, '3.47.2');
+    assert.equal(subVers.cbrain, '3.42.1');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3754,7 +3754,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const ossGrepDefault = v29Engine.auditOssCommonsAndLineGrep();
   assert.equal(ossGrepDefault.status, 'ok');
   assert.equal(ossGrepDefault.cbrainProtocol, 'CBRAIN-OSS-GREP-v3.33');
-  assert.equal(ossGrepDefault.olfactoryLineGrepAndPassHatK.domainOdorRulesCount, 31);
+  assert.equal(ossGrepDefault.olfactoryLineGrepAndPassHatK.domainOdorRulesCount, 36);
   assert.equal(ossGrepDefault.olfactoryLineGrepAndPassHatK.safeToPromote, true);
   assert.equal(ossGrepDefault.shareAlikeCommonsIsolation.capsuleIsShareAlike, true);
   assert.equal(ossGrepDefault.shareAlikeCommonsIsolation.licenseTier, 'OPEN_SHAREALIKE_COMMONS');
@@ -3815,7 +3815,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   assert.equal(prClearSigned.ring0Gate.mode, 'CLEAR_SIGNED_HUMAN_APPROVED');
 
   const ossStats = v29Engine.getOssAndLineGrepStats();
-  assert.equal(ossStats.domainOdorRulesCount, 31);
+  assert.equal(ossStats.domainOdorRulesCount, 36);
   assert.equal(ossStats.shareAlikeLicensesCount, 3);
   assert.ok(ossStats.ossGrepAuditsTotal >= 2);
   assert.ok(ossStats.ossUpstreamPrEvaluationsTotal >= 5);
@@ -3833,7 +3833,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const unhobbleDefault = v29Engine.auditUnhobblingAndHashline();
   assert.equal(unhobbleDefault.status, 'ok');
   assert.equal(unhobbleDefault.cbrainProtocol, 'CBRAIN-UNHOBBLE-HASHLINE-v3.35');
-  assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.loadedReceptorCount, 16);
+  assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.loadedReceptorCount, 19);
   assert.equal(unhobbleDefault.olfactoryHobbleAndChurn.or014ShadowHitDetected, true);
   assert.ok(unhobbleDefault.liquidishCat2HobblePricing.hobbleQualityDiscountBps > 0);
   assert.equal(unhobbleDefault.selfRemediatingHint.nextToolCall, 'dthalamus_lock_checklist');
@@ -3947,7 +3947,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   assert.equal(semanticHobbleTeach.hobbleTax.hobbleQualityDiscountBps, 0);
 
   const statsV30 = v29Engine.getOssAndLineGrepStats();
-  assert.equal(statsV30.totalActiveReceptors, 16);
+  assert.equal(statsV30.totalActiveReceptors, 19);
   assert.ok(statsV30.unhobblingAuditsTotal >= 3);
   assert.ok(statsV30.corticalEcphoryAuditsTotal >= 3);
   assert.equal(statsV30.hashlinePatchesAppliedTotal, 2);
@@ -3984,13 +3984,13 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const ecDefault = v29Engine.auditEpistemicContraGovernance();
   assert.equal(ecDefault.status, 'ok');
   assert.equal(ecDefault.cbrainProtocol, 'CBRAIN-EPISTEMIC-CONTRA-v3.37');
-  assert.equal(ecDefault.loadedReceptorCount, 16);
+  assert.equal(ecDefault.loadedReceptorCount, 19);
   assert.equal(ecDefault.evaluatedHabitCount, 11);
   assert.equal(ecDefault.verbatimQuoteCheck, null);
   assert.equal(ecDefault.sampleCapsuleBadge.status, 'COHERENT_VERIFIED');
 
   const dolfPkg = require('../packages/dolfactory/lib/dolfactory-core.js');
-  const quoteSrc = '1 $DIG CAT2 equals 1000 mojos';
+  const quoteSrc = '1 $AETH CAT2 equals 1000 mojos';
   const quoteH3 = dolfPkg.computeOlfactoryLineHash(quoteSrc);
   const ecWithQuote = v29Engine.auditEpistemicContraGovernance({
     verbatimQuote: {
@@ -4071,8 +4071,8 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const pureClaimTeach = v29Engine.evaluateTeachSubmission({
     title: 'Pure Evidence & Claim Teach',
     lobe: 'semantic',
-    content: '1 $DIG CAT2 equals exactly 1000 mojos across all Chia DataLayer escrows.',
-    claim: '1 $DIG CAT2 = 1000 mojos',
+    content: '1 $AETH CAT2 equals exactly 1000 mojos across all Chia DataLayer escrows.',
+    claim: '1 $AETH CAT2 = 1000 mojos',
     assumption: 'Standard Chia CAT2 asset scaling',
     checked: '2026-12-10',
     rawEvidence: {
@@ -4084,7 +4084,7 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   });
   assert.equal(pureClaimTeach.ok, true);
   assert.equal(pureClaimTeach.rawEvidence.exitCode, 0);
-  assert.equal(pureClaimTeach.claimMetadata.claim, '1 $DIG CAT2 = 1000 mojos');
+  assert.equal(pureClaimTeach.claimMetadata.claim, '1 $AETH CAT2 = 1000 mojos');
   assert.equal(pureClaimTeach.epistemicHealth.status, 'COHERENT_VERIFIED');
 
   // Environment-aware Sleep-ES Dream Consolidation schedule (testnet11 hourly vs mainnet nightly)

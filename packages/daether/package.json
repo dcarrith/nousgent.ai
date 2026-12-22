@@ -1,0 +1,48 @@
+{
+  "name": "@daether/core",
+  "version": "1.0.0",
+  "description": "daether — Zero-Dependency Sovereign Decentralized Memory & Web3 dApp CDN Engine (Data-Only AETH\\x01 4,096B-Padded AES-256-GCM-SIV Capsules, CHIP-0035 Merkle Proofs, Rue/Chialisp Expiring Mirror Slot CoinSet DHT, XCHandles Resolution, $AETH Signage-Point PoR Rollups & node:sqlite Secure-Delete Store) for dbrain.to and cerebreal.ai",
+  "license": "Apache-2.0",
+  "author": "Cerebreal Labs, Inc. & The Sovereign AI Open-Source Collective",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dcarrith/daether.to.git"
+  },
+  "homepage": "https://daether.to",
+  "keywords": [
+    "daether",
+    "dbrain",
+    "dthalamus",
+    "dolfactory",
+    "chia",
+    "datalayer",
+    "chip-0035",
+    "decentralized-cdn",
+    "aeth",
+    "merkle-tree",
+    "proof-of-retrievability",
+    "mcp"
+  ],
+  "main": "./lib/daether-core.js",
+  "exports": {
+    ".": "./lib/daether-core.js",
+    "./constants": "./lib/constants.js",
+    "./wasm/*": "./lib/wasm/*.js",
+    "./capsule/*": "./lib/capsule/*.js",
+    "./discovery/*": "./lib/discovery/*.js",
+    "./tokenomics/*": "./lib/tokenomics/*.js",
+    "./storage/*": "./lib/storage/*.js"
+  },
+  "bin": {
+    "daether": "./cli/daether.mjs"
+  },
+  "scripts": {
+    "cli": "node --no-warnings=ExperimentalWarning cli/daether.mjs",
+    "test:unit": "node --no-warnings=ExperimentalWarning --test --experimental-test-coverage --test-coverage-include=\"lib/daether-core.js\" --test-coverage-include=\"lib/constants.js\" --test-coverage-include=\"lib/wasm/*.js\" --test-coverage-include=\"lib/capsule/*.js\" --test-coverage-include=\"lib/discovery/*.js\" --test-coverage-include=\"lib/tokenomics/*.js\" --test-coverage-include=\"lib/storage/*.js\" --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 tests/daether.test.js",
+    "test:coverage": "npm run test:unit",
+    "test": "npm run test:unit"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

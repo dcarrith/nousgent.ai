@@ -726,7 +726,7 @@
     {
       "id": 13,
       "type": "stat",
-      "title": "Morphic Brains & Live .dig Capsules",
+      "title": "Morphic Brains & Live .aeth Capsules",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -1516,7 +1516,7 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "sum(liquidish_sticky_fold_royalty_citations_total{job=~\"liquidish.*\"})",
-          "legendFormat": "Sticky SPL-FOLD-* $DIG Citations",
+          "legendFormat": "Sticky SPL-FOLD-* $AETH Citations",
           "refId": "D"
         }
       ],

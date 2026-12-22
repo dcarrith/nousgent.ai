@@ -177,7 +177,7 @@ const upstreamServer = http.createServer((req, res) => {
   if (u.pathname === '/api/liquidish/state') {
     return res.end(JSON.stringify({
       version: '3.17.1', dataPolicy: '100_PERCENT_REAL_DATA_FIRST',
-      metrics: { liveCapsulesCount: 38, settledSwapsCount: 0, stakedAntibodyTvlDig: 0, royaltiesStreamedDig: '615.937 $DIG', royaltiesStreamedDigNum: 615.937 },
+      metrics: { liveCapsulesCount: 38, settledSwapsCount: 0, stakedAntibodyTvlDig: 0, royaltiesStreamedDig: '615.937 $AETH', royaltiesStreamedDigNum: 615.937 },
       dreamAndBootstrap: { dreamConsolidation: { survivingVerifiedCount: 2, synthesizedAntibodies: [{ antibodyId: 'AB-1' }] } }
     }));
   }
@@ -358,7 +358,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         liveStatusJson.liveEcosystem.dbrain.liveCapsulesTotal === 994 &&
         liveStatusJson.liveEcosystem.dthalamus.activeLeasesCount === 37 &&
         liveStatusJson.liveEcosystem.dolfactory.totalReceptors === 13 &&
-        liveStatusJson.liveEcosystem.liquidish.royaltiesStreamedDig === '615.937 $DIG' &&
+        liveStatusJson.liveEcosystem.liquidish.royaltiesStreamedDig === '615.937 $AETH' &&
         liveStatusJson.liveEcosystem.liquidish.shiM2mRequestsCount === 14892
     );
 
@@ -622,7 +622,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       }
     });
     check(
-      'chia-dao-v1 Bounded RSI proposal creation, $DIG CAT2 (10^3) + XP voting, & Mode-2 replay rejection (409)',
+      'chia-dao-v1 Bounded RSI proposal creation, $AETH CAT2 (10^3) + XP voting, & Mode-2 replay rejection (409)',
       daoCreate.status === 201 &&
         daoVoteOk.status === 200 &&
         JSON.parse(daoVoteOk.text).daoApproved === true &&
@@ -688,7 +688,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     assert.equal(teachMintOk.status, 201, `teachMintOk: ${teachMintOk.text}`);
     assert.equal(teachAlignPause.status, 202, `teachAlignPause: ${teachAlignPause.text}`);
     check(
-      'TEACH tab screens secrets (400), previews +Δ% & $DIG quote, mints Tier-1 .dig (201), & pauses alignment (-32044)',
+      'TEACH tab screens secrets (400), previews +Δ% & $AETH quote, mints Tier-1 .aeth (201), & pauses alignment (-32044)',
       JSON.parse(teachSecretBlock.text).code === 'SECRET_HYGIENE_BLOCKED' &&
         JSON.parse(teachPreviewOk.text).estimatedGainPct > 0 &&
         JSON.parse(teachMintOk.text).capsuleId === 'CAP-BRAIN-2026-TEACH-01' &&
@@ -995,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.16.0' &&
-        jHuman.submodules?.dthalamus === '1.25.0' &&
-        jHuman.submodules?.dbrain === '3.42.1' &&
-        jHuman.submodules?.cbrain === '3.37.0' &&
+      jHuman.submodules?.dolfactory === '1.21.1' &&
+        jHuman.submodules?.dthalamus === '1.30.1' &&
+        jHuman.submodules?.dbrain === '3.47.2' &&
+        jHuman.submodules?.cbrain === '3.42.1' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -1140,7 +1140,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         outageStatusJson.liveEcosystem.dbrain.activeMorphicBrainsCount === 2 &&
         outageStatusJson.liveEcosystem.dbrain.liveCapsulesTotal === 994 &&
         outageStatusJson.liveEcosystem.liquidish.orderbookAvailableCount === 50 &&
-        outageStatusJson.liveEcosystem.liquidish.royaltiesStreamedDig === '615.937 $DIG' &&
+        outageStatusJson.liveEcosystem.liquidish.royaltiesStreamedDig === '615.937 $AETH' &&
         multiFrames.length === 3 &&
         multiFrames[1].reason === 'mcp_dao_proposal' &&
         finalFrame.reason === 'teach_minted' &&
@@ -1160,7 +1160,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         )
     );
 
-    // Check [45]: v1.17.0 Dual-Mode SEP-2640 Handshake, 204 Notification, ?skills=nousgent-only & Procedural .dig Bridge
+    // Check [45]: v1.17.0 Dual-Mode SEP-2640 Handshake, 204 Notification, ?skills=nousgent-only & Procedural .aeth Bridge
     const mcpInit2640 = await request(port, '/api/mcp', {
       method: 'POST',
       host: 'ia.nousgent.ai',
@@ -1233,7 +1233,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       }
     });
     check(
-      'v1.17.0 SEP-2640 Skills over MCP (2026-07-28 handshake, 204 notifications, 6 skills + ?skills=nousgent-only, procedural .dig bridge & uniform -32602 anti-enumeration)',
+      'v1.17.0 SEP-2640 Skills over MCP (2026-07-28 handshake, 204 notifications, 6 skills + ?skills=nousgent-only, procedural .aeth bridge & uniform -32602 anti-enumeration)',
       mcpInit2640.status === 200 &&
         mcpInitJson.protocolVersion === '2026-07-28' &&
         mcpInitJson.capabilities.streaming === true &&
@@ -2126,7 +2126,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       'v1.29.0 4-Organ OSS Skills & ShareAlike Commons, ReDoS-Safe 3-Organ Line Grep/Read & Ring-0 -32044 Upstream Auto-PR Gate verified',
       ossAuditRes.status === 200 &&
         ossAuditJson.cbrainProtocol === 'CBRAIN-OSS-GREP-v3.33' &&
-        ossAuditJson.olfactoryLineGrepAndPassHatK?.domainOdorRulesCount === 31 &&
+        ossAuditJson.olfactoryLineGrepAndPassHatK?.domainOdorRulesCount === 36 &&
         ossAuditJson.shareAlikeCommonsIsolation?.licenseTier === 'OPEN_SHAREALIKE_COMMONS' &&
         ossAuditJson.shareAlikeCommonsIsolation?.excludedMatches === 0 &&
         prHoldRes.status === 200 &&
@@ -2259,7 +2259,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       'v1.30.0 3-Organ Harness Unhobbling, Can Boluk Hashline Surgical Patching (200/409/404), Unified Ecphory Recall & OR-014 CAT2 Pricing verified',
       unhobbleRes.status === 200 &&
         unhobbleJson.cbrainProtocol === 'CBRAIN-UNHOBBLE-HASHLINE-v3.35' &&
-        unhobbleJson.olfactoryHobbleAndChurn?.loadedReceptorCount === 16 &&
+        unhobbleJson.olfactoryHobbleAndChurn?.loadedReceptorCount === 19 &&
         unhobbleJson.olfactoryHobbleAndChurn?.or014ShadowHitDetected === true &&
         unhobbleJson.thalamicUnhobbleAndVerifier?.abaOscillationBlockedCode === 'FILE_HASH_OSCILLATION_HALTED' &&
         unhobbleJson.corticalHashlineAndGateGraduation?.staleAnchorConflictCode === 'HASHLINE_CONFLICT' &&
@@ -2321,7 +2321,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
       headers: v31Headers,
       body: {
         verbatimQuote: {
-          sourceContent: '1 $DIG CAT2 = 1000 mojos',
+          sourceContent: '1 $AETH CAT2 = 1000 mojos',
           quotedExcerpt: 'fabricated 10^12 mojos',
           hashlineAnchor: 'L1#000'
         }
@@ -2401,7 +2401,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         peImpureRes.status === 422 &&
         ecRes.status === 200 &&
         ecJson.cbrainProtocol === 'CBRAIN-EPISTEMIC-CONTRA-v3.37' &&
-        ecJson.loadedReceptorCount === 16 &&
+        ecJson.loadedReceptorCount === 19 &&
         ecJson.evaluatedHabitCount === 11 &&
         ecBadQuoteRes.status === 422 &&
         ecphoryEvRes.status === 200 &&

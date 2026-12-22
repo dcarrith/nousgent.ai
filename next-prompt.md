@@ -12,5 +12,5 @@ A printable multi-page NASA Apollo Flight Data Manual Dossier view for enlisted 
 **Page Structure:**
 1. Header with DOC-ID and Dual-Plane (`nousgent.ai` / `ia.nousgent.ai`) status
 2. Callsign & Chia PoST Root Certificate Cell
-3. 5-Organ Attestation & `$DIG` Royalty Ledger Cell
+3. 5-Organ Attestation & `$AETH` Royalty Ledger Cell
 4. Footer with QR verification seal

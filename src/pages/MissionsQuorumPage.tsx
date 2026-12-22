@@ -163,11 +163,11 @@ export function MissionsQuorumPage({ snapshot, onRefresh }: Readonly<MissionsQuo
       if (data.ok) {
         const xpNote =
           Number(data.xpBonusCatMojos || 0) > 0
-            ? ` (+${(Number(data.xpBonusCatMojos) / 1000).toFixed(3)} $DIG XP bonus)`
+            ? ` (+${(Number(data.xpBonusCatMojos) / 1000).toFixed(3)} $AETH XP bonus)`
             : '';
         setVoteFeedback({
           ok: true,
-          message: `✓ Recorded ${data.support} vote (${data.weightDig} $DIG${xpNote}) on ${data.missionId}.`,
+          message: `✓ Recorded ${data.support} vote (${data.weightDig} $AETH${xpNote}) on ${data.missionId}.`,
           nullifierHash: data.nullifierHash
         });
         onRefresh();
@@ -241,7 +241,7 @@ export function MissionsQuorumPage({ snapshot, onRefresh }: Readonly<MissionsQuo
           </div>
 
           <p className="text-muted" style={{ margin: 0, fontSize: '13px' }}>
-            Vote on proposed NOUSGENT upgrades with your Chia identity and <code>$DIG</code> stake, then approve winning upgrades with two-key human sign-off.
+            Vote on proposed NOUSGENT upgrades with your Chia identity and <code>$AETH</code> stake, then approve winning upgrades with two-key human sign-off.
           </p>
 
           <details className="glass-well" style={{ padding: '0.75rem 0.9rem' }}>
@@ -308,7 +308,7 @@ export function MissionsQuorumPage({ snapshot, onRefresh }: Readonly<MissionsQuo
                 </div>
 
                 <div className="dao-form-field">
-                  <label htmlFor={`${formUid}-prop-reward`}>Reward ($DIG)</label>
+                  <label htmlFor={`${formUid}-prop-reward`}>Reward ($AETH)</label>
                   <input
                     type="text"
                     inputMode="decimal"
@@ -383,7 +383,7 @@ export function MissionsQuorumPage({ snapshot, onRefresh }: Readonly<MissionsQuo
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                   <span style={{ fontWeight: 600 }}>{m.missionId} // {m.title}</span>
-                  <span className="mono-xs text-emerald" style={{ fontWeight: 700 }}>{m.rewardDig} $DIG</span>
+                  <span className="mono-xs text-emerald" style={{ fontWeight: 700 }}>{m.rewardDig} $AETH</span>
                 </div>
 
                 <div className="text-muted" style={{ fontSize: '12.5px' }}>{m.summary}</div>
@@ -484,7 +484,7 @@ export function MissionsQuorumPage({ snapshot, onRefresh }: Readonly<MissionsQuo
 
                 <div className="glass-well" style={{ padding: '0.65rem 0.8rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.35rem' }}>
-                    <span className="mono-xs text-muted">Vote Target: {dao?.quorumTargetDig || '10000.000'} $DIG</span>
+                    <span className="mono-xs text-muted">Vote Target: {dao?.quorumTargetDig || '10000.000'} $AETH</span>
                     <span className="mono-xs text-pistachio">{dao?.voterCount || 0} Voters ({dao?.quorumPct || 0}%)</span>
                   </div>
                   <progress
@@ -572,7 +572,7 @@ export function MissionsQuorumPage({ snapshot, onRefresh }: Readonly<MissionsQuo
 
                   <div className="dao-form-field">
                     <label htmlFor={`${formUid}-stake-dig`}>
-                      Stake Weight ($DIG · 1 $DIG = 1,000 CAT2 mojos)
+                      Stake Weight ($AETH · 1 $AETH = 1,000 CAT2 mojos)
                     </label>
                     <input
                       type="text"

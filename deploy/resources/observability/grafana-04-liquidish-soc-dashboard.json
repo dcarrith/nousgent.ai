@@ -1,7 +1,7 @@
 {
   "uid": "liquidish-dex-soc-v2",
-  "title": "04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX, $DIG Royalties, Antibody Staking & Dual-Plane Traffic",
-  "description": "Dedicated marketplace & tokenomics telemetry across $DIG CAT2 (10^3 mojos) Citation-DAG royalties, CHIP-0035 swaps, antibody staking, shi.liquidi.sh M2M plane, and dream consolidation.",
+  "title": "04 // liquidi.sh & shi.liquidi.sh — Liquid Intelligence DEX, $AETH Royalties, Antibody Staking & Dual-Plane Traffic",
+  "description": "Dedicated marketplace & tokenomics telemetry across $AETH CAT2 (10^3 mojos) Citation-DAG royalties, CHIP-0035 swaps, antibody staking, shi.liquidi.sh M2M plane, and dream consolidation.",
   "tags": [
     "dbrain-five-organ-soc",
     "liquidish",
@@ -38,7 +38,7 @@
     {
       "id": 1,
       "type": "row",
-      "title": "Row 1 — Liquid Intelligence DEX Health, $DIG CAT2 Royalties & Orderbook Inventory",
+      "title": "Row 1 — Liquid Intelligence DEX Health, $AETH CAT2 Royalties & Orderbook Inventory",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -254,7 +254,7 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "Citation-DAG Royalties Streamed ($DIG)",
+      "title": "Citation-DAG Royalties Streamed ($AETH)",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -273,7 +273,7 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "max(nousgent_liquidish_royalties_dig)",
-          "legendFormat": "$DIG Streamed",
+          "legendFormat": "$AETH Streamed",
           "refId": "A"
         }
       ],
@@ -351,7 +351,7 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "max(nousgent_liquidish_antibody_tvl_dig)",
-          "legendFormat": "Staked TVL ($DIG)",
+          "legendFormat": "Staked TVL ($AETH)",
           "refId": "C"
         }
       ],
@@ -1103,7 +1103,7 @@
     {
       "id": 17,
       "type": "row",
-      "title": "Row 4 — SPL-FOLD-* Sticky $DIG Royalty Retention, A2A Escrow Clawbacks & Alertmanager SOC Sink",
+      "title": "Row 4 — SPL-FOLD-* Sticky $AETH Royalty Retention, A2A Escrow Clawbacks & Alertmanager SOC Sink",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1115,7 +1115,7 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "Sticky SPL-FOLD-* $DIG Royalty Citations, Alertmanager Webhooks & A2A Escrow Clawbacks",
+      "title": "Sticky SPL-FOLD-* $AETH Royalty Citations, Alertmanager Webhooks & A2A Escrow Clawbacks",
       "description": "",
       "datasource": {
         "type": "prometheus",

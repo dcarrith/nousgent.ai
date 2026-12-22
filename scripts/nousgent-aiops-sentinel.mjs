@@ -568,7 +568,7 @@ function renderSentinelPrometheusMetrics() {
     '# HELP aiops_dbrain_collective_recalls_total Total live dbrain.to Collective Brain recall queries executed under spec:aiops/kubernetes.',
     '# TYPE aiops_dbrain_collective_recalls_total counter',
     `aiops_dbrain_collective_recalls_total{${baseLabels}} ${dbrainRecallsTotal}`,
-    '# HELP aiops_dbrain_recalled_capsules_last Number of matching spec:aiops/kubernetes .dig capsules recalled on the latest scan.',
+    '# HELP aiops_dbrain_recalled_capsules_last Number of matching spec:aiops/kubernetes .aeth capsules recalled on the latest scan.',
     '# TYPE aiops_dbrain_recalled_capsules_last gauge',
     `aiops_dbrain_recalled_capsules_last{${baseLabels}} ${latestEvaluation.collectiveBrainRecall.matchedCount}`,
     '# HELP aiops_pre_thalamic_biba_taints_total Total untrusted pod log / event bundles flagged as Biba-tainted.',

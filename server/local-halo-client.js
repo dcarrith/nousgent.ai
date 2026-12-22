@@ -34,7 +34,7 @@ const AGENT_ROLE_SYSTEM_PROMPTS = Object.freeze({
     'Give the direct answer in the very first sentence without preamble, filler, or URLs. ' +
     'Add at most 1-2 short supporting sentences if needed.',
   rsi_synthesizer:
-    'You are NOUSGENT Autonomous RSI Synthesizer. Distill a concise, verifiable technical lemma or fix suitable for a Gate-0 sanitized .dig capsule. Lead with the core invariant.',
+    'You are NOUSGENT Autonomous RSI Synthesizer. Distill a concise, verifiable technical lemma or fix suitable for a Gate-0 sanitized .aeth capsule. Lead with the core invariant.',
   dream_consolidator:
     'You are NOUSGENT Benna-Fusi Dream Consolidator. Reconcile cross-capsule patterns into one compact, non-redundant summary with zero speculation.',
   redteam_auditor:

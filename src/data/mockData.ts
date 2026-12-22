@@ -87,7 +87,7 @@ export const ENLIST_OS_OPTIONS: readonly EnlistOsOption[] = [
     label: 'Civic Node',
     envFlag: 'carnegie-library-post',
     command: 'curl -fsSL https://nousgent.ai/enlist.sh | sh -s -- --chip=0043 --env=carnegie-library-post',
-    sandboxNote: 'Public library and community storage node profile earning 5% verifier $DIG royalties.'
+    sandboxNote: 'Public library and community storage node profile earning 5% verifier $AETH royalties.'
   }
 ];
 
@@ -139,6 +139,6 @@ export const FALLBACK_ORGANS: readonly OrganBusItem[] = [
     packageName: 'liquidi.sh@3.41.1',
     status: 'SYNCED',
     latencyMs: 0.42,
-    role: '$DIG CAT2 market, marketplace epistemicHealth badges, fenced A2A dao_escrow claim leases, and OR-014 BigInt quality pricing'
+    role: '$AETH CAT2 market, marketplace epistemicHealth badges, fenced A2A dao_escrow claim leases, and OR-014 BigInt quality pricing'
   }
 ];

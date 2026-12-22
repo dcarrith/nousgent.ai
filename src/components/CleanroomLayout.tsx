@@ -132,7 +132,7 @@ function buildSidebarEvolutions(snapshot: MissionSnapshot): readonly SidebarEvol
       kindLabel: `${isAuto ? 'Auto' : 'Human'} · ${m.quorumSignatures}/${m.quorumTarget} Keys`,
       title: m.title,
       details: m.summary || 'Capability upgrade queued for voting and two-key human sign-off.',
-      metaLine: `${m.missionId} · ${m.dao?.votesForDig || '0.000'} For · ${m.rewardDig} $DIG`,
+      metaLine: `${m.missionId} · ${m.dao?.votesForDig || '0.000'} For · ${m.rewardDig} $AETH`,
       internalHref: `/missions?mission=${encodeURIComponent(m.missionId)}`,
       sortMs: Number.isFinite(parsedTs) ? parsedTs : 0
     });
@@ -195,7 +195,7 @@ const POWERED_BY_STACK: readonly {
   {
     id: 'liquidish',
     name: 'liquidi.sh',
-    layer: '$DIG Exchange',
+    layer: '$AETH Exchange',
     summary: 'liquidi.sh v3.41.1: marketplace epistemicHealth badges, fenced A2A dao_escrow claim leases, and OR-014 BigInt CAT2 pricing.',
     href: 'https://liquidi.sh',
     liveKey: 'liquidish'
@@ -293,7 +293,7 @@ export function CleanroomLayout({
             <progress aria-label="Syncing live telemetry" className="loading-spinner" />
           ) : null}
           <span className="text-pistachio" style={{ fontWeight: 600 }}>
-            {genLabel} · {snapshot.liveCapsulesTotal.toLocaleString()} .dig
+            {genLabel} · {snapshot.liveCapsulesTotal.toLocaleString()} .aeth
           </span>
           <span className="text-muted">·</span>
           <span className="text-jade">{snapshot.organsReachableCount}/5 Organs</span>
@@ -409,7 +409,7 @@ export function CleanroomLayout({
                               rel="noreferrer"
                               className="mono-xs text-jade sidebar-evolution-link"
                             >
-                              Inspect .dig Capsule <span className="visually-hidden">for {ev.title} </span>↗
+                              Inspect .aeth Capsule <span className="visually-hidden">for {ev.title} </span>↗
                             </a>
                           ) : null}
                         </div>
@@ -469,7 +469,7 @@ export function CleanroomLayout({
                   {' · '}
                   <span>{genLabel}</span>
                   {' · '}
-                  <span className="text-jade">{snapshot.liveCapsulesTotal.toLocaleString()} .dig</span>
+                  <span className="text-jade">{snapshot.liveCapsulesTotal.toLocaleString()} .aeth</span>
                 </div>
               </div>
 

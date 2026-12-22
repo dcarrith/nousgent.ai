@@ -823,7 +823,7 @@ function createOrganKubernetesAiopsEngine(options = {}) {
         },
         {
           stage: 5,
-          name: 'Post-Deploy TLS 1.3 Health Check & .dig Runbook Minting',
+          name: 'Post-Deploy TLS 1.3 Health Check & .aeth Runbook Minting',
           status: 'READY',
           command: `curl -sf https://${serviceName}/api/health && dbrain remember --lobe procedural`
         }

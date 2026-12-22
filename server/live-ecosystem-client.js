@@ -576,7 +576,7 @@ function projectRecentCapsules(rawCapsules, { priceByCapId, primaryStoreId = '',
     if (seenRecentTitles.has(normTitle)) continue;
     seenRecentTitles.add(normTitle);
     const market = priceByCapId ? priceByCapId.get(String(c.id)) : undefined;
-    const priceDig = market?.priceDig !== undefined ? `${Number(market.priceDig).toFixed(3)} $DIG` : null;
+    const priceDig = market?.priceDig !== undefined ? `${Number(market.priceDig).toFixed(3)} $AETH` : null;
     const rawDetail = String(c.summary || market?.summary || c.content || '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -716,7 +716,7 @@ function createLiveEcosystemClient(env = process.env) {
     const num = Number(totalMojos) / 1000;
     return {
       num: Number(num.toFixed(3)),
-      formatted: `${num.toFixed(3)} $DIG`
+      formatted: `${num.toFixed(3)} $AETH`
     };
   }
 
@@ -992,7 +992,7 @@ function createLiveEcosystemClient(env = process.env) {
       settledSwapsCount: Number(liqStat.metrics?.settledSwapsCount || 0),
       stakedAntibodyTvlDig: Number(liqStat.metrics?.stakedAntibodyTvlDig || 0),
       royaltiesStreamedDig: String(
-        liqStat.metrics?.royaltiesStreamedDig || fallbackRoyalties?.formatted || '0.000 $DIG'
+        liqStat.metrics?.royaltiesStreamedDig || fallbackRoyalties?.formatted || '0.000 $AETH'
       ),
       royaltiesStreamedDigNum: Number(
         liqStat.metrics?.royaltiesStreamedDigNum ?? fallbackRoyalties?.num ?? 0
@@ -1052,7 +1052,7 @@ function createLiveEcosystemClient(env = process.env) {
             storeId: String(item.storeId || ''),
             storeName: String(item.storeName || 'Community Brain Store'),
             priceDig: Number(priceDigNum.toFixed(3)),
-            priceDigFormatted: `${priceDigNum.toFixed(3)} $DIG`,
+            priceDigFormatted: `${priceDigNum.toFixed(3)} $AETH`,
             derivationTokens: Math.round(derivationTokens),
             sweBenchLiftPct,
             upstreamCitationsCount: Number(item.upstreamCitationsCount || 0),

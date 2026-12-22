@@ -414,7 +414,7 @@
       "id": 7,
       "type": "stat",
       "title": "dbrain spec:aiops/kubernetes Recalls",
-      "description": "Recalled .dig postmortems/runbooks on the latest scan and cumulative live dbrain.to Collective Brain queries.",
+      "description": "Recalled .aeth postmortems/runbooks on the latest scan and cumulative live dbrain.to Collective Brain queries.",
       "datasource": {
         "type": "prometheus",
         "uid": "DS_PROMETHEUS"
@@ -432,7 +432,7 @@
             "uid": "DS_PROMETHEUS"
           },
           "expr": "max(aiops_dbrain_recalled_capsules_last{organ=\"nousgent\"})",
-          "legendFormat": "Matched .dig",
+          "legendFormat": "Matched .aeth",
           "refId": "A",
           "interval": "15s"
         },

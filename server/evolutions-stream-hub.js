@@ -6,9 +6,9 @@
  * - Streams newline-delimited JSON (`application/x-ndjson; charset=utf-8`)
  *   with `X-Accel-Buffering: no` so NGINX Ingress flushes frames immediately
  *   without breaking static/OpenGraph `Content-Length` responses.
- * - Unifies BOTH autonomous M2M evolutions (upstream `dbrain.to` `.dig` mints,
+ * - Unifies BOTH autonomous M2M evolutions (upstream `dbrain.to` `.aeth` mints,
  *   `ia.nousgent.ai/api/mcp` mutations, `ESS1` swarm seed pulses, off-leaf
- *   blocked regressive edits) AND manual human evolutions (Teach `.dig` mints,
+ *   blocked regressive edits) AND manual human evolutions (Teach `.aeth` mints,
  *   Evolve promotions, DAO proposals/votes, Two-Key sign-offs, blind-spot quests)
  *   into a chronological newest-first `recentEvolutions` feed across all pods.
  * - Emits 15s keepalive heartbeat frames so connections never hit NGINX's 60s
@@ -105,7 +105,7 @@ function buildRecentEvolutionsFeed({
       kindLabel: `${origin === 'human' ? 'Human' : 'Auto'} · ${m.quorumSignatures}/${m.quorumTarget} Keys`,
       title: String(m.title).trim(),
       details: String(m.summary || 'Capability upgrade queued for voting and two-key human sign-off.').trim(),
-      metaLine: `${m.missionId} · ${m.dao?.votesForDig || '0.000'} For · ${m.rewardDig} $DIG`,
+      metaLine: `${m.missionId} · ${m.dao?.votesForDig || '0.000'} For · ${m.rewardDig} $AETH`,
       timestamp: ts,
       sortMs: parseSortableEpochMs(ts, Number(m.quorumSignatures || 0)),
       sortTie: Number(m.quorumSignatures || 0),
@@ -152,8 +152,8 @@ function buildRecentEvolutionsFeed({
       badgeTone: 'jade',
       kindLabel: `${origin === 'human' ? 'Human' : 'Auto'} · Quest`,
       title: `Quest: ${String(q.prompt || '').trim()}`,
-      details: `Uncharted ${String(q.lobe || 'semantic')} capability gap (${Number(q.hitCount || 1)}× demand) queued for .dig synthesis.`,
-      metaLine: `${q.questId} · ${q.rewardDig} $DIG bounty`,
+      details: `Uncharted ${String(q.lobe || 'semantic')} capability gap (${Number(q.hitCount || 1)}× demand) queued for .aeth synthesis.`,
+      metaLine: `${q.questId} · ${q.rewardDig} $AETH bounty`,
       timestamp: String(q.updatedAt || ''),
       sortMs: parseSortableEpochMs(q.updatedAt, Number(q.hitCount || 1)),
       sortTie: Number(q.hitCount || 1),
@@ -304,7 +304,7 @@ function createEvolutionsStreamHub({
       liquidishOrderbookCount: Number(liquidish.orderbookAvailableCount || 0),
       liquidishLiveCapsulesListed: Number(liquidish.liveCapsulesListed || 0),
       liquidishSettledSwaps: Number(liquidish.settledSwapsCount || 0),
-      royaltiesStreamedDig: String(liquidish.royaltiesStreamedDig || '0.000 $DIG'),
+      royaltiesStreamedDig: String(liquidish.royaltiesStreamedDig || '0.000 $AETH'),
       frozenServeGeneration: Number(missionStatus.frozenServe?.pinnedGeneration || dbrain.primaryGeneration || 1),
       esSeedPulsesCount: esSeedPulses.length,
       recentCapsules,

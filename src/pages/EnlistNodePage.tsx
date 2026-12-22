@@ -62,7 +62,7 @@ export function EnlistNodePage({ snapshot, onEnlisted }: Readonly<EnlistNodePage
           </div>
 
           <p className="text-muted" style={{ margin: 0, fontSize: '13px' }}>
-            Connect a sandboxed local node or community Second Brain to pool verified <code>.dig</code> capsules and green Chia storage.
+            Connect a sandboxed local node or community Second Brain to pool verified <code>.aeth</code> capsules and green Chia storage.
           </p>
 
           <div

@@ -8,7 +8,7 @@ Bound to Stitch project `projects/3180979899126194505` (`assets/8907c529b3ba4b0c
 2. **Relay (`dthalamus.to` / `@dthalamus/core v1.3.1`)**: Ring-0 Reference Monitor, OS Seatbelt/`bwrap` sandbox, `BIBA_VETOED` taint guard, automatic `Ed25519 DAN-*` RPE oracle, `-32044` `CHIP-0043` gate.
 3. **Cortex (`dbrain.to` / `@dbrain/core v3.17.1`)**: 5-Lobe Merkle-DAG, `2,048`-KC (`w = 64`, `0.00%` forgetting) Benna-Fusi continual learning, Pillar 15 `noul` qualification, $O(\log N)$ `dbrain bisect`.
 4. **Executive Observatory (`cbrain.to` / `@cbrain/core v3.16.0`)**: Live 4D `wasm32` spatial connectome & KC firing telemetry.
-5. **Ledger & Market (`shi.liquidi.sh`)**: `$DIG` CAT2 (`10^3` mojos) Proof-of-Derivation pricing, `60/25/10/5%` Citation-DAG royalties, and `25.000 $DIG` staked antibody bonds.
+5. **Ledger & Market (`shi.liquidi.sh`)**: `$AETH` CAT2 (`10^3` mojos) Proof-of-Derivation pricing, `60/25/10/5%` Citation-DAG royalties, and `25.000 $AETH` staked antibody bonds.
 
 ## 3. Module Map
 - `lib/modules/bari-and-organs.js`: Deterministic Bounded ASI Readiness Index (`BARI`) & 5-Organ Orthogonal Bus synthesizer.

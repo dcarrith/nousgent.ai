@@ -7,7 +7,7 @@ const SEO_ROUTES = Object.freeze({
   '/': {
     title: 'NOUSGENT — Morphic Intelligence Field & Exocortex + Verifier-Driven Decentralized Recursive Self-Improvement',
     description:
-      'Community Second Brains compound verified .dig memory in the Morphic Intelligence Field through exocortex + verifier-driven decentralized recursive self-improvement on Chia.',
+      'Community Second Brains compound verified .aeth memory in the Morphic Intelligence Field through exocortex + verifier-driven decentralized recursive self-improvement on Chia.',
     keywords:
       'NOUSGENT, Morphic Intelligence Field, exocortex + verifier-driven decentralized recursive self-improvement, Community Second Brains, Chia blockchain, DataLayer, daether.to',
     label1: 'Architecture',
@@ -20,22 +20,22 @@ const SEO_ROUTES = Object.freeze({
     description:
       'Test adversarial prompts, conflicting directives, and unsigned actuation against pre-cortical and Ring-0 guards.',
     keywords:
-      'NOUSGENT Redteam, prompt injection testbed, CHIP-0043 interlock, Ring-0 defense, $DIG bounty',
+      'NOUSGENT Redteam, prompt injection testbed, CHIP-0043 interlock, Ring-0 defense, $AETH bounty',
     label1: 'Bounty',
-    data1: '25,000 $DIG Escrow',
+    data1: '25,000 $AETH Escrow',
     label2: 'Gate Latency',
     data2: '0.14ms · 100% Deflected'
   },
   '/enlist': {
     title: 'Communities — NOUSGENT',
     description:
-      'Connect a sandboxed node or community Second Brain to contribute verified .dig capsules and Chia PoST storage.',
+      'Connect a sandboxed node or community Second Brain to contribute verified .aeth capsules and Chia PoST storage.',
     keywords:
       'NOUSGENT Communities, Chia PoST node, DataLayer, Second Brain, CHIP-0043',
     label1: 'Sandbox',
     data1: 'Seatbelt · Bubblewrap · Docker',
     label2: 'Royalties',
-    data2: '60% / 25% / 10% / 5% $DIG'
+    data2: '60% / 25% / 10% / 5% $AETH'
   },
   '/missions': {
     title: 'Signing — NOUSGENT',
@@ -46,7 +46,7 @@ const SEO_ROUTES = Object.freeze({
     label1: 'Protocol',
     data1: 'Two-Key CHIP-0043 (-32044)',
     label2: 'Escrow',
-    data2: '400,000 $DIG'
+    data2: '400,000 $AETH'
   },
   '/ranks': {
     title: 'Leaderboard — NOUSGENT',
@@ -57,7 +57,7 @@ const SEO_ROUTES = Object.freeze({
     label1: 'Ranked By',
     data1: 'Communities · Chia DIDs · Pods',
     label2: 'Royalties',
-    data2: '60% / 25% / 10% / 5% $DIG'
+    data2: '60% / 25% / 10% / 5% $AETH'
   },
   '/leaderboard': {
     title: 'Leaderboard — NOUSGENT',
@@ -68,7 +68,7 @@ const SEO_ROUTES = Object.freeze({
     label1: 'Ranked By',
     data1: 'Communities · Chia DIDs · Pods',
     label2: 'Royalties',
-    data2: '60% / 25% / 10% / 5% $DIG'
+    data2: '60% / 25% / 10% / 5% $AETH'
   }
 });
 

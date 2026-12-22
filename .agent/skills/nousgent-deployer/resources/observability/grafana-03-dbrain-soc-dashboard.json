@@ -187,7 +187,7 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Live .dig Capsules & Generation",
+      "title": "Live .aeth Capsules & Generation",
       "description": "",
       "datasource": {
         "type": "prometheus",

@@ -302,7 +302,7 @@ const INITIAL_SNAPSHOT: MissionSnapshot = {
   liquidishLiveCapsulesListed: 0,
   liquidishOrderbookCount: 0,
   liquidishSettledSwaps: 0,
-  royaltiesStreamedDig: '0.000 $DIG',
+  royaltiesStreamedDig: '0.000 $AETH',
   shiM2mRequestsCount: 0,
   shiHumanRequestsCount: 0,
   shiM2mTrafficSharePct: 0,
@@ -489,7 +489,7 @@ export function useNousgentMission() {
             ? Number(liq.settledSwapsCount || 0)
             : prev.liquidishSettledSwaps,
           royaltiesStreamedDig:
-            liq.royaltiesStreamedDig && liq.royaltiesStreamedDig !== '0.000 $DIG'
+            liq.royaltiesStreamedDig && liq.royaltiesStreamedDig !== '0.000 $AETH'
               ? String(liq.royaltiesStreamedDig)
               : prev.royaltiesStreamedDig,
           shiM2mRequestsCount:
@@ -646,7 +646,7 @@ export function useNousgentMission() {
                 ? Number(frame.liquidishSettledSwaps)
                 : prev.liquidishSettledSwaps,
             royaltiesStreamedDig:
-              frame.royaltiesStreamedDig && frame.royaltiesStreamedDig !== '0.000 $DIG'
+              frame.royaltiesStreamedDig && frame.royaltiesStreamedDig !== '0.000 $AETH'
                 ? String(frame.royaltiesStreamedDig)
                 : prev.royaltiesStreamedDig,
             frozenServeGeneration:
