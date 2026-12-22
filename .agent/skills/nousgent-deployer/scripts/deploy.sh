@@ -72,7 +72,7 @@ if [ "$SKIP_BUILD" = false ]; then
     git -C "$PLATFORM_DIR" submodule update --init --recursive
   fi
 
-  echo -e "\n${CYAN}>>> Verifying Docs/DAG & compiling Vite + DIG.net dApp bundle...${NC}"
+  echo -e "\n${CYAN}>>> Verifying Docs/DAG & compiling Vite + daether.to dApp bundle...${NC}"
   (
     cd "$PLATFORM_DIR"
     npm run docs:generate

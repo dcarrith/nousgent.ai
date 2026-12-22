@@ -9,7 +9,7 @@ const SEO_ROUTES = Object.freeze({
     description:
       'Community Second Brains compound verified .dig memory in the Morphic Intelligence Field through exocortex + verifier-driven decentralized recursive self-improvement on Chia.',
     keywords:
-      'NOUSGENT, Morphic Intelligence Field, exocortex + verifier-driven decentralized recursive self-improvement, Community Second Brains, Chia blockchain, DataLayer, DIG Network',
+      'NOUSGENT, Morphic Intelligence Field, exocortex + verifier-driven decentralized recursive self-improvement, Community Second Brains, Chia blockchain, DataLayer, daether.to',
     label1: 'Architecture',
     data1: 'Exocortex + Verifier-Driven',
     label2: 'Retention',

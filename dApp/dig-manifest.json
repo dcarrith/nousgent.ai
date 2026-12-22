@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.32.1",
+  "version": "1.32.2",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,11 +11,11 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-20T05:11:45.681Z",
+  "builtAt": "2026-12-22T17:12:32.671Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x2cbe2ca7e8330f0d7789a5d855c18b971901eeafa74f7dc2ffb0e211c35de099",
+    "manifestTreeSha256": "0xd7392b00e9b53b0b5c54178bf76cf37d1fb300ae54b019cf5977a2defc95804e",
     "totalFiles": 24,
-    "totalBytes": 3886749
+    "totalBytes": 3948265
   },
   "files": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "path": "api/dbrain-core-docs.json",
-      "bytes": 1251587,
-      "sha256": "42ed459aff939330a4a45ea29f6c174c09234f9b8ac5daedcb98b9707e8e1ec8"
+      "bytes": 1313104,
+      "sha256": "dac1016f6e409c4a71c390a7b6dacae049537fbff32bf94623d0c5bb6ce2cc75"
     },
     {
       "path": "apple-touch-icon.png",
@@ -100,8 +100,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 5927,
-      "sha256": "2689d7040158bd83423e0547ca054a4104e3cd0c58c9fa928c4b6ae5811b5ad7"
+      "bytes": 5926,
+      "sha256": "32ce78bcbbf25fec204069472cc2a3752c18241d8616ef74c480c35607db0124"
     },
     {
       "path": "logo-wordmark.svg",

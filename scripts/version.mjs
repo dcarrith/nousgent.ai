@@ -63,7 +63,12 @@ function syncAll(targetStr) {
       fs.writeFileSync(f, txt, 'utf8');
     }
   }
-  for (const rel of ['deploy/resources/k8s/10-deployment-web.yaml', '.agent/skills/nousgent-deployer/resources/k8s/10-deployment-web.yaml']) {
+  for (const rel of [
+    'deploy/resources/k8s/10-deployment-web.yaml',
+    '.agent/skills/nousgent-deployer/resources/k8s/10-deployment-web.yaml',
+    'deploy/resources/k8s/55-aiops-sentinel.yaml',
+    '.agent/skills/nousgent-deployer/resources/k8s/55-aiops-sentinel.yaml'
+  ]) {
     const f = path.join(ROOT, rel);
     if (fs.existsSync(f)) {
       const txt = fs

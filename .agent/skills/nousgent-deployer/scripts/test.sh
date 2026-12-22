@@ -2021,7 +2021,7 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         JSON.parse(wbPostQuarantineRes.text).evaluatedEdit?.code === 'IMMUTABLE_SPINE_TURN' &&
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
-        agentCardV28.version === '1.32.0' &&
+        agentCardV28.version === require('./package.json').version &&
         agentCardV28.ecosystemSync?.cerebrealAi === '1.34.1' &&
         agentCardV28.ecosystemSync?.dolfactoryTo === '1.18.0' &&
         agentCardV28.ecosystemSync?.dthalamusTo === '1.30.0' &&
