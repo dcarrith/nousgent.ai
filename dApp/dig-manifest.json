@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.32.3",
+  "version": "1.32.4",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,11 +11,11 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-22T20:52:02.610Z",
+  "builtAt": "2026-12-24T22:17:25.827Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x5d446c5d5188e310fda962efa397482700d67b79e3290adfbea393c09e16570d",
+    "manifestTreeSha256": "0x2cd1daf7626c1fb28af963e7c05eccd53addd6611f3fc26818e9ae2c223f9cdc",
     "totalFiles": 24,
-    "totalBytes": 3965816
+    "totalBytes": 4059092
   },
   "files": [
     {
@@ -70,8 +70,8 @@
     },
     {
       "path": "brand/og-design-1-solar-xray.jpg",
-      "bytes": 87702,
-      "sha256": "d45e35ff3f072463d476b9dcca588c72e4b9c26531d992edb54d0e87afbb5778"
+      "bytes": 125330,
+      "sha256": "40e9c75b522594ca7be5057c5ff28b898c29d4bde7cda0a20b9dde112742a153"
     },
     {
       "path": "brand/og-design-2-sculptural-totem.jpg",
@@ -80,8 +80,8 @@
     },
     {
       "path": "brand/og-design-3-bipartite-heraldic.jpg",
-      "bytes": 98370,
-      "sha256": "21c6686b656a57fcc93e3628889fb71c23f5e306a5b5e6ef8e080c85c1f1aa22"
+      "bytes": 123654,
+      "sha256": "750a866f5c4eb5f90b034d698f036eca106b79f3e04ed5d1669f1de21213409f"
     },
     {
       "path": "favicon.svg",
@@ -110,13 +110,13 @@
     },
     {
       "path": "og-image.jpg",
-      "bytes": 93235,
-      "sha256": "4904a1e89c0f98c675d2145b4cfac33474790ec5eef931d35a47cbf0dfedfd55"
+      "bytes": 125330,
+      "sha256": "40e9c75b522594ca7be5057c5ff28b898c29d4bde7cda0a20b9dde112742a153"
     },
     {
       "path": "og-image.png",
-      "bytes": 353343,
-      "sha256": "e388f38b6d3eb05f20513a6f267d1c23e9b90373674a6d40172f5bc00f38176e"
+      "bytes": 351612,
+      "sha256": "ececf39f1642503f69270a9e428821a46c6b610f004664fcf433bb660917b0fc"
     },
     {
       "path": "og-square.jpg",
