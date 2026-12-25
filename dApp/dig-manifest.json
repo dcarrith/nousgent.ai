@@ -1,7 +1,7 @@
 {
   "protocol": "DIG-DAPP-MANIFEST-v1",
   "name": "nousgent.ai",
-  "version": "1.32.4",
+  "version": "1.33.0",
   "canonicalOrigin": "https://nousgent.ai",
   "m2mSwarmOrigin": "https://ia.nousgent.ai",
   "sisterOrgans": {
@@ -11,22 +11,22 @@
     "observatory": "https://cbrain.to",
     "exchange": "https://shi.liquidi.sh"
   },
-  "builtAt": "2026-12-24T22:17:25.827Z",
+  "builtAt": "2026-12-25T00:46:27.997Z",
   "contentAddressing": {
-    "manifestTreeSha256": "0x2cd1daf7626c1fb28af963e7c05eccd53addd6611f3fc26818e9ae2c223f9cdc",
+    "manifestTreeSha256": "0x9c4f73a4e85902d38fdc111a012ff4dc3a8c4dbaea28b895661b356b9186c1a0",
     "totalFiles": 24,
-    "totalBytes": 4059092
+    "totalBytes": 4110213
   },
   "files": [
     {
       "path": "api/cbrain-core-docs.json",
-      "bytes": 204316,
-      "sha256": "4a6bb48a44eea54a4a53ef6b53269899d07471707c320606bd0482f7b381be6a"
+      "bytes": 207843,
+      "sha256": "ebb6b50616490b06818c4ed41fe83bd504c40f29ee1316615b4ee253591b9786"
     },
     {
       "path": "api/dbrain-core-docs.json",
-      "bytes": 1313226,
-      "sha256": "ebc4c6b1b5c6ade650711e77b194d36314f656c4e8b463cdf503e13c8499b2f9"
+      "bytes": 1360703,
+      "sha256": "e17d8e9e0690b053f837187d84130c4406edbc51d2f50517e4f6802254094363"
     },
     {
       "path": "apple-touch-icon.png",
@@ -39,14 +39,14 @@
       "sha256": "13f4e0113aab82ee6f6200efa2129e6be699ddf2059900b0d20e3f572f9a5e6a"
     },
     {
-      "path": "assets/index-BbWoa2wl.js",
-      "bytes": 165309,
-      "sha256": "c9242e7183ccc2473ad20b349afffd0d4905d0e7a5c1c8d7ffca1005d685692f"
-    },
-    {
       "path": "assets/index-DWXyMeBU.css",
       "bytes": 44325,
       "sha256": "5053bd68bfd19dad5d337d9789658bfe2805a54cc2f25e548ba5db737516777c"
+    },
+    {
+      "path": "assets/index-DyXYMZ-y.js",
+      "bytes": 165426,
+      "sha256": "f033febf9e3279d6539af11162ce1f8a7e5309aee8cdf729969562199c372e1d"
     },
     {
       "path": "assets/react-vendor-BxSl43nu.js",
@@ -101,7 +101,7 @@
     {
       "path": "index.html",
       "bytes": 5927,
-      "sha256": "f1af6b2b1dfdde85da66dbe273e52d0b47f81ee6c871c727d19e37d5cf3a11a3"
+      "sha256": "482d45c0ee8530b5ab34413cbb9562a3d793c24cb416dcdaceb78128a0c7c9c6"
     },
     {
       "path": "logo-wordmark.svg",

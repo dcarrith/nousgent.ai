@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "package": {
     "name": "@cbrain/core",
-    "version": "3.42.1",
-    "engineBanner": "@cbrain/core v3.42.1",
+    "version": "3.43.0",
+    "engineBanner": "@cbrain/core v3.43.0",
     "protocol": "CBRAIN-OBSERVATORY-v1.3",
     "cerebrealSpec": "CEREBREAL-5-LAYER-DISSECTOR-v1.3",
     "mcpProtocolVersion": "2025-03-26",
@@ -14,7 +14,7 @@
     "acyclicVerified": true,
     "totalDependencyEdges": 48,
     "totalJsModules": 16,
-    "totalUniqueJsSymbols": 107,
+    "totalUniqueJsSymbols": 109,
     "totalVisibilityModules": 5,
     "wasmByteLength": 589,
     "wasmKernels": [
@@ -850,8 +850,8 @@
           "filePath": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
           "title": "Module 03 Sub-Module — Pre-Thalamic `dolfactory` CN-I & 3-Organ Continual Learning Auditors",
           "purpose": "Extends **Cerebreal** Layer-4 and Layer-5 forensic dissection with deterministic auditors for: 1. `auditCbrainDolfactoryPreThalamicGate`: Dissects `@dolfactory/core` Cranial Nerve I (`CN-I`) pre-thalamic chemosensory IDS/IPS frames (`OR-001`..`OR-008` cartridges, Glomerular multi-turn leaky-integrator plume correlation `lambda = 0.72`, Tufted `IPS_INLINE` vs. Mitral `IDS_TAP_SHADOW` dispatch, Piriform `64D -> 2,048D` `w = 64` WTA `Fly-LSH` odor matching, one-trial `AB-2026-OLF-*` `$AETH` aversion imprinting, VNO MCP `tools/list` SHA-256 rug-pull pinning, and `0.92` anosmia ceiling enforcement). 2. `auditCbrainThreeOrganContinualLearning`: Dissects the 3-organ continual learning loop (`DBRAIN-CONTINUAL-LEARNING-v1.0`) spanning `@dolfactory/core` Piriform `KC->MBON` plasticity, `@dthalamus/core` `Ed25519`-signed `DAN-*` dopaminergic outcome envelopes + Biba `PAM` taint veto, `@dbrain/core` `2,048`-KC Mushroom Body `Int16` off-leaf Benna-Fusi (`fast -> med -> slow`) cascade + Causal STDP+Oja edges, and `CHIP-0035` DataLayer singleton launcher verification (`matchChiaDataLayerLauncherSpend`).",
-          "lineCount": 5661,
-          "ownSymbolCount": 35,
+          "lineCount": 6167,
+          "ownSymbolCount": 37,
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js"
         },
         {
@@ -1762,6 +1762,22 @@
           "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L5468"
         },
         {
+          "name": "CBRAIN_PAWL_PV_OBSERVATORY_PROTOCOL",
+          "kind": "constant",
+          "signature": "const CBRAIN_PAWL_PV_OBSERVATORY_PROTOCOL",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 5666,
+          "summary": "Canonical `CBRAIN-PAWL-PV-OBSERVATORY-v1.0` protocol constant.",
+          "description": "Canonical protocol identifier for the 4D Neural Observatory PAWL Skill-Lifecycle Watchdog (`arXiv:2612.38463`), $\\kappa$-Scaled `0x17` Canary Drift Referee, and MIT McGovern `PV+` Nanoscale `64-Byte` `AMPA` / Co-Synaptic `GABA` Dissector (`CBRAIN-PAWL-PV-OBSERVATORY-v1.0`).",
+          "params": [],
+          "returns": null,
+          "complexity": null,
+          "example": "const { CBRAIN_PAWL_PV_OBSERVATORY_PROTOCOL } = require('@cbrain/core');\nconsole.log(CBRAIN_PAWL_PV_OBSERVATORY_PROTOCOL); // \"CBRAIN-PAWL-PV-OBSERVATORY-v1.0\"",
+          "valueType": "string",
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L5666"
+        },
+        {
           "name": "AXIAL_ERROR_TAXONOMY",
           "kind": "constant",
           "signature": "const AXIAL_ERROR_TAXONOMY",
@@ -2455,18 +2471,18 @@
         {
           "name": "evaluateOnlineProductionTraceSample",
           "kind": "function",
-          "signature": "function evaluateOnlineProductionTraceSample({ traceId = 'TRC-PROD-01', samplingRatePct = 10, budgetUtilizationPct = 35, severity = 'INFO', escrowValueDigMojos = 0n, stage1Passed = true, haloJudgeKappa = 0.84, failureSignal = '' } = {})",
+          "signature": "function evaluateOnlineProductionTraceSample({ traceId = 'TRC-PROD-01', samplingRatePct = 10, budgetUtilizationPct = 35, severity = 'INFO', escrowValueDigMojos = 0n, stage1Passed = true, haloJudgeKappa = 0.84, localHaloAvailable = true, failureSignal = '' } = {})",
           "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
-          "line": 5573,
-          "summary": "Samples live production traces onto `128 GiB` Local Halo with `>=70%` metabolic budget throttling.",
-          "description": "Evaluates a live production trace under the budget-aware Online Eval Sampler (`CBRAIN-ONLINE-EVAL-v1.0` / `#15 Online Evals`): - Runs `100%` deterministic Stage-1 checks at `0` LLM tokens across all budget zones. - Auto-throttles background LLM judge sampling to `0%` when `DTHALAMUS-BUDGET-v1.0` utilization enters `>= 70%` `METABOLIC_COMPRESSION`. - Forces `100%` sampling onto idle `128 GiB` Local Halo slots for `WARN`/`CRITICAL` anomalies or `$AETH` escrows `>= 50.000 $AETH` (`50,000n` mojos) when below `70%` budget.",
+          "line": 5575,
+          "summary": "Samples live production traces with `0%` paid-cloud throttling and a `10%` (`100%` high-priority) `$0`-cloud Local-Halo PAWL floor at `>= 70%` budget utilization.",
+          "description": "Evaluates a live production trace under the budget-aware Online Eval Sampler (`CBRAIN-ONLINE-EVAL-v1.0` / `#15 Online Evals` + `arXiv:2612.38463` Failure Mode 4 Fix): - Runs `100%` deterministic Stage-1 checks at `0` LLM tokens across all budget zones. - Auto-throttles paid **cloud** LLM judge sampling to `0%` when `DTHALAMUS-BUDGET-v1.0` utilization enters `>= 70%` `METABOLIC_COMPRESSION`. - Preserves a `$0`-cloud **`10%` `128 GiB` Local-Halo online-eval floor** under `>= 70%` budget compression (`100%` for `WARN`/`CRITICAL` anomalies or `$AETH` escrows `>= 50.000 $AETH` / `50,000n` mojos) so `DBRAIN-PAWL-WATCHDOG-v1.0` skill evaluation is never starved.",
           "params": [
             {
               "name": "params",
               "type": "Record<string, any>",
               "optional": true,
               "defaultValue": "{}",
-              "description": "Live trace, budget utilization, escrow & Stage-1 check state."
+              "description": "Live trace, budget utilization, Local-Halo availability, escrow & Stage-1 check state."
             }
           ],
           "returns": {
@@ -2477,7 +2493,34 @@
           "example": null,
           "valueType": null,
           "reExported": true,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L5573"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L5575"
+        },
+        {
+          "name": "auditCbrainPawlAndPvSynapsePosture",
+          "kind": "function",
+          "signature": "function auditCbrainPawlAndPvSynapsePosture(options = {})",
+          "sourceFile": "lib/modules/mod03-forensics/dolfactory-and-continual-learning.js",
+          "line": 5749,
+          "summary": "Dissect PAWL 4D skill lifecycle, $\\kappa$-scaled `0x17` Canary drift bar, `10%` Local-Halo floor, and `PV+` `64B` `AMPA`/`GABA` Gamma prefill savings.",
+          "description": "Audits 4D Neural Connectome `DBRAIN-PAWL-WATCHDOG-v1.0` skill-retirement lifecycle guarantees (`arXiv:2612.38463`), $\\kappa$-scaled `0x17` Canary `dao_escrow` drift arbitration, `$0`-cloud `10%` (`100%` high-priority) `128 GiB` Local-Halo metabolic eval floor, and `DBRAIN-ECPHORY-v2` MIT McGovern `PV+` nanoscale `64-byte` `AMPA` blanket inhibition (`< 0.03 ms`), co-synaptic `GABA` hub-cue shunting, and 20W Gamma-window prefill token savings.",
+          "params": [
+            {
+              "name": "options",
+              "type": "Record<string, any>",
+              "optional": true,
+              "defaultValue": "{}",
+              "description": "PAWL calibration, Canary drift, metabolic utilization, `PV+` `64B` `AMPA` scan, `GABA` cue shunting, and Gamma framing options."
+            }
+          ],
+          "returns": {
+            "type": "Readonly<Record<string, any>>",
+            "description": "Frozen `CBRAIN-PAWL-PV-OBSERVATORY-v1.0` 4D Observatory forensic audit report."
+          },
+          "complexity": "O(C + N + K) linear over Connectome crystals `C`, `64B` `AMPA` blocks `N`, and top-`K` Gamma candidates.",
+          "example": "const { auditCbrainPawlAndPvSynapsePosture } = require('@cbrain/core');\nconst audit = auditCbrainPawlAndPvSynapsePosture({ kappaR: 0.70 });\nconsole.log(audit.canary0x17Referee.kappaScaledCanaryDriftBar, audit.verified); // -0.035 true",
+          "valueType": null,
+          "reExported": true,
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod03-forensics/dolfactory-and-continual-learning.js#L5749"
         }
       ]
     },
@@ -2493,7 +2536,7 @@
         "`getCbrainStackDescriptor` reflects live SemVer versions from both `@cbrain/core/package.json` and `@dbrain/core/package.json`.",
         "`clearCbrainCaches` atomically resets all Tier-1, Tier-2, and Tier-3 LRU maps and counters back to `0` (`hitRatePct = 100.0`)."
       ],
-      "lineCount": 546,
+      "lineCount": 549,
       "subModules": [],
       "symbols": [
         {
@@ -2501,7 +2544,7 @@
           "kind": "function",
           "signature": "function getCbrainStackDescriptor(brandOrHost)",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 74,
+          "line": 75,
           "summary": "Retrieve the Tier-3 memoized `@cbrain/core` stack and submodule descriptor.",
           "description": "Builds and memoizes a complete architectural descriptor of the `@cbrain/core` visibility stack, WebAssembly spatial engine, Cerebreal 5-Layer dissector, underlying `@dbrain/core` 15-Pillar integration, and active brand template.",
           "params": [
@@ -2521,14 +2564,14 @@
           "example": "const { getCbrainStackDescriptor } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconst desc = getCbrainStackDescriptor('cbrain.to');\nconsole.log(desc.stackName, desc.activeBrand.domain); // \"@cbrain/core\" \"cbrain.to\"",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L74"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L75"
         },
         {
           "name": "getCbrainCacheStats",
           "kind": "function",
           "signature": "function getCbrainCacheStats()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 358,
+          "line": 361,
           "summary": "Retrieve unified 3-Tier `@cbrain/core` cache and WebAssembly telemetry.",
           "description": "Aggregates live cache occupancy, hit/miss totals, and composite hit-rate percentage across all 3 tiers of `@cbrain/core` plus WASM bytecode size.",
           "params": [],
@@ -2540,14 +2583,14 @@
           "example": "const { getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(getCbrainCacheStats().engine); // \"cbrain-3tier-visibility-and-wasm-cache-v1.4\"",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L358"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L361"
         },
         {
           "name": "clearCbrainCaches",
           "kind": "function",
           "signature": "function clearCbrainCaches()",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 404,
+          "line": 407,
           "summary": "Reset all 3 tiers of `@cbrain/core` LRU caches and telemetry counters.",
           "description": "Atomically clears all Tier-1, Tier-2, and Tier-3 `@cbrain/core` LRU caches and resets every hit/miss telemetry counter to zero.",
           "params": [],
@@ -2559,14 +2602,14 @@
           "example": "const { clearCbrainCaches, getCbrainCacheStats } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nclearCbrainCaches();\nconsole.log(getCbrainCacheStats().totalHits); // 0",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L404"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L407"
         },
         {
           "name": "benchmarkCbrainPerformance",
           "kind": "function",
           "signature": "function benchmarkCbrainPerformance(iterations = 200)",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 435,
+          "line": 438,
           "summary": "Run deterministic WebAssembly 3D projection and 3-Tier cache micro-benchmarks.",
           "description": "Executes a deterministic micro-benchmark measuring WebAssembly `1,200`-vertex 3D batch projection + quadratic Bézier curve evaluation alongside warm 3-Tier cache lookups (Tier-1 Host, Tier-2 Branded HTML, Tier-3 Connectome).",
           "params": [
@@ -2586,14 +2629,14 @@
           "example": "const { benchmarkCbrainPerformance } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconst res = benchmarkCbrainPerformance(20);\nconsole.log(res.vertexCountPerFrame); // 1200",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L435"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L438"
         },
         {
           "name": "buildCbrainChronologyTelemetry",
           "kind": "function",
           "signature": "function buildCbrainChronologyTelemetry(options = {})",
           "sourceFile": "lib/modules/mod04-stack-descriptor-and-benchmarks.js",
-          "line": 500,
+          "line": 503,
           "summary": "Build the `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry snapshot.",
           "description": "Builds the canonical `@cbrain/core` 3D Spatial WASM & 48-Month Chronology telemetry payload shared across `cbrain.to` and `dbrain.to` (`GET /api/cbrain/chronology`).",
           "params": [
@@ -2613,7 +2656,7 @@
           "example": "const { buildCbrainChronologyTelemetry } = require('@cbrain/core/modules/mod04-stack-descriptor-and-benchmarks');\nconsole.log(buildCbrainChronologyTelemetry().wasmSpatialVerified); // true",
           "valueType": null,
           "reExported": false,
-          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L500"
+          "githubUrl": "https://github.com/dcarrith/cbrain/blob/main/lib/modules/mod04-stack-descriptor-and-benchmarks.js#L503"
         }
       ]
     }

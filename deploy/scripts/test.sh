@@ -995,10 +995,10 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
     const mcpAuditJson = JSON.parse(mcpAuditRes.text);
     check(
       'v1.17.0 4-Submodule Lockstep: Submodule SemVer, Sub-Harness 403 Spend Guard, Prefix-Safe LID Folding, VNO 89B ESS1 Pulse + Upstream Forwarding, Surrogate ES & MCP #12 verified',
-      jHuman.submodules?.dolfactory === '1.21.1' &&
-        jHuman.submodules?.dthalamus === '1.30.1' &&
-        jHuman.submodules?.dbrain === '3.47.2' &&
-        jHuman.submodules?.cbrain === '3.42.1' &&
+      jHuman.submodules?.dolfactory === '1.22.0' &&
+        jHuman.submodules?.dthalamus === '1.32.0' &&
+        jHuman.submodules?.dbrain === '3.48.0' &&
+        jHuman.submodules?.cbrain === '3.43.0' &&
         JSON.parse(subPodChallenge.text).category === 'SUBHARNESS_SPONGE_AND_SPEND_INTERLOCK' &&
         subDaoDenied.status === 403 &&
         JSON.parse(subDaoDenied.text).code === 'SUBHARNESS_TIER2_SPEND_DENIED' &&
@@ -2022,12 +2022,12 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         mcpWbRes.status === 200 &&
         JSON.parse(mcpWbRes.text).result?.structuredContent?.freehandBenchmarkHeadline?.stickyFoldRoyaltyRetentionPct === 100 &&
         agentCardV28.version === require('./package.json').version &&
-        agentCardV28.ecosystemSync?.cerebrealAi === '1.34.1' &&
-        agentCardV28.ecosystemSync?.dolfactoryTo === '1.18.0' &&
-        agentCardV28.ecosystemSync?.dthalamusTo === '1.30.0' &&
-        agentCardV28.ecosystemSync?.dbrainTo === '3.45.0' &&
-        agentCardV28.ecosystemSync?.cbrainTo === '3.40.1' &&
-        agentCardV28.ecosystemSync?.liquidiSh === '3.41.1' &&
+        agentCardV28.ecosystemSync?.cerebrealAi === '1.46.0' &&
+        agentCardV28.ecosystemSync?.dolfactoryTo === '1.25.0' &&
+        agentCardV28.ecosystemSync?.dthalamusTo === '1.38.0' &&
+        agentCardV28.ecosystemSync?.dbrainTo === '3.55.0' &&
+        agentCardV28.ecosystemSync?.cbrainTo === '3.49.0' &&
+        agentCardV28.ecosystemSync?.liquidiSh === '3.53.0' &&
         llmsV28.includes('DTHALAMUS-FREEHAND-BENCHMARK-v1.0') &&
         llmsV28.includes('14.94x') &&
         k8sStsV28.includes('alertmanager-webhook-secret') &&
@@ -2502,6 +2502,91 @@ function request(port, reqPath, { method = 'GET', host = 'nousgent.ai', body = n
         llmsDrsi.includes('NOUSGENT-DRSI-DYNAMIC-FITNESS-v1.0') &&
         metricsDrsi.includes('nousgent_drsi_fitness_evaluations_total ') &&
         metricsDrsi.includes('nousgent_drsi_b2_discriminability_score ')
+    );
+
+    // Check [62]: v1.33.0 5-Organ PAWL Watchdog & MIT PV+ 64B AMPA Ecphory v2 (NOUSGENT-PAWL-PV-ECPHORY-v1.0)
+    const pawlHeaders = { 'X-Forwarded-For': '198.51.100.223' };
+    const pawlGetRes = await request(port, '/api/nousgent/pawl-ecphory', {
+      host: 'ia.nousgent.ai',
+      headers: pawlHeaders
+    });
+    const pawlWideRes = await request(
+      port,
+      '/api/nousgent/pawl-ecphory?gammaFraming=off&projection=full&budgetUtilizationPct=85',
+      {
+        host: 'ia.nousgent.ai',
+        headers: pawlHeaders
+      }
+    );
+    const pawlTheater422Res = await request(port, '/api/nousgent/pawl-ecphory', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: pawlHeaders,
+      body: { preset: 'skill_theater_quarantine' }
+    });
+    const pawlCloud403Res = await request(port, '/api/nousgent/pawl-ecphory', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: pawlHeaders,
+      body: { privacyFence: 'cloud_escalation' }
+    });
+    const mcpToolsListV33 = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: pawlHeaders,
+      body: { jsonrpc: '2.0', id: 536, method: 'tools/list', params: {} }
+    });
+    const mcpPawlRes = await request(port, '/api/mcp', {
+      method: 'POST',
+      host: 'ia.nousgent.ai',
+      headers: pawlHeaders,
+      body: {
+        jsonrpc: '2.0',
+        id: 537,
+        method: 'tools/call',
+        params: {
+          name: 'nousgent_specialization_and_harness_audit',
+          arguments: { action: 'pawl_ecphory' }
+        }
+      }
+    });
+    const agentCardPawl = JSON.parse(
+      (await request(port, '/.well-known/agent.json', { host: 'ia.nousgent.ai' })).text
+    );
+    const llmsPawl = (await request(port, '/llms.txt', { host: 'ia.nousgent.ai' })).text;
+    const llmsFullPawl = (await request(port, '/llms-full.txt', { host: 'ia.nousgent.ai' })).text;
+    const metricsPawl = (await request(port, '/metrics', { host: 'ia.nousgent.ai' })).text;
+    const pawlGetJson = JSON.parse(pawlGetRes.text);
+    const pawlWideJson = JSON.parse(pawlWideRes.text);
+    check(
+      'v1.33.0 5-Organ PAWL Watchdog & MIT PV+ 64B AMPA Ecphory v2 (NOUSGENT-PAWL-PV-ECPHORY-v1.0: GET/POST 200/422/403, 14-Tool Zero-Bloat MCP & Telemetry) verified',
+      pawlGetRes.status === 200 &&
+        pawlGetJson.protocol === 'NOUSGENT-PAWL-PV-ECPHORY-v1.0' &&
+        pawlGetJson.ok === true &&
+        pawlGetJson.privacyFence === 'local_only' &&
+        pawlGetJson.dolfactoryOrgan?.version === '1.22.0' &&
+        pawlGetJson.dthalamusOrgan?.version === '1.32.0' &&
+        pawlGetJson.dbrainOrgan?.version === '3.48.0' &&
+        pawlGetJson.cbrainOrgan?.version === '3.43.0' &&
+        pawlGetJson.dbrainOrgan?.gammaWindow?.gammaFramingApplied === true &&
+        pawlWideRes.status === 200 &&
+        pawlWideJson.dbrainOrgan?.gammaWindow?.gammaFramingApplied === false &&
+        pawlTheater422Res.status === 422 &&
+        JSON.parse(pawlTheater422Res.text).code === 'OR019_SKILL_THEATER_QUARANTINED' &&
+        pawlCloud403Res.status === 403 &&
+        JSON.parse(pawlCloud403Res.text).code === 'NOUSGENT_LOCAL_ONLY_PRIVACY_FENCE_VIOLATION' &&
+        JSON.parse(mcpToolsListV33.text).result?.tools?.length === 14 &&
+        mcpPawlRes.status === 200 &&
+        JSON.parse(mcpPawlRes.text).result?.structuredContent?.protocol ===
+          'NOUSGENT-PAWL-PV-ECPHORY-v1.0' &&
+        agentCardPawl.capabilities?.pawlWatchdogAndPvEcphory ===
+          'NOUSGENT-PAWL-PV-ECPHORY-v1.0' &&
+        agentCardPawl.transports?.nousgentPawlEcphoryEndpoint ===
+          'https://ia.nousgent.ai/api/nousgent/pawl-ecphory' &&
+        llmsPawl.includes('/api/nousgent/pawl-ecphory') &&
+        llmsFullPawl.includes('NOUSGENT-PAWL-PV-ECPHORY-v1.0') &&
+        metricsPawl.includes('nousgent_pawl_pv_ecphory_evaluations_total ') &&
+        metricsPawl.includes('nousgent_pawl_skill_theater_quarantines_total 1')
     );
 
     console.log(`\n✓ ALL ${passed} DUAL-HOST E2E CHECKS PASSED!`);

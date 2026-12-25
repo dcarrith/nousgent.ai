@@ -164,7 +164,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dolfactory',
     name: 'dolfactory',
     layer: 'CN-I IDS/IPS',
-    summary: 'dolfactory.to v1.18.0: 16 ORs incl. OR-015 political-economy & OR-016 epistemic-contra, 31 OR-SPEC rules, and hashline quote purity.',
+    summary: 'dolfactory.to v1.25.0: 19 ORs incl. OR-019 skill-theater & co-synaptic GABA glomerular shunt, 36 OR-SPEC rules, and hashline quote purity.',
     href: 'https://dolfactory.to',
     liveKey: 'dolfactory'
   },
@@ -172,7 +172,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dthalamus',
     name: 'dthalamus',
     layer: 'Ring-0 Gate',
-    summary: 'dthalamus.to v1.30.0: 6.48x JIT, 14.94x Freehand ($0.4299), sticky 422 epistemic spine, 11-habit doctor --unhobble, and fencing leases.',
+    summary: 'dthalamus.to v1.38.0: 6.48x JIT, 14.94x Freehand ($0.4299), q=0.15 Local-Halo PAWL shadow replay, sticky 422 epistemic spine, and fencing leases.',
     href: 'https://dthalamus.to',
     liveKey: 'dthalamus'
   },
@@ -180,7 +180,7 @@ const POWERED_BY_STACK: readonly {
     id: 'dbrain',
     name: 'dbrain',
     layer: '5-Lobe Cortex',
-    summary: 'dbrain.to v3.45.0: <15ms stratified epistemic-contra cortex, evidence_only Ecphory recall, hashline patching, and Sleep-ES Dreaming.',
+    summary: 'dbrain.to v3.55.0: PAWL PrPl-EB [L_t, U_t] watchdog, MIT PV+ 64B AMPA / co-synaptic GABA / Gamma Ecphory v2, hashline patching, and Sleep-ES.',
     href: 'https://dbrain.to',
     liveKey: 'dbrain'
   },
@@ -188,7 +188,7 @@ const POWERED_BY_STACK: readonly {
     id: 'cbrain',
     name: 'cbrain',
     layer: '4D Connectome',
-    summary: 'cbrain.to v3.40.1: real-time WebGL/WASM stereotactic 5-lobe connectome, epistemicHealthBadge, and political-economy dissectors.',
+    summary: 'cbrain.to v3.49.0: real-time WebGL/WASM stereotactic 5-lobe connectome, 10%/100% Local-Halo eval floor, and kappa-scaled 0x17 Canary drift bar.',
     href: 'https://cbrain.to',
     liveKey: 'cbrain'
   },
@@ -196,7 +196,7 @@ const POWERED_BY_STACK: readonly {
     id: 'liquidish',
     name: 'liquidi.sh',
     layer: '$AETH Exchange',
-    summary: 'liquidi.sh v3.41.1: marketplace epistemicHealth badges, fenced A2A dao_escrow claim leases, and OR-014 BigInt CAT2 pricing.',
+    summary: 'liquidi.sh v3.53.0: CERTIFIED_ACTIVE PAWL orderbook gate, two-reason off-leaf retirement, fenced A2A dao_escrow claim leases, and OR-014 CAT2 pricing.',
     href: 'https://liquidi.sh',
     liveKey: 'liquidish'
   },

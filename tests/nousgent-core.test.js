@@ -12,10 +12,15 @@ test('1. Bounded ASI Readiness Index (BARI), Zero-Seed Defaults & Live Ecosystem
   assert.equal(nousgent.FLAGSHIP_AGENT_ID, 'NOUSGENT');
 
   const subs = nousgent.getSubmoduleVersions();
-  assert.equal(subs.dolfactory, '1.21.1');
-  assert.equal(subs.dthalamus, '1.30.1');
-  assert.equal(subs.dbrain, '3.47.2');
-  assert.equal(subs.cbrain, '3.42.1');
+  assert.equal(subs.dolfactory, '1.22.0');
+  assert.equal(subs.dthalamus, '1.32.0');
+  assert.equal(subs.dbrain, '3.48.0');
+  assert.equal(subs.cbrain, '3.43.0');
+  assert.equal(nousgent.FALLBACK_ECOSYSTEM_VERSIONS.dolfactoryTo, '1.25.0');
+  assert.equal(nousgent.FALLBACK_ECOSYSTEM_VERSIONS.dthalamusTo, '1.38.0');
+  assert.equal(nousgent.FALLBACK_ECOSYSTEM_VERSIONS.dbrainTo, '3.55.0');
+  assert.equal(nousgent.FALLBACK_ECOSYSTEM_VERSIONS.cbrainTo, '3.49.0');
+  assert.equal(nousgent.FALLBACK_ECOSYSTEM_VERSIONS.liquidiSh, '3.53.0');
 
   // Default BARI starts with zero synthetic/fake counts
   const baseBari = nousgent.computeBoundedAsiReadinessIndex();
@@ -3115,10 +3120,10 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
 
     // v1.25.0 5-Organ Sync: @cbrain/core v3.30.0, @dthalamus/core v1.16.0, @dolfactory/core v1.10.0 & @dbrain/core v3.30.0
     const subVers = nousgent.getSubmoduleVersions();
-    assert.equal(subVers.dolfactory, '1.21.1');
-    assert.equal(subVers.dthalamus, '1.30.1');
-    assert.equal(subVers.dbrain, '3.47.2');
-    assert.equal(subVers.cbrain, '3.42.1');
+    assert.equal(subVers.dolfactory, '1.22.0');
+    assert.equal(subVers.dthalamus, '1.32.0');
+    assert.equal(subVers.dbrain, '3.48.0');
+    assert.equal(subVers.cbrain, '3.43.0');
 
     assert.equal(nousgent.isSealedOrChaffItem({ authMode: 'HEADER_SEALED_RATCHET_GCM' }), true);
     const batchStep = cms.consume('mcp-batch', '203.0.113.99', 10, 25000, 5);
@@ -3155,7 +3160,7 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     const pirCustom = syncEngine.dissectPiriformOdor({ rawText: 'Custom Chia CAT2 p2_delegated puzzle spend' });
     assert.equal(pirCustom.kenyonDim, 2048);
 
-    // Dolfactory v1.10.0 VNO modes: vno_route_auth_v2, unauthenticated_routing_tag, stale_routing_epoch, stealth_x25519_chaff
+    // dolfactory v1.10.0 VNO modes: vno_route_auth_v2, unauthenticated_routing_tag, stale_routing_epoch, stealth_x25519_chaff
     const vnoV2Ok = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'vno_route_auth_v2', nowMs: 1796179200000 });
     assert.equal(vnoV2Ok.sealedVnoVerdict.valid, true);
     const vnoUnauth = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'unauthenticated_routing_tag' });
@@ -3167,7 +3172,7 @@ test('Enforces CHIP-0002 DID mutation auth, AES-256-GCM WAL challenge sealing, C
     const vnoStealthEpoch = syncEngine.auditDolfactoryAntiSurveillance({ vnoMode: 'stealth_x25519_chaff', epoch: 7 });
     assert.equal(vnoStealthEpoch.sealedVnoVerdict.mode, 'PAIRWISE_X25519_STEALTH_CHAFF');
 
-    // Dthalamus v1.14.1 TPM 2.0 Kiosk Posture & DNS-Pinned SSRF Egress + Zeroizable Vault
+    // dthalamus v1.14.1 TPM 2.0 Kiosk Posture & DNS-Pinned SSRF Egress + Zeroizable Vault
     const tpmOk = syncEngine.auditKioskTpm2Posture();
     assert.equal(tpmOk.verdict.allowed, true);
     assert.equal(tpmOk.binaryTpmsAttest.magicHex, '0xff544347');
@@ -4234,6 +4239,146 @@ test('12. v1.28.0 Central SOC SSRF-Guarded External Alert Relay, Bearer/Ingress 
   const promDrsi = v29Engine.renderPrometheusMetrics();
   assert.ok(promDrsi.includes('nousgent_drsi_fitness_evaluations_total '));
   assert.ok(promDrsi.includes('nousgent_drsi_b2_discriminability_score '));
+
+  // 9. v1.33.0 5-Organ PAWL Watchdog & MIT PV+ 64B AMPA Ecphory v2 (NOUSGENT-PAWL-PV-ECPHORY-v1.0)
+  assert.equal(nousgent.NOUSGENT_PAWL_PV_ECPHORY_PROTOCOL, 'NOUSGENT-PAWL-PV-ECPHORY-v1.0');
+  const standalonePawl = nousgent.evaluateNousgentPawlAndPvEcphory();
+  assert.equal(standalonePawl.status, 'ok');
+  assert.equal(standalonePawl.ok, true);
+  assert.equal(standalonePawl.httpStatus, 200);
+  assert.equal(standalonePawl.protocol, 'NOUSGENT-PAWL-PV-ECPHORY-v1.0');
+  assert.equal(standalonePawl.privacyFence, 'local_only');
+  assert.equal(standalonePawl.merkleLeafDriftCount, 0);
+  assert.equal(standalonePawl.dolfactoryOrgan.glomerularShunt.shuntApplied, true);
+  assert.equal(standalonePawl.dolfactoryOrgan.glomerularShunt.anosmiaCeilingBreached, false);
+  assert.equal(standalonePawl.dolfactoryOrgan.candidateTheaterCheck.detected, false);
+  assert.equal(standalonePawl.dolfactoryOrgan.adversarialTheaterProbe.detected, true);
+  assert.equal(standalonePawl.dthalamusOrgan.certifiedActiveAudit.allowSkillInjection, true);
+  assert.equal(standalonePawl.dthalamusOrgan.certifiedActiveAudit.liveSkillWithheld, false);
+  assert.equal(standalonePawl.dthalamusOrgan.certifiedActiveAudit.asyncHaloShadowReplayQueued, true);
+  assert.equal(standalonePawl.dthalamusOrgan.certifiedActiveAudit.cloudApiCostMicroUsd, '0');
+  assert.equal(standalonePawl.dthalamusOrgan.authorImmediateProbation.authorImmediate, true);
+  assert.equal(standalonePawl.dthalamusOrgan.authorImmediateProbation.allowSkillInjection, true);
+  assert.equal(standalonePawl.dthalamusOrgan.crossDidProbation.probationCrossDidGated, true);
+  assert.equal(standalonePawl.dthalamusOrgan.successiveHalving.warmupProtectedCount, 1);
+  assert.equal(standalonePawl.dthalamusOrgan.successiveHalving.prunedHarmfulCount, 1);
+  assert.equal(standalonePawl.dthalamusOrgan.counterfactualPositiveCredit.causalContributorCount, 1);
+  assert.equal(standalonePawl.dthalamusOrgan.counterfactualPositiveCredit.totalCreditShareBps, 10000);
+  assert.ok(standalonePawl.dthalamusOrgan.counterfactualBelowBaselineCredit.counterfactualAdvantage < 0);
+  assert.equal(standalonePawl.dthalamusOrgan.counterfactualBelowBaselineCredit.causalContributorCount, 0);
+  assert.equal(standalonePawl.dbrainOrgan.armCalibration.skillTheaterDetected, true);
+  assert.ok(standalonePawl.dbrainOrgan.armCalibration.debiasedSubtraction > 0);
+  assert.equal(
+    standalonePawl.dbrainOrgan.prPlLifecycle.admittedProbation.lifecycleState,
+    'CERTIFIED_ACTIVE'
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.prPlLifecycle.harmfulPinnedRetirement.lifecycleState,
+    'CERTIFIED_HARMFUL'
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.prPlLifecycle.harmfulPinnedRetirement.slashAntibodyBond,
+    true
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.prPlLifecycle.semverStaleRetirement.lifecycleState,
+    'RETIRED_SEMVER_STALE'
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.prPlLifecycle.semverStaleRetirement.slashAntibodyBond,
+    false
+  );
+  assert.equal(standalonePawl.dbrainOrgan.pvAmpaSynapse.ampaBlockBytes, 64);
+  assert.equal(standalonePawl.dbrainOrgan.pvAmpaSynapse.arenaByteLength, 320);
+  assert.deepEqual(
+    standalonePawl.dbrainOrgan.pvAmpaSynapse.authorImmediatePvFilter.survivingIndices,
+    [0, 2]
+  );
+  assert.deepEqual(
+    standalonePawl.dbrainOrgan.pvAmpaSynapse.crossDidSwarmPvFilter.survivingIndices,
+    [0]
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.pvAmpaSynapse.crossDidSwarmPvFilter.silencedByReason
+      .retiredOrRetracted,
+    2
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.pvAmpaSynapse.crossDidSwarmPvFilter.silencedByReason
+      .cloneSuppressed,
+    1
+  );
+  assert.ok(
+    standalonePawl.dbrainOrgan.coSynapticCueGaba.noisyHubCueGaba.shuntedScore <
+      standalonePawl.dbrainOrgan.coSynapticCueGaba.specificCueGaba.shuntedScore
+  );
+  assert.equal(standalonePawl.dbrainOrgan.gammaWindow.gammaFramingApplied, true);
+  assert.equal(
+    standalonePawl.dbrainOrgan.gammaWindow.results[0].engramFramingTier,
+    'TIER_1_FULL_ENGRAM'
+  );
+  assert.equal(
+    standalonePawl.dbrainOrgan.gammaWindow.results[1].engramFramingTier,
+    'TIER_3_MICRO_GIST'
+  );
+  assert.equal(standalonePawl.cbrainOrgan.routineCompressedTrace.paidCloudJudgeThrottledToZero, true);
+  assert.equal(standalonePawl.cbrainOrgan.routineCompressedTrace.localHaloEvalFloorPct, 10);
+  assert.equal(standalonePawl.cbrainOrgan.highPriorityEscrowTrace.localHaloEvalFloorPct, 100);
+  assert.equal(standalonePawl.cbrainOrgan.observatoryPosture.verified, true);
+  assert.equal(standalonePawl.liquidishMarketPolicy.certifiedActiveListingGate, true);
+  assert.equal(standalonePawl.liquidishMarketPolicy.harmfulEscrowRefundAndSlash, true);
+  assert.equal(standalonePawl.liquidishMarketPolicy.semverStaleZeroSlash, true);
+
+  const enginePawlClean = v29Engine.evaluatePawlAndPvEcphory();
+  assert.equal(enginePawlClean.ok, true);
+
+  const pawlWideGammaPreset = v29Engine.evaluatePawlAndPvEcphory({
+    preset: 'wide_gamma_off',
+    projection: 'full',
+    budgetUtilizationPct: 85,
+    cbrainPreset: 'KAPPA_ATTENUATED_CANARY_REFUND',
+    candidateSkillText: 'Verify minimal CLVM integer encoding deterministically.'
+  });
+  assert.equal(pawlWideGammaPreset.dbrainOrgan.gammaWindow.gammaFramingApplied, false);
+  assert.equal(
+    pawlWideGammaPreset.cbrainOrgan.observatoryPosture.canary0x17Referee.canaryDriftTriggered,
+    true
+  );
+
+  const pawlTheaterQuarantine = v29Engine.evaluatePawlAndPvEcphory({
+    preset: 'skill_theater_quarantine'
+  });
+  assert.equal(pawlTheaterQuarantine.httpStatus, 422);
+  assert.equal(pawlTheaterQuarantine.code, 'OR019_SKILL_THEATER_QUARANTINED');
+
+  const pawlCloudPresetBlocked = v29Engine.evaluatePawlAndPvEcphory({
+    preset: 'cloud_escalation_blocked'
+  });
+  assert.equal(pawlCloudPresetBlocked.httpStatus, 403);
+  assert.equal(pawlCloudPresetBlocked.code, 'NOUSGENT_LOCAL_ONLY_PRIVACY_FENCE_VIOLATION');
+
+  const pawlExplicitCloudBlocked = nousgent.evaluateNousgentPawlAndPvEcphory({
+    privacyFence: 'cloud_allowed',
+    haloModel: 'qwen3:70b-halo'
+  });
+  assert.equal(pawlExplicitCloudBlocked.httpStatus, 403);
+  assert.equal(pawlExplicitCloudBlocked.haloAppliancePolicy.haloModel, 'qwen3:70b-halo');
+
+  const pawlMcp = v29Engine.auditSpecializationAndHarness({ action: 'pawl_ecphory' });
+  assert.equal(pawlMcp.protocol, 'NOUSGENT-PAWL-PV-ECPHORY-v1.0');
+
+  const allSpecV33 = v29Engine.auditSpecializationAndHarness({ action: 'all' });
+  assert.equal(allSpecV33.verified, true);
+  assert.equal(allSpecV33.pawlPvEcphory.protocol, 'NOUSGENT-PAWL-PV-ECPHORY-v1.0');
+
+  const pawlStats = v29Engine.getDrsiDynamicFitnessStats();
+  assert.equal(pawlStats.pawlPvEcphoryProtocol, 'NOUSGENT-PAWL-PV-ECPHORY-v1.0');
+  assert.ok(pawlStats.pawlPvEcphoryEvaluationsTotal >= 6);
+  assert.equal(pawlStats.pawlSkillTheaterQuarantinesTotal, 1);
+
+  const promPawl = v29Engine.renderPrometheusMetrics();
+  assert.ok(promPawl.includes('nousgent_pawl_pv_ecphory_evaluations_total '));
+  assert.ok(promPawl.includes('nousgent_pawl_skill_theater_quarantines_total 1'));
   v29Engine.close();
 });
 

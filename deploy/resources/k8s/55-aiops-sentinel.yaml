@@ -57,7 +57,7 @@ metadata:
     app.kubernetes.io/name: nousgent-aiops-sentinel
     app.kubernetes.io/part-of: nousgent
     app.kubernetes.io/component: aiops-sentinel
-    app.kubernetes.io/version: "1.32.4"
+    app.kubernetes.io/version: "1.33.0"
 spec:
   replicas: 1
   revisionHistoryLimit: 2
@@ -75,7 +75,7 @@ spec:
         app.kubernetes.io/name: nousgent-aiops-sentinel
         app.kubernetes.io/part-of: nousgent
         app.kubernetes.io/component: aiops-sentinel
-        app.kubernetes.io/version: "1.32.4"
+        app.kubernetes.io/version: "1.33.0"
     spec:
       serviceAccountName: nousgent-aiops-sentinel
       automountServiceAccountToken: true
@@ -93,7 +93,7 @@ spec:
             sizeLimit: 32Mi
       containers:
         - name: sentinel
-          image: nousgent-web:1.32.4
+          image: nousgent-web:1.33.0
           imagePullPolicy: IfNotPresent
           command:
             - node
